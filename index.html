@@ -283,6 +283,10 @@ const MIN_STEM_GAP=10;      // aynı stem hiçbir koşulda bu kadar görev için
 const DUE_STEM_GAP=20;      // vadesi gelmiş stem için asgari aralık
 const FRESH_STEM_GAP=80;    // vadesi gelmemiş stem için aralık
 const BACKUP_KEEP=5;
+// Dinamik varyant motoru: aile düzeyindeki ortak opts/ans birçok stem için yanlış cevap anahtarı üretiyor
+// (bkz. docs/DYNAMIC_VARIANT_AUDIT.md). Denetimde tek bir FAIL kaldıkça yeni dinamik üretim KAPALI.
+// Mevcut generatedQuestions silinmez; açık bir dinamik soru (current) görüntülenip tamamlanabilir ama seçime girmez.
+const DYNAMIC_GENERATION_ENABLED=false;
 let db=null, state=null, content=null, currentQ=null, currentOrder=[], installPrompt=null;
 
 const now=()=>new Date();
@@ -349,6 +353,17 @@ function normalize(raw){
  s.current={...d.current,...(s.current||{})};
  s.generatedFingerprints=s.generatedFingerprints||[];s.generatedQuestions=s.generatedQuestions||[];
  return s
+}
+// Atomik overwrite: global state yalnızca IndexedDB yazımı BAŞARILI olduktan sonra değişir.
+// IDB yazımı başarısızsa hata fırlatılır ve state/DB/mirror eski hâlinde kalır.
+async function commitCandidateState(candidate){
+ const next=JSON.parse(JSON.stringify(candidate));
+ next.updatedAt=new Date().toISOString();
+ await dbSet("state",next);
+ state=next;
+ let mirrorOk=true;
+ try{localStorage.setItem(LS_BACKUP,JSON.stringify(next))}catch(e){mirrorOk=false;banner("Uyarı: yerel yedek (localStorage) güncellenemedi. Ana kayıt IndexedDB'de güvende.")}
+ return {ok:true,mirrorOk}
 }
 async function save(){
  state.updatedAt=new Date().toISOString();
@@ -419,7 +434,11 @@ async function runMigrations(){
   migrationReport.error="Güncelleme (migration) başarısız oldu; eski kayıt değişmedi. Ayarlar > Güncelleme öncesi yedeği geri yükle ile de dönebilirsin. ("+e.message+")";
   banner(migrationReport.error);return migrationReport
  }
- state=next;await save();migrationReport.ran=true;
+ try{await commitCandidateState(next)}catch(e){
+  migrationReport.error="Güncellenmiş kayıt yazılamadı; eski kayıt değişmedi ve kullanılmaya devam ediyor. ("+(e&&e.message||e)+")";
+  banner(migrationReport.error);return migrationReport
+ }
+ migrationReport.ran=true;
  return migrationReport
 }
 
@@ -460,7 +479,8 @@ async function applyImportedProgress(p,{confirmFn=(m)=>confirm(m)}={}){
  try{await backupBeforeOverwrite("preimport")}catch(e){return {ok:false,errors:["Import öncesi yedek alınamadı; import iptal edildi."]}}
  let next=normalize(JSON.parse(JSON.stringify(inc)));
  if(needsMigrationA(next)){try{next=migrateA(next,new Date().toISOString())}catch(e){return {ok:false,errors:["Yedek bu sürüme dönüştürülemedi: "+e.message]}}}
- state=next;await save();rebuildStemIndex();
+ try{await commitCandidateState(next)}catch(e){return {ok:false,errors:["İçe aktarılan kayıt yazılamadı; mevcut ilerleme değişmedi. ("+(e&&e.message||e)+")"]}}
+ rebuildStemIndex();
  return {ok:true,errors:[]}
 }
 async function restoreLatestBackup(kind){
@@ -472,7 +492,8 @@ async function restoreLatestBackup(kind){
  if(!candidate){if(st)st.textContent="Yedek boş.";return {ok:false}}
  if(!confirm(`${b.key} yedeği geri yüklensin mi? Mevcut kayıt önce yedeklenecek.`))return {ok:false};
  await backupBeforeOverwrite("prerestore");
- state=normalize(candidate);await save();rebuildStemIndex();renderAll();restoreTeacher();
+ try{await commitCandidateState(normalize(candidate))}catch(e){if(st)st.textContent="Geri yükleme yazılamadı; mevcut kayıt değişmedi.";return {ok:false,error:String(e&&e.message||e)}}
+ rebuildStemIndex();renderAll();restoreTeacher();
  if(st)st.textContent=`Geri yüklendi: ${b.key}`;
  return {ok:true,key:b.key}
 }
@@ -505,7 +526,8 @@ function keyOf(q){
  if(k===undefined){k=stemKeyOfText(q.q);stemIdx.keyById.set(q.id,k);if(!stemIdx.groups.has(k))stemIdx.groups.set(k,{key:k,fp:hash(k),ids:[]});const g=stemIdx.groups.get(k);if(!g.ids.includes(q.id))g.ids.push(q.id)}
  return k
 }
-function selectableQuestions(){return allQuestions().filter(q=>!nonSelectable.has(q.id))}
+function isLegacyDynamic(q){return q&&(q.tier==="dynamic"||String(q.id).startsWith("dyn_"))}
+function selectableQuestions(){return allQuestions().filter(q=>!nonSelectable.has(q.id)&&(DYNAMIC_GENERATION_ENABLED||!isLegacyDynamic(q)))}
 // selectionExposure: anti-repeat / yorgunluk / due seçimi içindir. Mastery kanıtı DEĞİLDİR.
 function selectionExposure(key){
  const g=stemIdx.groups.get(key);const ids=g?g.ids:[];
@@ -888,7 +910,24 @@ const variantFamilies=[
  }
 
 ];
+// Yapısal doğrulayıcı (statik ve dinamik sorular için).
+function validateQuestionStructure(q){
+ const e=[];
+ if(!q||typeof q.q!=="string"||!q.q.trim())e.push("q boş");
+ if(!Array.isArray(q.opts)||q.opts.length!==5)e.push("tam 5 seçenek değil");
+ else{if(new Set(q.opts.map(x=>String(x).trim().toLowerCase())).size!==5)e.push("seçenekler benzersiz değil");if(q.opts.some(x=>!String(x||"").trim()))e.push("boş seçenek")}
+ if(!Number.isInteger(q.ans)||q.ans<0||q.ans>4)e.push("ans 0–4 değil");
+ else if(Array.isArray(q.opts)&&!String(q.opts[q.ans]||"").trim())e.push("doğru seçenek boş");
+ if(!Array.isArray(q.opts_tr)||q.opts_tr.length!==5)e.push("opts_tr uzunluğu 5 değil");
+ if(!Array.isArray(q.why)||q.why.length!==5)e.push("why uzunluğu 5 değil");
+ return e
+}
+function expandVariantFamilies(){
+ const out=[];variantFamilies.forEach((f,fi)=>f.stems.forEach((st,si)=>out.push({family:fi,stem:si,grammar:f.grammar,type:f.type,q:st[0],tr:st[1],opts:f.opts,opts_tr:f.opts_tr,ans:f.ans,why:f.why,teach:f.teach})));
+ return out
+}
 function generateVariant(filterFn=null){
+ if(!DYNAMIC_GENERATION_ENABLED)return null;
  const tries=50;
  const fams=filterFn?variantFamilies.filter(f=>f.stems.some(st=>filterFn({q:st[0],grammar:f.grammar,type:f.type,opts:f.opts,ans:f.ans}))):variantFamilies;
  if(!fams.length)return null;
@@ -919,7 +958,7 @@ function currentQuestion(){
  }
  let q=null;
  // Roughly 1 in 5 fresh tasks may be procedural, but never when a due review should dominate.
- if(Math.random()<0.20 && !allQuestions().some(dueQuestion))q=generateVariant();
+ if(DYNAMIC_GENERATION_ENABLED && Math.random()<0.20 && !allQuestions().some(dueQuestion))q=generateVariant();
  if(!q)q=chooseQuestion();
  state.current.qId=q.id;state.current.phase="lesson";state.current.order=null;state.current.selected=null;currentQ=q;
  save();
@@ -1005,9 +1044,11 @@ async function answer(origIndex){
   state.errors.unshift({date:day,qId:q.id,topic:q.topic,type:q.type,grammar:q.grammar,question:q.q,selected:q.opts[origIndex],correct:q.opts[q.ans]});
   state.errors=state.errors.slice(0,150);
   const rem={id:"rem_"+evId,fromStemKey:key,fromQId:q.id,conceptKey:c.key,generic:c.generic,targetLexIds:targetLexIdsOf(q),
-   createdAt:new Date().toISOString(),after:state.answered+2,status:"open",needsContent:c.generic&&!targetLexIdsOf(q).length};
+   createdAt:new Date().toISOString(),after:state.answered+2,status:"open",needsContent:false};
+  // Release A: yalnızca doğrulanmış statik sorularla remediation. Uygun soru yoksa içerik eksikliği olarak işaretlenir.
+  rem.needsContent=!selectableQuestions().some(x=>remediationMatch(rem,x));
   state.remediation.push(rem);state.remediation=state.remediation.slice(-200);
-  nextVariantForWrong(q,rem);
+  if(DYNAMIC_GENERATION_ENABLED)nextVariantForWrong(q,rem);
  }
  await save();renderAnswered()
 }
@@ -1180,7 +1221,7 @@ function importProgress(ev){const f=ev.target.files?.[0];if(!f)return;const r=ne
   else alert("Yedek içe aktarılmadı. Mevcut ilerlemeye dokunulmadı.\n\n"+res.errors.join("\n"));
   ev.target.value=""
  };r.readAsText(f)}
-async function resetAll(){if(!confirm("Tüm ilerleme silinsin mi? (Önce otomatik yedek alınır.)"))return;try{await backupBeforeOverwrite("prereset")}catch(e){alert("Yedek alınamadı; sıfırlama iptal edildi.");return}state=defaultState();await save();location.reload()}
+async function resetAll(){if(!confirm("Tüm ilerleme silinsin mi? (Önce otomatik yedek alınır.)"))return;try{await backupBeforeOverwrite("prereset")}catch(e){alert("Yedek alınamadı; sıfırlama iptal edildi.");return}try{await commitCandidateState(defaultState())}catch(e){alert("Sıfırlama yazılamadı; mevcut kayıt değişmedi.");return}location.reload()}
 async function importPack(ev){const f=ev.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=async()=>{try{const p=JSON.parse(r.result);mergePack(p);await save();renderAll();alert("İçerik paketi eklendi.")}catch(e){alert("İçerik paketi okunamadı: "+e.message)}};r.readAsText(f)}
 function mergePack(p){
  if(!p||typeof p!=="object")return;
@@ -1224,7 +1265,8 @@ window.YDS={startTeacher,setDayMode,saveResult,saveSettings,showQuestion,answer,
 // Test kancaları: yalnızca okuma/çağırma; uygulama davranışını değiştirmez.
 window.YDS.__test={getState:()=>state,setState:(x)=>{state=x;rebuildStemIndex()},save,load,migrateA,needsMigrationA,validateProgressFile,applyImportedProgress,
  stemKeyOfText,buildStemIndex,rebuildStemIndex,getStemIndex:()=>stemIdx,getNonSelectable:()=>[...nonSelectable],selectionExposure,stemEvidence,wordEvidence,isSolid,
- conceptOf,targetLexIdsOf,grammarKeyOf,generateVariant,dueQuestion,chooseQuestion,currentQuestion,phase,daysToExam,modeMix,backlogState,keyOf,recentStemGap,dueGroupCount,
+ conceptOf,targetLexIdsOf,grammarKeyOf,generateVariant,dueQuestion,commitCandidateState,validateQuestionStructure,expandVariantFamilies,selectableQuestions,
+ DYNAMIC_GENERATION_ENABLED,chooseQuestion,currentQuestion,phase,daysToExam,modeMix,backlogState,keyOf,recentStemGap,dueGroupCount,
  allQuestions,getContent:()=>content,writeBackup,latestBackup,dbKeys,dbGet,migrationReport:()=>migrationReport,APP_VERSION,ACTIVE_EXAM,init:()=>initDone};
 const initDone=init().catch(e=>{console.error(e);banner("Uygulama başlatılamadı: "+e.message)});
 })();

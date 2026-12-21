@@ -14,6 +14,8 @@ async function boot(page, state, opts = {}) {
   await page.clock.install({ time: new Date(opts.now || NOW) });
   if (opts.seedRandom !== undefined) await seededRandom(page, opts.seedRandom);
   if (opts.failMigration) await page.addInitScript(() => { window.__YDS_TEST_FAIL_MIGRATION = true; });
+  if (opts.failStatePut) await page.addInitScript(() => { if (location.pathname.endsWith('index.html')) failStatePut(); function failStatePut() {
+    const orig = IDBObjectStore.prototype.put; IDBObjectStore.prototype.put = function (v, k) { if (k === 'state') throw new Error('IDB yazma hatası (test)'); return orig.call(this, v, k); }; } });
   await seed(page, state, opts);
   await openApp(page);
 }
@@ -409,11 +411,17 @@ test.describe('A4–A5 — stem kimliği, anti-repeat, remediation', () => {
     expect(await page.evaluate(() => YDS.__test.wordEvidence('harvest').successes)).toBe(0);
   });
 
-  test('24: dinamik üretim statik bir stem\'i kopyalamaz', async ({ page }) => {
-    await boot(page, fixture().state, { seedRandom: 5 });
-    const bad = await page.evaluate(() => { const T = YDS.__test, statics = new Set(T.getContent().questions.map(q => T.stemKeyOfText(q.q))), out = [];
-      for (let i = 0; i < 40; i++) { const q = T.generateVariant(); if (!q) break; if (statics.has(T.stemKeyOfText(q.q))) out.push(q.id); } return out; });
-    expect(bad).toEqual([]);
+  test('24: statik bir stem\'i kopyalayan her dinamik stem denetimde listeli; çelişen cevaplar FAIL', async ({ page }) => {
+    await boot(page, null);
+    const dups = await page.evaluate(() => { const T = YDS.__test, idx = T.buildStemIndex(T.getContent().questions);
+      return T.expandVariantFamilies().filter(it => idx.groups.has(T.stemKeyOfText(it.q))).map(it => { const ids = idx.groups.get(T.stemKeyOfText(it.q)).ids;
+        const sq = T.getContent().questions.find(q => q.id === ids[0]); return { fs: `${it.family}/${it.stem}`, ids: ids.join(','), conflict: sq.opts[sq.ans] !== it.opts[it.ans] }; }); });
+    const md = require('fs').readFileSync(require('path').join(__dirname, '..', 'docs', 'DYNAMIC_VARIANT_AUDIT.md'), 'utf8');
+    for (const d of dups) {
+      expect(md, d.fs).toContain(`| ${d.fs} → ${d.ids} |`);
+      if (d.conflict) { const row = md.split('\n').find(l => new RegExp(`^\\|\\s*${d.fs.split('/')[0]}\\s*\\|\\s*${d.fs.split('/')[1]}\\s*\\|`).test(l)); expect(row, d.fs).toContain('| FAIL |'); }
+    }
+    expect(dups.length).toBe(10);
   });
 
   test('25: while / during = during / while', async ({ page }) => {
@@ -436,7 +444,7 @@ test.describe('A6–A7 — backlog freni ve sürümler', () => {
     const r = await page.evaluate(() => { const T = YDS.__test, st = T.getState(), idx = T.getStemIndex(); let kept = 0;
       for (const [id, h] of Object.entries(st.qHistory)) {
         const g = idx.groups.get(T.keyOf(T.allQuestions().find(q => q.id === id)));
-        if (g.ids.length === 1 && kept < 15) { h.nextDue = '2026-12-20'; kept++; } else h.nextDue = '2027-02-01';
+        if (g.ids.length === 1 && !id.startsWith('dyn_') && kept < 15) { h.nextDue = '2026-12-20'; kept++; } else h.nextDue = '2027-02-01';
       }
       return { bl: T.backlogState(), mix: T.modeMix() }; });
     expect(r.bl.due).toBe(15); expect(r.bl.level).toBe('normal');
@@ -490,5 +498,178 @@ test.describe('Genel [P0]', () => {
     const db = await readDB(page);
     expect(db.ls.updatedAt).toBe(db.state.updatedAt);
     expect(db.ls).toEqual(db.state);
+  });
+});
+
+// ---------------- PR 1 review düzeltmeleri ----------------
+const fs = require('fs');
+const path = require('path');
+
+const tripleSnapshot = async (page) => ({ mem: await page.evaluate(() => JSON.parse(JSON.stringify(YDS.__test.getState()))), db: await readDB(page) });
+async function failStatePutNow(page) {
+  await page.evaluate(() => { const orig = IDBObjectStore.prototype.put; window.__origPut = orig;
+    IDBObjectStore.prototype.put = function (v, k) { if (k === 'state') throw new Error('IDB yazma hatası (test)'); return orig.call(this, v, k); }; });
+}
+
+test.describe('Blocker 1 — atomik state overwrite [P0]', () => {
+  test('B1-1: migration sırasında state put başarısız → RAM, DB, mirror eski; yedek ve uyarı var; uygulama kullanılabilir', async ({ page }) => {
+    await boot(page, fixture().state, { failStatePut: true });
+    const fx = fixture().state;
+    const db = await readDB(page);
+    const mem = await page.evaluate(() => JSON.parse(JSON.stringify(YDS.__test.getState())));
+    const backup = await page.evaluate(() => YDS.__test.latestBackup('premigration'));
+    expect(db.state).toEqual(fx);
+    expect(db.ls).toEqual(fx);
+    expect(backup.value.idbState).toEqual(fx);
+    expect(mem).toEqual(backup.value.stateBefore);       // RAM'deki state migration öncesi nesne
+    expect(mem.examDate).toBe(fx.examDate); expect(mem.migrations).toEqual([]);
+    for (const k of INVARIANT_FIELDS) expect(mem[k], k).toEqual(fx[k]);
+    expect(await page.isVisible('#sysBanner')).toBe(true);
+    expect(await page.textContent('#sysBanner')).toContain('yazılamadı');
+    expect(await page.evaluate(() => YDS.__test.migrationReport().ran)).toBe(false);
+    // Uygulama kullanılabilir: dashboard çizili, öğretmen sekmesi aynı yarım oturumu açıyor
+    expect((await page.textContent('#countdownBadge')).length).toBeGreaterThan(5);
+    await page.click('nav button[data-tab="teacher"]');
+    expect(await page.isVisible('#lessonPane')).toBe(true);
+    expect(await page.evaluate(() => YDS.__test.currentQuestion().id)).toBe('exp2_0126');
+  });
+
+  test('B1-2: import sırasında state put başarısız → RAM, DB, mirror değişmez', async ({ page }) => {
+    await boot(page, fixture().state);
+    const before = await tripleSnapshot(page);
+    await failStatePutNow(page);
+    const other = fixture(); other.state.answered = 5; other.state.correct = 4;
+    const r = await page.evaluate((p) => YDS.__test.applyImportedProgress(p, { confirmFn: () => true }), other);
+    expect(r.ok).toBe(false); expect(r.errors[0]).toContain('yazılamadı');
+    const after = await tripleSnapshot(page);
+    expect(after.mem).toEqual(before.mem);
+    expect(after.db.state).toEqual(before.db.state);
+    expect(after.db.ls).toEqual(before.db.ls);
+    expect(after.db.keys.some(k => String(k).startsWith('backup:preimport:'))).toBe(true); // yedek yine de alındı
+  });
+
+  test('B1-3: restore sırasında state put başarısız → mevcut state değişmez', async ({ page }) => {
+    await boot(page, fixture().state);
+    const before = await tripleSnapshot(page);
+    await failStatePutNow(page);
+    const r = await page.evaluate(() => YDS.restoreLatestBackup('premigration'));
+    expect(r.ok).toBe(false);
+    const after = await tripleSnapshot(page);
+    expect(after.mem).toEqual(before.mem);
+    expect(after.db.state).toEqual(before.db.state);
+    expect(after.db.ls).toEqual(before.db.ls);
+    expect(await page.textContent('#backupStatus')).toContain('yazılamadı');
+  });
+
+  test('B1-4: sıfırlama sırasında state put başarısız → mevcut state değişmez, sayfa yenilenmez', async ({ page }) => {
+    await boot(page, fixture().state);
+    const before = await tripleSnapshot(page);
+    await failStatePutNow(page);
+    await page.evaluate(() => YDS.resetAll());
+    const after = await tripleSnapshot(page);
+    expect(after.mem).toEqual(before.mem);
+    expect(after.db.state).toEqual(before.db.state);
+    expect(after.mem.answered).toBe(62);
+  });
+
+  test('B1-5: localStorage mirror yazılamazsa IDB kazanır, state güncellenir, uyarı gösterilir', async ({ page }) => {
+    await boot(page, fixture().state);
+    await page.evaluate(() => { const orig = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === 'yds19-state-backup-v1') throw new Error('quota (test)'); return orig.call(this, k, v); }; });
+    const r = await page.evaluate(async () => { const T = YDS.__test, c = JSON.parse(JSON.stringify(T.getState())); c.defaultMinutes = 120; return T.commitCandidateState(c); });
+    expect(r).toEqual({ ok: true, mirrorOk: false });
+    const db = await readDB(page);
+    expect(db.state.defaultMinutes).toBe(120);
+    expect(await page.evaluate(() => YDS.__test.getState().defaultMinutes)).toBe(120);
+    expect(db.ls.defaultMinutes).toBe(90);
+    expect(await page.textContent('#sysBanner')).toContain('localStorage');
+  });
+
+  test('B1-6: commitCandidateState başarısızken global state nesnesi değişmez ve hata fırlatır', async ({ page }) => {
+    await boot(page, fixture().state);
+    await failStatePutNow(page);
+    const r = await page.evaluate(async () => { const T = YDS.__test, ref = T.getState(), c = JSON.parse(JSON.stringify(ref)); c.answered = 0;
+      let threw = false; try { await T.commitCandidateState(c); } catch (e) { threw = true; }
+      return { threw, same: T.getState() === ref, answered: T.getState().answered }; });
+    expect(r).toEqual({ threw: true, same: true, answered: 62 });
+  });
+});
+
+test.describe('Blocker 2 — dinamik üretim kapalı [P0]', () => {
+  test('B2-1: bayrak kapalı, generateVariant null, 200 görevde yeni dinamik soru yok ve dinamik soru seçilmiyor', async ({ page }) => {
+    test.setTimeout(180_000);
+    await boot(page, fixture().state, { seedRandom: 2024 });
+    const r = await page.evaluate(async () => {
+      const T = YDS.__test, st = T.getState();
+      const before = JSON.stringify(st.generatedQuestions), fps = JSON.stringify(st.generatedFingerprints);
+      const gv = T.generateVariant();
+      const picked = [];
+      await YDS.nextTask();
+      for (let i = 0; i < 200; i++) {
+        const q = T.currentQuestion(); picked.push(q.id);
+        await YDS.showQuestion(); await YDS.answer(Math.random() < 0.5 ? q.ans : (q.ans + 1) % q.opts.length); await YDS.nextTask();
+      }
+      return { flag: T.DYNAMIC_GENERATION_ENABLED, gv, sameGen: JSON.stringify(st.generatedQuestions) === before, sameFp: JSON.stringify(st.generatedFingerprints) === fps,
+        dynPicked: picked.filter(id => id.startsWith('dyn_')), dynSelectable: T.selectableQuestions().filter(q => q.id.startsWith('dyn_')).length,
+        wrongs: st.remediation.length };
+    });
+    expect(r.flag).toBe(false); expect(r.gv).toBeNull();
+    expect(r.sameGen).toBe(true); expect(r.sameFp).toBe(true);
+    expect(r.dynPicked).toEqual([]); expect(r.dynSelectable).toBe(0);
+    expect(r.wrongs).toBeGreaterThan(30); // yanlışlar remediation üretti ama hiçbiri dinamik soru üretmedi
+  });
+
+  test('B2-2: current mevcut bir dinamik soruysa görüntülenir ve tamamlanır; generatedQuestions korunur', async ({ page }) => {
+    await boot(page, fixture().state);
+    const r = await page.evaluate(async () => {
+      const T = YDS.__test, st = T.getState(), n = st.generatedQuestions.length, seen = st.qHistory.dyn_jifega.seen;
+      st.current = { qId: 'dyn_jifega', phase: 'question', order: [0, 1, 2, 3, 4], selected: null, mode: 'Tekrar', confidence: null };
+      await T.save();
+      return { n, seen };
+    });
+    await page.reload(); await page.waitForFunction(() => window.YDS && window.YDS.__test); await page.evaluate(() => YDS.__test.init());
+    await page.click('nav button[data-tab="teacher"]');
+    expect(await page.textContent('#questionText')).toContain('By next June');
+    await page.click('#choices button >> nth=3');
+    const after = await page.evaluate(() => { const st = YDS.__test.getState(); return { n: st.generatedQuestions.length, seen: st.qHistory.dyn_jifega.seen, phase: st.current.phase }; });
+    expect(after).toEqual({ n: r.n, seen: r.seen + 1, phase: 'answered' });
+  });
+
+  test('B2-3: uygun statik soru yoksa remediation needsContent:true; varsa false', async ({ page }) => {
+    await boot(page, fixture().state);
+    const ids = await page.evaluate(() => { const T = YDS.__test, sel = T.selectableQuestions();
+      const byConcept = new Map(); for (const q of sel) { const c = T.conceptOf(q); if (c.generic) continue; const k = c.key; if (!byConcept.has(k)) byConcept.set(k, new Set()); byConcept.get(k).add(T.keyOf(q)); }
+      const lonely = sel.find(q => { const c = T.conceptOf(q); return !c.generic && byConcept.get(c.key).size === 1 && !T.targetLexIdsOf(q).length; });
+      const generic = sel.find(q => T.conceptOf(q).generic && !T.targetLexIdsOf(q).length);
+      return { lonely: lonely && lonely.id, generic: generic.id }; });
+    expect(ids.lonely).toBeTruthy();
+    for (const id of [ids.lonely, ids.generic]) { await answerQ(page, id, false); await page.evaluate(() => YDS.nextTask()); }
+    await answerQ(page, 'exp2_0083', false);
+    const rems = await page.evaluate(() => YDS.__test.getState().remediation.map(r => [r.fromQId, r.needsContent]));
+    expect(rems).toEqual([[ids.lonely, true], [ids.generic, true], ['exp2_0083', false]]);
+  });
+
+  test('B2-4: yapısal doğrulayıcı — 40 dinamik stem yapısal olarak geçerli, stem kimlikleri benzersiz', async ({ page }) => {
+    await boot(page, null);
+    const r = await page.evaluate(() => { const T = YDS.__test, items = T.expandVariantFamilies();
+      const errs = items.map(it => [`${it.family}/${it.stem}`, T.validateQuestionStructure(it)]).filter(x => x[1].length);
+      const keys = new Set(items.map(it => T.stemKeyOfText(it.q)));
+      const bad = T.validateQuestionStructure({ q: '', opts: ['a', 'a', 'b'], ans: 7, opts_tr: [], why: [] });
+      const staticErrs = T.getContent().questions.map(q => [q.id, T.validateQuestionStructure(q)]).filter(x => x[1].length);
+      return { n: items.length, errs, uniq: keys.size, bad, staticErrs: staticErrs.length }; });
+    expect(r.n).toBe(40); expect(r.errs).toEqual([]); expect(r.uniq).toBe(40);
+    expect(r.bad.length).toBeGreaterThanOrEqual(5);
+    console.log('static structural errors:', r.staticErrs);
+  });
+
+  test('B2-5: denetim kapısı — DYNAMIC_VARIANT_AUDIT.md her stem\'i kapsıyor; FAIL varken üretim kapalı', async ({ page }) => {
+    await boot(page, null);
+    const md = fs.readFileSync(path.join(__dirname, '..', 'docs', 'DYNAMIC_VARIANT_AUDIT.md'), 'utf8');
+    const rows = md.split('\n').filter(l => /^\|\s*\d+\s*\|\s*\d+\s*\|/.test(l)).map(l => l.split('|').map(x => x.trim()));
+    const verdicts = rows.map(c => c[c.length - 2]);
+    const r = await page.evaluate(() => ({ n: YDS.__test.expandVariantFamilies().length, flag: YDS.__test.DYNAMIC_GENERATION_ENABLED,
+      ids: YDS.__test.expandVariantFamilies().map(it => `${it.family}/${it.stem}`) }));
+    expect(rows.map(c => `${c[1]}/${c[2]}`).sort()).toEqual(r.ids.sort());
+    expect(verdicts.every(v => v === 'PASS' || v === 'FAIL')).toBe(true);
+    if (verdicts.includes('FAIL')) expect(r.flag).toBe(false);
   });
 });
