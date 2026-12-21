@@ -1,0 +1,12 @@
+{
+  "name": "yds-adaptif-ogretmen",
+  "private": true,
+  "version": "0.0.0",
+  "description": "YDS adaptif öğretmen — test altyapısı (uygulama statik index.html'dir, derleme yok).",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

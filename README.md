@@ -40,3 +40,17 @@ Uygulamada **Yedek al** ile JSON ilerleme dosyası indirin. Tarayıcı verisi si
 ## Bulut senkronizasyonu
 
 Bu sürüm aynı cihaz/tarayıcıda kalıcıdır. Birden fazla cihaz arasında otomatik senkronizasyon istenirse ileride ücretsiz Supabase katmanı eklenebilir.
+
+## Testler (Release A ve sonrası)
+
+Uygulama derleme gerektirmez; testler gerçek Chromium IndexedDB'si üzerinde Playwright ile çalışır.
+
+```bash
+npm ci
+npx playwright install chromium
+npx playwright test
+```
+
+- `tests/fixtures/golden_progress_2026-12-20.json`: migration ve invariant testleri için gerçek ilerleme örneği.
+- `.github/workflows/test.yml` push ve PR'da çalışır; `pages.yml` deploy'dan önce aynı testleri çağırır, test geçmezse deploy olmaz.
+- IndexedDB adı `yds19-adaptive-db` ve `kv/state` kaydı hiçbir sürümde değiştirilmez.
