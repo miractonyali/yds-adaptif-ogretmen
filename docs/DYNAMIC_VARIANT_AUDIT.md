@@ -53,7 +53,7 @@ Yöntem: Her stem, ailenin ortak `opts[ans]` cevabıyla dolduruldu ve dilbilgisi
 
 ## Statik bankayla birebir aynı olan dinamik stemler
 
-40 dinamik stem'in 10'u, statik bankadaki bir sorunun stem'iyle birebir aynı. Statik sorular kendi doğru cevaplarını taşıyor; dinamik ailenin ortak cevabı bunların 5'inde statik cevapla çelişiyor. Bu, yukarıdaki FAIL kararlarını bağımsız olarak doğruluyor. Release A'da `generateVariant` zaten statik bir stem'i üretmeyi reddediyordu; artık motor tamamen kapalı.
+40 dinamik stem'in 10'u, statik bankadaki bir sorunun stem'iyle birebir aynı. Statik sorular kendi doğru cevaplarını taşıyor; dinamik ailenin ortak cevabı bunların 6'sında statik cevapla çelişiyor. Bu, yukarıdaki FAIL kararlarını bağımsız olarak doğruluyor. Release A'da `generateVariant` zaten statik bir stem'i üretmeyi reddediyordu; artık motor tamamen kapalı.
 
 | Aile/stem | Statik ID | Statik doğru cevap | Dinamik ortak cevap | Çelişki |
 |---|---|---|---|---|
