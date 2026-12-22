@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07111f">
-<title>YDS 19 Aralık – Adaptif Öğretmen</title>
+<title>YDS 16 Ocak – Adaptif Öğretmen</title>
 
 <style>
 
@@ -73,7 +73,7 @@ th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;font-size:
 <div class="shell">
 <header>
   <div>
-    <h1>YDS 19 Aralık – Adaptif Öğretmen</h1>
+    <h1>YDS 16 Ocak – Adaptif Öğretmen</h1>
     <div class="muted">Kalıcı hafıza • 858 kelime • 534 temel soru • 36 modül • spaced repetition • interleaving</div>
     <div class="row" style="margin-top:8px">
       <span class="badge green">Hedef 80</span>
@@ -87,6 +87,7 @@ th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;font-size:
     <button class="ghost" onclick="YDS.exportProgress()">Yedek al</button>
   </div>
 </header>
+<div id="sysBanner" class="note hidden" role="status" style="margin-bottom:14px;border-color:#7d6815"></div>
 
 <nav class="nav sticky">
   <button data-tab="dashboard" class="active">Bugün</button>
@@ -143,7 +144,7 @@ th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;font-size:
       <div id="calendarInfo"></div>
     </div>
     <div class="card">
-      <h2>10 Aralık sonuç girişi</h2>
+      <h2>Sınav sonucu girişi</h2>
       <div class="small muted">Sonuç geldiğinde puanı gir; çalışma ağırlıkları yeniden hesaplanacak.</div>
       <div class="row" style="margin-top:10px">
         <input id="resultScoreInput" type="number" min="0" max="100" step="1" placeholder="YDS puanı">
@@ -244,6 +245,12 @@ th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;font-size:
         <input type="file" id="restoreInput" accept=".json,application/json" onchange="YDS.importProgress(event)">
       </div>
       <div class="small muted" style="margin-top:8px">IndexedDB ana kayıt kaynağıdır. Aynı site URL’sinde tarayıcıyı kapatıp açsan da kaldığın yer korunur. Tarayıcı verisini silersen JSON yedeğini geri yükleyebilirsin.</div>
+      <div class="row" style="margin-top:12px">
+        <button class="ghost" id="restorePreimportBtn" onclick="YDS.restoreLatestBackup('preimport')">Son içe aktarma öncesi yedeği geri yükle</button>
+        <button class="ghost" id="restorePremigrationBtn" onclick="YDS.restoreLatestBackup('premigration')">Güncelleme öncesi yedeği geri yükle</button>
+      </div>
+      <div id="backupStatus" class="small muted" style="margin-top:6px"></div>
+      <div id="appVersionInfo" class="small muted" style="margin-top:6px"></div>
       <button class="danger" style="margin-top:18px" onclick="YDS.resetAll()">Tüm ilerlemeyi sıfırla</button>
     </div>
   </div>
@@ -261,6 +268,25 @@ const DB_NAME="yds19-adaptive-db";
 const DB_VERSION=1;
 const STORE="kv";
 const LS_BACKUP="yds19-state-backup-v1";
+const LS_PREIMPORT="yds19-preimport-backup";
+const APP_VERSION="2026.12.20.A";
+const PROGRESS_KIND="YDS19_PROGRESS_V1";
+const ACCEPTED_SCHEMAS=[1];
+// Aktif hedef sınav. ÖSYM takvimi: e-YDS 2027/1 İngilizce, 16.01.2027, başvuru 04–07.01.2027.
+// Saat resmî takvimde henüz yok; uydurulmaz (time:null).
+const ACTIVE_EXAM={id:"eyds-2027-1-en",name:"e-YDS 2027/1 İngilizce",shortName:"16 Ocak",examDate:"2027-01-16",time:null,
+ applicationStart:"2027-01-04",applicationEnd:"2027-01-07",resultDate:"2027-01-16",targetScore:80};
+const MIGRATIONS_A=["A1-exam-2027-01-16","A2-legacy-counters","A3-app-version"];
+// Günlük soru kapasitesi (soru/gün). İleride gerçek çözüm hızından öğrenilecek.
+const QUESTION_CAPACITY={minimum:12,standard:25,long:40};
+const MIN_STEM_GAP=10;      // aynı stem hiçbir koşulda bu kadar görev içinde tekrar etmez
+const DUE_STEM_GAP=20;      // vadesi gelmiş stem için asgari aralık
+const FRESH_STEM_GAP=80;    // vadesi gelmemiş stem için aralık
+const BACKUP_KEEP=5;
+// Dinamik varyant motoru: aile düzeyindeki ortak opts/ans birçok stem için yanlış cevap anahtarı üretiyor
+// (bkz. docs/DYNAMIC_VARIANT_AUDIT.md). Denetimde tek bir FAIL kaldıkça yeni dinamik üretim KAPALI.
+// Mevcut generatedQuestions silinmez; açık bir dinamik soru (current) görüntülenip tamamlanabilir ama seçime girmez.
+const DYNAMIC_GENERATION_ENABLED=false;
 let db=null, state=null, content=null, currentQ=null, currentOrder=[], installPrompt=null;
 
 const now=()=>new Date();
@@ -280,12 +306,30 @@ function openDB(){
 }
 function dbGet(k){return new Promise((res,rej)=>{const tx=db.transaction(STORE,"readonly"),r=tx.objectStore(STORE).get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 function dbSet(k,v){return new Promise((res,rej)=>{const tx=db.transaction(STORE,"readwrite"),r=tx.objectStore(STORE).put(v,k);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
+function dbKeys(){return new Promise((res,rej)=>{const tx=db.transaction(STORE,"readonly"),r=tx.objectStore(STORE).getAllKeys();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error)})}
+function dbDel(k){return new Promise((res,rej)=>{const tx=db.transaction(STORE,"readwrite"),r=tx.objectStore(STORE).delete(k);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
+// Yedekler mevcut kv store'unda "backup:<tür>:<ISO>" anahtarlarıyla tutulur (DB_VERSION değişmez).
+async function writeBackup(kind,payload){
+ const ts=new Date().toISOString(),key=`backup:${kind}:${ts}`;
+ await dbSet(key,{kind:"YDS19_BACKUP",reason:kind,ts,appVersion:APP_VERSION,...payload});
+ const check=await dbGet(key);if(!check)throw new Error("Yedek doğrulanamadı");
+ const keys=(await dbKeys()).filter(k=>String(k).startsWith(`backup:${kind}:`)).sort();
+ for(const k of keys.slice(0,Math.max(0,keys.length-BACKUP_KEEP)))await dbDel(k);
+ return key
+}
+async function latestBackup(kind){
+ const keys=(await dbKeys()).filter(k=>String(k).startsWith(`backup:${kind}:`)).sort();
+ return keys.length?{key:keys[keys.length-1],value:await dbGet(keys[keys.length-1])}:null
+}
+function banner(msg){const el=document.getElementById("sysBanner");if(!el)return;if(!msg){el.classList.add("hidden");el.textContent="";return}el.textContent=msg;el.classList.remove("hidden")}
 
 function defaultState(){
  return {
   schema:1,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),
-  targetScore:80,examDate:C.exam.date,resultDate:C.exam.resultDate,
-  applicationStart:C.exam.applicationStart,applicationEnd:C.exam.applicationEnd,
+  targetScore:ACTIVE_EXAM.targetScore,examDate:ACTIVE_EXAM.examDate,resultDate:ACTIVE_EXAM.resultDate,
+  applicationStart:ACTIVE_EXAM.applicationStart,applicationEnd:ACTIVE_EXAM.applicationEnd,
+  activeExamId:ACTIVE_EXAM.id,examHistory:[],appVersion:APP_VERSION,migrations:[...MIGRATIONS_A],legacyCutoff:null,
+  reviewLog:[],remediation:[],
   defaultMinutes:90,dayMode:"standard",autoSync:true,
   scoreResult:null,answered:0,correct:0,totalMinutes:0,
   qHistory:{},wordHistory:{},errors:[],recentIds:[],recentTypes:[],daily:{},
@@ -296,22 +340,41 @@ function defaultState(){
   historicalCheckpoint:C.baseline.lastCheckpoint
  }
 }
-function normalize(s){
- const d=defaultState();s={...d,...(s||{})};
+function normalize(raw){
+ const d=defaultState();let s={...d,...(raw||{})};
+ // Migration işaretleri yalnızca kayıttan gelir; varsayılanlardan enjekte edilmez (aksi halde eski kayıt migrate edilmez).
+ s.migrations=Array.isArray(raw&&raw.migrations)?[...raw.migrations]:(raw?[]:[...MIGRATIONS_A]);
+ if(raw&&!("activeExamId" in raw))s.activeExamId=null; // eski kayıt: aktif sınav kimliği migration'da atanır
+ if(raw&&!("appVersion" in raw))s.appVersion=null;
+ s.examHistory=Array.isArray(s.examHistory)?s.examHistory:[];
+ s.reviewLog=Array.isArray(s.reviewLog)?s.reviewLog:[];s.remediation=Array.isArray(s.remediation)?s.remediation:[];
  s.qHistory=s.qHistory||{};s.wordHistory=s.wordHistory||{};s.errors=s.errors||[];
  s.recentIds=s.recentIds||[];s.recentTypes=s.recentTypes||[];s.daily=s.daily||{};
  s.current={...d.current,...(s.current||{})};
  s.generatedFingerprints=s.generatedFingerprints||[];s.generatedQuestions=s.generatedQuestions||[];
  return s
 }
+// Atomik overwrite: global state yalnızca IndexedDB yazımı BAŞARILI olduktan sonra değişir.
+// IDB yazımı başarısızsa hata fırlatılır ve state/DB/mirror eski hâlinde kalır.
+async function commitCandidateState(candidate){
+ const next=JSON.parse(JSON.stringify(candidate));
+ next.updatedAt=new Date().toISOString();
+ await dbSet("state",next);
+ state=next;
+ let mirrorOk=true;
+ try{localStorage.setItem(LS_BACKUP,JSON.stringify(next))}catch(e){mirrorOk=false;banner("Uyarı: yerel yedek (localStorage) güncellenemedi. Ana kayıt IndexedDB'de güvende.")}
+ return {ok:true,mirrorOk}
+}
 async function save(){
  state.updatedAt=new Date().toISOString();
  await dbSet("state",state);
  try{localStorage.setItem(LS_BACKUP,JSON.stringify(state))}catch(e){}
 }
+let loadedRaw={idbState:null,lsMirror:null};
 async function load(){
- let primary=await dbGet("state"), backup=null;
- try{backup=JSON.parse(localStorage.getItem(LS_BACKUP)||"null")}catch(e){}
+ let primary=await dbGet("state"), backup=null, lsRaw=null;
+ try{lsRaw=localStorage.getItem(LS_BACKUP);backup=JSON.parse(lsRaw||"null")}catch(e){}
+ loadedRaw={idbState:primary?JSON.parse(JSON.stringify(primary)):null,lsMirror:lsRaw};
  let chosen=primary||backup;
  if(primary&&backup){
    chosen=String(backup.updatedAt||"")>String(primary.updatedAt||"")?backup:primary;
@@ -319,32 +382,261 @@ async function load(){
  state=normalize(chosen);
 }
 
+// ---------- Release A: migration ----------
+function needsMigrationA(s){const m=s.migrations||[];return MIGRATIONS_A.some(x=>!m.includes(x))}
+// Saf fonksiyon: girdiyi değiştirmez; deterministik (nowIso dışarıdan), idempotent (işaretler), non-destructive.
+function migrateA(input,nowIso){
+ if(window.__YDS_TEST_FAIL_MIGRATION)throw new Error("test: zorlanmış migration hatası");
+ const s=JSON.parse(JSON.stringify(input));
+ s.migrations=Array.isArray(s.migrations)?[...s.migrations]:[];
+ s.examHistory=Array.isArray(s.examHistory)?s.examHistory:[];
+ if(!s.migrations.includes("A1-exam-2027-01-16")){
+  if(s.activeExamId!==ACTIVE_EXAM.id){
+   const oldDay=String(s.examDate||"").slice(0,10);
+   const oldId=oldDay==="2026-12-19"?"eyds-2026-12-en":`exam-${oldDay||"unknown"}`;
+   if(!s.examHistory.some(e=>e.id===oldId)){
+    s.examHistory.push({id:oldId,name:oldDay==="2026-12-19"?"e-YDS 2026/12 İngilizce":"Önceki hedef sınav",
+     status:"planned/unknown",examDate:s.examDate??null,resultDate:s.resultDate??null,
+     applicationStart:s.applicationStart??null,applicationEnd:s.applicationEnd??null,
+     scoreResult:s.scoreResult??null,targetScore:s.targetScore??null,archivedAt:nowIso});
+   }
+   s.examDate=ACTIVE_EXAM.examDate;s.resultDate=ACTIVE_EXAM.resultDate;
+   s.applicationStart=ACTIVE_EXAM.applicationStart;s.applicationEnd=ACTIVE_EXAM.applicationEnd;
+   s.targetScore=ACTIVE_EXAM.targetScore;s.activeExamId=ACTIVE_EXAM.id;
+   s.scoreResult=null; // eski sonuç yeni sınavın sonucu gibi taşınmaz; sadece examHistory'de yaşar
+  }
+  s.migrations.push("A1-exam-2027-01-16");
+ }
+ if(!s.migrations.includes("A2-legacy-counters")){
+  // Bu andan önceki stage/exposure sayaçları SOLID kanıtı değildir (çift sayım hatası nedeniyle güvenilmez).
+  if(!s.legacyCutoff)s.legacyCutoff=nowIso;
+  s.migrations.push("A2-legacy-counters");
+ }
+ if(!s.migrations.includes("A3-app-version"))s.migrations.push("A3-app-version");
+ s.appVersion=APP_VERSION;
+ return s
+}
+let migrationReport={ran:false,error:null,backupKey:null};
+async function runMigrations(){
+ if(!needsMigrationA(state)){
+  if(state.appVersion!==APP_VERSION){state.appVersion=APP_VERSION;await save()}
+  return migrationReport
+ }
+ const iso=new Date().toISOString();
+ try{
+  migrationReport.backupKey=await writeBackup("premigration",{idbState:loadedRaw.idbState,lsMirror:loadedRaw.lsMirror,stateBefore:JSON.parse(JSON.stringify(state))});
+ }catch(e){
+  migrationReport.error="Güncelleme öncesi yedek alınamadı; güncelleme uygulanmadı. Eski kayıt aynen kullanılıyor.";
+  banner(migrationReport.error);return migrationReport
+ }
+ let next;
+ try{next=migrateA(state,iso)}catch(e){
+  migrationReport.error="Güncelleme (migration) başarısız oldu; eski kayıt değişmedi. Ayarlar > Güncelleme öncesi yedeği geri yükle ile de dönebilirsin. ("+e.message+")";
+  banner(migrationReport.error);return migrationReport
+ }
+ try{await commitCandidateState(next)}catch(e){
+  migrationReport.error="Güncellenmiş kayıt yazılamadı; eski kayıt değişmedi ve kullanılmaya devam ediyor. ("+(e&&e.message||e)+")";
+  banner(migrationReport.error);return migrationReport
+ }
+ migrationReport.ran=true;
+ return migrationReport
+}
+
+// ---------- Release A: güvenli import ----------
+function validateProgressFile(p){
+ const errs=[];
+ if(!p||typeof p!=="object"||Array.isArray(p))return ["Dosya bir JSON nesnesi değil."];
+ if(Array.isArray(p.questions)||Array.isArray(p.vocab)||Array.isArray(p.lessons))return ["Bu bir içerik paketi, ilerleme yedeği değil. İçerik paketlerini Kaynaklar sekmesinden yükle."];
+ if(p.kind!==PROGRESS_KIND)errs.push(`kind "${PROGRESS_KIND}" olmalı.`);
+ const st=p.state;
+ if(!st||typeof st!=="object"||Array.isArray(st)){errs.push("state alanı yok.");return errs}
+ if(!ACCEPTED_SCHEMAS.includes(st.schema))errs.push(`Desteklenmeyen schema: ${st.schema}.`);
+ const isObj=x=>x&&typeof x==="object"&&!Array.isArray(x);
+ [["qHistory",isObj],["wordHistory",isObj],["daily",isObj],["current",isObj],["errors",Array.isArray],["recentIds",Array.isArray],["recentTypes",Array.isArray]]
+  .forEach(([k,f])=>{if(!f(st[k]))errs.push(`${k} eksik veya hatalı tipte.`)});
+ if(!(Number.isInteger(st.answered)&&st.answered>=0))errs.push("answered geçersiz.");
+ if(!(Number.isInteger(st.correct)&&st.correct>=0))errs.push("correct geçersiz.");
+ if(Number.isInteger(st.answered)&&Number.isInteger(st.correct)&&st.correct>st.answered)errs.push("correct, answered'dan büyük olamaz.");
+ if(typeof st.createdAt!=="string")errs.push("createdAt eksik.");
+ if(isObj(st.qHistory))for(const [id,h] of Object.entries(st.qHistory)){if(!isObj(h)||!Number.isFinite(h.seen)){errs.push(`qHistory.${id} hatalı.`);break}}
+ if(isObj(st.wordHistory))for(const [w,h] of Object.entries(st.wordHistory)){if(!isObj(h)||!Number.isFinite(h.exposures)){errs.push(`wordHistory.${w} hatalı.`);break}}
+ return errs
+}
+async function backupBeforeOverwrite(kind){
+ const snap=JSON.parse(JSON.stringify(state));
+ const key=await writeBackup(kind,{state:snap});
+ try{localStorage.setItem(LS_PREIMPORT,JSON.stringify({ts:new Date().toISOString(),kind,state:snap}))}catch(e){}
+ return key
+}
+async function applyImportedProgress(p,{confirmFn=(m)=>confirm(m)}={}){
+ const errs=validateProgressFile(p);
+ if(errs.length)return {ok:false,errors:errs};
+ const inc=p.state;
+ const older=String(inc.updatedAt||"")<String(state.updatedAt||"");
+ const msg=`İçe aktarılacak yedek: ${inc.answered} cevap, son güncelleme ${inc.updatedAt||"?"}.\nMevcut kayıt: ${state.answered} cevap, son güncelleme ${state.updatedAt}.`+
+  (older?"\n\nDİKKAT: Yedek, mevcut kayıttan daha ESKİ.":"")+"\n\nMevcut kayıt önce otomatik yedeklenecek. Devam edilsin mi?";
+ if(!confirmFn(msg))return {ok:false,errors:["Kullanıcı iptal etti."]};
+ try{await backupBeforeOverwrite("preimport")}catch(e){return {ok:false,errors:["Import öncesi yedek alınamadı; import iptal edildi."]}}
+ let next=normalize(JSON.parse(JSON.stringify(inc)));
+ if(needsMigrationA(next)){try{next=migrateA(next,new Date().toISOString())}catch(e){return {ok:false,errors:["Yedek bu sürüme dönüştürülemedi: "+e.message]}}}
+ try{await commitCandidateState(next)}catch(e){return {ok:false,errors:["İçe aktarılan kayıt yazılamadı; mevcut ilerleme değişmedi. ("+(e&&e.message||e)+")"]}}
+ rebuildStemIndex();
+ return {ok:true,errors:[]}
+}
+async function restoreLatestBackup(kind){
+ const b=await latestBackup(kind);
+ const st=document.getElementById("backupStatus");
+ if(!b){if(st)st.textContent="Bu türde yedek bulunamadı.";return {ok:false}}
+ const v=b.value||{};
+ const candidate=v.state||v.stateBefore||v.idbState||(v.lsMirror?JSON.parse(v.lsMirror):null);
+ if(!candidate){if(st)st.textContent="Yedek boş.";return {ok:false}}
+ if(!confirm(`${b.key} yedeği geri yüklensin mi? Mevcut kayıt önce yedeklenecek.`))return {ok:false};
+ await backupBeforeOverwrite("prerestore");
+ try{await commitCandidateState(normalize(candidate))}catch(e){if(st)st.textContent="Geri yükleme yazılamadı; mevcut kayıt değişmedi.";return {ok:false,error:String(e&&e.message||e)}}
+ rebuildStemIndex();renderAll();restoreTeacher();
+ if(st)st.textContent=`Geri yüklendi: ${b.key}`;
+ return {ok:true,key:b.key}
+}
+
 function allQuestions(){return [...content.questions,...state.generatedQuestions]}
 function allVocab(){return content.vocab}
 function qh(id){return state.qHistory[id]||{seen:0,correct:0,wrong:0,last:null,nextDue:null,confidenceAvg:0}}
+
+// ---------- Release A: stem kimliği ----------
+// Gruplamanın tek doğruluk kaynağı normalize stemKey stringidir; hash yalnızca kompakt gösterim içindir.
+function stemKeyOfText(t){return String(t||"").normalize("NFKC").toLowerCase().replace(/_+|…/g," ___ ").replace(/[^\p{L}\p{N}\s_]/gu," ").replace(/\s+/g," ").trim()}
+function buildStemIndex(qs,fpFn=hash){
+ const groups=new Map(),keyById=new Map();
+ for(const q of qs){const k=stemKeyOfText(q.q);keyById.set(q.id,k);if(!groups.has(k))groups.set(k,{key:k,fp:fpFn(k),ids:[]});groups.get(k).ids.push(q.id)}
+ return {groups,keyById}
+}
+let stemIdx={groups:new Map(),keyById:new Map()},nonSelectable=new Set();
+function rebuildStemIndex(){
+ stemIdx=buildStemIndex(allQuestions());nonSelectable=new Set();
+ for(const g of stemIdx.groups.values()){
+  if(g.ids.length<2)continue;
+  const seenOf=id=>(state.qHistory[id]?.seen)||0;
+  const canon=[...g.ids].sort((a,b)=>seenOf(b)-seenOf(a)||(a<b?-1:a>b?1:0))[0];
+  g.canonical=canon;g.ids.forEach(id=>{if(id!==canon)nonSelectable.add(id)});
+ }
+}
+function keyOf(q){
+ if(!q)return "";
+ let k=stemIdx.keyById.get(q.id);
+ if(k===undefined){k=stemKeyOfText(q.q);stemIdx.keyById.set(q.id,k);if(!stemIdx.groups.has(k))stemIdx.groups.set(k,{key:k,fp:hash(k),ids:[]});const g=stemIdx.groups.get(k);if(!g.ids.includes(q.id))g.ids.push(q.id)}
+ return k
+}
+function isLegacyDynamic(q){return q&&(q.tier==="dynamic"||String(q.id).startsWith("dyn_"))}
+function selectableQuestions(){return allQuestions().filter(q=>!nonSelectable.has(q.id)&&(DYNAMIC_GENERATION_ENABLED||!isLegacyDynamic(q)))}
+// selectionExposure: anti-repeat / yorgunluk / due seçimi içindir. Mastery kanıtı DEĞİLDİR.
+function selectionExposure(key){
+ const g=stemIdx.groups.get(key);const ids=g?g.ids:[];
+ const e={seen:0,correct:0,wrong:0,last:null,nextDue:null};
+ for(const id of ids){const h=state.qHistory[id];if(!h)continue;e.seen+=h.seen||0;e.correct+=h.correct||0;e.wrong+=h.wrong||0;
+  if(h.last&&(!e.last||h.last>e.last||(h.last===e.last&&String(h.nextDue||"")>String(e.nextDue||"")))){e.last=h.last;e.nextDue=h.nextDue||null}}
+ return e
+}
+function recentStemGap(key){
+ const r=state.recentIds;
+ for(let i=r.length-1;i>=0;i--){if(stemIdx.keyById.get(r[i])===key)return r.length-1-i}
+ return 999
+}
+// masteryEvidence: yalnızca legacyCutoff sonrası reviewLog event'lerinden üretilir.
+// Aynı stemKey altında kaç tekrar olursa olsun TEK bağlamdır; legacy sayaçlar kanıt sayılmaz.
+function masteryEvidence(filterFn){
+ const cut=state.legacyCutoff||"";
+ const evs=state.reviewLog.filter(e=>e.ts>=cut&&filterFn(e));
+ const ok=evs.filter(e=>e.ok);
+ const contexts=new Set(ok.map(e=>e.stemKey)),days=new Set(ok.map(e=>e.day));
+ const lastTwo=evs.slice(-2).map(e=>e.ok);
+ const confs=evs.filter(e=>e.conf!=null).map(e=>e.conf);
+ let delayed=false;
+ for(let i=1;i<evs.length;i++){if(evs[i].ok&&daysBetween(evs[i-1].day,evs[i].day)>=7)delayed=true}
+ return {events:evs.length,successes:ok.length,distinctContexts:contexts.size,distinctDays:days.size,delayedSuccess:delayed,
+  lastTwoOk:lastTwo.every(Boolean),confAvg:confs.length?confs.reduce((a,b)=>a+b,0)/confs.length:null}
+}
+function wordEvidence(word){const k=String(word).toLowerCase();return masteryEvidence(e=>(e.words||[]).includes(k))}
+function stemEvidence(key){return masteryEvidence(e=>e.stemKey===key)}
+function isSolid(ev){return ev.successes>=4&&ev.distinctDays>=3&&ev.distinctContexts>=3&&ev.delayedSuccess&&ev.lastTwoOk&&(ev.confAvg==null||ev.confAvg>=2)}
+
+// ---------- Release A: conceptKey ----------
+function grammarKeyOf(g){return String(g||"").toLowerCase().split("/").map(x=>x.trim()).filter(Boolean).sort().join(" / ")}
+const CONNECTOR_SEM={"therefore":"result","consequently":"result","thus":"result","hence":"result","as a result":"result","accordingly":"result",
+ "however":"contrast","nevertheless":"contrast","nonetheless":"contrast","whereas":"contrast","on the other hand":"contrast","while":"contrast",
+ "although":"concession","even though":"concession","though":"concession","despite":"concession","in spite of":"concession",
+ "so that":"purpose","in order to":"purpose","so as to":"purpose","unless":"condition","provided that":"condition","as long as":"condition","if":"condition",
+ "because":"cause","because of":"cause","due to":"cause","owing to":"cause","since":"cause","during":"time","by the time":"time","until":"time","once":"time","moreover":"addition","furthermore":"addition","in addition":"addition"};
+const CONCEPT_BY_ID={}; // açık eşlemeler için ayrılmış (kural yeterli olmadığında doldurulur)
+// Kaba kök: yalnızca kavram anahtarlarının tutarlı olması için (attribute/attributed/attributes → "attribut").
+const lemma=w=>{w=String(w||"").toLowerCase();if(w.length<=4)return w;return w.replace(/(ing|ied|ed|es|s|e)$/,"")};
+function wordBeforeBlank(q){const m=String(q.q||"").match(/([A-Za-z-]+)\s*_{2,}/);return m?m[1].toLowerCase():""}
+function conceptOf(q){
+ if(!q)return {key:"",generic:true};
+ if(CONCEPT_BY_ID[q.id])return {key:CONCEPT_BY_ID[q.id],generic:false};
+ const g=String(q.grammar||"").toLowerCase(),t=String(q.type||"").toLowerCase(),ans=String((q.opts||[])[q.ans]||"").toLowerCase().trim(),stem=String(q.q||"").toLowerCase().trim();
+ if(/participle|reduced relative/.test(g)||/participle/.test(t)){
+  return {key:/ing$/.test(ans.split(/\s+/)[0]||"")?"participle:active_reduced_relative":"participle:passive_reduced_relative",generic:false}}
+ if(/inversion/.test(g)||/inversion/.test(t)){
+  if(/^only after/.test(stem))return {key:"inversion:only_after",generic:false};
+  if(/^not only/.test(stem))return {key:"inversion:not_only",generic:false};
+  if(/^(never|rarely|seldom|hardly|scarcely|no sooner|little|at no time|under no circumstances|not until|only)/.test(stem))return {key:"inversion:negative_adverbial",generic:false};
+  return {key:"grammar:"+grammarKeyOf(q.grammar),generic:true}}
+ if(/preposition|attribute to|depend on/.test(g)||/preposition/.test(t)){
+  const prev=lemma(wordBeforeBlank(q));
+  if(prev&&ans&&ans.split(/\s+/).length<=2)return {key:`prep:${prev}_${ans.replace(/\s+/g,"_")}`,generic:false};
+  return {key:"grammar:"+grammarKeyOf(q.grammar),generic:true}}
+ if(/verb pattern|reporting|gerund|infinitive|avoid|decide to|enable/.test(g)||/gerund/.test(t)){
+  const prev=lemma(wordBeforeBlank(q));const form=/^to\s/.test(ans)?"toinf":/ing$/.test(ans.split(/\s+/)[0]||"")?"ving":"other";
+  if(prev&&form!=="other")return {key:`verb_pattern:${prev}_${form}`,generic:false};
+  return {key:"grammar:"+grammarKeyOf(q.grammar),generic:true}}
+ if(/bağlaç|conjunction|connector/.test(t)||/although|despite|therefore|consequently|whereas|unless|so that|because|during|while|however|nevertheless|provided/.test(g)){
+  const a=ans.replace(/[,.;]/g,"").trim();const sem=CONNECTOR_SEM[a];
+  if(sem)return {key:`connector:${sem}`,generic:false};
+  return {key:"grammar:"+grammarKeyOf(q.grammar),generic:true}}
+ if(/kelime|synonym|collocation|vocabulary/.test(t+" "+g)&&ans)return {key:`lex:${ans}`,generic:false};
+ // Tek bir yapıyı adlandıran etiketler (ör. "present perfect", "quantifiers") kavram sayılır;
+ // soru türü/strateji etiketleri ve geniş şemsiye etiketler remediation eşleşmesi için yetersizdir.
+ const gk=grammarKeyOf(q.grammar);
+ const broad=!gk||/translation|restatement|reading|sentence completion|paragraph|coherence|dialogue|mixed logic|collocation|vocabulary|cause \/ result paraphrase|contrast|cause-result/.test(gk);
+ return {key:"grammar:"+gk,generic:broad}
+}
+function targetLexIdsOf(q){
+ const t=String(q.type||"").toLowerCase(),g=String(q.grammar||"").toLowerCase();
+ if(/kelime|synonym|collocation|vocabulary/.test(t+" "+g)){const a=String((q.opts||[])[q.ans]||"").toLowerCase().trim();return a?[a]:[]}
+ return []
+}
+function openRemediations(){return state.remediation.filter(r=>r.status==="open")}
+function remediationMatch(r,q){
+ if(keyOf(q)===r.fromStemKey)return false;
+ const c=conceptOf(q);
+ if(!r.generic&&!c.generic&&c.key===r.conceptKey)return true;
+ const lex=targetLexIdsOf(q);
+ return (r.targetLexIds||[]).some(x=>lex.includes(x))
+}
 function wh(w){return state.wordHistory[String(w).toLowerCase()]||null}
 function dueQuestion(q){
- const h=qh(q.id);
- return h.nextDue && h.nextDue<=today()
+ const h=selectionExposure(keyOf(q));
+ return !!(h.nextDue && h.nextDue<=today())
 }
+function dueGroupCount(){const seen=new Set();let n=0;for(const q of selectableQuestions()){const k=keyOf(q);if(seen.has(k))continue;seen.add(k);if(dueQuestion(q))n++}return n}
 function dueWord(w){
  const h=wh(w);return h&&h.nextDue&&h.nextDue<=today()
 }
 function topicUse(topic){return state.qHistory?Object.values(state.qHistory).filter(x=>x.topic===topic).length:0}
+function examDay(){return String(state.examDate||ACTIVE_EXAM.examDate).slice(0,10)}
+function daysToExam(){return Math.round((Date.parse(examDay()+"T00:00:00Z")-Date.parse(today()+"T00:00:00Z"))/86400000)}
+// Fazlar aktif examDate'e göre göreli gün sınırlarından türetilir (sabit tarih yok).
+const PHASE_BOUNDS=[["final",1,4],["targeted",5,10],["development",11,20]];
 function phase(){
- const t=today();
- if(t==="2026-11-22")return "recovery";
- if(t<"2026-12-02")return "recalibration";
- if(t<"2026-12-10")return "development";
- if(t==="2026-12-10")return "result";
- if(t<"2026-12-15")return "targeted";
- if(t<"2026-12-19")return "final";
- if(t==="2026-12-19")return "exam";
- return "post"
+ const D=daysToExam();
+ if(D<0)return "post";
+ if(D===0)return "exam";
+ for(const [p,a,b] of PHASE_BOUNDS)if(D>=a&&D<=b)return p;
+ return "recalibration"
 }
 function phaseLabel(){
  return {
-  recovery:"Sınav sonrası toparlanma",
+  recovery:"Tekrar toparlama",
   recalibration:"Yeniden kalibrasyon",
   development:"Temel geliştirme",
   result:"Sonuç + yeniden ağırlıklandırma",
@@ -359,8 +651,20 @@ function dayMinutes(){
  if(phase()==="recovery")return 25;
  return state.dayMode==="minimum"?45:state.dayMode==="long"?150:state.defaultMinutes
 }
+function backlogState(){
+ const caps={...QUESTION_CAPACITY,...(state.questionCapacity||{})};
+ const cap=caps[state.dayMode]||caps.standard;const due=dueGroupCount();
+ return {cap,due,level:due>2.5*cap?"recovery":due>1.5*cap?"reduced":"normal"}
+}
 function modeMix(){
- const p=phase();
+ const p=phase(),base=baseModeMix(p);
+ if(p==="exam")return base;
+ const b=backlogState();
+ if(b.level==="recovery")return {review:80,new:0,mixed:20};
+ if(b.level==="reduced"){const nw=Math.floor(base.new/2);return {review:base.review+(base.new-nw),new:nw,mixed:base.mixed}}
+ return base
+}
+function baseModeMix(p){
  if(p==="recovery")return {review:80,new:0,mixed:20};
  if(p==="recalibration")return {review:45,new:30,mixed:25};
  if(p==="development")return {review:40,new:30,mixed:30};
@@ -393,27 +697,33 @@ function recentGap(id){
 }
 function chooseQuestion(){
  const mode=chooseMode();
- let qs=allQuestions().filter(q=>recentGap(q.id)>=80 || dueQuestion(q) || (qh(q.id).wrong||0)>0);
- if(qs.length<30) qs=allQuestions().filter(q=>recentGap(q.id)>=40 || dueQuestion(q));
- if(qs.length<15) qs=allQuestions();
-
+ const pool=selectableQuestions();
+ const gapOf=q=>recentStemGap(keyOf(q));
+ // Yanlış yapılmış olmak artık kalıcı aday olma nedeni değil. Aynı stem: vadesi gelmemişse ≥80, gelmişse ≥20 görev, her koşulda ≥10.
+ let qs=pool.filter(q=>{const g=gapOf(q);return g>=FRESH_STEM_GAP||(dueQuestion(q)&&g>=DUE_STEM_GAP)});
+ if(qs.length<30) qs=pool.filter(q=>{const g=gapOf(q);return g>=MIN_STEM_GAP&&(g>=40||dueQuestion(q))});
+ if(qs.length<15) qs=pool.filter(q=>gapOf(q)>=MIN_STEM_GAP);
+ if(!qs.length) qs=pool;
+ const rems=openRemediations().filter(r=>state.answered>=r.after);
  const recentTypes=state.recentTypes.slice(-3);
+ const recentTopics=state.recentIds.slice(-5).map(id=>allQuestions().find(x=>x.id===id)?.topic);
+ const weakMemo=new Map();const weak=g=>{if(!weakMemo.has(g))weakMemo.set(g,weakGrammarScore(g));return weakMemo.get(g)};
  let best=null,bestScore=-1e9;
  for(const q of qs){
-  const h=qh(q.id);
+  const key=keyOf(q),h=selectionExposure(key),due=dueQuestion(q),gap=gapOf(q);
   let s=Math.random()*2;
   if(mode==="Yeni"&&h.seen===0)s+=10;
-  if(mode==="Tekrar"&&dueQuestion(q))s+=12;
-  if((h.wrong||0)>0)s+=Math.min(10,h.wrong*3);
+  if(mode==="Tekrar"&&due)s+=12;
+  if(rems.some(r=>remediationMatch(r,q)))s+=20; // aynı kavram / aynı lexical hedef, FARKLI stem
   if(h.seen===0)s+=4;
   if(h.seen>=2)s-=h.seen*2.2;
-  s+=weakGrammarScore(q.grammar||"")*1.4;
+  s+=weak(q.grammar||"")*1.4;
   if(recentTypes.includes(q.type))s-=9;
-  if(state.recentIds.slice(-80).includes(q.id)&&!dueQuestion(q))s-=25;
-  if(q.topic && state.recentIds.slice(-5).some(id=>allQuestions().find(x=>x.id===id)?.topic===q.topic))s-=2;
+  if(gap<FRESH_STEM_GAP&&!due)s-=25;
+  if(q.topic&&recentTopics.includes(q.topic))s-=2;
   if(bestScore<s){bestScore=s;best=q}
  }
- if(!best)best=allQuestions()[Math.floor(Math.random()*allQuestions().length)];
+ if(!best)best=pool[Math.floor(Math.random()*pool.length)];
  state.current.mode=mode;
  return best
 }
@@ -600,19 +910,40 @@ const variantFamilies=[
  }
 
 ];
-function generateVariant(){
+// Yapısal doğrulayıcı (statik ve dinamik sorular için).
+function validateQuestionStructure(q){
+ const e=[];
+ if(!q||typeof q.q!=="string"||!q.q.trim())e.push("q boş");
+ if(!Array.isArray(q.opts)||q.opts.length!==5)e.push("tam 5 seçenek değil");
+ else{if(new Set(q.opts.map(x=>String(x).trim().toLowerCase())).size!==5)e.push("seçenekler benzersiz değil");if(q.opts.some(x=>!String(x||"").trim()))e.push("boş seçenek")}
+ if(!Number.isInteger(q.ans)||q.ans<0||q.ans>4)e.push("ans 0–4 değil");
+ else if(Array.isArray(q.opts)&&!String(q.opts[q.ans]||"").trim())e.push("doğru seçenek boş");
+ if(!Array.isArray(q.opts_tr)||q.opts_tr.length!==5)e.push("opts_tr uzunluğu 5 değil");
+ if(!Array.isArray(q.why)||q.why.length!==5)e.push("why uzunluğu 5 değil");
+ return e
+}
+function expandVariantFamilies(){
+ const out=[];variantFamilies.forEach((f,fi)=>f.stems.forEach((st,si)=>out.push({family:fi,stem:si,grammar:f.grammar,type:f.type,q:st[0],tr:st[1],opts:f.opts,opts_tr:f.opts_tr,ans:f.ans,why:f.why,teach:f.teach})));
+ return out
+}
+function generateVariant(filterFn=null){
+ if(!DYNAMIC_GENERATION_ENABLED)return null;
  const tries=50;
+ const fams=filterFn?variantFamilies.filter(f=>f.stems.some(st=>filterFn({q:st[0],grammar:f.grammar,type:f.type,opts:f.opts,ans:f.ans}))):variantFamilies;
+ if(!fams.length)return null;
  for(let z=0;z<tries;z++){
-  const f=variantFamilies[Math.floor(Math.random()*variantFamilies.length)];
+  const f=fams[Math.floor(Math.random()*fams.length)];
   const st=f.stems[Math.floor(Math.random()*f.stems.length)];
   const fp=hash(f.grammar+"|"+st[0]);
   if(state.generatedFingerprints.includes(fp))continue;
+  if(stemIdx.groups.has(stemKeyOfText(st[0])))continue; // statik veya önceki bir stem'in kopyası üretilmez
+  if(filterFn&&!filterFn({q:st[0],grammar:f.grammar,type:f.type,opts:f.opts,ans:f.ans}))continue;
   const q={
    id:"dyn_"+fp,topic:f.topic,type:f.type,grammar:f.grammar,q:st[0],tr:st[1],
    opts:f.opts,opts_tr:f.opts_tr,ans:f.ans,why:f.why,teach:f.teach,old:[],new:[],tier:"dynamic"
   };
   state.generatedFingerprints.push(fp);
-  state.generatedQuestions.push(q);
+  state.generatedQuestions.push(q);keyOf(q);
   if(state.generatedFingerprints.length>800)state.generatedFingerprints=state.generatedFingerprints.slice(-800);
   if(state.generatedQuestions.length>250)state.generatedQuestions=state.generatedQuestions.slice(-250);
   return q
@@ -627,7 +958,7 @@ function currentQuestion(){
  }
  let q=null;
  // Roughly 1 in 5 fresh tasks may be procedural, but never when a due review should dominate.
- if(Math.random()<0.20 && !allQuestions().some(dueQuestion))q=generateVariant();
+ if(DYNAMIC_GENERATION_ENABLED && Math.random()<0.20 && !allQuestions().some(dueQuestion))q=generateVariant();
  if(!q)q=chooseQuestion();
  state.current.qId=q.id;state.current.phase="lesson";state.current.order=null;state.current.selected=null;currentQ=q;
  save();
@@ -659,55 +990,77 @@ function wordDose(q){
  }
  return out
 }
-function updateWord(word,ok,confidence=2){
- if(!word)return;
- const k=String(word).toLowerCase(),h=state.wordHistory[k]||{stage:0,exposures:0,correct:0,wrong:0,nextDue:today()};
- h.exposures++;ok?h.correct++:h.wrong++;
- const intervals=[1,3,7,14,21,30];
- if(ok)h.stage=Math.min(intervals.length-1,(h.stage||0)+1); else h.stage=0;
- let d=ok?intervals[h.stage]:1;
+// Release A: sayaç/stage güncellemesi (record*) ile aralık planlaması (plan*) ayrıldı.
+// record* cevap başına YALNIZCA BİR KEZ çalışır; plan* güven seçildikçe yeniden çalışabilir ve hiçbir sayacı değiştirmez.
+const WORD_INTERVALS=[1,3,7,14,21,30],Q_INTERVALS=[1,3,7,14,21];
+function intervalDays(intervals,stage,ok,confidence){
+ let d=ok?intervals[Math.min(stage,intervals.length-1)]:1;
  if(confidence===1)d=Math.max(1,Math.floor(d*.6)); if(confidence===3&&ok)d=Math.ceil(d*1.25);
- h.nextDue=addDays(today(),d);h.last=today();state.wordHistory[k]=h
+ return d
 }
-function scheduleQuestion(q,ok,confidence){
- const h=qh(q.id);h.seen++;ok?h.correct++:h.wrong++;h.last=today();h.topic=q.topic;h.type=q.type;h.grammar=q.grammar;
- const intervals=[1,3,7,14,21];
- let stage=h.stage||0;
- if(ok)stage=Math.min(intervals.length-1,stage+1); else stage=0;
- let d=ok?intervals[stage]:1;if(confidence===1)d=Math.max(1,Math.floor(d*.6));if(confidence===3&&ok)d=Math.ceil(d*1.25);
- h.stage=stage;h.nextDue=addDays(today(),d);
- const n=h.seen||1;h.confidenceAvg=((h.confidenceAvg||0)*(n-1)+confidence)/n;
- state.qHistory[q.id]=h
+function recordWordAttempt(word,ok,day){
+ if(!word)return null;
+ const k=String(word).toLowerCase(),h=state.wordHistory[k]||{stage:0,exposures:0,correct:0,wrong:0,nextDue:day};
+ h.exposures++;ok?h.correct++:h.wrong++;
+ h.stage=ok?Math.min(WORD_INTERVALS.length-1,(h.stage||0)+1):0;
+ h.last=day;state.wordHistory[k]=h;
+ return k
 }
-function nextVariantForWrong(q){
- const alternatives=allQuestions().filter(x=>x.id!==q.id && x.grammar===q.grammar && recentGap(x.id)>=15);
- return alternatives.length?alternatives[Math.floor(Math.random()*alternatives.length)]:generateVariant()
+function planWordInterval(h,ok,confidence,day){h.nextDue=addDays(day,intervalDays(WORD_INTERVALS,h.stage||0,ok,confidence))}
+function recordQuestionAttempt(q,ok,day){
+ const h=qh(q.id);h.seen=(h.seen||0)+1;ok?h.correct=(h.correct||0)+1:h.wrong=(h.wrong||0)+1;h.last=day;h.topic=q.topic;h.type=q.type;h.grammar=q.grammar;
+ h.stage=ok?Math.min(Q_INTERVALS.length-1,(h.stage||0)+1):0;
+ state.qHistory[q.id]=h;return h
+}
+function planQuestionInterval(h,ok,confidence,day){h.nextDue=addDays(day,intervalDays(Q_INTERVALS,h.stage||0,ok,confidence))}
+function nextVariantForWrong(q,rem){
+ // Statik alternatif seçimi chooseQuestion'daki remediation puanıyla yapılır; burada yalnızca aynı kavram için dinamik varyant üretilir.
+ if(!rem||rem.generic)return null;
+ const fromKey=keyOf(q);
+ return generateVariant(c=>stemKeyOfText(c.q)!==fromKey&&!conceptOf(c).generic&&conceptOf(c).key===rem.conceptKey)
 }
 
 async function answer(origIndex){
  const q=currentQuestion(); if(state.current.phase==="answered")return;
- const ok=origIndex===q.ans;
- state.current.phase="answered";state.current.selected=origIndex;state.current.confidence=2;
+ const ok=origIndex===q.ans,day=today();
+ state.current.phase="answered";state.current.selected=origIndex;state.current.confidence=null;
  state.answered++;if(ok)state.correct++;
  state.recentIds.push(q.id);state.recentIds=state.recentIds.slice(-160);
  state.recentTypes.push(q.type);state.recentTypes=state.recentTypes.slice(-12);
- const d=state.daily[today()]||{answered:0,correct:0,minutes:0};d.answered++;if(ok)d.correct++;state.daily[today()]=d;
- scheduleQuestion(q,ok,2);
+ const d=state.daily[day]||{answered:0,correct:0,minutes:0};d.answered++;if(ok)d.correct++;state.daily[day]=d;
+ // Tek review event: sayaçlar burada ve yalnızca bir kez artar.
+ const h=recordQuestionAttempt(q,ok,day);planQuestionInterval(h,ok,2,day);
  const words=[...(q.old||[]),...(q.new||[]).map(x=>Array.isArray(x)?x[0]:x)];
- words.forEach(w=>updateWord(w,ok,2));
+ const wordKeys=[...new Set(words.map(w=>recordWordAttempt(w,ok,day)).filter(Boolean))];
+ wordKeys.forEach(k=>planWordInterval(state.wordHistory[k],ok,2,day));
+ const c=conceptOf(q),key=keyOf(q);
+ const evId=`r_${Date.now().toString(36)}_${state.answered}_${hash(q.id)}`;
+ state.reviewLog.push({id:evId,ts:new Date().toISOString(),day,qId:q.id,stemKey:key,conceptKey:c.key,ok,selected:origIndex,conf:null,
+  words:wordKeys,type:q.type,grammarKey:grammarKeyOf(q.grammar),mode:state.current.mode||null,appVersion:APP_VERSION});
+ state.current.reviewEventId=evId;
+ // Açık remediation: aynı kavram/lexical hedef FARKLI stem ile doğru çözülünce kapanır.
+ if(ok)state.remediation.forEach(r=>{if(r.status==="open"&&remediationMatch(r,q)){r.status="closed";r.closedBy=evId;r.closedAt=day}});
  if(!ok){
-  state.errors.unshift({date:today(),qId:q.id,topic:q.topic,type:q.type,grammar:q.grammar,question:q.q,selected:q.opts[origIndex],correct:q.opts[q.ans]});
+  state.errors.unshift({date:day,qId:q.id,topic:q.topic,type:q.type,grammar:q.grammar,question:q.q,selected:q.opts[origIndex],correct:q.opts[q.ans]});
   state.errors=state.errors.slice(0,150);
-  const v=nextVariantForWrong(q); if(v && !state.generatedQuestions.some(x=>x.id===v.id) && String(v.id).startsWith("dyn_"))state.generatedQuestions.push(v)
+  const rem={id:"rem_"+evId,fromStemKey:key,fromQId:q.id,conceptKey:c.key,generic:c.generic,targetLexIds:targetLexIdsOf(q),
+   createdAt:new Date().toISOString(),after:state.answered+2,status:"open",needsContent:false};
+  // Release A: yalnızca doğrulanmış statik sorularla remediation. Uygun soru yoksa içerik eksikliği olarak işaretlenir.
+  rem.needsContent=!selectableQuestions().some(x=>remediationMatch(rem,x));
+  state.remediation.push(rem);state.remediation=state.remediation.slice(-200);
+  if(DYNAMIC_GENERATION_ENABLED)nextVariantForWrong(q,rem);
  }
  await save();renderAnswered()
 }
 async function setConfidence(n){
+ // Güven, mevcut review event'ini GÜNCELLER; yeni review yaratmaz, sayaç ve stage değiştirmez.
  state.current.confidence=n;
- const q=currentQuestion(),ok=state.current.selected===q.ans;
- scheduleQuestion(q,ok,n);
- const words=[...(q.old||[]),...(q.new||[]).map(x=>Array.isArray(x)?x[0]:x)];
- words.forEach(w=>updateWord(w,ok,n));
+ const ev=state.current.reviewEventId?state.reviewLog.find(e=>e.id===state.current.reviewEventId):null;
+ if(!ev||state.current.phase!=="answered"){await save();return}
+ const prev=ev.conf;ev.conf=n;
+ const h=state.qHistory[ev.qId];
+ if(h){h.confSum=(h.confSum||0)-(prev||0)+n;h.confCount=(h.confCount||0)+(prev==null?1:0);planQuestionInterval(h,ev.ok,n,ev.day)}
+ (ev.words||[]).forEach(k=>{const w=state.wordHistory[k];if(w)planWordInterval(w,ev.ok,n,ev.day)});
  await save();document.getElementById("confidenceBox").innerHTML=`<span class="pill green">Güven ${n}/3 kaydedildi.</span>`
 }
 function renderLesson(){
@@ -786,11 +1139,12 @@ function blocks(){
  ]
 }
 function renderDashboard(){
- const exam=new Date(state.examDate),d=Math.max(0,Math.ceil((exam-new Date())/86400000));
- document.getElementById("countdownBadge").textContent=`19 Aralık: ${d} gün`;
- document.getElementById("resultBadge").textContent=state.scoreResult!=null?`22 Kasım sonucu: ${state.scoreResult}`:"22 Kasım sonucu: 10 Aralık";
+ const d=Math.max(0,daysToExam()),fmt=x=>x?`${x.slice(8,10)}.${x.slice(5,7)}.${x.slice(0,4)}`:"—";
+ document.getElementById("countdownBadge").textContent=`${ACTIVE_EXAM.name} (${fmt(examDay())}): ${d} gün`;
+ document.getElementById("resultBadge").textContent=state.scoreResult!=null?`Sonuç: ${state.scoreResult}`:`Sonuç tarihi: ${fmt(state.resultDate)}`;
  document.getElementById("dailyTarget").textContent=dayMinutes()+" dk";
- document.getElementById("modeText").textContent=phaseLabel()+" • "+state.dayMode;
+ const bl=backlogState();
+ document.getElementById("modeText").textContent=phaseLabel()+" • "+state.dayMode+(bl.level==="recovery"?" • tekrar toparlama (birikmiş "+bl.due+" soru)":bl.level==="reduced"?" • yeni soru azaltıldı":"");
  document.getElementById("overallScore").textContent=state.answered?Math.round(state.correct*100/state.answered)+"%":"—";
  document.getElementById("overallDetail").textContent=`Yeni dönem: ${state.correct}/${state.answered} • Tarihsel checkpoint: ${state.historicalCheckpoint.correct}/${state.historicalCheckpoint.answered}`;
  const dueQ=allQuestions().filter(dueQuestion).length,dueW=allVocab().filter(v=>dueWord(v.word)).length;
@@ -799,19 +1153,22 @@ function renderDashboard(){
  document.getElementById("contentStats").textContent=`${content.questions.length} soru`;
  document.getElementById("contentDetail").textContent=`${content.vocab.length} kelime • ${content.lessons.length} grammar/strateji modülü • ${dynamicCount} kişisel dinamik soru`;
  const mix=modeMix();
- document.getElementById("todayPhase").innerHTML=`<b>${phaseLabel()}</b><br>${phase()==="recovery"?"Bugün sınav sonrası toparlanma. Ayrıntılı çalışma yarın başlıyor.":"Bugün: %"+mix.review+" tekrar • %"+mix.new+" yeni öğretim • %"+mix.mixed+" karma ölçme."}`;
+ document.getElementById("todayPhase").innerHTML=`<b>${safe(phaseLabel())}</b><br>Bugün: %${mix.review} tekrar • %${mix.new} yeni öğretim • %${mix.mixed} karma ölçme.${bl.level==="recovery"?`<br><span class="muted small">Vadesi geçmiş ${bl.due} soru grubu var (günlük kapasite ${bl.cap}); yeni soru geçici olarak durduruldu.</span>`:""}`;
  document.getElementById("todayBlocks").innerHTML=blocks().map(([n,m])=>`<div class="teach"><b>${safe(n)}</b> — ${m} dk</div>`).join("");
  const priorities=[
   ["Cloze / bağlaç",5],["Tense / grammar",4],["Kelime-collocation",3],["Reading",2],["Anlam bütünlüğü",2]
  ];
  document.getElementById("priorityRadar").innerHTML=priorities.map(([n,v])=>`<div style="margin:8px 0"><div class="row"><b>${n}</b><span class="muted small">${v}/5 başlangıç önceliği</span></div><div class="bar"><span style="width:${v*20}%"></span></div></div>`).join("");
- document.getElementById("calendarInfo").innerHTML=`
- <div class="teach"><b>23 Kasım–1 Aralık:</b> yeniden kalibrasyon + eski havuz + yeni akademik kelime</div>
- <div class="teach"><b>2–10 Aralık:</b> gelişim; e‑YDS başvuru dönemi 2–10 Aralık</div>
- <div class="teach"><b>10 Aralık:</b> YDS/2 sonucu → ağırlıkları yeniden hesapla</div>
- <div class="teach"><b>11–14 Aralık:</b> hedefli düzeltme</div>
- <div class="teach"><b>15–18 Aralık:</b> final tekrar + hız/strateji</div>
- <div class="teach"><b>19 Aralık:</b> 10–15 dk warm-up, sonra sınav</div>`;
+ const ex=examDay(),rng=(from,to)=>from===to?fmt(from):`${fmt(from)}–${fmt(to)}`;
+ const appOpen=today()<=String(state.applicationEnd||"");
+ document.getElementById("calendarInfo").innerHTML=[
+  appOpen?`<div class="teach"><b>Başvuru:</b> ${rng(state.applicationStart,state.applicationEnd)} (${safe(ACTIVE_EXAM.name)})</div>`:"",
+  today()<=addDays(ex,-21)?`<div class="teach"><b>${rng(today(),addDays(ex,-21))}:</b> yeniden kalibrasyon + birikmiş tekrar</div>`:"",
+  `<div class="teach"><b>${rng(addDays(ex,-20),addDays(ex,-11))}:</b> temel geliştirme</div>`,
+  `<div class="teach"><b>${rng(addDays(ex,-10),addDays(ex,-5))}:</b> hedefli düzeltme</div>`,
+  `<div class="teach"><b>${rng(addDays(ex,-4),addDays(ex,-1))}:</b> son hafta: yeni içerik minimum, yanlış/tekrar/hız</div>`,
+  `<div class="teach"><b>${fmt(ex)}:</b> 10–15 dk warm-up, sonra sınav${ACTIVE_EXAM.time?" ("+ACTIVE_EXAM.time+")":""}</div>`
+ ].join("");
  document.getElementById("resultScoreInput").value=state.scoreResult??"";
  document.getElementById("resultSaved").textContent=state.scoreResult!=null?`Kayıtlı puan: ${state.scoreResult}. Adaptif ağırlıklar sonuç sonrası fazda bunu dikkate alır.`:"Henüz sonuç girilmedi."
 }
@@ -834,7 +1191,7 @@ function renderVocab(){
  const rows=allVocab().map(v=>{const h=wh(v.word);if(!h)newc++;else{if(dueWord(v.word))due++;if((h.stage||0)>=4)mastered++}
   return {v,h}
  }).sort((a,b)=>(dueWord(b.v.word)?1:0)-(dueWord(a.v.word)?1:0)||(a.h?1:0)-(b.h?1:0));
- document.getElementById("vDue").textContent=`Tekrar ${due}`;document.getElementById("vNew").textContent=`Kalibre edilmemiş ${newc}`;document.getElementById("vMastered").textContent=`Mastered ${mastered}`;
+ document.getElementById("vDue").textContent=`Tekrar ${due}`;document.getElementById("vNew").textContent=`Kalibre edilmemiş ${newc}`;document.getElementById("vMastered").textContent=`Aşama 4+ (eski ölçüm, SOLID değil) ${mastered}`;
  document.getElementById("vocabTable").innerHTML=`<table><thead><tr><th>Kelime</th><th>Anlam</th><th>Durum</th><th>Sonraki</th></tr></thead><tbody>`+rows.slice(0,400).map(({v,h})=>`<tr><td><b>${safe(v.word)}</b><br><span class="muted">${safe(v.note||"")}</span></td><td>${safe(v.meaning)}</td><td>${h?`Aşama ${h.stage} • ${h.correct}/${h.exposures}`:"Yeniden kalibre edilecek"}</td><td>${h?.nextDue||"—"}</td></tr>`).join("")+"</tbody></table>"
 }
 function renderErrors(){
@@ -845,6 +1202,7 @@ function renderSources(){
  document.getElementById("syncStatus").textContent=`İçerik sürümü: ${content.version} • ${content.questions.length} temel soru • ${content.vocab.length} kelime • ${content.lessons.length} modül. Dinamik motor exact soru fingerprintlerini kaydeder ve aynı soruyu yeniden üretmez.`
 }
 function renderSettings(){
+ const av=document.getElementById("appVersionInfo");if(av)av.textContent=`Uygulama sürümü ${APP_VERSION} • içerik sürümü ${content.version} • kayıt şeması ${state.schema}`;
  document.getElementById("minutesSetting").value=state.defaultMinutes;document.getElementById("autoSyncSetting").checked=!!state.autoSync
 }
 function renderAll(){renderDashboard();renderProgress();renderVocab();renderErrors();renderSources();renderSettings()}
@@ -856,8 +1214,14 @@ function switchTab(id){document.querySelectorAll(".section").forEach(x=>x.classL
 function startTeacher(){switchTab("teacher");restoreTeacher()}
 
 async function exportProgress(){await save();const blob=new Blob([JSON.stringify({kind:"YDS19_PROGRESS_V1",state},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`YDS19_progress_${today()}.json`;a.click();URL.revokeObjectURL(a.href)}
-function importProgress(ev){const f=ev.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=async()=>{try{const p=JSON.parse(r.result);state=normalize(p.state||p);await save();renderAll();restoreTeacher();alert("İlerleme geri yüklendi.")}catch(e){alert("Yedek okunamadı.")}};r.readAsText(f)}
-async function resetAll(){if(!confirm("Tüm ilerleme silinsin mi?"))return;state=defaultState();await save();location.reload()}
+function importProgress(ev){const f=ev.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=async()=>{
+  let p;try{p=JSON.parse(r.result)}catch(e){alert("Yedek okunamadı: geçerli bir JSON değil. Mevcut ilerlemeye dokunulmadı.");ev.target.value="";return}
+  const res=await applyImportedProgress(p);
+  if(res.ok){renderAll();restoreTeacher();alert("İlerleme geri yüklendi. Önceki kayıt yedeklendi.")}
+  else alert("Yedek içe aktarılmadı. Mevcut ilerlemeye dokunulmadı.\n\n"+res.errors.join("\n"));
+  ev.target.value=""
+ };r.readAsText(f)}
+async function resetAll(){if(!confirm("Tüm ilerleme silinsin mi? (Önce otomatik yedek alınır.)"))return;try{await backupBeforeOverwrite("prereset")}catch(e){alert("Yedek alınamadı; sıfırlama iptal edildi.");return}try{await commitCandidateState(defaultState())}catch(e){alert("Sıfırlama yazılamadı; mevcut kayıt değişmedi.");return}location.reload()}
 async function importPack(ev){const f=ev.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=async()=>{try{const p=JSON.parse(r.result);mergePack(p);await save();renderAll();alert("İçerik paketi eklendi.")}catch(e){alert("İçerik paketi okunamadı: "+e.message)}};r.readAsText(f)}
 function mergePack(p){
  if(!p||typeof p!=="object")return;
@@ -886,6 +1250,8 @@ async function updatePersistenceBadge(){
 async function init(){
  content=JSON.parse(JSON.stringify(C));
  await openDB();await load();
+ await runMigrations();
+ rebuildStemIndex();
  await updatePersistenceBadge();
  if(state.autoSync)syncFeed(false);
  document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
@@ -895,8 +1261,14 @@ async function init(){
  window.addEventListener("pagehide",()=>{save().catch(()=>{})});
  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;const b=document.getElementById("installBtn");b.hidden=false;b.onclick=async()=>{await installPrompt.prompt();installPrompt=null;b.hidden=true}});
 }
-window.YDS={startTeacher,setDayMode,saveResult,saveSettings,showQuestion,answer,setConfidence,nextTask,exportProgress,importProgress,resetAll,importPack,syncFeed};
-init();
+window.YDS={startTeacher,setDayMode,saveResult,saveSettings,showQuestion,answer,setConfidence,nextTask,exportProgress,importProgress,resetAll,importPack,syncFeed,restoreLatestBackup};
+// Test kancaları: yalnızca okuma/çağırma; uygulama davranışını değiştirmez.
+window.YDS.__test={getState:()=>state,setState:(x)=>{state=x;rebuildStemIndex()},save,load,migrateA,needsMigrationA,validateProgressFile,applyImportedProgress,
+ stemKeyOfText,buildStemIndex,rebuildStemIndex,getStemIndex:()=>stemIdx,getNonSelectable:()=>[...nonSelectable],selectionExposure,stemEvidence,wordEvidence,isSolid,
+ conceptOf,targetLexIdsOf,grammarKeyOf,generateVariant,dueQuestion,commitCandidateState,validateQuestionStructure,expandVariantFamilies,selectableQuestions,
+ DYNAMIC_GENERATION_ENABLED,chooseQuestion,currentQuestion,phase,daysToExam,modeMix,backlogState,keyOf,recentStemGap,dueGroupCount,
+ allQuestions,getContent:()=>content,writeBackup,latestBackup,dbKeys,dbGet,migrationReport:()=>migrationReport,APP_VERSION,ACTIVE_EXAM,init:()=>initDone};
+const initDone=init().catch(e=>{console.error(e);banner("Uygulama başlatılamadı: "+e.message)});
 })();
 
 </script>
