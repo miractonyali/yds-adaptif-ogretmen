@@ -561,6 +561,10 @@ test.describe('P1', () => {
     await solve(page, 1); await page.evaluate(() => YDS.setDayMode('standard')); expect(await page.textContent('#overallDetail')).toContain('Doğrulanmış: 1/1'); expect(await page.textContent('#overallDetail')).toContain('Tarihsel kayıt: 54/62');
     await page.evaluate(() => YDS.exportProgress()); await expect(page.locator('#healthNotes')).not.toContainText('Yedek güncel değil');
   });
+  test('kalıcı depolama izni yanıtlanmasa da uygulama açılır (Firefox izin penceresi)', async ({ page }) => {
+    await boot(page, fixture().state, { init: () => { StorageManager.prototype.persisted = async () => false; StorageManager.prototype.persist = () => new Promise(() => {}); } });
+    expect(await page.textContent('#persistBadge')).toBe('Kayıt güvenli'); await solve(page, 1); expect((await readDB(page)).state.answered).toBe(63);
+  });
   test('başka sekme veritabanını yükseltirse uygulama yazmayı bırakır', async ({ page, context }) => {
     await boot(page, fixture().state); const b = await context.newPage(); await b.route('**/__seed', r => r.fulfill({ contentType: 'text/html', body: 'x' })); await b.goto('/__seed');
     await b.evaluate(() => new Promise((r, j) => { const q = indexedDB.open('yds19-adaptive-db', 3); q.onsuccess = () => { q.result.close(); r(); }; q.onerror = j; }));

@@ -2003,16 +2003,20 @@ function renderRecovery(){
  document.getElementById("recoveryExport").classList.toggle("hidden",!state);document.getElementById("recoveryAdopt").classList.toggle("hidden",!r.adoptable)
 }
 
+// Firefox izin penceresi gösterir ve kullanıcı yanıtlayana kadar sonuç dönmez; açılış bu yüzden beklemez.
+async function requestPersistence(){
+ try{if(navigator.storage&&navigator.storage.persist){health.persisted=await navigator.storage.persisted()||await navigator.storage.persist();renderHealth()}}catch(e){}
+}
 async function init(){
  document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{if(state)switchTab(b.dataset.tab)});
  await boot();
  rebuildStemIndex();
  if(appMode==="recovery")banner(recovery.message);
- try{if(navigator.storage&&navigator.storage.persist)health.persisted=await navigator.storage.persisted()||await navigator.storage.persist()}catch(e){}
  renderRecovery();renderAll();
  if(db)refreshBackupIndex().catch(()=>{});
  // Gizlenirken/kapanırken kayıt YAPILMAZ: her değişiklik zaten commit edildi; eski bir sekmenin yazması ilerlemeyi geri alabilirdi.
  setupSync();
+ requestPersistence();
  if(appMode==="normal"&&state.autoSync)syncFeed(false);
  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;const b=document.getElementById("installBtn");b.hidden=false;b.onclick=async()=>{await installPrompt.prompt();installPrompt=null;b.hidden=true}});
 }
