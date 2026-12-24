@@ -1,21 +1,21 @@
 // Release A — veri doğruluğu testleri. Numaralar RELEASE_A planındaki QA listesine karşılık gelir.
 const { test, expect } = require('@playwright/test');
-const { fixture, seed, seededRandom, openApp, readDB } = require('./helpers');
+const { fixture, seed, seededRandom, openApp, readDB, failWrites } = require('./helpers');
 
 const NOW = '2026-12-21T12:00:00+03:00';
-const LEGACY_SHA = '9740ba2b257c816ec4d440dc1527d51a53a3260f';
 
 // Fixture'daki golden alanlar: migration öncesi ve sonrası birebir aynı kalmalı.
 const INVARIANT_FIELDS = ['schema', 'createdAt', 'answered', 'correct', 'totalMinutes', 'qHistory', 'wordHistory', 'errors',
   'recentIds', 'recentTypes', 'daily', 'current', 'generatedQuestions', 'generatedFingerprints', 'baseline',
-  'historicalCheckpoint', 'targetScore', 'dayMode', 'defaultMinutes', 'autoSync', 'contentVersion'];
+  'historicalCheckpoint', 'targetScore', 'dayMode', 'defaultMinutes', 'autoSync'];
+// Release B, açık göreve yalnızca bir deneme kimliği ekler; görevin kendisi (soru, aşama, sıra, seçim) aynı kalır.
+const field = (st, k) => { if (k !== 'current') return st[k]; const { attemptId, ...rest } = st.current; return rest; };
 
 async function boot(page, state, opts = {}) {
   await page.clock.install({ time: new Date(opts.now || NOW) });
   if (opts.seedRandom !== undefined) await seededRandom(page, opts.seedRandom);
   if (opts.failMigration) await page.addInitScript(() => { window.__YDS_TEST_FAIL_MIGRATION = true; });
-  if (opts.failStatePut) await page.addInitScript(() => { if (location.pathname.endsWith('index.html')) failStatePut(); function failStatePut() {
-    const orig = IDBObjectStore.prototype.put; IDBObjectStore.prototype.put = function (v, k) { if (k === 'state') throw new Error('IDB yazma hatası (test)'); return orig.call(this, v, k); }; } });
+  if (opts.failStatePut) await page.addInitScript(`if (location.pathname.endsWith('index.html')) (${failWrites})({ store: 'state' })`);
   await seed(page, state, opts);
   await openApp(page);
 }
@@ -56,7 +56,7 @@ test.describe('A1 — confidence tek review event [P0]', () => {
     expect(after.q.seen).toBe(1); expect(after.q.correct).toBe(1); expect(after.q.stage).toBe(1);
     expect(after.answered).toBe(before.answered + 1);
     expect(after.log).toBe(before.log + 1);
-    expect(after.ev.conf).toBeNull(); expect(after.ev.qId).toBe(id);
+    expect(after.ev.confidence).toBeNull(); expect(after.ev.qId).toBe(id);
     after.w.forEach((w, i) => expect(w.exposures).toBe((before.w[i]?.exposures || 0) + 1));
   });
 
@@ -71,7 +71,7 @@ test.describe('A1 — confidence tek review event [P0]', () => {
     expect(a.q.nextDue).toBe('2026-12-24'); // stage1 → 3 gün
     expect(b.q.nextDue).toBe('2026-12-25'); // ceil(3×1,25)=4 gün
     expect(b.q.confCount).toBe(1); expect(b.q.confSum).toBe(3);
-    expect(b.log).toBe(a.log); expect(b.ev.conf).toBe(3);
+    expect(b.log).toBe(a.log); expect(b.ev.confidence).toBe(3);
   });
 
   test('3: güvene 10 kez basmak sayaç ve stage değiştirmez', async ({ page }) => {
@@ -84,7 +84,7 @@ test.describe('A1 — confidence tek review event [P0]', () => {
     for (const k of ['seen', 'correct', 'wrong', 'stage']) expect(b.q[k]).toBe(a.q[k]);
     b.w.forEach((w, i) => { for (const k of ['exposures', 'correct', 'wrong', 'stage']) expect(w[k]).toBe(a.w[i][k]); });
     expect(b.answered).toBe(a.answered); expect(b.log).toBe(a.log);
-    expect(b.q.confCount).toBe(1); expect(b.q.confSum).toBe(2); expect(b.ev.conf).toBe(2);
+    expect(b.q.confCount).toBe(1); expect(b.q.confSum).toBe(2); expect(b.ev.confidence).toBe(2);
   });
 
   test('4: yanlış + güven 3 → wrong +1, stage 0, errors +1 (iki değil)', async ({ page }) => {
@@ -109,7 +109,7 @@ test.describe('A1 — confidence tek review event [P0]', () => {
     await page.evaluate(() => YDS.setConfidence(1));
     const b = await snap(page, id, words);
     for (const k of ['seen', 'correct', 'wrong', 'stage']) expect(b.q[k]).toBe(a.q[k]);
-    expect(b.log).toBe(a.log); expect(b.ev.conf).toBe(1);
+    expect(b.log).toBe(a.log); expect(b.ev.confidence).toBe(1);
   });
 
   test('6: eski yarım oturum (lesson, event yok) → güven hiçbir sayacı değiştirmez', async ({ page }) => {
@@ -132,7 +132,7 @@ test.describe('A2 — güvenli import [P0]', () => {
     const res = await page.evaluate((p) => YDS.__test.applyImportedProgress(p, { confirmFn: () => true }), fx);
     expect(res.ok).toBe(true);
     const db = await readDB(page);
-    for (const k of INVARIANT_FIELDS) expect(db.state[k], k).toEqual(fx.state[k]);
+    for (const k of INVARIANT_FIELDS) expect(field(db.state, k), k).toEqual(fx.state[k]);
     expect(db.keys.some(k => String(k).startsWith('backup:preimport:'))).toBe(true);
     expect(db.state.examDate).toBe('2027-01-16');
   });
@@ -172,7 +172,7 @@ test.describe('A2 — güvenli import [P0]', () => {
 
   test('10: yedek yazılamazsa import iptal', async ({ page }) => {
     await boot(page, null);
-    await page.evaluate(() => { const orig = IDBObjectStore.prototype.put; IDBObjectStore.prototype.put = function (v, k) { if (String(k).startsWith('backup:')) throw new Error('disk dolu (test)'); return orig.call(this, v, k); }; });
+    await page.evaluate(failWrites, { store: 'backups' });
     const s0 = await stateJSON(page), d0 = await dbStateJSON(page);
     const res = await page.evaluate((p) => YDS.__test.applyImportedProgress(p, { confirmFn: () => true }), fixture());
     expect(res.ok).toBe(false); expect(res.errors[0]).toContain('yedek');
@@ -197,7 +197,7 @@ test.describe('A2 — güvenli import [P0]', () => {
     const r = await page.evaluate(() => YDS.restoreLatestBackup('preimport'));
     expect(r.ok).toBe(true);
     const now = await page.evaluate(() => JSON.parse(JSON.stringify(YDS.__test.getState())));
-    delete pre.updatedAt; delete now.updatedAt;
+    for (const k of ['updatedAt', 'stateRevision', 'checkpointEpoch']) { delete pre[k]; delete now[k]; } // her geri yükleme yeni bir revision'dır
     expect(now).toEqual(pre);
   });
 
@@ -220,7 +220,7 @@ test.describe('A3 — Jan-16 migration [P0]', () => {
     expect(st.resultDate).toBe('2027-01-16'); expect(st.targetScore).toBe(80); expect(st.activeExamId).toBe('eyds-2027-1-en');
     expect(st.examHistory).toHaveLength(1);
     expect(st.examHistory[0]).toMatchObject({ id: 'eyds-2026-12-en', status: 'planned/unknown', examDate: '2026-12-19T13:45:00+03:00', scoreResult: null });
-    expect(st.migrations).toEqual(['A1-exam-2027-01-16', 'A2-legacy-counters', 'A3-app-version']);
+    expect(st.migrations).toEqual(['A1-exam-2027-01-16', 'A2-legacy-counters', 'A3-app-version', 'B1-db-v2']);
     expect(st.legacyCutoff).toBeTruthy();
   });
 
@@ -291,11 +291,12 @@ test.describe('A3 — Jan-16 migration [P0]', () => {
 
   test('31: migration sonrası reload → ikinci history kaydı yok, işaretler DB\'den', async ({ page }) => {
     await boot(page, fixture().state);
+    const first = (await readDB(page)).keys.filter(k => String(k).startsWith('backup:premigration:'));
     await page.reload(); await page.waitForFunction(() => window.YDS && window.YDS.__test); await page.evaluate(() => YDS.__test.init());
     const db = await readDB(page);
     expect(db.state.examHistory).toHaveLength(1);
     expect(await page.evaluate(() => YDS.__test.migrationReport().ran)).toBe(false);
-    expect(db.keys.filter(k => String(k).startsWith('backup:premigration:'))).toHaveLength(1);
+    expect(db.keys.filter(k => String(k).startsWith('backup:premigration:'))).toEqual(first);
   });
 
   test('32: eski scoreResult history\'ye taşınır, aktif null', async ({ page }) => {
@@ -344,6 +345,11 @@ test.describe('A4–A5 — stem kimliği, anti-repeat, remediation', () => {
       return out;
     });
     expect(violations).toEqual([]);
+    // Aynı 500 cevap: her cevap tek event, benzersiz kimlik; state içindeki ayna sınırlı
+    const db = await readDB(page);
+    expect(db.reviews).toHaveLength(500); expect(new Set(db.reviews.map(e => e.id)).size).toBe(500);
+    expect(db.state.reviewCount).toBe(500); expect(db.state.reviewLog).toHaveLength(100);
+    console.log('500 cevap sonrası state boyutu (karakter):', JSON.stringify(db.state).length);
   });
 
   test('22+34+35: yanlış sonrası aynı kavram + yeni stem 3–10 görev içinde; aynı stem 10 görev içinde yok', async ({ page }) => {
@@ -454,10 +460,10 @@ test.describe('A6–A7 — backlog freni ve sürümler', () => {
   test('37: appVersion yeni, contentVersion değişmedi', async ({ page }) => {
     await boot(page, fixture().state);
     const st = (await readDB(page)).state;
-    expect(st.appVersion).toBe('2026.12.20.A');
-    expect(st.contentVersion).toBe('2026.11.22.1');
+    expect(st.appVersion).toBe('2026.12.24.B');
+    expect(st.contentVersion).toBe('2026.11.22.2'); // K1: eski feed'in .1 düşürmesi düzeltildi
     expect(await page.evaluate(() => YDS.__test.getContent().version)).toBe('2026.11.22.2');
-    expect(await page.textContent('#appVersionInfo')).toContain('2026.12.20.A');
+    expect(await page.textContent('#appVersionInfo')).toContain('2026.12.24.B');
   });
 });
 
@@ -465,8 +471,9 @@ test.describe('Genel [P0]', () => {
   test('26: golden fixture → aç → export eşdeğeri: invariant alanlar birebir', async ({ page }) => {
     await boot(page, fixture().state);
     const fx = fixture().state, db = await readDB(page);
-    expect(db.version).toBe(1); expect(db.stores).toEqual(['kv']);
-    for (const k of INVARIANT_FIELDS) expect(db.state[k], k).toEqual(fx[k]);
+    expect(db.version).toBe(2); expect(db.stores).toEqual(['backups', 'content', 'kv', 'reviews', 'state']);
+    expect(db.kvState).toEqual(fx); // v1 kaydı olduğu gibi duruyor
+    for (const k of INVARIANT_FIELDS) expect(field(db.state, k), k).toEqual(fx[k]);
     // Uygulama aynı yarım oturumu açıyor
     await page.click('nav button[data-tab="teacher"]');
     expect(await page.isVisible('#lessonPane')).toBe(true);
@@ -474,24 +481,11 @@ test.describe('Genel [P0]', () => {
     // Export dosyası
     const [dl] = await Promise.all([page.waitForEvent('download'), page.evaluate(() => YDS.exportProgress())]);
     const exported = JSON.parse(require('fs').readFileSync(await dl.path(), 'utf8'));
-    expect(exported.kind).toBe('YDS19_PROGRESS_V1');
-    for (const k of INVARIANT_FIELDS) expect(exported.state[k], k).toEqual(fx[k]);
+    expect(exported.kind).toBe('YDS19_PROGRESS_V2');
+    for (const k of INVARIANT_FIELDS) expect(field(exported.state, k), k).toEqual(fx[k]);
   });
 
-  test('27: rollback — A ile kaydedilmiş state eski (9740ba2) kodla açılır, alan kaybı yok', async ({ page, request }) => {
-    const resp = await request.get(`https://raw.githubusercontent.com/miractonyali/yds-adaptif-ogretmen/${LEGACY_SHA}/index.html`);
-    test.skip(!resp.ok(), 'eski sürüm indirilemedi (ağ)');
-    const legacyHtml = await resp.text();
-    await boot(page, fixture().state);
-    const a = (await readDB(page)).state;
-    await page.route('**/legacy.html', r => r.fulfill({ contentType: 'text/html', body: legacyHtml }));
-    await page.goto('/legacy.html');
-    await page.waitForFunction(() => window.YDS && !window.YDS.__test);
-    await page.waitForTimeout(300);
-    await page.evaluate(() => window.YDS.setDayMode('minimum'));
-    const b = (await readDB(page)).state;
-    for (const k of Object.keys(a)) if (k !== 'updatedAt') expect(b[k], k).toEqual(a[k]);
-  });
+  // 27 (rollback): v2 veritabanı eski kodla açılamaz; yerini release-b.spec.js içindeki B-RB testleri aldı.
 
   test('28: IDB ve LS mirror aynı updatedAt', async ({ page }) => {
     await boot(page, fixture().state);
@@ -506,10 +500,7 @@ const fs = require('fs');
 const path = require('path');
 
 const tripleSnapshot = async (page) => ({ mem: await page.evaluate(() => JSON.parse(JSON.stringify(YDS.__test.getState()))), db: await readDB(page) });
-async function failStatePutNow(page) {
-  await page.evaluate(() => { const orig = IDBObjectStore.prototype.put; window.__origPut = orig;
-    IDBObjectStore.prototype.put = function (v, k) { if (k === 'state') throw new Error('IDB yazma hatası (test)'); return orig.call(this, v, k); }; });
-}
+const failStatePutNow = page => page.evaluate(failWrites, { store: 'state' });
 
 test.describe('Blocker 1 — atomik state overwrite [P0]', () => {
   test('B1-1: migration sırasında state put başarısız → RAM, DB, mirror eski; yedek ve uyarı var; uygulama kullanılabilir', async ({ page }) => {
@@ -517,13 +508,13 @@ test.describe('Blocker 1 — atomik state overwrite [P0]', () => {
     const fx = fixture().state;
     const db = await readDB(page);
     const mem = await page.evaluate(() => JSON.parse(JSON.stringify(YDS.__test.getState())));
-    const backup = await page.evaluate(() => YDS.__test.latestBackup('premigration'));
+    const backup = { value: Object.entries(db.kv).find(([k]) => k.startsWith('backup:premigration:'))[1] };
     expect(db.state).toEqual(fx);
     expect(db.ls).toEqual(fx);
     expect(backup.value.idbState).toEqual(fx);
     expect(mem).toEqual(backup.value.stateBefore);       // RAM'deki state migration öncesi nesne
     expect(mem.examDate).toBe(fx.examDate); expect(mem.migrations).toEqual([]);
-    for (const k of INVARIANT_FIELDS) expect(mem[k], k).toEqual(fx[k]);
+    for (const k of INVARIANT_FIELDS) expect(field(mem, k), k).toEqual(fx[k]);
     expect(await page.isVisible('#sysBanner')).toBe(true);
     expect(await page.textContent('#sysBanner')).toContain('yazılamadı');
     expect(await page.evaluate(() => YDS.__test.migrationReport().ran)).toBe(false);
@@ -575,7 +566,7 @@ test.describe('Blocker 1 — atomik state overwrite [P0]', () => {
   test('B1-5: localStorage mirror yazılamazsa IDB kazanır, state güncellenir, uyarı gösterilir', async ({ page }) => {
     await boot(page, fixture().state);
     await page.evaluate(() => { const orig = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === 'yds19-state-backup-v1') throw new Error('quota (test)'); return orig.call(this, k, v); }; });
-    const r = await page.evaluate(async () => { const T = YDS.__test, c = JSON.parse(JSON.stringify(T.getState())); c.defaultMinutes = 120; return T.commitCandidateState(c); });
+    const r = await page.evaluate(async () => { const T = YDS.__test, c = JSON.parse(JSON.stringify(T.getState())); c.defaultMinutes = 120; return T.commitCheckpoint({ state: c, reviews: [] }); });
     expect(r).toEqual({ ok: true, mirrorOk: false });
     const db = await readDB(page);
     expect(db.state.defaultMinutes).toBe(120);
@@ -584,11 +575,11 @@ test.describe('Blocker 1 — atomik state overwrite [P0]', () => {
     expect(await page.textContent('#sysBanner')).toContain('localStorage');
   });
 
-  test('B1-6: commitCandidateState başarısızken global state nesnesi değişmez ve hata fırlatır', async ({ page }) => {
+  test('B1-6: commitCheckpoint başarısızken global state nesnesi değişmez ve hata fırlatır', async ({ page }) => {
     await boot(page, fixture().state);
     await failStatePutNow(page);
     const r = await page.evaluate(async () => { const T = YDS.__test, ref = T.getState(), c = JSON.parse(JSON.stringify(ref)); c.answered = 0;
-      let threw = false; try { await T.commitCandidateState(c); } catch (e) { threw = true; }
+      let threw = false; try { await T.commitCheckpoint({ state: c, reviews: [] }); } catch (e) { threw = true; }
       return { threw, same: T.getState() === ref, answered: T.getState().answered }; });
     expect(r).toEqual({ threw: true, same: true, answered: 62 });
   });
@@ -621,16 +612,17 @@ test.describe('Blocker 2 — dinamik üretim kapalı [P0]', () => {
   test('B2-2: current mevcut bir dinamik soruysa görüntülenir ve tamamlanır; generatedQuestions korunur', async ({ page }) => {
     await boot(page, fixture().state);
     const r = await page.evaluate(async () => {
-      const T = YDS.__test, st = T.getState(), n = st.generatedQuestions.length, seen = st.qHistory.dyn_jifega.seen;
-      st.current = { qId: 'dyn_jifega', phase: 'question', order: [0, 1, 2, 3, 4], selected: null, mode: 'Tekrar', confidence: null };
+      const T = YDS.__test, st = T.getState(), n = st.generatedQuestions.length, seen = st.qHistory.dyn_jxq4of.seen;
+      st.current = { qId: 'dyn_jxq4of', phase: 'question', order: [0, 1, 2, 3, 4], selected: null, mode: 'Tekrar', confidence: null };
       await T.save();
       return { n, seen };
     });
     await page.reload(); await page.waitForFunction(() => window.YDS && window.YDS.__test); await page.evaluate(() => YDS.__test.init());
     await page.click('nav button[data-tab="teacher"]');
-    expect(await page.textContent('#questionText')).toContain('By next June');
+    expect(await page.textContent('#questionText')).toContain('renewable energy is becoming cheaper');
     await page.click('#choices button >> nth=3');
-    const after = await page.evaluate(() => { const st = YDS.__test.getState(); return { n: st.generatedQuestions.length, seen: st.qHistory.dyn_jifega.seen, phase: st.current.phase }; });
+    await page.waitForFunction(() => YDS.__test.getState().current.phase === 'answered');
+    const after = await page.evaluate(() => { const st = YDS.__test.getState(); return { n: st.generatedQuestions.length, seen: st.qHistory.dyn_jxq4of.seen, phase: st.current.phase }; });
     expect(after).toEqual({ n: r.n, seen: r.seen + 1, phase: 'answered' });
   });
 

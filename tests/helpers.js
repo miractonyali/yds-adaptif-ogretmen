@@ -37,26 +37,49 @@ async function seededRandom(page, seed = 12345) {
 }
 
 async function openApp(page, { url = '/index.html' } = {}) {
-  page.on('dialog', d => d.accept());
+  if (!page.__dialogs) { page.__dialogs = true; page.on('dialog', d => d.accept()); }
   await page.goto(url);
   await page.waitForFunction(() => window.YDS && window.YDS.__test);
   await page.evaluate(() => window.YDS.__test.init());
 }
 
+// v2 store'larını okur; yükseltilmemiş (v1) veritabanında kv/state'e düşer.
 async function readDB(page) {
   return page.evaluate(async () => {
     const db = await new Promise((res, rej) => { const r = indexedDB.open('yds19-adaptive-db'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
-    const out = { version: db.version, stores: [...db.objectStoreNames], keys: [], state: null };
-    await new Promise((res) => {
-      const tx = db.transaction('kv', 'readonly'); const st = tx.objectStore('kv');
-      st.getAllKeys().onsuccess = e => { out.keys = e.target.result; };
-      st.get('state').onsuccess = e => { out.state = e.target.result; };
-      tx.oncomplete = res;
+    const names = [...db.objectStoreNames], raw = {};
+    await new Promise((res, rej) => {
+      const tx = db.transaction(names, 'readonly');
+      for (const n of names) { const o = raw[n] = {}, st = tx.objectStore(n); st.getAllKeys().onsuccess = e => { o.keys = e.target.result; }; st.getAll().onsuccess = e => { o.values = e.target.result; }; }
+      tx.oncomplete = res; tx.onabort = () => rej(tx.error);
     });
+    const get = (n, k) => { const i = raw[n] ? raw[n].keys.indexOf(k) : -1; return i < 0 ? null : raw[n].values[i]; };
+    const out = { version: db.version, stores: names, kvState: get('kv', 'state'), state: raw.state ? get('state', 'current') : get('kv', 'state'),
+      reviews: raw.reviews ? raw.reviews.values : [], content: raw.content ? raw.content.values : [], backups: raw.backups ? raw.backups.values : [],
+      kv: raw.kv ? Object.fromEntries(raw.kv.keys.map((k, i) => [k, raw.kv.values[i]])) : {},
+      keys: [...new Set([...(raw.kv ? raw.kv.keys : []), ...(raw.backups ? raw.backups.keys : [])])] };
     db.close();
     out.ls = JSON.parse(localStorage.getItem('yds19-state-backup-v1') || 'null');
     return out;
   });
 }
 
-module.exports = { fixture, seed, seededRandom, openApp, readDB };
+// Belirli bir store'a yazımı bozar. where: 'sync' = put/add hata fırlatır; 'late' = istek başarılı olur, transaction sonra iptal edilir.
+function failWrites({ store, where = 'sync' }) {
+  for (const m of ['put', 'add']) {
+    const orig = IDBObjectStore.prototype[m]; (window.__origWrites = window.__origWrites || {})[m] = window.__origWrites?.[m] || orig;
+    IDBObjectStore.prototype[m] = function (...a) {
+      if (this.name !== store) return orig.apply(this, a);
+      if (where === 'sync') throw new Error('IDB yazma hatası (test)');
+      const r = orig.apply(this, a), tx = this.transaction; r.addEventListener('success', () => { try { tx.abort(); } catch (e) {} }); return r;
+    };
+  }
+}
+function restoreWrites() { for (const m of ['put', 'add']) if (window.__origWrites) IDBObjectStore.prototype[m] = window.__origWrites[m]; }
+
+const RELEASE_A_SHA = 'f5019742a1e7f5f56c110717f1e552a82fbdf7c7';
+// Yayındaki gerçek Release A sayfası (git geçmişinden).
+const releaseAHtml = () => require('child_process').execFileSync('git', ['show', `${RELEASE_A_SHA}:index.html`], { cwd: path.join(__dirname, '..'), maxBuffer: 1e8 }).toString();
+const synthetic = () => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'synthetic_release_a.json'), 'utf8'));
+
+module.exports = { fixture, seed, seededRandom, openApp, readDB, failWrites, restoreWrites, releaseAHtml, synthetic };
