@@ -1,0 +1,138 @@
+justice|n|adalet|social ~=sosyal adalet|bring to ~=adalet önüne çıkarmak|The victims are still waiting for {justice}.|Kurbanlar hâlâ adalet bekliyor.|T
+knowledge|n|bilgi|prior ~=ön bilgi|general ~=genel kültür|Our {knowledge} of the deep sea is still limited.|Derin denize dair bilgimiz hâlâ sınırlı.|B
+labour|n|emek, iş gücü|child ~=çocuk işçiliği|cheap ~=ucuz iş gücü|The pyramids required the {labour} of thousands of people.|Piramitler binlerce insanın emeğini gerektirdi.|H
+landscape|n|manzara, arazi yapısı|a rural ~=kırsal bir manzara|the political ~=siyasi manzara|Glaciers shaped the {landscape} of northern Europe.|Buzullar Kuzey Avrupa'nın arazi yapısını şekillendirdi.|C
+layer|n|katman, tabaka|the ozone ~=ozon tabakası|a thin ~ of ice=ince bir buz tabakası|Each {layer} of soil represents a different period.|Her toprak katmanı farklı bir dönemi temsil eder.|H
+legislation|n|mevzuat, yasama|new ~=yeni mevzuat|environmental ~=çevre mevzuatı|{Legislation} against noise pollution came into force in July.|Gürültü kirliliğine karşı mevzuat temmuzda yürürlüğe girdi.|D
+liability|n|yükümlülük, (hukuki) sorumluluk|legal ~=yasal yükümlülük|accept ~ for the damage=hasarın sorumluluğunu kabul etmek|The company denied {liability} for the accident.|Şirket kazayla ilgili hukuki sorumluluğu reddetti.|K
+link|n|bağ, ilişki|a causal ~=nedensel bir bağ|the ~ between smoking and cancer=sigara ile kanser arasındaki bağ|Studies have found a {link} between diet and depression.|Çalışmalar beslenme ile depresyon arasında bir bağ buldu.|P
+literacy|n|okuryazarlık|the ~ rate=okuryazarlık oranı|digital ~=dijital okuryazarlık|Adult {literacy} has improved greatly since 1970.|Yetişkin okuryazarlığı 1970'ten bu yana çok gelişti.|E
+literature|n|edebiyat; alanyazın|modern ~=modern edebiyat|a review of the ~=alanyazın taraması|He won the Nobel Prize for {Literature}.|Nobel Edebiyat Ödülü'nü kazandı.|A
+livestock|n|çiftlik hayvanları|raise ~=çiftlik hayvanı yetiştirmek|~ farming=hayvancılık|The disease can spread from {livestock} to humans.|Hastalık çiftlik hayvanlarından insanlara bulaşabilir.|G
+majority|n|çoğunluk|the vast ~=büyük çoğunluk|a parliamentary ~=meclis çoğunluğu|The {majority} of the participants were women.|Katılımcıların çoğunluğu kadındı.|T
+manuscript|n|el yazması|a medieval ~=ortaçağ el yazması|an illuminated ~=tezhipli bir el yazması|The {manuscript} was discovered in a monastery library.|El yazması bir manastır kütüphanesinde keşfedildi.|A
+material|n|malzeme, materyal|raw {materials}=ham maddeler|building ~=yapı malzemesi|Bamboo is a strong and cheap building {material}.|Bambu güçlü ve ucuz bir yapı malzemesidir.|B
+means|n|araç, yol, vasıta|a ~ of communication=bir iletişim aracı|by ~ of=aracılığıyla|Bicycles are the cheapest {means} of transport.|Bisiklet en ucuz ulaşım aracıdır.|D
+mechanism|n|mekanizma, düzenek|a defence ~=savunma mekanizması|the ~ of action=etki mekanizması|The {mechanism} behind the illness is not fully understood.|Hastalığın arkasındaki mekanizma tam olarak anlaşılmış değil.|S
+memory|n|hafıza, bellek; anı|short-term ~=kısa süreli bellek|~ loss=hafıza kaybı|Smells can bring back a distant {memory}.|Kokular uzak bir anıyı geri getirebilir.|P
+method|n|yöntem, metot|a teaching ~=öğretim yöntemi|a reliable ~=güvenilir bir yöntem|The new {method} is faster but less accurate.|Yeni yöntem daha hızlı ama daha az hassas.|B
+migration|n|göç|labour ~=iş gücü göçü|the ~ of birds=kuşların göçü|{Migration} from rural areas has changed the city.|Kırsal bölgelerden göç şehri değiştirdi.|D
+minority|n|azınlık|an ethnic ~=etnik bir azınlık|a small ~=küçük bir azınlık|Only a {minority} of voters supported the proposal.|Seçmenlerin yalnızca bir azınlığı öneriyi destekledi.|T
+movement|n|hareket, akım|an art ~=sanat akımı|the labour ~=işçi hareketi|Impressionism was a {movement} that began in France.|İzlenimcilik Fransa'da başlayan bir akımdı.|A
+multitude|n|çok sayıda, kalabalık|a ~ of reasons=çok sayıda neden|a ~ of species=çok sayıda tür|The rainforest is home to a {multitude} of insects.|Yağmur ormanı çok sayıda böceğe ev sahipliği yapar.|C
+myth|n|efsane, mit; yanlış inanış|a popular ~=yaygın bir yanlış inanış|Greek {myths}=Yunan mitleri|It is a {myth} that we use only ten percent of our brain.|Beynimizin yalnızca yüzde onunu kullandığımız bir yanlış inanıştır.|P
+network|n|ağ|a rail ~=demiryolu ağı|social {networks}=sosyal ağlar|The Romans built an impressive {network} of roads.|Romalılar etkileyici bir yol ağı kurdu.|H
+notion|n|fikir, anlayış|the ~ of justice=adalet anlayışı|reject the ~ that=fikrini reddetmek|The {notion} that the Earth is flat was abandoned long ago.|Dünyanın düz olduğu fikri uzun zaman önce terk edildi.|B
+nutrient|n|besin maddesi|essential {nutrients}=temel besin maddeleri|rich in {nutrients}=besin açısından zengin|Iron is a {nutrient} that many people lack.|Demir birçok insanda eksik olan bir besin maddesidir.|S
+obesity|n|obezite, aşırı şişmanlık|childhood ~=çocukluk obezitesi|tackle ~=obeziteyle uğraşmak|{Obesity} increases the risk of diabetes.|Obezite diyabet riskini artırır.|S
+objective|n|amaç, erek|the main ~=ana amaç|achieve an ~=bir amaca ulaşmak|The {objective} of the study was to compare two drugs.|Çalışmanın amacı iki ilacı karşılaştırmaktı.|S
+obligation|n|zorunluluk, yükümlülük|a legal ~=yasal bir yükümlülük|have an ~ to help=yardım etme yükümlülüğü olmak|Employers have an {obligation} to provide safe conditions.|İşverenlerin güvenli koşullar sağlama yükümlülüğü vardır.|K
+obstacle|n|engel (yoldaki)|the main ~ to peace=barışın önündeki ana engel|overcome an ~=bir engeli aşmak|Lack of money was the biggest {obstacle} to her studies.|Para eksikliği öğreniminin önündeki en büyük engeldi.|E
+occasion|n|fırsat, vesile, durum|on several {occasions}=birkaç kez|a special ~=özel bir vesile|The king spoke in public only on rare {occasions}.|Kral ancak nadir vesilelerle halka seslenirdi.|H
+opinion|n|görüş, fikir|public ~=kamuoyu|in my ~=bence|Expert {opinion} on the matter is divided.|Bu konuda uzman görüşü bölünmüş durumda.|T
+opponent|n|karşıt, rakip|an ~ of the war=savaş karşıtı|a political ~=siyasi rakip|{Opponents} of the project say it will harm wildlife.|Projenin karşıtları yaban hayatına zarar vereceğini söylüyor.|C
+opportunity|n|fırsat|an ~ to learn=öğrenme fırsatı|equal {opportunities}=fırsat eşitliği|The internship is a great {opportunity} for young engineers.|Staj genç mühendisler için harika bir fırsattır.|E
+origin|n|köken|the ~ of life=yaşamın kökeni|of African ~=Afrika kökenli|The {origin} of the word is not known.|Kelimenin kökeni bilinmiyor.|A
+outbreak|n|(ani) patlak verme, salgın|an ~ of cholera=kolera salgını|the ~ of war=savaşın patlak vermesi|The {outbreak} was traced to a single restaurant.|Salgının kaynağı tek bir restorana dayandırıldı.|S
+outcome|n|(işin) sonuç, netice|a positive ~=olumlu bir sonuç|the ~ of the election=seçimin sonucu|Early treatment leads to a better {outcome}.|Erken tedavi daha iyi bir sonuç sağlar.|S
+output|n|çıktı, üretim miktarı|industrial ~=sanayi üretimi|energy ~=enerji üretimi|The factory doubled its {output} in two years.|Fabrika üretim miktarını iki yılda ikiye katladı.|K
+pace|n|hız, tempo|at a rapid ~=hızlı bir tempoyla|the ~ of change=değişimin hızı|The {pace} of technological change is increasing.|Teknolojik değişimin hızı artıyor.|B
+patent|n|patent|apply for a ~=patent başvurusu yapmak|hold a ~=patent sahibi olmak|The inventor sold his {patent} to a large company.|Mucit patentini büyük bir şirkete sattı.|B
+pattern|n|örüntü, kalıp, desen|a clear ~=belirgin bir örüntü|weather {patterns}=hava düzenleri|The data show a consistent {pattern} across all age groups.|Veriler tüm yaş gruplarında tutarlı bir örüntü gösteriyor.|B
+period|n|dönem, süre|a long ~ of time=uzun bir süre|the Roman ~=Roma dönemi|The {period} between the wars was marked by unemployment.|İki savaş arasındaki döneme işsizlik damga vurdu.|H
+perspective|n|bakış açısı|from a different ~=farklı bir bakış açısından|a historical ~=tarihsel bakış açısı|The novel tells the story from the {perspective} of a child.|Roman öyküyü bir çocuğun bakış açısından anlatır.|A
+phase|n|evre, aşama|the first ~ of the project=projenin ilk aşaması|a new ~=yeni bir evre|The project is now entering its final {phase}.|Proje artık son aşamasına giriyor.|T
+phenomenon|n|olgu, fenomen|a natural ~=doğal bir olgu|a social ~=toplumsal bir olgu|The {phenomenon} can be seen only near the poles.|Bu olgu yalnızca kutuplara yakın yerlerde görülebilir.|C
+policy|n|politika (izlenen yol)|foreign ~=dış politika|economic ~=ekonomi politikası|The government changed its {policy} on immigration.|Hükümet göç politikasını değiştirdi.|D
+polarisation|n|kutuplaşma|political ~=siyasi kutuplaşma|increase ~=kutuplaşmayı artırmak|Social media may increase the {polarisation} of society.|Sosyal medya toplumun kutuplaşmasını artırabilir.|T
+pollution|n|kirlilik|air ~=hava kirliliği|noise ~=gürültü kirliliği|{Pollution} in the river has killed thousands of fish.|Nehirdeki kirlilik binlerce balığı öldürdü.|C
+population|n|nüfus, popülasyon|the world ~=dünya nüfusu|an aging ~=yaşlanan nüfus|The {population} of the city has reached ten million.|Şehrin nüfusu on milyona ulaştı.|D
+potential|n|potansiyel, gizil güç|great ~=büyük potansiyel|fulfil one's ~=potansiyelini gerçekleştirmek|The region has enormous {potential} for solar energy.|Bölgenin güneş enerjisi için muazzam bir potansiyeli var.|N
+poverty|n|yoksulluk|live in ~=yoksulluk içinde yaşamak|extreme ~=aşırı yoksulluk|{Poverty} forces many children to leave school early.|Yoksulluk birçok çocuğu okulu erken bırakmaya zorluyor.|E
+practice|n|uygulama; alıştırma|in ~=uygulamada|common ~=yaygın uygulama|The {practice} of burying the dead is very ancient.|Ölüleri gömme uygulaması çok eskidir.|H
+precaution|n|önlem, tedbir|take {precautions}=önlem almak|a safety ~=güvenlik önlemi|As a {precaution}, all the schools were closed.|Bir önlem olarak tüm okullar kapatıldı.|S
+predator|n|yırtıcı hayvan|a natural ~=doğal bir yırtıcı|~ and prey=yırtıcı ve av|The owl is a silent night {predator}.|Baykuş sessiz bir gece yırtıcısıdır.|C
+prejudice|n|önyargı (olumsuz)|racial ~=ırkçı önyargı|overcome ~=önyargıyı aşmak|Contact between groups often reduces {prejudice}.|Gruplar arası temas çoğu zaman önyargıyı azaltır.|T
+presence|n|varlık, mevcudiyet|in the ~ of witnesses=tanıkların huzurunda|the ~ of oxygen=oksijenin varlığı|The {presence} of lead in the water alarmed parents.|Suda kurşunun varlığı ebeveynleri telaşlandırdı.|S
+pressure|n|baskı; basınç|blood ~=kan basıncı|under ~=baskı altında|Water boils at a lower temperature when the {pressure} is low.|Basınç düşük olduğunda su daha düşük sıcaklıkta kaynar.|B
+principle|n|ilke, prensip|a basic ~=temel bir ilke|in ~=ilke olarak|The {principle} of equality is written in the constitution.|Eşitlik ilkesi anayasada yazılıdır.|T
+priority|n|öncelik|a top ~=en öncelikli konu|give ~ to safety=güvenliğe öncelik vermek|Reducing traffic is a {priority} for the new mayor.|Trafiği azaltmak yeni belediye başkanı için bir önceliktir.|D
+privilege|n|ayrıcalık, imtiyaz|a special ~=özel bir ayrıcalık|enjoy {privileges}=ayrıcalıklardan yararlanmak|Education was once a {privilege} of the rich.|Eğitim bir zamanlar zenginlerin ayrıcalığıydı.|E
+procedure|n|işlem, prosedür|a surgical ~=cerrahi işlem|follow the ~=prosedürü izlemek|The {procedure} takes less than twenty minutes.|İşlem yirmi dakikadan kısa sürer.|S
+profit|n|kâr|make a ~=kâr etmek|annual ~=yıllık kâr|The company's {profits} fell by a third.|Şirketin kârı üçte bir oranında düştü.|K
+progress|n|ilerleme|make ~=ilerleme kaydetmek|scientific ~=bilimsel ilerleme|Students can follow their own {progress} online.|Öğrenciler kendi ilerlemelerini çevrim içi izleyebilir.|E
+proof|n|ispat, kesin kanıt|~ of identity=kimlik belgesi|conclusive ~=kesin ispat|There is no {proof} that the king was poisoned.|Kralın zehirlendiğine dair kesin kanıt yok.|H
+property|n|mülk; özellik (madde)|private ~=özel mülk|chemical {properties}=kimyasal özellikler|Elasticity is an important {property} of rubber.|Esneklik kauçuğun önemli bir özelliğidir.|B
+proportion|n|oran, pay|a large ~ of students=öğrencilerin büyük bir oranı|in ~ to=ile orantılı olarak|A high {proportion} of the land is covered by forest.|Arazinin yüksek bir oranı ormanla kaplı.|C
+prosperity|n|refah, bolluk|economic ~=ekonomik refah|peace and ~=barış ve refah|Trade brought {prosperity} to the coastal towns.|Ticaret kıyı kasabalarına refah getirdi.|H
+purchasing power|n|satın alma gücü|a fall in ~=satın alma gücünde düşüş|increase ~=satın alma gücünü artırmak|Low wages reduce the {purchasing power} of families.|Düşük ücretler ailelerin satın alma gücünü azaltır.|K
+purpose|n|amaç, maksat|the ~ of the visit=ziyaretin amacı|on ~=kasten|The {purpose} of the stone circles remains a mystery.|Taş çemberlerin amacı gizemini koruyor.|H
+qualification|n|nitelik, yeterlilik (belgesi)|academic {qualifications}=akademik nitelikler|a teaching ~=öğretmenlik yeterliliği|Most jobs in the field require a formal {qualification}.|Alandaki işlerin çoğu resmî bir yeterlilik gerektirir.|E
+quality|n|kalite, nitelik|~ of life=yaşam kalitesi|high-~ products=yüksek kaliteli ürünler|Air {quality} improved when the factory closed.|Fabrika kapanınca hava kalitesi iyileşti.|C
+quantity|n|nicelik, miktar|a large ~=büyük miktar|quality rather than ~=nicelik yerine nitelik|Even a tiny {quantity} of the poison can be fatal.|Zehrin çok küçük bir miktarı bile ölümcül olabilir.|S
+rate|n|oran, hız|birth ~=doğum oranı|at an alarming ~=endişe verici bir hızla|The unemployment {rate} fell to five percent.|İşsizlik oranı yüzde beşe düştü.|K
+recession|n|durgunluk (ekonomik)|a global ~=küresel durgunluk|during the ~=durgunluk sırasında|Many small firms closed during the {recession}.|Durgunluk sırasında birçok küçük firma kapandı.|K
+reform|n|reform, iyileştirme|educational ~=eğitim reformu|introduce {reforms}=reform getirmek|The {reform} gave peasants the right to own land.|Reform köylülere toprak sahibi olma hakkı verdi.|H
+refugee|n|mülteci, sığınmacı|a ~ camp=mülteci kampı|accept {refugees}=mülteci kabul etmek|The {refugees} crossed the border at night.|Mülteciler sınırı gece geçti.|D
+region|n|bölge|a mountainous ~=dağlık bir bölge|the Arctic ~=Arktik bölge|Earthquakes are common in this {region}.|Bu bölgede depremler yaygındır.|C
+regulation|n|yönetmelik, düzenleme|safety {regulations}=güvenlik yönetmelikleri|government ~=devlet düzenlemesi|A new {regulation} limits the use of pesticides.|Yeni bir yönetmelik tarım ilacı kullanımını sınırlıyor.|G
+relationship|n|ilişki|a close ~=yakın bir ilişki|the ~ between two variables=iki değişken arasındaki ilişki|The {relationship} between sleep and learning is complex.|Uyku ile öğrenme arasındaki ilişki karmaşıktır.|P
+relief|n|rahatlama; yardım (afet)|pain ~=ağrı giderme|a sense of ~=rahatlama hissi|The medicine brought immediate {relief}.|İlaç anında rahatlama sağladı.|S
+remains|n|kalıntılar|human ~=insan kalıntıları|the ~ of a temple=bir tapınağın kalıntıları|The {remains} of a Roman villa were found under the field.|Tarlanın altında bir Roma villasının kalıntıları bulundu.|H
+remedy|n|çare, ilaç|a herbal ~=bitkisel çare|an effective ~=etkili bir çare|Honey is a traditional {remedy} for a sore throat.|Bal boğaz ağrısı için geleneksel bir çaredir.|S
+reputation|n|itibar, ün|a good ~=iyi bir itibar|damage one's ~=itibarını zedelemek|The painter won an international {reputation}.|Ressam uluslararası bir ün kazandı.|A
+research|n|araştırma|carry out ~=araştırma yapmak|medical ~=tıbbi araştırma|Recent {research} suggests that trees can communicate.|Son araştırmalar ağaçların iletişim kurabildiğini gösteriyor.|B
+residue|n|kalıntı, artık (madde)|pesticide ~=tarım ilacı kalıntısı|leave a ~=kalıntı bırakmak|Tests found a chemical {residue} on the fruit.|Testler meyvede kimyasal bir kalıntı buldu.|G
+resource|n|kaynak (doğal, mali)|natural {resources}=doğal kaynaklar|limited {resources}=sınırlı kaynaklar|Water is our most precious {resource}.|Su en değerli kaynağımızdır.|C
+restraint|n|itidal, ölçülülük; kısıtlama|show ~=itidal göstermek|without ~=ölçüsüzce|Both governments were asked to show {restraint}.|Her iki hükümetten de itidal göstermesi istendi.|T
+revenue|n|(devlet, şirket) hasılat, gelir|tax ~=vergi geliri|annual ~=yıllık hasılat|Oil accounts for most of the state's {revenue}.|Devletin gelirlerinin çoğunu petrol oluşturuyor.|N
+risk|n|risk|reduce the ~ of infection=enfeksiyon riskini azaltmak|at ~=risk altında|Smoking doubles the {risk} of a stroke.|Sigara içmek felç riskini ikiye katlar.|S
+route|n|yol, güzergâh|trade {routes}=ticaret yolları|the shortest ~=en kısa güzergâh|The ancient silk {route} linked China with the West.|Eski ipek yolu Çin'i Batı'ya bağlıyordu.|H
+sample|n|örneklem, numune|a random ~=rastgele örneklem|a blood ~=kan numunesi|The {sample} consisted of 1,200 households.|Örneklem 1.200 haneden oluşuyordu.|K
+scale|n|ölçek|on a large ~=büyük ölçekte|the ~ of the problem=sorunun ölçeği|The {scale} of the destruction shocked rescue workers.|Yıkımın ölçeği kurtarma ekiplerini sarstı.|C
+scholar|n|bilgin, akademisyen|a distinguished ~=seçkin bir bilgin|legal {scholars}=hukuk bilginleri|Many {scholars} believe that the poem had several authors.|Birçok akademisyen şiirin birkaç yazarı olduğuna inanıyor.|A
+scope|n|kapsam|beyond the ~ of the study=çalışmanın kapsamı dışında|limited ~=sınırlı kapsam|These questions are outside the {scope} of this article.|Bu sorular bu makalenin kapsamı dışındadır.|B
+security|n|güvenlik|national ~=ulusal güvenlik|food ~=gıda güvencesi|Airport {security} was increased after the attack.|Saldırıdan sonra havalimanı güvenliği artırıldı.|T
+sequence|n|sıra, dizi|a ~ of events=olaylar dizisi|in the correct ~=doğru sırayla|Scientists read the complete genetic {sequence} of the virus.|Bilim insanları virüsün tam genetik dizisini okudu.|B
+settlement|n|yerleşim yeri; anlaşma|an ancient ~=eski bir yerleşim|a peace ~=barış anlaşması|The {settlement} was abandoned after a great fire.|Yerleşim büyük bir yangından sonra terk edildi.|H
+shortage|n|kıtlık, eksiklik (arz)|a water ~=su kıtlığı|a ~ of teachers=öğretmen açığı|The {shortage} of nurses is getting worse.|Hemşire eksikliği kötüleşiyor.|S
+solution|n|çözüm|a practical ~=pratik bir çözüm|find a ~ to the problem=soruna çözüm bulmak|There is no simple {solution} to traffic problems.|Trafik sorunlarının basit bir çözümü yok.|D
+source|n|(bilgi, enerji) kaynak|a reliable ~=güvenilir bir kaynak|a ~ of energy=bir enerji kaynağı|Fish is an excellent {source} of protein.|Balık mükemmel bir protein kaynağıdır.|S
+species|n|(biyoloji) tür|an endangered ~=nesli tehlikede bir tür|native ~=yerli türler|A new {species} of frog was found in Peru.|Peru'da yeni bir kurbağa türü bulundu.|C
+stage|n|aşama, safha; sahne|at an early ~=erken bir aşamada|the final ~=son aşama|The disease can be cured if it is found at an early {stage}.|Hastalık erken aşamada bulunursa iyileştirilebilir.|S
+standard|n|standart, ölçü|living {standards}=yaşam standartları|a high ~=yüksek bir standart|The {standard} of teaching varies from school to school.|Öğretim standardı okuldan okula değişir.|E
+status|n|konum, statü|social ~=toplumsal statü|legal ~=yasal statü|In many cultures, land was a symbol of {status}.|Birçok kültürde toprak bir statü simgesiydi.|T
+storage|n|depolama|energy ~=enerji depolama|food ~=gıda depolama|Proper {storage} keeps the grain dry in winter.|Doğru depolama tahılı kışın kuru tutar.|G
+strategy|n|strateji|a marketing ~=pazarlama stratejisi|develop a ~=strateji geliştirmek|The company needs a new {strategy} to win back customers.|Şirketin müşterileri geri kazanmak için yeni bir stratejiye ihtiyacı var.|K
+structure|n|yapı|social ~=toplumsal yapı|the ~ of the brain=beynin yapısı|The {structure} of DNA was discovered in 1953.|DNA'nın yapısı 1953'te keşfedildi.|B
+subsidy|n|sübvansiyon, devlet desteği|agricultural {subsidies}=tarımsal sübvansiyonlar|receive a ~=devlet desteği almak|Farmers protested when the {subsidy} was removed.|Sübvansiyon kaldırılınca çiftçiler protesto etti.|G
+substance|n|madde|a toxic ~=zehirli bir madde|chemical {substances}=kimyasal maddeler|The frog's skin produces a poisonous {substance}.|Kurbağanın derisi zehirli bir madde üretir.|B
+surgery|n|ameliyat, cerrahi|heart ~=kalp ameliyatı|have ~=ameliyat olmak|The patient recovered quickly after {surgery}.|Hasta ameliyattan sonra hızla iyileşti.|S
+survey|n|anket|conduct a ~=anket yapmak|a national ~=ulusal bir anket|According to the {survey}, most people trust doctors.|Ankete göre insanların çoğu doktorlara güveniyor.|S
+symptom|n|belirti, semptom|early {symptoms}=erken belirtiler|a common ~=yaygın bir belirti|A high fever is often the first {symptom}.|Yüksek ateş çoğu zaman ilk belirtidir.|S
+target|n|hedef (kitle, nokta)|the ~ audience=hedef kitle|an easy ~=kolay bir hedef|The museum was a {target} for art thieves.|Müze sanat hırsızları için bir hedefti.|A
+technique|n|teknik|a surgical ~=cerrahi teknik|modern {techniques}=modern teknikler|The artist invented a new {technique} for painting on glass.|Sanatçı cam üzerine boyama için yeni bir teknik icat etti.|A
+territory|n|bölge, toprak (ülke)|enemy ~=düşman bölgesi|defend one's ~=toprağını savunmak|Wolves mark the borders of their {territory}.|Kurtlar bölgelerinin sınırlarını işaretler.|C
+theory|n|kuram, teori|a scientific ~=bilimsel bir kuram|in ~=teoride|The {theory} of evolution changed biology forever.|Evrim kuramı biyolojiyi sonsuza dek değiştirdi.|B
+threat|n|tehdit|pose a ~ to health=sağlığa tehdit oluşturmak|a serious ~=ciddi bir tehdit|Overfishing is a major {threat} to marine life.|Aşırı avlanma deniz yaşamına yönelik büyük bir tehdittir.|C
+threshold|n|eşik|the poverty ~=yoksulluk eşiği|the pain ~=ağrı eşiği|Global warming may soon pass a critical {threshold}.|Küresel ısınma yakında kritik bir eşiği aşabilir.|C
+trade|n|ticaret|international ~=uluslararası ticaret|free ~=serbest ticaret|The spice {trade} made the city rich.|Baharat ticareti şehri zenginleştirdi.|H
+trait|n|(kişilik, kalıtsal) özellik|a personality ~=kişilik özelliği|an inherited ~=kalıtsal bir özellik|Patience is a {trait} shared by most good teachers.|Sabır çoğu iyi öğretmenin ortak özelliğidir.|P
+treaty|n|antlaşma|sign a ~=antlaşma imzalamak|a peace ~=barış antlaşması|The {treaty} ended a war of thirty years.|Antlaşma otuz yıllık bir savaşı sona erdirdi.|H
+trend|n|eğilim (genel gidiş)|a global ~=küresel bir eğilim|reverse the ~=eğilimi tersine çevirmek|The {trend} towards smaller families began in the 1960s.|Daha küçük ailelere yönelik eğilim 1960'larda başladı.|D
+tribe|n|kabile|a nomadic ~=göçebe bir kabile|a member of the ~=kabilenin bir üyesi|The {tribe} lives by hunting and fishing.|Kabile avcılık ve balıkçılıkla geçinir.|H
+uncertainty|n|belirsizlik|economic ~=ekonomik belirsizlik|a period of ~=bir belirsizlik dönemi|Political {uncertainty} discourages investors.|Siyasi belirsizlik yatırımcıları caydırır.|K
+unemployment|n|işsizlik|youth ~=genç işsizliği|rising ~=artan işsizlik|{Unemployment} is highest among young people without a degree.|İşsizlik en çok diplomasız gençler arasında yüksektir.|K
+value|n|değer|nutritional ~=besin değeri|moral {values}=ahlaki değerler|The {value} of the painting has increased tenfold.|Tablonun değeri on kat arttı.|A
+vegetation|n|bitki örtüsü|dense ~=yoğun bitki örtüsü|natural ~=doğal bitki örtüsü|Goats destroyed most of the island's {vegetation}.|Keçiler adanın bitki örtüsünün çoğunu yok etti.|C
+victim|n|kurban, mağdur|the {victims} of the earthquake=deprem mağdurları|a ~ of crime=suç mağduru|Each {victim} received financial support from the state.|Her mağdur devletten mali destek aldı.|T
+violence|n|şiddet|domestic ~=aile içi şiddet|acts of ~=şiddet eylemleri|Television {violence} may influence young children.|Televizyondaki şiddet küçük çocukları etkileyebilir.|P
+wage|n|ücret, maaş|the minimum ~=asgari ücret|low {wages}=düşük ücretler|The workers went on strike for higher {wages}.|İşçiler daha yüksek ücret için greve gitti.|K
+warfare|n|savaş, savaşma biçimi|modern ~=modern savaş|chemical ~=kimyasal savaş|Gunpowder completely changed the nature of {warfare}.|Barut savaşın doğasını tümüyle değiştirdi.|H
+waste|n|atık; israf|industrial ~=sanayi atığı|a ~ of time=zaman israfı|The factory was fined for dumping {waste} into the sea.|Fabrika denize atık döktüğü için cezalandırıldı.|C
+wealth|n|servet, zenginlik|the distribution of ~=servet dağılımı|a ~ of information=bilgi zenginliği|The {wealth} of the family came from the silk trade.|Ailenin serveti ipek ticaretinden geliyordu.|H
+welfare|n|refah, esenlik|social ~=sosyal refah|animal ~=hayvan refahı|The organisation works for the {welfare} of orphans.|Kuruluş yetimlerin esenliği için çalışıyor.|T
+well-being|n|iyi oluş, esenlik|psychological ~=psikolojik iyi oluş|a sense of ~=iyi olma hissi|Green spaces improve the {well-being} of city residents.|Yeşil alanlar şehir sakinlerinin iyi oluşunu geliştirir.|D
+wildlife|n|yaban hayatı|protect ~=yaban hayatını korumak|~ conservation=yaban hayatını koruma|New roads threaten the {wildlife} of the valley.|Yeni yollar vadinin yaban hayatını tehdit ediyor.|C
+workforce|n|iş gücü (çalışanlar)|a skilled ~=vasıflı iş gücü|join the ~=iş gücüne katılmak|Half of the {workforce} is over fifty years old.|Çalışanların yarısı elli yaşın üzerinde.|K
+workload|n|iş yükü|a heavy ~=ağır bir iş yükü|reduce the ~=iş yükünü azaltmak|Nurses complain about their increasing {workload}.|Hemşireler artan iş yükünden şikâyet ediyor.|S

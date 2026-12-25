@@ -1,0 +1,155 @@
+absence|n|yokluk, eksiklik; devamsızlık|in the ~ of evidence=kanıt yokluğunda|~ from school=okula devamsızlık|The {absence} of predators allowed the birds to lose their ability to fly.|Yırtıcıların yokluğu kuşların uçma yeteneğini yitirmesine olanak verdi.|C
+access|n|erişim|~ to education=eğitime erişim|internet ~=internet erişimi|Nearly two billion people have no {access} to safe water.|Yaklaşık iki milyar kişinin güvenli suya erişimi yok.|S
+advantage|n|avantaj, üstünlük|a major ~=büyük bir avantaj|take ~ of=-den faydalanmak|The main {advantage} of the material is its low weight.|Malzemenin başlıca avantajı hafif olmasıdır.|B
+alternative|n|seçenek, alternatif|a cheap ~=ucuz bir alternatif|an ~ to surgery=ameliyata alternatif|Hydrogen may become an {alternative} to petrol.|Hidrojen benzine bir alternatif olabilir.|N
+ambition|n|hırs, büyük istek|political ~=siyasi hırs|achieve one's ~=büyük isteğine ulaşmak|His {ambition} was to unite the whole peninsula.|En büyük isteği tüm yarımadayı birleştirmekti.|H
+ancestor|n|ata|a common ~=ortak bir ata|our {ancestors}=atalarımız|Humans and apes share a common {ancestor}.|İnsanlar ve maymunlar ortak bir atayı paylaşır.|B
+anxiety|n|kaygı|social ~=sosyal kaygı|reduce ~=kaygıyı azaltmak|Exam {anxiety} can lower students' performance.|Sınav kaygısı öğrencilerin performansını düşürebilir.|P
+approach|n|yaklaşım|a new ~ to teaching=öğretime yeni bir yaklaşım|a practical ~=pratik bir yaklaşım|This {approach} has been criticised for being too simple.|Bu yaklaşım fazla basit olduğu için eleştirildi.|B
+archaeologist|n|arkeolog|a team of {archaeologists}=bir arkeolog ekibi|a famous ~=ünlü bir arkeolog|The {archaeologist} found traces of an ancient kitchen.|Arkeolog eski bir mutfağın izlerini buldu.|H
+argument|n|sav, argüman; tartışma|a convincing ~=ikna edici bir sav|the main ~ against the plan=plana karşı ana sav|The central {argument} of the book is weak.|Kitabın temel savı zayıf.|T
+artefact|n|tarihî eser, buluntu|ancient {artefacts}=antik buluntular|a stone ~=taş bir buluntu|Every {artefact} was photographed before it was moved.|Her buluntu yerinden alınmadan önce fotoğraflandı.|H
+aspect|n|yön, boyut|every ~ of life=yaşamın her yönü|an important ~=önemli bir yön|The most interesting {aspect} of the theory is its simplicity.|Kuramın en ilginç yönü basitliğidir.|B
+asset|n|varlık, değerli unsur|a valuable ~=değerli bir varlık|financial {assets}=mali varlıklar|Knowledge of foreign languages is a real {asset} in business.|Yabancı dil bilgisi iş dünyasında gerçek bir artı değerdir.|K
+atmosphere|n|atmosfer, ortam|the Earth's ~=Dünya'nın atmosferi|a friendly ~=dostça bir ortam|Volcanoes release large quantities of ash into the {atmosphere}.|Yanardağlar atmosfere büyük miktarda kül salar.|C
+attitude|n|tutum|a positive ~=olumlu bir tutum|{attitudes} towards marriage=evliliğe yönelik tutumlar|Public {attitudes} to nuclear power are slowly changing.|Halkın nükleer enerjiye yönelik tutumu yavaşça değişiyor.|N
+authority|n|yetki, otorite; yetkili kurum|local {authorities}=yerel yetkililer|have the ~ to decide=karar verme yetkisine sahip olmak|The emperor lost his {authority} over the provinces.|İmparator eyaletler üzerindeki otoritesini kaybetti.|H
+awareness|n|farkındalık, bilinç|raise public ~=kamu farkındalığını artırmak|environmental ~=çevre bilinci|The campaign increased {awareness} of heart disease.|Kampanya kalp hastalıkları konusunda farkındalığı artırdı.|S
+background|n|geçmiş, altyapı; arka plan|social ~=sosyal geçmiş|~ noise=arka plan gürültüsü|Students from every {background} are welcome at the school.|Okulda her geçmişten öğrenci kabul görür.|E
+balance|n|denge|the ~ of nature=doğanın dengesi|strike a ~=denge kurmak|It is important to find a {balance} between work and rest.|İş ile dinlenme arasında bir denge bulmak önemlidir.|P
+barrier|n|engel, bariyer|a language ~=dil engeli|{barriers} to trade=ticaretin önündeki engeller|Cost is the main {barrier} to university education.|Maliyet üniversite eğitiminin önündeki ana engeldir.|E
+basis|n|temel, esas|on a regular ~=düzenli olarak|the ~ of the theory=kuramın temeli|Trust forms the {basis} of any lasting relationship.|Güven her kalıcı ilişkinin temelini oluşturur.|P
+behaviour|n|davranış|human ~=insan davranışı|antisocial ~=toplum karşıtı davranış|The {behaviour} of the birds changes before a storm.|Kuşların davranışı fırtınadan önce değişir.|C
+belief|n|inanç, kanı|religious {beliefs}=dinî inançlar|a widespread ~=yaygın bir kanı|Contrary to popular {belief}, bats are not blind.|Yaygın kanının aksine yarasalar kör değildir.|B
+bias|n|önyargı, yanlılık|gender ~=cinsiyet yanlılığı|a ~ in the sample=örneklemdeki yanlılık|Researchers must avoid any {bias} when choosing participants.|Araştırmacılar katılımcı seçerken her türlü yanlılıktan kaçınmalıdır.|B
+biodiversity|n|biyolojik çeşitlilik|loss of ~=biyolojik çeşitlilik kaybı|protect ~=biyolojik çeşitliliği korumak|Coral reefs are famous for their rich {biodiversity}.|Mercan resifleri zengin biyolojik çeşitlilikleriyle ünlüdür.|C
+branch|n|dal, kol; şube|a ~ of science=bilimin bir dalı|a bank ~=banka şubesi|Astronomy is the oldest {branch} of natural science.|Astronomi doğa bilimlerinin en eski dalıdır.|B
+breakthrough|n|çığır açan gelişme|a scientific ~=bilimsel bir çığır|a major ~ in medicine=tıpta büyük bir atılım|The new vaccine was hailed as a {breakthrough}.|Yeni aşı çığır açan bir gelişme olarak karşılandı.|S
+burden|n|yük, külfet|a financial ~=mali bir yük|the ~ of proof=ispat yükü|Chronic diseases place a heavy {burden} on hospitals.|Kronik hastalıklar hastanelere ağır bir yük getirir.|S
+campaign|n|kampanya|an election ~=seçim kampanyası|an advertising ~=reklam kampanyası|A national {campaign} against smoking began in May.|Sigaraya karşı ulusal bir kampanya mayısta başladı.|S
+capacity|n|kapasite, sığa|storage ~=depolama kapasitesi|at full ~=tam kapasiteyle|The country doubled its wind power {capacity} in ten years.|Ülke rüzgâr enerjisi kapasitesini on yılda ikiye katladı.|N
+category|n|kategori, sınıf|fall into two {categories}=iki kategoriye ayrılmak|a separate ~=ayrı bir kategori|The awards include a new {category} for documentary films.|Ödüller belgesel filmler için yeni bir kategori içeriyor.|A
+cause|n|neden, sebep|the main ~ of death=başlıca ölüm nedeni|~ and effect=neden ve sonuç|The exact {cause} of the disease is still unknown.|Hastalığın kesin nedeni hâlâ bilinmiyor.|S
+chronology|n|kronoloji, zaman sıralaması|the ~ of events=olayların kronolojisi|establish a ~=bir kronoloji oluşturmak|Coins helped experts to establish the {chronology} of the site.|Sikkeler uzmanların alanın kronolojisini oluşturmasına yardımcı oldu.|H
+circumstance|n|koşul, durum|under normal {circumstances}=normal koşullar altında|economic {circumstances}=ekonomik koşullar|In such {circumstances}, evacuation is the only option.|Böyle koşullarda tahliye tek seçenektir.|C
+citizen|n|vatandaş, yurttaş|senior {citizens}=yaşlı vatandaşlar|the rights of ~s=vatandaşların hakları|Every {citizen} over eighteen has the right to vote.|On sekiz yaşından büyük her vatandaşın oy hakkı vardır.|T
+civilisation|n|uygarlık, medeniyet|ancient {civilisations}=eski uygarlıklar|the birth of ~=uygarlığın doğuşu|The Maya {civilisation} declined for reasons that are still debated.|Maya uygarlığı hâlâ tartışılan nedenlerle geriledi.|H
+climate|n|iklim|a mild ~=ılıman bir iklim|~ change=iklim değişikliği|The {climate} of the region is suitable for growing olives.|Bölgenin iklimi zeytin yetiştirmeye uygundur.|G
+cohesion|n|bütünlük, birlik (toplumsal)|social ~=toplumsal bütünlük|group ~=grup bütünlüğü|Shared traditions strengthen the {cohesion} of a community.|Ortak gelenekler bir topluluğun bütünlüğünü güçlendirir.|T
+cohort|n|(araştırmada) kuşak grubu, izlem grubu|a ~ study=bir kohort çalışması|the birth ~ of 1990=1990 doğumlular grubu|The {cohort} was followed for more than twenty years.|Grup yirmi yıldan uzun süre izlendi.|S
+colony|n|koloni, sömürge|a former British ~=eski bir İngiliz sömürgesi|an ant ~=karınca kolonisi|The island was a French {colony} until 1960.|Ada 1960'a kadar bir Fransız sömürgesiydi.|H
+commodity|n|emtia, ticari mal|{commodity} prices=emtia fiyatları|a valuable ~=değerli bir mal|Salt was once a precious {commodity}.|Tuz bir zamanlar değerli bir ticari maldı.|H
+community|n|topluluk, toplum|the local ~=yerel topluluk|a rural ~=kırsal bir topluluk|The whole {community} took part in rebuilding the school.|Okulun yeniden inşasına tüm topluluk katıldı.|T
+component|n|bileşen, parça|a key ~=temel bir bileşen|electronic {components}=elektronik parçalar|Vitamin D is an essential {component} of a healthy diet.|D vitamini sağlıklı beslenmenin temel bir bileşenidir.|S
+concept|n|kavram|a basic ~=temel bir kavram|the ~ of freedom=özgürlük kavramı|The {concept} of zero was developed in India.|Sıfır kavramı Hindistan'da geliştirildi.|B
+concern|n|endişe, kaygı; ilgi konusu|growing ~=artan endişe|~ about safety=güvenlik konusunda endişe|There is widespread {concern} about the safety of the bridge.|Köprünün güvenliği konusunda yaygın bir endişe var.|D
+condition|n|koşul, şart; sağlık durumu|working {conditions}=çalışma koşulları|on ~ that=koşuluyla|Living {conditions} in the camp were terrible.|Kamptaki yaşam koşulları korkunçtu.|D
+conflict|n|çatışma, anlaşmazlık|armed ~=silahlı çatışma|a ~ of interest=çıkar çatışması|The {conflict} over the border lasted for thirty years.|Sınır üzerindeki çatışma otuz yıl sürdü.|T
+consensus|n|görüş birliği, uzlaşma|reach a ~=görüş birliğine varmak|scientific ~=bilimsel görüş birliği|There is no {consensus} among experts on this question.|Bu soruda uzmanlar arasında görüş birliği yok.|B
+consequence|n|(olumsuz) sonuç|as a ~=sonuç olarak|serious {consequences}=ciddi sonuçlar|Deforestation has disastrous {consequences} for wildlife.|Ormansızlaşmanın yaban hayatı için feci sonuçları var.|C
+consumer|n|tüketici|~ confidence=tüketici güveni|~ protection=tüketici koruması|{Consumers} are becoming more interested in local products.|Tüketiciler yerel ürünlere daha çok ilgi duymaya başlıyor.|K
+content|n|içerik|the ~ of the course=dersin içeriği|high fat ~=yüksek yağ oranı|The {content} of the letters has never been published.|Mektupların içeriği hiç yayımlanmadı.|H
+context|n|bağlam|in this ~=bu bağlamda|historical ~=tarihsel bağlam|A work of art should be judged in its cultural {context}.|Bir sanat eseri kültürel bağlamında değerlendirilmelidir.|A
+contract|n|sözleşme|sign a ~=sözleşme imzalamak|a two-year ~=iki yıllık bir sözleşme|The builder broke the terms of the {contract}.|Müteahhit sözleşmenin şartlarını ihlal etti.|K
+controversy|n|tartışma, ihtilaf|cause ~=tartışma yaratmak|a political ~=siyasi bir tartışma|The film caused great {controversy} when it was first shown.|Film ilk gösterildiğinde büyük tartışma yarattı.|A
+convention|n|gelenek, yerleşik kural; kongre|social {conventions}=toplumsal kurallar|break with ~=geleneği bozmak|The poet ignored the literary {conventions} of her time.|Şair döneminin edebî geleneklerini göz ardı etti.|A
+core|n|çekirdek, öz|the ~ of the problem=sorunun özü|the Earth's ~=Dünya'nın çekirdeği|The planet's {core} is made mostly of iron.|Gezegenin çekirdeği çoğunlukla demirden oluşur.|B
+crisis|n|kriz, bunalım|an economic ~=ekonomik kriz|a housing ~=konut krizi|The {crisis} forced several banks to close.|Kriz birkaç bankayı kapanmaya zorladı.|K
+criterion|n|ölçüt, kriter|the main ~=ana ölçüt|meet the {criteria}=ölçütleri karşılamak|Price should not be the only {criterion} when choosing a school.|Okul seçerken fiyat tek ölçüt olmamalıdır.|E
+crop|n|tarım ürünü, ekin|grow {crops}=ekin yetiştirmek|{crop} failure=mahsulün tutmaması|Wheat is the most important {crop} in the region.|Buğday bölgedeki en önemli tarım ürünüdür.|G
+currency|n|para birimi, döviz|foreign ~=döviz|a stable ~=istikrarlı bir para birimi|The local {currency} lost half its value in a year.|Yerel para birimi bir yılda değerinin yarısını kaybetti.|K
+curriculum|n|müfredat|the national ~=ulusal müfredat|a broad ~=geniş bir müfredat|Music has disappeared from the {curriculum} of many schools.|Müzik birçok okulun müfredatından çıktı.|E
+debate|n|(kamuoyunda) münazara, tartışma|public ~=kamuoyu tartışması|a heated ~=hararetli bir tartışma|The {debate} about genetically modified food continues.|Genetiği değiştirilmiş gıda hakkındaki tartışma sürüyor.|G
+debt|n|borç|public ~=kamu borcu|get into ~=borca girmek|The country's foreign {debt} has doubled.|Ülkenin dış borcu iki katına çıktı.|K
+decade|n|on yıl|over the past ~=son on yılda|for {decades}=onlarca yıldır|The population of the town doubled within a {decade}.|Kasabanın nüfusu on yıl içinde ikiye katlandı.|D
+defect|n|kusur, bozukluk|a birth ~=doğum kusuru|a manufacturing ~=imalat kusuru|The aircraft was grounded because of a technical {defect}.|Uçak teknik bir kusur nedeniyle uçuştan alındı.|B
+deficit|n|açık (bütçe), noksanlık|a budget ~=bütçe açığı|a trade ~=ticaret açığı|The government plans to reduce the {deficit} by cutting expenses.|Hükümet harcamaları kısarak açığı azaltmayı planlıyor.|K
+degree|n|derece; üniversite diploması|to some ~=bir dereceye kadar|a university ~=üniversite derecesi|The job requires a high {degree} of concentration.|İş yüksek derecede yoğunlaşma gerektirir.|E
+demography|n|nüfus bilimi, nüfus yapısı|changes in ~=nüfus yapısındaki değişimler|the ~ of Europe=Avrupa'nın nüfus yapısı|War and migration altered the {demography} of the region.|Savaş ve göç bölgenin nüfus yapısını değiştirdi.|D
+density|n|yoğunluk (birim başına)|population ~=nüfus yoğunluğu|bone ~=kemik yoğunluğu|Bone {density} decreases after the age of fifty.|Kemik yoğunluğu elli yaşından sonra azalır.|S
+destruction|n|yıkım, tahribat|the ~ of forests=ormanların yok edilmesi|cause widespread ~=yaygın tahribata yol açmak|The earthquake caused massive {destruction} in the old city.|Deprem eski şehirde büyük bir yıkıma yol açtı.|H
+device|n|cihaz, aygıt|a mobile ~=mobil cihaz|a medical ~=tıbbi cihaz|The {device} measures blood sugar without a needle.|Cihaz kan şekerini iğnesiz ölçer.|S
+dimension|n|boyut|a social ~=toplumsal bir boyut|the {dimensions} of the room=odanın boyutları|Religion adds another {dimension} to the conflict.|Din çatışmaya başka bir boyut ekliyor.|T
+disability|n|engellilik|people with {disabilities}=engelli bireyler|a learning ~=öğrenme güçlüğü|The building is designed for visitors with a physical {disability}.|Bina fiziksel engeli olan ziyaretçiler için tasarlandı.|S
+disaster|n|felaket, afet|a natural ~=doğal afet|~ relief=afet yardımı|The {disaster} left thousands of families homeless.|Felaket binlerce aileyi evsiz bıraktı.|C
+discipline|n|disiplin; bilim dalı|self-~=öz disiplin|an academic ~=akademik bir disiplin|Sociology became a separate {discipline} in the 19th century.|Sosyoloji 19. yüzyılda ayrı bir bilim dalı oldu.|T
+discrimination|n|ayrımcılık|racial ~=ırk ayrımcılığı|~ against women=kadınlara karşı ayrımcılık|The law bans {discrimination} on the basis of age.|Yasa yaşa dayalı ayrımcılığı yasaklıyor.|T
+disorder|n|(ruhsal, bedensel) bozukluk|a sleep ~=uyku bozukluğu|an eating ~=yeme bozukluğu|The {disorder} affects about one child in a hundred.|Bozukluk yaklaşık yüz çocuktan birini etkiler.|P
+disparity|n|(adaletsiz) fark, eşitsizlik|income ~=gelir farkı|{disparities} in health=sağlıkta eşitsizlikler|There is a growing {disparity} between rich and poor regions.|Zengin ve yoksul bölgeler arasında büyüyen bir uçurum var.|K
+doubt|n|kuşku, şüphe|without ~=kuşkusuz|cast ~ on the theory=kuram üzerinde kuşku uyandırmak|There is little {doubt} that the document is genuine.|Belgenin gerçek olduğuna dair pek kuşku yok.|H
+drawback|n|sakınca, olumsuz yan|a major ~=büyük bir sakınca|the ~ of the method=yöntemin olumsuz yanı|The only {drawback} of the treatment is its high cost.|Tedavinin tek olumsuz yanı yüksek maliyetidir.|S
+drought|n|kuraklık|a severe ~=şiddetli bir kuraklık|~-resistant crops=kuraklığa dayanıklı ürünler|The long {drought} destroyed most of the harvest.|Uzun kuraklık hasadın çoğunu yok etti.|G
+duration|n|süre, devam süresi|the ~ of the treatment=tedavinin süresi|of short ~=kısa süreli|The {duration} of the flight depends on the wind.|Uçuşun süresi rüzgâra bağlıdır.|B
+economy|n|ekonomi|the global ~=küresel ekonomi|a market ~=piyasa ekonomisi|Tourism is vital to the island's {economy}.|Turizm adanın ekonomisi için hayati önemdedir.|K
+effect|n|etki, sonuç|have an ~ on health=sağlık üzerinde etkisi olmak|side {effects}=yan etkiler|The {effect} of the medicine lasts about six hours.|İlacın etkisi yaklaşık altı saat sürer.|S
+effort|n|çaba, gayret|make an ~=çaba göstermek|a joint ~=ortak bir çaba|Learning a language requires constant {effort}.|Dil öğrenmek sürekli çaba gerektirir.|E
+element|n|öğe, unsur|a key ~=kilit bir unsur|chemical {elements}=kimyasal elementler|Surprise is an important {element} of humour.|Şaşırtma mizahın önemli bir unsurudur.|A
+emission|n|salım, emisyon|carbon {emissions}=karbon salımı|cut {emissions}=emisyonları azaltmak|Methane {emissions} from cattle contribute to global warming.|Sığırlardan kaynaklanan metan salımı küresel ısınmaya katkıda bulunur.|G
+emotion|n|duygu|express ~=duygu ifade etmek|strong {emotions}=güçlü duygular|Music can produce a powerful {emotion} in listeners.|Müzik dinleyicilerde güçlü bir duygu uyandırabilir.|A
+empire|n|imparatorluk|the Ottoman ~=Osmanlı İmparatorluğu|the fall of the ~=imparatorluğun çöküşü|At its height, the {empire} stretched from Spain to India.|En güçlü döneminde imparatorluk İspanya'dan Hindistan'a uzanıyordu.|H
+entity|n|varlık, (ayrı) birim|a separate ~=ayrı bir birim|a legal ~=tüzel bir varlık|The two companies merged into a single {entity}.|İki şirket tek bir birim hâlinde birleşti.|K
+environment|n|çevre, ortam|protect the ~=çevreyi korumak|a safe learning ~=güvenli bir öğrenme ortamı|Plastic bags are harmful to the {environment}.|Plastik poşetler çevreye zararlıdır.|C
+epidemic|n|salgın|a flu ~=grip salgını|control the ~=salgını kontrol altına almak|The {epidemic} killed a third of the population.|Salgın nüfusun üçte birini öldürdü.|S
+equality|n|eşitlik|gender ~=cinsiyet eşitliği|~ before the law=yasa önünde eşitlik|The movement fought for racial {equality}.|Hareket ırksal eşitlik için mücadele etti.|T
+equipment|n|ekipman, donanım|medical ~=tıbbi ekipman|modern ~=modern donanım|The laboratory lacks essential {equipment}.|Laboratuvar temel ekipmandan yoksun.|B
+era|n|çağ, devir|the digital ~=dijital çağ|the end of an ~=bir devrin sonu|The invention of the steam engine began a new {era}.|Buhar makinesinin icadı yeni bir çağ başlattı.|H
+evidence|n|kanıt, delil|strong ~=güçlü kanıt|provide ~ for the claim=iddiaya kanıt sağlamak|There is no {evidence} that the treatment works.|Tedavinin işe yaradığına dair kanıt yok.|S
+excavation|n|kazı|an archaeological ~=arkeolojik kazı|during the ~=kazı sırasında|The {excavation} of the palace took more than ten years.|Sarayın kazısı on yıldan uzun sürdü.|H
+exception|n|istisna|with the ~ of=istisnasıyla|make an ~=istisna yapmak|Almost all mammals give birth to live young; the platypus is an {exception}.|Neredeyse tüm memeliler canlı doğurur; ornitorenk bir istisnadır.|B
+exhibition|n|sergi|an art ~=sanat sergisi|visit an ~=bir sergiyi gezmek|The {exhibition} includes letters written by the artist.|Sergi sanatçının yazdığı mektupları içeriyor.|A
+expenditure|n|harcama, gider|public ~=kamu harcaması|military ~=askerî harcama|{Expenditure} on health rose by six percent.|Sağlık harcamaları yüzde altı arttı.|K
+expense|n|masraf|travel {expenses}=seyahat masrafları|at the ~ of quality=kalite pahasına|The family could not afford the {expense} of a private school.|Aile özel okul masrafını karşılayamadı.|E
+extent|n|ölçü, boyut, derece|to a large ~=büyük ölçüde|the ~ of the damage=hasarın boyutu|Nobody knows the full {extent} of the pollution.|Kirliliğin tam boyutunu kimse bilmiyor.|C
+extinction|n|(tür) yok olma, soy tükenmesi|on the verge of ~=yok olmanın eşiğinde|mass ~=kitlesel yok oluş|The {extinction} of the dinosaurs opened the way for mammals.|Dinozorların yok oluşu memelilerin yolunu açtı.|B
+facility|n|tesis, olanak|a sports ~=spor tesisi|research {facilities}=araştırma tesisleri|The city opened a new {facility} for treating waste water.|Şehir atık suyu arıtmak için yeni bir tesis açtı.|C
+factor|n|etken, faktör|a risk ~=risk etkeni|a decisive ~=belirleyici bir etken|Income is a key {factor} in health.|Gelir sağlıkta temel bir etkendir.|S
+famine|n|kıtlık (açlık)|a severe ~=şiddetli bir kıtlık|victims of ~=kıtlık kurbanları|The potato disease led to a terrible {famine} in Ireland.|Patates hastalığı İrlanda'da korkunç bir kıtlığa yol açtı.|G
+fatigue|n|yorgunluk, bitkinlik|chronic ~=kronik yorgunluk|muscle ~=kas yorgunluğu|Driver {fatigue} is a common cause of road accidents.|Sürücü yorgunluğu trafik kazalarının yaygın bir nedenidir.|S
+feature|n|özellik|a distinctive ~=ayırt edici bir özellik|the main ~=ana özellik|The most striking {feature} of the building is its glass roof.|Binanın en çarpıcı özelliği cam çatısıdır.|A
+fertility|n|verimlilik (toprak); doğurganlık|soil ~=toprak verimliliği|low ~ rates=düşük doğurganlık oranları|Volcanic ash increases the {fertility} of the soil.|Volkanik kül toprağın verimliliğini artırır.|G
+finding|n|bulgu|the main ~=ana bulgu|research {findings}=araştırma bulguları|The most surprising {finding} concerned older volunteers.|En şaşırtıcı bulgu yaşlı gönüllülerle ilgiliydi.|S
+flaw|n|kusur, zayıf nokta|a serious ~ in the argument=savda ciddi bir kusur|a design ~=tasarım kusuru|The study has a fundamental {flaw}: it had no control group.|Çalışmanın temel bir kusuru var: kontrol grubu yoktu.|B
+follow-up|n|izlem, takip|a ~ study=izlem çalışması|after two years of ~=iki yıllık izlemden sonra|Patients missed their {follow-up} because of the distance.|Hastalar uzaklık nedeniyle izlem randevularını kaçırdı.|S
+foundation|n|temel; vakıf|lay the ~ for peace=barışın temelini atmak|a charitable ~=hayır vakfı|Her early research laid the {foundation} for modern genetics.|İlk araştırmaları modern genetiğin temelini attı.|B
+framework|n|çerçeve, yapı|a legal ~=yasal çerçeve|a theoretical ~=kuramsal çerçeve|The agreement provides a {framework} for future cooperation.|Anlaşma gelecekteki iş birliği için bir çerçeve sağlıyor.|T
+frequency|n|sıklık; frekans|with increasing ~=artan sıklıkla|the ~ of storms=fırtınaların sıklığı|The {frequency} of the attacks decreased after treatment.|Tedaviden sonra nöbetlerin sıklığı azaldı.|S
+fuel|n|yakıt|fossil {fuels}=fosil yakıtlar|~ consumption=yakıt tüketimi|Wood is still the main {fuel} in many villages.|Odun birçok köyde hâlâ ana yakıttır.|N
+function|n|işlev, fonksiyon|brain ~=beyin işlevi|the main ~=ana işlev|The {function} of the kidneys is to clean the blood.|Böbreklerin işlevi kanı temizlemektir.|S
+gap|n|boşluk, açık, uçurum|the ~ between rich and poor=zengin ile yoksul arasındaki uçurum|a ~ in our knowledge=bilgimizdeki bir boşluk|The new study fills an important {gap} in the literature.|Yeni çalışma alanyazında önemli bir boşluğu dolduruyor.|B
+gender|n|cinsiyet|~ roles=cinsiyet rolleri|regardless of ~=cinsiyetten bağımsız olarak|The survey compared answers by age and {gender}.|Anket yanıtları yaşa ve cinsiyete göre karşılaştırdı.|T
+generation|n|kuşak, nesil|future {generations}=gelecek kuşaklar|the younger ~=genç kuşak|The recipe has been passed from {generation} to {generation}.|Tarif kuşaktan kuşağa aktarıldı.|A
+goal|n|hedef, amaç|achieve a ~=bir hedefe ulaşmak|a long-term ~=uzun vadeli bir hedef|The {goal} of the project is to teach every child to read.|Projenin hedefi her çocuğa okumayı öğretmektir.|E
+grid|n|(elektrik) şebeke|the national ~=ulusal şebeke|connected to the ~=şebekeye bağlı|The village is too remote to be connected to the {grid}.|Köy şebekeye bağlanamayacak kadar uzakta.|N
+growth|n|büyüme, artış|economic ~=ekonomik büyüme|population ~=nüfus artışı|The {growth} of online shopping has hurt small stores.|Çevrim içi alışverişin büyümesi küçük dükkânlara zarar verdi.|K
+habitat|n|doğal yaşam alanı|natural ~=doğal yaşam alanı|~ loss=yaşam alanı kaybı|The {habitat} of the panda is shrinking every year.|Pandanın yaşam alanı her yıl küçülüyor.|C
+harvest|n|hasat|a poor ~=kötü bir hasat|the wheat ~=buğday hasadı|Heavy rain delayed the grape {harvest}.|Yoğun yağmur üzüm hasadını geciktirdi.|G
+hazard|n|tehlike (kaynağı)|a health ~=sağlık tehlikesi|fire ~=yangın tehlikesi|Old electrical wires are a serious {hazard}.|Eski elektrik kabloları ciddi bir tehlike kaynağıdır.|D
+heritage|n|miras (kültürel)|cultural ~=kültürel miras|a world ~ site=dünya mirası alanı|The old bazaar is part of the nation's {heritage}.|Eski çarşı ulusun mirasının bir parçasıdır.|A
+hypothesis|n|hipotez, denence|test a ~=bir hipotezi sınamak|reject the ~=hipotezi reddetmek|The results supported the original {hypothesis}.|Sonuçlar ilk hipotezi destekledi.|B
+identity|n|kimlik|national ~=ulusal kimlik|a sense of ~=kimlik duygusu|Language is a central part of cultural {identity}.|Dil kültürel kimliğin merkezî bir parçasıdır.|A
+impact|n|(güçlü) etki, tesir|have an ~ on society=toplum üzerinde etkisi olmak|environmental ~=çevresel etki|The {impact} of tourism on the island has been mostly negative.|Turizmin ada üzerindeki etkisi çoğunlukla olumsuz oldu.|C
+incentive|n|teşvik, özendirici|a tax ~=vergi teşviki|an ~ to work=çalışmaya teşvik|Cash prizes gave farmers an {incentive} to plant trees.|Para ödülleri çiftçilere ağaç dikmeleri için bir teşvik oldu.|G
+incidence|n|görülme sıklığı (yeni vaka)|the ~ of cancer=kanserin görülme sıklığı|a high ~=yüksek görülme sıklığı|The {incidence} of asthma is higher in industrial cities.|Astımın görülme sıklığı sanayi şehirlerinde daha yüksektir.|S
+income|n|gelir|annual ~=yıllık gelir|low-~ families=düşük gelirli aileler|Half of their {income} goes on rent.|Gelirlerinin yarısı kiraya gidiyor.|K
+individual|n|birey, kişi|healthy {individuals}=sağlıklı bireyler|the rights of the ~=bireyin hakları|Each {individual} reacts to stress differently.|Her birey strese farklı tepki verir.|P
+inequality|n|eşitsizlik|social ~=toplumsal eşitsizlik|economic ~=ekonomik eşitsizlik|Education can reduce {inequality} between social classes.|Eğitim toplumsal sınıflar arasındaki eşitsizliği azaltabilir.|T
+infection|n|enfeksiyon|a viral ~=viral bir enfeksiyon|prevent ~=enfeksiyonu önlemek|The {infection} spread quickly through the hospital.|Enfeksiyon hastanede hızla yayıldı.|S
+inflation|n|enflasyon|high ~=yüksek enflasyon|curb ~=enflasyonu dizginlemek|{Inflation} reduces the real value of savings.|Enflasyon birikimlerin gerçek değerini azaltır.|K
+infrastructure|n|altyapı|transport ~=ulaşım altyapısı|poor ~=yetersiz altyapı|The war destroyed most of the country's {infrastructure}.|Savaş ülkenin altyapısının çoğunu yok etti.|D
+ingredient|n|içerik maddesi, malzeme|the main ~=ana malzeme|active ~=etkin madde|Garlic is a common {ingredient} in Mediterranean dishes.|Sarımsak Akdeniz yemeklerinde yaygın bir malzemedir.|G
+inhabitant|n|sakin, yaşayan kişi|the original {inhabitants}=ilk sakinler|a town of 5,000 {inhabitants}=5.000 nüfuslu kasaba|The {inhabitants} of the island speak their own dialect.|Adanın sakinleri kendi lehçelerini konuşur.|D
+initiative|n|girişim, inisiyatif|a new ~=yeni bir girişim|take the ~=inisiyatif almak|The peace {initiative} was welcomed by both sides.|Barış girişimi iki taraf tarafından da memnuniyetle karşılandı.|T
+injury|n|yaralanma, sakatlık|a head ~=kafa yaralanması|suffer an ~=yaralanmak|The player returned after a long {injury}.|Oyuncu uzun bir sakatlıktan sonra döndü.|S
+innovation|n|yenilik|technological ~=teknolojik yenilik|encourage ~=yeniliği teşvik etmek|The wheel was a revolutionary {innovation}.|Tekerlek devrim niteliğinde bir yenilikti.|B
+inscription|n|yazıt|an ancient ~=eski bir yazıt|a Latin ~=Latince bir yazıt|The {inscription} on the tomb gives the king's name.|Mezardaki yazıt kralın adını veriyor.|H
+insight|n|içgörü, derin kavrayış|provide ~ into the past=geçmişe dair içgörü sağlamak|a valuable ~=değerli bir içgörü|The diary gives us a rare {insight} into life at court.|Günlük saray yaşamına dair ender bir içgörü sunuyor.|H
+instance|n|örnek, durum|for ~=örneğin|in this ~=bu durumda|This is not the first {instance} of fraud in the company.|Bu, şirketteki ilk dolandırıcılık örneği değil.|K
+institution|n|kurum, kuruluş|a financial ~=mali kurum|an educational ~=eğitim kurumu|The museum is one of the oldest {institutions} in the country.|Müze ülkenin en eski kurumlarından biridir.|A
+instrument|n|alet, araç; çalgı|a musical ~=müzik aleti|a scientific ~=bilimsel alet|The flute is the oldest known musical {instrument}.|Flüt bilinen en eski müzik aletidir.|A
+intake|n|(besin, sıvı) alım|daily calorie ~=günlük kalori alımı|reduce salt ~=tuz alımını azaltmak|Doctors advised him to increase his {intake} of fibre.|Doktorlar lif alımını artırmasını tavsiye etti.|S
+integrity|n|dürüstlük; bütünlük|academic ~=akademik dürüstlük|a man of ~=dürüst bir adam|The scandal damaged the {integrity} of the institution.|Skandal kurumun saygınlığını ve dürüstlüğünü zedeledi.|T
+intelligence|n|zekâ|artificial ~=yapay zekâ|emotional ~=duygusal zekâ|Dolphins show a high level of {intelligence}.|Yunuslar yüksek düzeyde zekâ gösterir.|B
+interest|n|ilgi; çıkar; faiz|~ rates=faiz oranları|show an ~ in art=sanata ilgi göstermek|Public {interest} in space travel is growing again.|Halkın uzay yolculuğuna ilgisi yeniden artıyor.|B
+interval|n|aralık, ara|at regular {intervals}=düzenli aralıklarla|a short ~=kısa bir ara|The {interval} between the two eruptions was 80 years.|İki patlama arasındaki aralık 80 yıldı.|C
+irrigation|n|sulama|an ~ system=sulama sistemi|drip ~=damla sulama|Without {irrigation}, nothing would grow in this valley.|Sulama olmasa bu vadide hiçbir şey yetişmezdi.|G
+issue|n|mesele, konu|a sensitive ~=hassas bir mesele|address the ~=meseleyi ele almak|Housing has become a major political {issue}.|Konut önemli bir siyasi mesele hâline geldi.|D
