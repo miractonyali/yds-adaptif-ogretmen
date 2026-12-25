@@ -1,0 +1,630 @@
+@grammar|reduced-relative|S|2
+? The first hospital ______ specifically for children was opened in Paris in 1802.
+= Özel olarak çocuklar için tasarlanan ilk hastane 1802'de Paris'te açıldı.
++ designed | tasarlanan | which was designed → designed (edilgen).
+- designing | tasarlayan | Hastane tasarlamaz. #grammar
+- was designed | tasarlandı | İkinci çekimli fiil bağlaçsız gelemez. #grammar
+- to design | tasarlayacak | Etken anlam verir. #grammar
+- having designed | tasarlamış olan | Etken. #grammar
+! Cümlede çekimli fiil (was opened) varsa boşluk V3 ya da V-ing.
+@grammar|reduced-relative|D|2
+? People ______ near the airport have complained about the noise for years.
+= Havaalanı yakınında yaşayan insanlar yıllardır gürültüden şikâyet ediyor.
++ living | yaşayan | who live → living (etken).
+- lived | yaşanan | Edilgen anlam vermez. #grammar
+- live | yaşar | İkinci çekimli fiil olur. #grammar
+- are living | yaşıyor | İkinci çekimli fiil olur. #grammar
+- to live | yaşayacak | Şikâyet eden mevcut sakinlerdir. #grammar
+! Etken kısaltma: isim + V-ing.
+@grammar|reduced-relative|B|3
+? Marie Curie was the first person ______ Nobel Prizes in two different sciences.
+= Marie Curie iki ayrı bilim dalında Nobel Ödülü kazanan ilk kişiydi.
++ to win | kazanan | the first + isim + to V.
+- won | kazanılan | Edilgen anlam verir. #grammar
+- wins | kazanır | İkinci çekimli fiil. #grammar
+- to be won | kazanılacak | Kişi kazanılmaz. #grammar
+- has won | kazandı | Bağlaçsız çekimli fiil. #grammar
+! the first/last/only + isim → to V.
+@grammar|noun-clauses|P|2
+? ______ surprised the researchers most was how quickly the infants recognised their mother's voice.
+= Araştırmacıları en çok şaşırtan şey, bebeklerin annelerinin sesini ne kadar çabuk tanıdığıydı.
++ What | -en şey | Özne eksik: What surprised … was.
+- That | -dığı | that'ten sonra tam cümle gerekir. #grammar
+- Which | hangisi | Seçim yok; önünde isim de yok. #grammar
+- Whether | -ip -mediği | Tam cümle gerekir. #grammar
+- It | o | İki çekimli fiil bağlanmaz. #grammar
+! Cümle başı + eksik cümle + is/was → What.
+@grammar|noun-clauses|H|2
+? There is no evidence to support the claim ______ the queen was poisoned.
+= Kraliçenin zehirlendiği iddiasını destekleyen hiçbir kanıt yok.
++ that | -dığı | claim that + tam cümle (iddianın içeriği).
+- which | ki | Ardından eksik cümle gelmeliydi. #grammar
+- what | -en şey | Önünde isim var. #grammar
+- whose | -in | Sahiplik yok. #grammar
+- of | -in | Edattan sonra çekimli cümle gelmez. #grammar
+! claim/fact/idea/belief that + tam cümle.
+@grammar|noun-clauses|K|3
+? The success of the scheme will depend on ______ small businesses can obtain credit easily.
+= Planın başarısı, küçük işletmelerin kolayca kredi alıp alamayacağına bağlı olacak.
++ whether | -ip -mediği | Edattan sonra ve tam cümle önünde whether.
+- if | -ip -mediği | Edattan sonra if kullanılmaz. #grammar
+- that | -dığı | Edattan sonra that gelmez. #grammar
+- what | -en şey | Cümle zaten tam. #grammar
+- which | hangisi | Seçim yok. #grammar
+! Edat + whether; if yalnız fiilden sonra.
+@grammar|noun-clauses|N|2
+? Few consumers understand ______ the price of electricity is calculated.
+= Elektrik fiyatının nasıl hesaplandığını az sayıda tüketici anlıyor.
++ how | nasıl | Dolaylı soru: how + düz cümle.
+- how is | nasıl (devrik) | is iki kez geçer; devriklik olmaz. #grammar
+- what | -en şey | Cümle tam, eksik öğe yok. #grammar
+- which | hangi | Seçim yok. #grammar
+- about | hakkında | Edattan sonra çekimli cümle gelmez. #grammar
+! Dolaylı soruda düz dizim: how it is calculated.
+@grammar|adverbial-clauses|C|2
+? ______ the glacier retreats, small lakes form in the hollows it leaves behind.
+= Buzul geri çekildikçe ardında bıraktığı çukurlarda küçük göller oluşur.
++ As | -dikçe | Birlikte ilerleyen iki değişim.
+- During | sırasında | Ardından isim gelir. #connector
+- Until | -ene kadar | Göller çekilmeyle birlikte oluşur. #connector
+- Despite | -e rağmen | İsim ister, zıtlık yok. #connector
+- Unless | -medikçe | Koşul ters düşer. #connector
+! as + değişim fiili = -dikçe.
+@grammar|adverbial-clauses|H|2
+? The castle remained in the family's possession ______ it was sold to the state in 1950.
+= Kale, 1950'de devlete satılana kadar ailenin mülkiyetinde kaldı.
++ until | -ene kadar | remained + until: durum satışla biter.
+- by the time | -diğinde | Ana cümle had V3 isterdi. #connector
+- while | -ken | Satış süren bir eylem değil. #connector
+- since | -den beri | Ana cümle Present Perfect isterdi. #tense
+- as long as | -dığı sürece | Anlam ters. #connector
+! stay/remain/last … until.
+@grammar|adverbial-clauses|E|2
+? ______ children learn to read, they gain access to an entirely new world of ideas.
+= Çocuklar okumayı öğrenince bambaşka bir düşünce dünyasına kavuşur.
++ Once | -ınca | Bir kez gerçekleşince sonrasını başlatır.
+- Whereas | oysa | Karşılaştırma yok. #connector
+- Before | -meden önce | Öğrenmeden kavuşamazlar. #connector
+- Although | -e rağmen | Zıtlık yok. #connector
+- During | sırasında | Ardından cümle gelmez. #connector
+! once = bir kez … -ınca.
+@grammar|adverbial-clauses|A|2
+? ______ his stay in Rome, the young painter produced some of his finest work.
+= Genç ressam Roma'da kaldığı süre boyunca en iyi eserlerinden bazılarını üretti.
++ During | sırasında | Ardından isim öbeği: his stay.
+- While | -ken | Cümle ya da V-ing ister. #connector
+- When | -dığında | Cümle ister. #connector
+- As soon as | -er -mez | Cümle ister. #connector
+- Meanwhile | bu arada | Tek başına geçiş sözcüğü. #connector
+! during + isim, while + cümle.
+@grammar|adverbial-clauses|S|3
+? ______ taken with alcohol, this medicine can cause dangerous drowsiness.
+= Bu ilaç alkolle alındığında tehlikeli bir uyku hâline yol açabilir.
++ When | -dığında | when it is taken → When taken.
+- During | sırasında | İsim ister. #connector
+- Because of | nedeniyle | İsim ister. #connector
+- By | -erek | by + V-ing gerekir. #grammar
+- Despite | -e rağmen | İsim ister; zıtlık yok. #connector
+! Kısaltma: when/if/once/while + V3 (özne aynı).
+@grammar|conj-contrast|K|2
+? ______ its small size, the company supplies parts to the world's largest car makers.
+= Küçük olmasına rağmen şirket dünyanın en büyük otomobil üreticilerine parça sağlıyor.
++ Despite | -e rağmen | Ardından isim öbeği: its small size.
+- Although | -e rağmen | Cümle ister. #connector
+- Because of | nedeniyle | Neden değil, zıtlık. #trap
+- However | ancak | İki cümle bağlar. #connector
+- Whereas | oysa | Cümle ister. #connector
+! İsim öbeği + beklenmedik sonuç → despite / in spite of.
+@grammar|conj-contrast|C|2
+? Male peacocks have long, brightly coloured tails, ______ the females are plain brown.
+= Erkek tavus kuşlarının uzun ve parlak renkli kuyrukları varken dişiler sade kahverengidir.
++ whereas | oysa | İki özne karşılaştırılıyor.
+- therefore | bu yüzden | Sonuç yok; ayrıca noktalı virgül ister. #connector
+- despite | -e rağmen | İsim ister. #connector
+- so that | -sin diye | Amaç yok. #connector
+- unless | -medikçe | Koşul yok. #connector
+! İki farklı öznenin zıt özelliği → whereas / while.
+@grammar|conj-contrast|B|3
+? The experiment was designed with great care. ______, it failed to produce any clear results.
+= Deney büyük bir özenle tasarlanmıştı. Buna rağmen net bir sonuç vermedi.
++ Nevertheless | buna rağmen | Beklentinin tersi, iki ayrı cümle.
+- Although | -e rağmen | Tek cümle içinde yan cümle kurar. #connector
+- Accordingly | buna göre | Sonuç bildirir. #connector
+- For instance | örneğin | Örnek yok. #connector
+- In spite of | -e rağmen | İsim ister. #connector
+! Nokta + boşluk + virgül + zıt sonuç → Nevertheless / However.
+@grammar|conj-contrast|T|3
+? ______ much progress has been made, women are still under-represented in many parliaments.
+= Çok yol alınmış olsa da kadınlar birçok parlamentoda hâlâ yeterince temsil edilmiyor.
++ Even though | -e rağmen | Tam cümle + still ile zıtlık.
+- In spite of | -e rağmen | İsim ister. #connector
+- Now that | madem ki | Neden bildirir; still ile çelişir. #connector
+- As if | sanki | Benzetme yok. #connector
+- Regardless of | -e bakmaksızın | İsim ister. #connector
+! still, yet, only ana cümlede zıtlık ipucudur.
+@grammar|conj-cause-result|D|2
+? The museum was closed for two years ______ the damage caused by the fire.
+= Müze yangının verdiği hasar nedeniyle iki yıl kapalı kaldı.
++ owing to | nedeniyle | Ardından isim öbeği: the damage.
+- because | çünkü | Cümle ister (caused burada ortaçtır). #connector
+- although | -e rağmen | Cümle ister, zıtlık yok. #connector
+- so as to | -mek için | Yalın fiil ister. #connector
+- even if | -se bile | Cümle ister. #connector
+! owing to / due to / because of + isim; caused by … ortaçtır, aldanma.
+@grammar|conj-cause-result|P|2
+? The instructions were ______ confusing that half of the participants gave up.
+= Yönergeler o kadar kafa karıştırıcıydı ki katılımcıların yarısı vazgeçti.
++ so | o kadar | so + sıfat + that.
+- such | öyle bir | such + isim + that. #grammar
+- too | fazla | too … to kalıbı. #grammar
+- very | çok | that sonuç cümlesi kurmaz. #grammar
+- enough | yeterince | Sıfattan sonra gelir ve to ister. #grammar
+! so + sıfat/zarf + that; such + (a) sıfat + isim + that.
+@grammar|conj-cause-result|G|2
+? It was ______ a dry summer that several villages ran out of drinking water.
+= O kadar kurak bir yazdı ki birkaç köyün içme suyu tükendi.
++ such | öyle | such + a + sıfat + isim + that.
+- so | o kadar | so + sıfat gelir; a dry summer isimdir. #grammar
+- too | fazla | too … to. #grammar
+- quite | oldukça | that sonuç cümlesi kurmaz. #grammar
+- as | kadar | as … as gerekir. #grammar
+! Belirteçli isim öbeği görürsen such.
+@grammar|conj-cause-result|N|2
+? The dam was built too quickly; ______, cracks appeared within a year.
+= Baraj fazla hızlı inşa edildi; bunun sonucunda bir yıl içinde çatlaklar oluştu.
++ as a result | bunun sonucunda | Neden ; sonuç.
+- on the contrary | tam aksine | Karşıtlık yok. #connector
+- in case | -ir diye | Yan cümle bağlacı. #connector
+- even so | öyle olsa da | Çatlaklar beklenen sonuçtur. #connector
+- likewise | aynı şekilde | Benzerlik yok. #connector
+! Noktalı virgül + boşluk + virgül + beklenen sonuç → as a result.
+@grammar|conj-purpose|T|2
+? The witness's name was kept secret ______ protect her from possible revenge.
+= Tanığın adı, onu olası bir intikamdan korumak için gizli tutuldu.
++ in order to | -mek için | Ardından yalın fiil: protect.
+- so that | -sin diye | Özne + modal ister. #connector
+- because of | nedeniyle | İsim ister. #connector
+- for | için | for + V-ing/isim. #grammar
+- with a view to | amacıyla | V-ing ister. #grammar
+! Yalın fiil → in order to / so as to; cümle → so that.
+@grammar|conj-purpose|S|3
+? The patients were not told which pill they had received ______ their expectations influence the results.
+= Beklentileri sonuçları etkilemesin diye hastalara hangi hapı aldıkları söylenmedi.
++ lest | -mesin diye | lest + özne + (should) V1: olumsuz amaç.
+- so that | -sin diye | Olumlu amaç; anlam ters olur. #trap
+- unless | -medikçe | Koşul değil. #connector
+- as if | sanki | Benzetme yok. #connector
+- even though | -e rağmen | influences gerekirdi, zıtlık da yok. #connector
+! lest / for fear that = -mesin diye; fiil yalın kalır.
+@grammar|conj-purpose|B|2
+? The images are compressed ______ they can be sent quickly over slow connections.
+= Görüntüler, yavaş bağlantılardan hızla gönderilebilsin diye sıkıştırılır.
++ so that | -sin diye | so that + özne + can.
+- in order to | -mek için | Yalın fiil ister. #connector
+- despite | -e rağmen | İsim ister. #connector
+- whereas | oysa | Karşılaştırma yok. #connector
+- until | -ene kadar | Zaman değil amaç. #connector
+! Boşluktan sonra özne + can/could/will → so that.
+@grammar|conj-addition|G|2
+? Beans are a cheap source of protein. ______, they enrich the soil with nitrogen.
+= Fasulye ucuz bir protein kaynağıdır. Üstelik toprağı azot bakımından zenginleştirir.
++ Moreover | üstelik | İkinci olumlu özellik ekleniyor.
+- However | ancak | Yön değişmiyor. #connector
+- Otherwise | aksi hâlde | Koşul yok. #connector
+- Consequently | sonuç olarak | İkincisi birincinin sonucu değil. #trap
+- For example | örneğin | Protein kaynağı olmanın örneği değil. #trap
+! Aynı yönde yeni bilgi → moreover, furthermore, in addition.
+@grammar|conj-addition|C|2
+? Many birds cover huge distances every year; ______, the Arctic tern flies from pole to pole and back.
+= Birçok kuş her yıl çok uzun mesafeler kateder; örneğin kutup sumrusu bir kutuptan diğerine uçup geri döner.
++ for instance | örneğin | Genel ifade + tek örnek.
+- in contrast | buna karşılık | Zıtlık yok. #connector
+- nonetheless | yine de | Zıtlık yok. #connector
+- therefore | bu yüzden | Sonuç değil. #connector
+- instead | onun yerine | Yer değiştirme yok. #connector
+! many/most … ; + tek ad → for instance.
+@grammar|conj-addition|E|3
+? The pupils were not given the answer. ______, they were encouraged to discover it for themselves.
+= Öğrencilere cevap verilmedi. Bunun yerine onu kendilerinin bulması teşvik edildi.
++ Instead | bunun yerine | Olumsuz + yerine yapılan.
+- Besides | ayrıca | Ekleme değil, yer değiştirme. #connector
+- Similarly | benzer biçimde | Benzerlik yok. #connector
+- Meanwhile | bu arada | Eş zamanlılık değil. #connector
+- As a result | bunun sonucunda | Teşvik, vermemenin sonucu değil alternatifi. #trap
+! Not X. Instead, Y.
+@grammar|conj-addition|S|2
+? The wound must be cleaned at once; ______, it may become infected.
+= Yara hemen temizlenmelidir; aksi hâlde enfeksiyon kapabilir.
++ otherwise | aksi hâlde | Yapılmazsa doğacak sonuç.
+- furthermore | ayrıca | Ekleme değil. #connector
+- likewise | aynı şekilde | Benzerlik yok. #connector
+- therefore | bu yüzden | Temizlemek enfeksiyona yol açmaz. #trap
+- in other words | başka bir deyişle | Aynı şeyi söylemiyor. #connector
+! must … ; otherwise + kötü sonuç.
+@grammar|inversion|H|2
+? Not until the 19th century ______ the site scientifically excavated.
+= Alan ancak 19. yüzyılda bilimsel olarak kazıldı.
++ was | -ıldı (devrik) | Not until + devrik edilgen: was the site excavated.
+- did | -di | did + excavate (V1) gerekirdi. #grammar
+- it was | o -ıldı | Devrik değil, özne iki kez. #grammar
+- has | -di | Kapanmış geçmiş. #tense
+- had been | -ılmıştı | had the site been dizilişi gerekir. #grammar
+! Not until/Only then → yardımcı fiil + özne; edilgende was/were.
+@grammar|inversion|B|2
+? Not only ______ the new engine use less fuel, but it is also much quieter.
+= Yeni motor yalnızca daha az yakıt kullanmakla kalmıyor, çok daha sessiz de.
++ does | -ir (devrik) | does + özne + V1 (use).
+- is | -dir | use ile kullanılmaz. #grammar
+- has | -di | V3 gerekir. #grammar
+- do | -ir | engine tekil. #grammar
+- did | -di | but it is Present. #tense
+! Not only + yardımcı fiil + özne … but also.
+@grammar|inversion|T|3
+? So ______ that the police had to close the entire square.
+= Kalabalık o kadar büyüktü ki polis bütün meydanı kapatmak zorunda kaldı.
++ large was the crowd | kalabalık o kadar büyüktü | So + sıfat + be + özne + that.
+- large the crowd was | kalabalık büyüktü | So başta ise devrik olmalı. #grammar
+- was the crowd large | büyük müydü | Sıfat so'nun hemen ardından gelir. #grammar
+- the crowd was large | kalabalık büyüktü | Devriklik yok. #grammar
+- large had the crowd | yanlış yapı | be fiili gerekir. #grammar
+! So + sıfat + was/were + özne + that.
+@grammar|gerund-infinitive|K|2
+? Many small firms cannot afford ______ their staff during a recession.
+= Birçok küçük firma durgunluk döneminde personelini elinde tutmayı karşılayamaz.
++ to keep | elde tutmayı | afford + to V.
+- keeping | elde tutma | afford V-ing almaz. #grammar
+- keep | elde tutmak | to gerekir. #grammar
+- to keeping | yanlış yapı | to + V1. #grammar
+- kept | elde tutulan | Nesne konumunda V3 olmaz. #grammar
+! afford, manage, fail, refuse, tend + to V.
+@grammar|gerund-infinitive|D|2
+? The council is committed to ______ more affordable housing over the next five years.
+= Belediye meclisi önümüzdeki beş yılda daha fazla uygun fiyatlı konut yapmaya kararlı.
++ building | yapmaya | be committed to + V-ing (to edat).
+- build | yapmak | to burada edattır. #grammar
+- be built | yapılmak | to edattır, etken gerekir. #grammar
+- have built | yapmış olmak | to edattır. #grammar
+- built | yapılmış | V-ing gerekir. #grammar
+! be committed to, contribute to, look forward to, object to + V-ing.
+@grammar|gerund-infinitive|P|3
+? Patients with this disorder often forget ______ their medicine and need daily reminders.
+= Bu bozukluğu olan hastalar ilaçlarını almayı sıkça unutur ve günlük hatırlatmaya ihtiyaç duyar.
++ to take | almayı | forget + to V: yapmayı unutmak.
+- taking | aldığını | forget + V-ing: yaptığını unutmak; hatırlatma gerekmezdi. #trap
+- take | almak | to gerekir. #grammar
+- having taken | almış olduğunu | Geçmişte alınanı unutmak. #trap
+- to be taken | alınmayı | Hasta alınmaz. #grammar
+! remember/forget to V = görevi; V-ing = anıyı.
+@grammar|gerund-infinitive|C|2
+? Volunteers spent the whole weekend ______ plastic bottles from the riverbank.
+= Gönüllüler bütün hafta sonunu nehir kıyısından plastik şişe toplayarak geçirdi.
++ collecting | toplayarak | spend + zaman + V-ing.
+- to collect | toplamak için | spend time V-ing kalıbı. #grammar
+- collected | toplanan | Etken gerekir. #grammar
+- collect | toplamak | V-ing gerekir. #grammar
+- for collecting | toplama için | Edat gerekmez. #grammar
+! spend/waste time + V-ing.
+@grammar|participle|H|2
+? ______ on a hill overlooking the sea, the fortress was almost impossible to attack.
+= Denize bakan bir tepenin üzerine inşa edilen kaleye saldırmak neredeyse imkânsızdı.
++ Built | inşa edilmiş | the fortress inşa edilir: V3.
+- Building | inşa ederek | Kale inşa etmez. #grammar
+- It was built | inşa edildi | Bağlaçsız iki cümle. #grammar
+- To build | inşa etmek için | Amaç yok. #grammar
+- Having built | inşa etmiş | Etken. #grammar
+! Virgülden sonraki özne işi görüyorsa V3.
+@grammar|participle|E|2
+? ______ the instructions carefully, the students began the experiment.
+= Öğrenciler yönergeleri dikkatle okuduktan sonra deneye başladı.
++ Having read | okuduktan sonra | Önce tamamlanan etken eylem.
+- Been read | yanlış yapı | Yardımcı fiilsiz olmaz. #grammar
+- They read | okudular | Virgülle iki cümle bağlanmaz. #grammar
+- To have read | okumuş olmak | Özne öbeği olur, uymaz. #grammar
+- Having been read | okunduktan sonra | Öğrenciler okunmaz. #grammar
+! Having + V3 = -dikten sonra.
+@grammar|participle|C|2
+? The hurricane changed direction suddenly, ______ the island completely untouched.
+= Kasırga aniden yön değiştirdi ve adayı tümüyle zararsız bıraktı.
++ leaving | bırakarak | Virgül + V-ing: sonuç bildiren ortaç.
+- left | bıraktı | Bağlaçsız ikinci çekimli fiil. #grammar
+- leaves | bırakır | Bağlaç ve zaman uyumu yok. #grammar
+- to have left | bırakmış olmak | Amaç/özne anlamı yok. #grammar
+- was leaving | bırakıyordu | Bağlaç yok. #grammar
+! Cümle, + V-ing = ve böylece ….
+@grammar|participle|K|3
+? With oil prices ______ so rapidly, airlines have been forced to raise their fares.
+= Petrol fiyatları bu kadar hızlı yükselirken havayolları ücretlerini artırmak zorunda kaldı.
++ rising | yükselirken | with + isim + V-ing (etken).
+- risen | yükselmiş | rise V3 ile edilgen kurmaz. #grammar
+- rise | yükselir | with'ten sonra çekimli fiil gelmez. #grammar
+- are rising | yükseliyor | with'ten sonra cümle gelmez. #grammar
+- to rise | yükselecek | so rapidly süren durumu gösterir. #grammar
+! with + isim + V-ing (etken) / V3 (edilgen).
+@grammar|quantifiers|B|2
+? There is still ______ information about how the disease spreads, so scientists are cautious.
+= Hastalığın nasıl yayıldığına dair hâlâ çok az bilgi var; bu yüzden bilim insanları temkinli.
++ little | çok az | information sayılamaz; so cautious olumsuz azlık gösterir.
+- a little | biraz | Olumlu anlam taşır, still ve so ile uymaz. #trap
+- few | çok az | Sayılabilen çoğul ister. #grammar
+- many | çok | Sayılabilen çoğul ister. #grammar
+- a few | birkaç | Sayılabilen çoğul ister. #grammar
+! little = yok denecek kadar az; a little = biraz var.
+@grammar|quantifiers|T|2
+? The two candidates debated for an hour, but ______ of them mentioned education.
+= İki aday bir saat tartıştı, ama hiçbiri eğitimden söz etmedi.
++ neither | (ikisinden) hiçbiri | İki kişi + but olumsuz.
+- none | hiçbiri | İkiden çok için. #grammar
+- both | her ikisi | but ile zıtlık kurmaz. #trap
+- either | ikisinden biri | Olumlu cümlede "biri/her biri"; anlam kurmaz. #trap
+- all | hepsi | İkiden çok için. #grammar
+! İki şey: both/either/neither; çok şey: all/any/none.
+@grammar|quantifiers|E|2
+? ______ student in the school is given a tablet at the start of the year.
+= Okuldaki her öğrenciye yıl başında bir tablet verilir.
++ Every | her | every + tekil isim + tekil fiil.
+- All | bütün | Çoğul isim ister. #grammar
+- Most | çoğu | Çoğul isim ister. #grammar
+- Several | birkaç | Çoğul isim ister. #grammar
+- Both | her iki | Çoğul isim ister. #grammar
+! every/each + tekil isim.
+@grammar|quantifiers|G|2
+? A large ______ of water is needed to produce a single kilogram of beef.
+= Tek bir kilo sığır eti üretmek için büyük miktarda su gerekir.
++ amount | miktar | amount + sayılamayan isim.
+- number | sayı | Sayılabilen çoğul ister. #grammar
+- many | çok | A large many olmaz. #grammar
+- deal | miktar | a great deal of denir; large ile kullanılmaz. #trap
+- few | az | Sayılabilen çoğul ister. #grammar
+! a large amount of + sayılamayan; a large number of + çoğul.
+@grammar|determiners|A|2
+? The museum has two entrances: one faces the river, and ______ opens onto the square.
+= Müzenin iki girişi var: biri nehre bakıyor, diğeri meydana açılıyor.
++ the other | diğeri | İki şeyin belirli olan ikincisi.
+- another | bir başkası | İkiden çok seçenek varsa. #grammar
+- other | diğer | Tek başına zamir olmaz. #grammar
+- others | başkaları | Çoğul. #grammar
+- the others | diğerleri | İkiden çok varsa. #grammar
+! İki şey: one … the other.
+@grammar|determiners|C|2
+? Some insects survive the winter as eggs, while ______ hibernate as adults.
+= Bazı böcekler kışı yumurta olarak geçirirken bazıları yetişkin olarak kış uykusuna yatar.
++ others | başkaları | some … others: belirsiz çoğul.
+- another | bir başkası | Tekildir; hibernate çoğul. #grammar
+- other | diğer | Ardından isim ister. #grammar
+- the other | diğeri | İki şeyin ikincisi. #grammar
+- each other | birbirini | Karşılıklılık yok. #grammar
+! some … others.
+@grammar|determiners|H|2
+? Istanbul is ______ only city in the world that lies on two continents.
+= İstanbul, iki kıta üzerinde yer alan dünyadaki tek şehirdir.
++ the | (belirli) | the only + isim.
+- a | bir | only tekliği belirler. #grammar
+- an | bir | only tekliği belirler. #grammar
+- one | bir | one only bu anlamda kullanılmaz. #grammar
+- some | bazı | Tekil sayılabilenle uymaz. #grammar
+! the + only, first, same, superlative.
+@grammar|comparison|D|2
+? Tokyo's rail network is ______ more extensive than that of any other city.
+= Tokyo'nun demiryolu ağı başka her şehrinkinden çok daha geniştir.
++ far | çok (daha) | far + karşılaştırma.
+- very | çok | Karşılaştırmayı güçlendirmez. #grammar
+- so | o kadar | Karşılaştırmayla kullanılmaz. #grammar
+- too | fazla | Karşılaştırmayla kullanılmaz. #grammar
+- such | öyle | İsim ister. #grammar
+! far, much, considerably, slightly + -er/more.
+@grammar|comparison|S|2
+? The older we get, ______ sleep we seem to need.
+= Yaşlandıkça daha az uykuya ihtiyaç duyuyor gibiyiz.
++ the less | o kadar az | The older …, the less + sayılamayan.
+- less | daha az | İkinci the eksik. #grammar
+- the fewer | o kadar az | sleep sayılamaz. #grammar
+- the least | en az | Superlative değil. #grammar
+- as little | kadar az | Kalıp the … the. #grammar
+! The + karşılaştırma, the + karşılaştırma.
+@grammar|comparison|N|3
+? Producing aluminium from recycled cans requires twenty times ______ energy than producing it from ore.
+= Geri dönüştürülmüş kutulardan alüminyum üretmek, cevherden üretmeye göre yirmide bir enerji gerektirir.
++ less | daha az | than karşılaştırma ister; energy sayılamaz.
+- fewer | daha az | Sayılabilen çoğul ister. #grammar
+- little | az | than ile olmaz. #grammar
+- least | en az | Superlative. #grammar
+- as much | kadar çok | as much … as gerekir. #grammar
+! than gördüğünde -er/more/less ara.
+@grammar|pronouns|C|2
+? The brain of an octopus is structured very differently from ______ of a mammal.
+= Ahtapotun beyni, bir memelininkinden çok farklı yapılanmıştır.
++ that | -inki | the brain (tekil) yerine that of.
+- those | -inkiler | Çoğul. #grammar
+- it | o | of ile kullanılmaz. #grammar
+- one | biri | one of başka anlam verir. #grammar
+- its | onun | Ardından isim gelir. #grammar
+! Karşılaştırmada tekil → that of, çoğul → those of.
+@grammar|pronouns|K|2
+? The company reported that ______ profits had doubled within a single year.
+= Şirket, kârının tek bir yılda iki katına çıktığını bildirdi.
++ its | onun | the company tekil iyelik.
+- it's | o -dır | it is demektir. #grammar
+- their own of | yanlış yapı | Dizilim bozuk. #grammar
+- itself | kendisi | Dönüşlü, isimden önce gelmez. #grammar
+- whose | -in | that'ten sonra bağlaç gerekmez. #grammar
+! its = iyelik, it's = it is.
+@grammar|pronouns|P|2
+? Children gradually learn to see ______ through the eyes of others.
+= Çocuklar zamanla kendilerini başkalarının gözünden görmeyi öğrenir.
++ themselves | kendilerini | Özne ile nesne aynı: dönüşlü zamir.
+- them | onları | Başkalarını gösterir. #grammar
+- their | onların | Ardından isim ister. #grammar
+- itself | kendisini | Tekil. #grammar
+- they | onlar | Özne zamiri. #grammar
+! Özne = nesne → -self/-selves.
+@grammar|prepositions|K|2
+? The new tax law will come into force ______ the first of March.
+= Yeni vergi yasası bir martta yürürlüğe girecek.
++ on | -de (gün) | Belirli gün: on.
+- in | -de (ay/yıl) | Gün için kullanılmaz. #grammar
+- at | -de (saat) | Saat için. #grammar
+- since | -den beri | Gelecek değil. #grammar
+- during | sırasında | Dönem ister. #grammar
+! on + gün, in + ay/yıl, at + saat.
+@grammar|prepositions|S|2
+? The samples must reach the laboratory ______ 24 hours, or they will be useless.
+= Örnekler 24 saat içinde laboratuvara ulaşmalıdır, yoksa işe yaramaz.
++ within | içinde (en geç) | Süre sınırı.
+- until | -e kadar | Sürerlik ve nokta ister. #grammar
+- by | en geç | by + nokta (by noon), süre değil. #trap
+- since | -den beri | Başlangıç noktası ister. #grammar
+- during | sırasında | Süre sayısıyla kullanılmaz. #grammar
+! within + süre, by + nokta.
+@grammar|prepositions|T|2
+? The lawyer read a statement ______ behalf of the victims' families.
+= Avukat, kurbanların aileleri adına bir açıklama okudu.
++ on | (adına) | on behalf of.
+- in | içinde | Kalıp on ile. #grammar
+- by | tarafından | Kalıp on ile. #grammar
+- for | için | Kalıp on ile. #grammar
+- at | -de | Kalıp on ile. #grammar
+! on behalf of = adına; in favour of = lehine.
+@grammar|dependent-prepositions|C|2
+? The wetland is home ______ more than 200 species of bird.
+= Sulak alan 200'den fazla kuş türüne ev sahipliği yapar.
++ to | -e | be home to.
+- for | için | Kalıp to ile. #grammar
+- of | -in | Kalıp to ile. #grammar
+- with | ile | Kalıp to ile. #grammar
+- in | içinde | Kalıp to ile. #grammar
+! be home to = -e ev sahipliği yapmak.
+@grammar|dependent-prepositions|P|2
+? Teenagers are often more aware ______ social pressures than adults realise.
+= Ergenler sosyal baskıların çoğu zaman yetişkinlerin sandığından daha fazla farkındadır.
++ of | -in | be aware of.
+- about | hakkında | of ile kurulur. #grammar
+- to | -e | of ile kurulur. #grammar
+- with | ile | of ile kurulur. #grammar
+- on | üzerinde | of ile kurulur. #grammar
+! aware of, capable of, fond of.
+@grammar|dependent-prepositions|K|2
+? The sharp fall in exports resulted ______ a sudden rise in the value of the currency.
+= İhracattaki sert düşüş, para biriminin değerindeki ani artıştan kaynaklandı.
++ from | -den | result from + neden.
+- in | -e (yol açmak) | result in + sonuç; burada para artışı nedendir. #trap
+- to | -e | Kalıpta yok. #grammar
+- of | -in | Kalıpta yok. #grammar
+- by | ile | Kalıpta yok. #grammar
+! Sonuç result from neden; neden result in sonuç.
+@grammar|dependent-prepositions|E|2
+? The course is intended ______ adults who left school without a diploma.
+= Kurs, okuldan diplomasız ayrılmış yetişkinlere yöneliktir.
++ for | için | be intended for.
+- at | -e | aimed at olurdu; intended for. #trap
+- to | -e | intended to + V1. #grammar
+- with | ile | Kalıpta yok. #grammar
+- on | üzerine | Kalıpta yok. #grammar
+! intended for, designed for; aimed at.
+@grammar|sv-agreement|G|2
+? The quality of the grapes ______ mainly on the amount of sunshine they receive.
+= Üzümlerin kalitesi başlıca aldıkları güneş miktarına bağlıdır.
++ depends | bağlıdır | Özne quality (tekil).
+- depend | bağlıdır (çoğul) | grapes özne değil. #grammar
+- are dependent | bağlıdır (çoğul) | quality tekildir. #grammar
+- depending | bağlı olarak | Çekimli fiil gerekir. #grammar
+- have depended | bağlı olmuştur | Tekil özne. #grammar
+! of'tan önceki isim özneyi verir.
+@grammar|sv-agreement|B|2
+? One of the most common causes of system failure ______ poor maintenance.
+= Sistem arızasının en yaygın nedenlerinden biri yetersiz bakımdır.
++ is | -dir | Özne One (tekil).
+- are | -dir (çoğul) | causes özne değil. #grammar
+- have been | olmuştur (çoğul) | Tekil gerekir. #grammar
+- being | olan | Çekimli fiil gerekir. #grammar
+- were | idi (çoğul) | Tekil gerekir. #grammar
+! One of + çoğul isim + tekil fiil.
+@grammar|sv-agreement|E|3
+? Neither the teacher nor the students ______ aware that the timetable had been changed.
+= Ne öğretmen ne de öğrenciler ders programının değiştirildiğinin farkındaydı.
++ were | -di (çoğul) | Fiil yakın özneye uyar: students.
+- was | -di (tekil) | Yakın özne çoğul. #grammar
+- is | -dir | Çoğul ve geçmiş gerekir. #grammar
+- has been | olmuştur | Yakın özne çoğul. #grammar
+- be | olmak | Çekimli fiil gerekir. #grammar
+! neither … nor / either … or → yakın özne.
+@grammar|parallel|D|2
+? The new policy aims at reducing traffic, improving air quality and ______ people to walk.
+= Yeni politika trafiği azaltmayı, hava kalitesini iyileştirmeyi ve insanları yürümeye özendirmeyi amaçlıyor.
++ encouraging | özendirmeyi | V-ing, V-ing and V-ing.
+- to encourage | özendirmek | Liste V-ing. #grammar
+- encourages | özendirir | Liste V-ing. #grammar
+- encouraged | özendirilen | Liste V-ing. #grammar
+- encouragement of | özendirme | people to walk ile uymaz. #grammar
+! Listenin ilk öğesinin biçimini koru.
+@grammar|parallel|A|2
+? The actor is admired both for his talent and ______ his generosity.
+= Oyuncu hem yeteneği hem de cömertliği nedeniyle takdir ediliyor.
++ for | nedeniyle | both for … and for.
+- because | çünkü | Cümle ister. #grammar
+- his being | onun olması | Fazladan iyelik. #grammar
+- with | ile | Paralellik bozulur. #grammar
+- due | nedeniyle | due to gerekirdi. #grammar
+! both/either/neither/not only: iki yanda aynı tür öğe.
+@grammar|parallel|P|3
+? People often remember not what was said but ______ it was said.
+= İnsanlar çoğu zaman ne söylendiğini değil, nasıl söylendiğini hatırlar.
++ how | nasıl | not what … but how: iki isim cümleciği.
+- of | -in | Edattan sonra çekimli cümle gelmez. #grammar
+- that | -dığı | what ile paralel anlam kurmaz. #grammar
+- which | hangisi | Seçim yok. #grammar
+- it is how | o nasıl | Paralelliği bozar. #grammar
+! not A but B: A ve B aynı yapıda.
+@grammar|causative|H|2
+? The sultan had the mosque ______ by the most famous architect of the age.
+= Sultan camiyi çağın en ünlü mimarına tasarlattı.
++ designed | tasarlattı | have + nesne (iş gören) + V3.
+- design | tasarlamak | Nesne kişi olsaydı V1. #grammar
+- to design | tasarlamak | have to almaz. #grammar
+- designing | tasarlarken | Cami tasarlamaz. #grammar
+- be designed | tasarlanmak | have + nesne + V3. #grammar
+! have/get something done; by + yapan ipucudur.
+@grammar|causative|E|2
+? The new software lets teachers ______ each pupil's progress in detail.
+= Yeni yazılım öğretmenlerin her öğrencinin gelişimini ayrıntılı izlemesine olanak verir.
++ follow | izlemesine | let + kişi + V1.
+- to follow | izlemeye | let to almaz (allow alır). #grammar
+- following | izleyerek | let V1 ister. #grammar
+- followed | izlenen | Öğretmen izler. #grammar
+- be followed | izlenmek | Etken gerekir. #grammar
+! let/make + kişi + V1; allow/enable + kişi + to V.
+@grammar|causative|T|3
+? In some countries, citizens are made ______ in elections or pay a fine.
+= Bazı ülkelerde vatandaşlar seçimlerde oy kullanmaya ya da ceza ödemeye zorlanır.
++ to vote | oy kullanmaya | Edilgen be made + to V.
+- vote | oy kullanmak | Etkende V1, edilgende to V. #grammar
+- voting | oy kullanma | Kalıpta yok. #grammar
+- voted | oylanan | Kalıpta yok. #grammar
+- to be voted | oylanmaya | Vatandaş oy kullanır. #grammar
+! make somebody do → somebody is made to do.
+@grammar|used-to|D|2
+? This street ______ full of small workshops, but now it is lined with cafés.
+= Bu sokak eskiden küçük atölyelerle doluydu, ama şimdi kafelerle sıralı.
++ used to be | eskiden … idi | Geçmiş durum, now ile karşıtlık.
+- is used to being | alışkın | Sokak alışmaz. #grammar
+- was used to be | yanlış yapı | Kalıp yok. #grammar
+- gets used to being | alışır | Anlam uymaz. #grammar
+- use to be | yanlış yapı | Olumlu geçmişte used. #grammar
+! used to V1 … but now.
+@grammar|used-to|C|2
+? Camels are used to ______ long distances without water.
+= Develer uzun mesafeleri susuz yürümeye alışkındır.
++ walking | yürümeye | be used to + V-ing.
+- walk | yürümek | Alışkanlık anlamında to edattır. #grammar
+- be walked | yürütülmek | Etken gerekir. #grammar
+- have walked | yürümüş olmak | to edattır. #grammar
+- walked | yürünen | V-ing gerekir. #grammar
+! be/get used to + V-ing; used to + V1.
+@grammar|used-to|E|2
+? It took the new students several weeks to get used to ______ in a foreign language.
+= Yeni öğrencilerin yabancı dilde ders görmeye alışması birkaç hafta sürdü.
++ being taught | ders görmeye | get used to + V-ing; edilgen: being V3.
+- be taught | ders görmek | to edattır. #grammar
+- teach | öğretmek | V-ing ve edilgen gerekir. #grammar
+- have taught | öğretmiş olmak | to edattır. #grammar
+- been taught | yanlış yapı | Yardımcı fiilsiz olmaz. #grammar
+! get used to being V3 = -ılmaya alışmak.

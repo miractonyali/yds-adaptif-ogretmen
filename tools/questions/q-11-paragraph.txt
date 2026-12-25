@@ -1,0 +1,315 @@
+@paragraph||S|2
+? Many people take vitamin tablets every day in the belief that they prevent illness. ______. For those who eat a balanced diet, extra vitamins are simply removed from the body. Only certain groups, such as pregnant women, clearly benefit from them.
+= Boşlukta: araştırmalar sağlıklı insanlarda buna pek kanıt bulamıyor.
++ Studies, however, have found little evidence for this in healthy adults | Ancak araştırmalar sağlıklı yetişkinlerde buna pek kanıt bulamadı | Yaygın inanış ↔ sonraki cümledeki gereksizlik.
+- Vitamins were first identified at the beginning of the twentieth century | Vitaminler ilk kez yirminci yüzyıl başında tanımlandı | Tarih, savı ilerletmez. #context
+- This is why doctors advise everyone to take them regularly | Bu yüzden doktorlar herkese düzenli almayı önerir | Sonraki cümleyle çelişir. #trap
+- Fruit and vegetables are often too expensive for poor families | Meyve ve sebze yoksul ailelere pahalıdır | Konu değişir. #context
+- Some of these tablets are difficult for children to swallow | Bazı hapları çocuklar zor yutar | Savla ilgisiz. #context
+! in the belief that … → çoğu zaman however ile düzeltilir.
+@paragraph||C|2
+? Sea otters may look like harmless, playful animals, but they play a vital role in the ocean. They feed on sea urchins, which eat the underwater forests of kelp. ______. Without these forests, hundreds of species of fish would have nowhere to hide.
+= Boşlukta: su samurları kaybolunca kestaneler çoğalıp ormanları yok eder.
++ Where otters disappear, urchins multiply and destroy the kelp | Su samurlarının kaybolduğu yerde kestaneler çoğalıp yosunu yok eder | these forests ve Without ile bağlanır.
+- Otters hold hands while sleeping so that they do not drift apart | Su samurları uyurken el ele tutuşur | Sevimli ayrıntı, zincir dışı. #trap
+- Urchins are considered a delicacy in Japan and Italy | Kestane Japonya ve İtalya'da lezzet sayılır | Zincir dışı. #context
+- Kelp grows faster than any other plant on land or in the sea | Kelp her bitkiden hızlı büyür | Without these forests sonucunu hazırlamaz. #trap
+- Otters were once hunted for their thick and valuable fur | Kürkleri için avlanırlardı | Zincir dışı. #context
+! Neden zinciri: samur → kestane → yosun → balık.
+@paragraph||H|2
+? In medieval Europe, most people believed that bad smells caused disease. ______. The masks worn by plague doctors, for instance, had long beaks filled with dried flowers. Although the theory was wrong, it did encourage towns to remove rubbish from the streets.
+= Boşlukta: bu yüzden kötü havadan korunmaya çalıştılar.
++ They therefore tried to protect themselves with pleasant scents | Bu yüzden hoş kokularla korunmaya çalıştılar | for instance çiçek dolu gagayı örnek verir.
+- Doctors were better paid than most other workers | Doktorlar çoğu işçiden iyi kazanırdı | Örnekle bağlanmaz. #context
+- Nobody in those days had seen bacteria under a microscope | O günlerde kimse bakterileri görmemişti | Bilgi yerinde olsa da for instance bunu örneklemez. #trap
+- The plague killed about a third of the population | Veba nüfusun üçte birini öldürdü | Örnekle bağlanmaz. #trap
+- Flowers were grown in the gardens of rich families | Çiçekler zengin bahçelerinde yetişirdi | Örnekle bağlanmaz. #trap
+! for instance neyin örneği? Boşluk o genel ifadedir.
+@paragraph||E|2
+? Learning to play a musical instrument is demanding. A beginner has to read notes, control the fingers and listen carefully, all at the same time. ______. Brain scans of children who practise regularly show stronger links between the two halves of the brain.
+= Boşlukta: tam da bu karmaşıklık beyne yarar.
++ It is precisely this complexity that seems to benefit the brain | Beyne yarayan tam da bu karmaşıklık gibi görünüyor | all at the same time → this complexity → beyin taraması.
+- Most beginners therefore give up within a few months | Bu yüzden çoğu başlayan birkaç ayda bırakır | Sonraki kanıt başka yöne gider. #trap
+- The piano is the most popular instrument among children | Piyano çocuklar arasında en sevilen çalgı | Zincir dışı. #context
+- Good teachers are not easy to find outside large cities | İyi öğretmen bulmak zordur | Zincir dışı. #context
+- Listening to music is a pleasant way to relax | Müzik dinlemek hoş bir rahatlama yoludur | Çalma değil dinleme. #trap
+! this + özet isim (complexity) önceki cümleyi toplar.
+@paragraph||K|2
+? For decades, economists assumed that people always act in their own interest. ______. In one well-known game, players regularly gave up money in order to punish someone who had treated others unfairly. A sense of justice, it seems, can be stronger than the wish to gain.
+= Boşlukta: deneyler bu varsayımı sorguladı.
++ Experiments have cast doubt on this assumption | Deneyler bu varsayıma gölge düşürdü | In one well-known game deney örneğidir.
+- Markets work best when prices are free to change | Piyasalar fiyatlar serbestken iyi çalışır | Oyunla bağlanmaz. #context
+- Most games can be played by people of all ages | Çoğu oyunu her yaştan insan oynar | game sözcüğü tuzak. #trap
+- This assumption has been confirmed again and again | Bu varsayım defalarca doğrulandı | Örnekle çelişir. #trap
+- Economics is taught at almost every university | Ekonomi her üniversitede okutulur | Zincir dışı. #context
+! For decades X was assumed → sonra çürütme beklenir.
+@paragraph||D|2
+? The town of Freiburg in Germany is often called a model of green living. In the 1970s, residents successfully opposed the building of a nuclear power station. ______. Today, a third of all journeys in the town are made by bicycle, and many houses produce more energy than they use.
+= Boşlukta: bu zafer onları başka çözümler aramaya yöneltti.
++ That victory encouraged them to look for alternatives | O zafer onları seçenek aramaya yüreklendirdi | 1970'lerdeki direnişi bugüne bağlar.
+- The university there is one of the oldest in Germany | Oradaki üniversite en eskilerden | Zincir dışı. #context
+- Nuclear power stations are safer than they used to be | Nükleer santraller artık daha güvenli | Zincir dışı. #trap
+- The residents soon regretted their decision, however | Ancak sakinler kısa sürede pişman oldu | Bugünkü başarıyla çelişir. #trap
+- Bicycles were invented in the early nineteenth century | Bisiklet on dokuzuncu yüzyıl başında icat edildi | Zincir dışı. #context
+! That + isim (victory) önceki olayı (successfully opposed) adlandırır.
+@paragraph||A|2
+? The sound of a violin made by Stradivari is said to be impossible to copy. ______. When famous players were asked to compare old and new violins while wearing dark glasses, most preferred a modern one. What we believe about an instrument clearly affects what we hear.
+= Boşlukta: ama bu ün gözü kapalı deneylerde doğrulanmadı.
++ Yet blind tests do not support this reputation | Ancak gözü kapalı deneyler bu ünü desteklemiyor | dark glasses deneyi bunun örneğidir.
+- Stradivari made more than a thousand instruments | Stradivari binden çok çalgı yaptı | Deneyi hazırlamaz. #context
+- This is why his violins cost millions of dollars | Bu yüzden kemanları milyonlar eder | Deneyi hazırlamaz. #trap
+- Many musicians cannot afford to buy their own violin | Çoğu müzisyen kendi kemanını alamaz | Zincir dışı. #context
+- The wood he used came from the forests of northern Italy | Kullandığı ağaç kuzey İtalya'dan gelirdi | Zincir dışı. #trap
+! is said to be → Yet + kanıt karşıtı.
+@paragraph||D|2
+? In many countries, people are having fewer children and living longer. ______. As a result, there are fewer workers to pay for the pensions and care of a growing number of older people. Governments are responding by raising the retirement age.
+= Boşlukta: nüfusun ortalama yaşı bu yüzden yükseliyor.
++ The average age of the population is therefore rising | Nüfusun ortalama yaşı bu yüzden yükseliyor | Doğum azalması + uzun ömür → yaşlanma → işçi azalması.
+- Older people usually have more free time than the young | Yaşlıların boş zamanı daha çoktur | As a result bağlanmaz. #trap
+- Schools are being built to deal with the extra pupils | Fazla öğrenci için okul yapılıyor | Az çocukla çelişir. #trap
+- Life expectancy differs greatly from one country to another | Ömür beklentisi ülkeden ülkeye değişir | As a result bağlanmaz. #context
+- Most pensioners prefer to live in their own homes | Çoğu emekli kendi evini yeğler | As a result bağlanmaz. #context
+! Boşluk iki neden ile As a result arasında bir ara basamaktır.
+@paragraph||G|2
+? Farmers have long known that growing the same crop every year exhausts the soil. ______. Beans and peas, for example, return nitrogen to the ground, which wheat then uses. The method also makes it harder for pests to establish themselves.
+= Boşlukta: bu yüzden ürünleri dönüşümlü ekerler.
++ They therefore change what they plant from one season to the next | Bu yüzden ektiklerini mevsimden mevsime değiştirirler | The method bu uygulamaya gönderir.
+- Wheat is the main ingredient of bread in many countries | Buğday birçok ülkede ekmeğin ana maddesidir | The method karşılıksız kalır. #trap
+- Chemical fertilisers have become cheaper in recent years | Kimyasal gübre ucuzladı | The method bağlanmaz. #trap
+- The weather has a great influence on the harvest | Havanın hasada büyük etkisi vardır | Zincir dışı. #context
+- Beans are rich in protein and easy to store | Fasulye protein açısından zengindir | Örnek toprakla ilgili. #trap
+! The method → boşlukta bir yöntem anlatılmalı.
+@paragraph||S|2
+? Pilots and surgeons rely on simple checklists before they begin their work. ______. After a list of nineteen steps was introduced in eight hospitals, deaths following operations fell by almost half. The most skilled experts, it turns out, are not too good to forget the obvious.
+= Boşlukta: böyle listeler önemsiz görünebilir ama hayat kurtarır.
++ Such lists may look trivial, but they save lives | Böyle listeler önemsiz görünebilir ama hayat kurtarır | Sonraki cümle bunu sayıyla kanıtlar.
+- Becoming a surgeon requires at least ten years of study | Cerrah olmak on yıl sürer | Kanıt bağlanmaz. #context
+- Pilots usually earn more money than surgeons do | Pilotlar cerrahlardan çok kazanır | Zincir dışı. #context
+- Many hospitals, however, refused to use them at all | Ancak birçok hastane kullanmayı reddetti | Sonraki kanıt başka yönde. #trap
+- Operations are now much shorter than in the past | Ameliyatlar artık daha kısa | Zincir dışı. #trap
+! Sayısal kanıttan önce genel sav gelir.
+@paragraph||H|2
+? The Inca Empire stretched for thousands of kilometres along the Andes, yet its people had no system of writing. ______. The position and colour of the knots recorded numbers, and perhaps even stories. Researchers are still trying to work out their full meaning.
+= Boşlukta: onun yerine düğümlü ipler kullandılar.
++ Instead, they kept information on coloured strings | Bunun yerine bilgiyi renkli iplerde sakladılar | the knots boşlukta iplerin geçmesini gerektirir.
+- They built excellent roads and bridges of rope | Harika yollar ve ip köprüler yaptılar | the knots kayıt işlevi görmez. #trap
+- The Spanish conquered the empire in the 1530s | İspanyollar 1530'larda fethetti | the knots bağlanmaz. #context
+- Their priests taught children to read at an early age | Rahipler çocuklara okuma öğretti | Yazı olmamasıyla çelişir. #trap
+- The capital, Cusco, lies more than 3,000 metres above the sea | Başkent Cusco 3.000 metreden yüksektedir | Zincir dışı. #context
+! the + isim (the knots) → isim daha önce tanıtılmış olmalı.
+@paragraph||P|2
+? Boredom has a bad reputation. We reach for our phones the moment we have nothing to do. ______. In one study, volunteers who had first copied numbers from a telephone book came up with more original ideas than those who had not. An idle mind, it appears, starts to wander in useful directions.
+= Boşlukta: oysa can sıkıntısı yaratıcılığı artırabilir.
++ A certain amount of it, however, may make us more creative | Oysa bir miktarı bizi daha yaratıcı yapabilir | original ideas deneyi bunu kanıtlar; it = boredom.
+- Telephone books are hardly used at all today | Telefon rehberi artık pek kullanılmıyor | Ayrıntıya sapar. #trap
+- Modern phones can do far more than make calls | Modern telefonlar çok şey yapabilir | Zincir dışı. #trap
+- Children complain of being bored more often than adults | Çocuklar daha çok sıkılır | Deneyle bağlanmaz. #context
+- This is because boredom is harmful to our health | Çünkü can sıkıntısı sağlığa zararlıdır | Deneyle çelişir. #trap
+! bad reputation → however ile olumlu yan.
+@paragraph||C|2
+? Desalination plants turn sea water into drinking water and have become essential in dry countries. ______. Removing the salt takes a great deal of energy, and the leftover brine can harm marine life. Engineers are now trying to extract useful minerals from it.
+= Boşlukta: ancak teknolojinin ciddi sakıncaları var.
++ The technology, however, has serious disadvantages | Ancak teknolojinin ciddi sakıncaları var | Ardından iki sakınca sayılır.
+- Most of them are found in the Middle East | Çoğu Ortadoğu'dadır | Sakıncaları hazırlamaz. #context
+- They also provide work for many local people | Yerel halka iş de sağlar | Olumlu; sakıncaları hazırlamaz. #trap
+- People should drink at least two litres of water a day | Günde en az iki litre su içilmeli | Zincir dışı. #context
+- Salt has been produced from sea water for centuries | Tuz yüzyıllardır deniz suyundan elde edilir | Zincir dışı. #trap
+! Yarar → however + genel sakınca → ayrıntılar.
+@paragraph||A|2
+? When Vincent van Gogh's brother Theo died in 1891, he left hundreds of unsold paintings to his wife Johanna. ______. She lent the pictures to exhibitions, wrote to critics and published the brothers' letters. Without her efforts, the painter might still be unknown.
+= Boşlukta: atmak yerine onları tanıtmaya adadı kendini.
++ Friends told her to throw them away, but she refused | Arkadaşları atmasını söyledi ama reddetti | Sonraki çabaları hazırlar; them = paintings, she = Johanna.
+- Theo had worked for an art dealer in Paris for years | Theo yıllarca sanat tüccarında çalışmıştı | She ile süren zinciri kurmaz. #trap
+- She sold all of them at once to a single collector | Hepsini tek koleksiyoncuya sattı | lent the pictures ile çelişir. #trap
+- The painter spent his last months in a small village | Ressam son aylarını köyde geçirdi | Zincir dışı. #context
+- Van Gogh painted many portraits of himself | Birçok otoportre yaptı | Zincir dışı. #context
+! Sonraki cümlenin öznesi She: boşluk Johanna'yı eyleme hazırlar.
+@paragraph||P|2
+? Most of us judge a stranger within a fraction of a second. ______. In one experiment, voters were shown the faces of unknown candidates and asked who looked more competent. Their choices predicted the winner in about seventy per cent of cases.
+= Boşlukta: bu hızlı yargılar önemli kararları bile etkiler.
++ These rapid impressions influence even important decisions | Bu hızlı izlenimler önemli kararları bile etkiler | Seçim deneyi bunu kanıtlar.
+- Most people, fortunately, change their minds later | Neyse ki çoğu kişi sonradan fikrini değiştirir | Deney bunu göstermez. #trap
+- Elections are held every four or five years | Seçimler dört beş yılda bir yapılır | Zincir dışı. #trap
+- It is impolite to stare at people in public | İnsanlara bakmak kabalıktır | Zincir dışı. #context
+- Some people have difficulty recognising faces | Bazıları yüz tanımakta zorlanır | Zincir dışı. #trap
+! These + isim önceki cümleyi özetler; deney genel savı örnekler.
+@paragraph||E|2
+? Online courses attract millions of students because they are cheap and flexible. ______. According to several studies, fewer than ten per cent reach the final lesson. Courses in which participants work in small groups do considerably better.
+= Boşlukta: ancak bunları bitirenlerin oranı şaşırtıcı ölçüde düşük.
++ The proportion who complete them, though, is surprisingly low | Ancak bitirenlerin oranı şaşırtıcı ölçüde düşük | fewer than ten per cent bunu sayıyla verir.
+- Traditional universities have therefore begun to close | Bu yüzden üniversiteler kapanmaya başladı | Sonraki sayı bağlanmaz. #trap
+- Many of them are offered in more than one language | Çoğu birden çok dilde sunuluyor | Sonraki sayı bağlanmaz. #context
+- A fast internet connection is necessary, of course | Elbette hızlı internet gerekir | Sonraki sayı bağlanmaz. #context
+- The number of such courses doubles every few years | Bu kursların sayısı iki katına çıkıyor | Bitirme oranıyla ilgisiz. #trap
+! Sayı (ten per cent) neyin oranı? Boşluk onu tanıtır.
+@paragraph||G|2
+? The tomato was brought to Europe from Central America in the sixteenth century. ______. For nearly two hundred years it was grown mainly as a decorative plant. Only in the late eighteenth century did people in Naples begin to put it on their bread.
+= Boşlukta: önce zehirli sanıldı.
++ At first, many believed it to be poisonous | Başta çoğu kişi zehirli olduğuna inandı | Neden yalnız süs bitkisi olduğunu açıklar.
+- It immediately became a favourite food of the poor | Hemen yoksulların gözde yiyeceği oldu | Süs bitkisi bilgisiyle çelişir. #trap
+- Potatoes and maize arrived at about the same time | Patates ve mısır da aynı dönemde geldi | Zincir dışı. #trap
+- Tomatoes are botanically classified as a fruit | Domates botanikçe meyvedir | Zincir dışı. #context
+- Naples is famous for its narrow streets and its volcano | Napoli dar sokaklarıyla ünlüdür | Zincir dışı. #context
+! At first … For nearly two hundred years … Only in …: zaman zinciri.
+@paragraph||C|2
+? Reflecting sunlight back into space by spraying particles into the air could cool the planet quickly. ______. It might change rainfall patterns, and no one knows who would have the right to control it. Moreover, if the spraying suddenly stopped, temperatures would jump.
+= Boşlukta: ancak birçok bilim insanı bunun çok riskli olduğunu düşünüyor.
++ Nevertheless, many scientists consider the idea far too risky | Yine de birçok bilim insanı fikri çok riskli buluyor | Ardından üç risk sayılır (Moreover).
+- Volcanoes have had a similar effect in the past | Volkanlar geçmişte benzer etki yaptı | It might change … riskleri başlatmaz. #trap
+- Consequently, several governments have already begun to do so | Bu yüzden birkaç hükümet başladı bile | Riskleri hazırlamaz. #trap
+- The planet has warmed by more than one degree since 1880 | Gezegen 1880'den beri bir dereceden çok ısındı | Riskleri hazırlamaz. #context
+- Solar panels turn sunlight into electricity | Güneş paneli ışığı elektriğe çevirir | Zincir dışı. #trap
+! Moreover ile süren olumsuzluk listesi → başlığı olumsuz olmalı.
+@paragraph||S|2
+? Hospitals are noisy places, and the noise is not merely annoying. ______. Patients in quieter rooms need fewer painkillers and go home earlier. Simple changes, such as softer floors and silent alarms at night, can make a real difference.
+= Boşlukta: iyileşmeyi yavaşlatabilir.
++ It can actually slow down recovery | Gerçekte iyileşmeyi yavaşlatabilir | not merely … → daha ciddi etki; sessiz odada erken taburcu.
+- It is caused mainly by visitors and machines | Başlıca ziyaretçi ve makinelerden kaynaklanır | not merely annoying devamını vermez. #trap
+- Nurses often become used to it after a while | Hemşireler bir süre sonra alışır | Hasta etkisiyle bağlanmaz. #trap
+- Some patients bring their own books and music | Bazı hastalar kitap ve müzik getirir | Zincir dışı. #context
+- Hospitals are usually built outside the city centre | Hastaneler merkez dışına yapılır | Zincir dışı. #context
+! not merely X → ardından X'ten ağır bir sonuç gelir.
+@paragraph||T|2
+? Languages are disappearing faster than ever before. ______. Children stop learning the speech of their grandparents because the national language offers better chances of work. Within two generations, a language that existed for centuries can fall silent.
+= Boşlukta: neden çoğu zaman şiddet değil ekonomidir.
++ The cause is more often economic than violent | Neden çoğu zaman şiddet değil ekonomidir | better chances of work ekonomik nedeni açıklar.
+- About seven thousand are spoken in the world today | Bugün yedi bin kadar dil konuşuluyor | Nedeni hazırlamaz. #context
+- Linguists disagree about how to define a language | Dilbilimciler tanımda anlaşamıyor | Zincir dışı. #context
+- Fortunately, most children now speak several of them | Neyse ki çoğu çocuk birkaçını konuşuyor | Sonrakiyle çelişir. #trap
+- English has borrowed words from many of them | İngilizce birçoğundan sözcük aldı | Zincir dışı. #trap
+! Sonraki cümlede because + iş → boşluk neden türünü adlandırır.
+@paragraph||D|2
+? A city can be several degrees warmer than the countryside around it. ______. Trees, by contrast, provide shade and cool the air as water evaporates from their leaves. Planting them is one of the cheapest ways to protect residents during heatwaves.
+= Boşlukta: beton ve asfalt gündüz ısıyı emip gece salar.
++ Concrete and asphalt absorb heat by day and release it at night | Beton ve asfalt gündüz ısı emer, gece salar | Trees, by contrast: karşıt yüzey gerekli.
+- Many people leave the city during the summer holidays | Yazın çoğu kişi şehirden ayrılır | by contrast karşılıksız. #context
+- Parks are popular with families at weekends | Parklar hafta sonu sevilir | by contrast ile çelişir. #trap
+- Heatwaves are expected to become more frequent | Sıcak dalgaları sıklaşacak | by contrast karşılıksız. #trap
+- The countryside is also becoming warmer every year | Kırsal da ısınıyor | by contrast karşılıksız. #trap
+! by contrast → boşlukta ağacın tersini yapan şey olmalı.
+@paragraph||B|2
+? Ancient Roman concrete has survived in sea water for two thousand years. ______. The secret seems to lie in the volcanic ash that the Romans added. When salt water enters small cracks, new minerals form and close them.
+= Boşlukta: modern beton ise elli yılda çürür.
++ Modern concrete, on the other hand, may crumble within fifty years | Modern beton ise elli yılda ufalanabilir | Dayanıklılık karşıtlığı "sır"rı hazırlar.
+- The Romans also built roads that are still in use | Romalılar hâlâ kullanılan yollar da yaptı | The secret denizdeki dayanıklılığa bağlı. #trap
+- Volcanoes in Italy are still active today | İtalya'daki volkanlar hâlâ etkin | Zincir dışı. #trap
+- Sea water covers most of the surface of the Earth | Deniz suyu yeryüzünün çoğunu kaplar | Zincir dışı. #context
+- Roman engineers left few written instructions | Romalı mühendisler az yazılı yönerge bıraktı | Karşıtlık/sır bağı zayıf: volkanik kül dayanıklılığın sırrıdır. #trap
+! The secret → öncesinde şaşırtıcı dayanıklılık karşılaştırması.
+@paragraph||K|2
+? Working longer hours does not necessarily mean producing more. ______. In a study of munitions workers, output per hour fell sharply after fifty hours a week, and those who worked seventy hours produced hardly more than those who worked fifty-five. Rest, in other words, is part of the job.
+= Boşlukta: belli bir noktadan sonra yorgunluk kazancı siler.
++ Beyond a certain point, tiredness cancels out the extra time | Belli bir noktadan sonra yorgunluk ek süreyi siler | fifty hours sonrası düşüş bunu kanıtlar.
+- Workers in some countries have longer holidays than others | Bazı ülkelerde tatil daha uzundur | Kanıt bağlanmaz. #context
+- Factories employed many women during the war | Fabrikalar savaşta çok kadın çalıştırdı | Zincir dışı. #trap
+- The longer people work, the more money they earn | Ne kadar çok çalışırsan o kadar kazanırsın | Savla ilgisiz. #trap
+- Machines have replaced workers in many factories | Makineler işçilerin yerini aldı | Zincir dışı. #context
+! after fifty hours → Beyond a certain point.
+@paragraph||B|2
+? Birds that migrate at night use the stars to find their way. ______. Young birds raised under an artificial sky that turned around a different star later flew in the wrong direction. The knowledge, in short, is not inherited but learned.
+= Boşlukta: bunu yavruyken göğü izleyerek öğrenirler.
++ They learn to do so by watching the sky in their first weeks | Bunu ilk haftalarında göğü izleyerek öğrenirler | Deney ve "not inherited but learned" bunu gerektirir.
+- They are born with a complete map of the sky | Göğün tam haritasıyla doğarlar | Son cümleyle çelişir. #trap
+- Many of them die when they fly into tall buildings | Çoğu yüksek binalara çarpıp ölür | Zincir dışı. #context
+- Other species prefer to travel during the day | Diğer türler gündüz yolculuğu yeğler | Zincir dışı. #context
+- Clouds can make the journey longer than usual | Bulutlar yolculuğu uzatabilir | Zincir dışı. #trap
+! in short ile biten sonuç cümlesi boşluğun yönünü gösterir.
+@paragraph||K|2
+? Supermarkets are carefully designed to make us spend more. ______. Milk and bread, for example, are usually placed at the back, so that customers have to walk past hundreds of other products. Expensive brands are put at eye level.
+= Boşlukta: hiçbir şeyin yeri rastlantı değil.
++ Hardly anything is where it is by chance | Neredeyse hiçbir şey yerinde rastlantıyla durmuyor | Ardından yerleştirme örnekleri gelir.
+- Milk is one of the most frequently bought products | Süt en çok alınan ürünlerdendir | Örnek yerleştirmeyi anlatıyor. #trap
+- Small shops cannot compete with their low prices | Küçük dükkânlar fiyatlarıyla yarışamaz | Zincir dışı. #context
+- Customers prefer to shop on their way home | Müşteriler eve giderken alışveriş yapar | Zincir dışı. #context
+- Many of them now offer home delivery as well | Çoğu eve teslim de sunuyor | Zincir dışı. #context
+! for example iki yer örneği verir → genel ifade yerle ilgili.
+@paragraph||H|2
+? Early maps of Africa were full of kingdoms, rivers and mountains, many of them imaginary. ______. This was not because knowledge had been lost, but because map-makers had begun to include only what had been confirmed. An empty space, in this sense, was a sign of progress.
+= Boşlukta: on sekizinci yüzyıl haritalarında ise iç bölgeler boştu.
++ By the late eighteenth century, however, the interior had become blank | Ancak on sekizinci yüzyıl sonunda iç bölgeler boş kaldı | An empty space ve This was not because bunu gerektirir.
+- Sailors relied on them to reach India safely | Denizciler Hindistan'a ulaşmak için kullanırdı | empty space karşılıksız. #trap
+- They were often decorated with drawings of animals | Hayvan çizimleriyle süslenirdi | empty space karşılıksız. #trap
+- The longest river in the continent is the Nile | Kıtanın en uzun nehri Nil'dir | Zincir dışı. #context
+- Maps were expensive and owned only by the rich | Haritalar pahalıydı | Zincir dışı. #context
+! An empty space … in this sense: "boşluk" boş paragraf cümlesinde tanıtılmalı.
+@paragraph||E|2
+? Many parents reward children with money or sweets for reading. ______. Once the rewards stop, children who had enjoyed books before often read less than they used to. Praise for effort seems to work better in the long run.
+= Boşlukta: bu ters tepebilir.
++ This can have the opposite of the intended effect | Bu, amaçlananın tersine etki yapabilir | read less than they used to bunu gösterir.
+- Sweets are bad for the teeth, as every dentist knows | Tatlılar dişe zararlıdır | Ayrıntı. #trap
+- Reading improves both vocabulary and concentration | Okumak söz varlığını geliştirir | Ödül sorununu hazırlamaz. #trap
+- Libraries lend children's books free of charge | Kitaplıklar ücretsiz kitap verir | Zincir dışı. #context
+- As a result, their children become keen readers for life | Sonuçta çocukları ömür boyu okur olur | Sonrakiyle çelişir. #trap
+! Ödül bitince azalma → opposite effect.
+@paragraph||N|2
+? Hydrogen produces nothing but water when it is burned, which makes it attractive as a clean fuel. ______. Almost all of the hydrogen used today is made from natural gas, a process that releases large amounts of carbon dioxide. Only when it is produced with renewable electricity can it be called green.
+= Boşlukta: önemli olan nasıl üretildiğidir.
++ What matters, however, is how it is obtained | Ancak önemli olan nasıl elde edildiğidir | Ardından üretim biçimi anlatılır.
+- It is also the lightest of all the elements | Aynı zamanda en hafif elementtir | Üretime geçişi hazırlamaz. #trap
+- Cars that run on it can be filled in minutes | Onunla çalışan araçlar dakikalarda dolar | Üretimle ilgisiz. #trap
+- Natural gas is transported through long pipelines | Doğal gaz uzun borularla taşınır | Zincir dışı. #trap
+- It was once used to fill airships | Bir zamanlar zeplinlerde kullanılırdı | Zincir dışı. #context
+! made from …, produced with … → how it is obtained.
+@paragraph||P|2
+? In 1973, David Rosenhan sent healthy volunteers to psychiatric hospitals. They told the staff that they had heard voices, and all were admitted. ______. Their ordinary actions, such as taking notes, were described in the records as signs of illness. The study was widely discussed, although its accuracy has since been questioned.
+= Boşlukta: içeri girince normal davrandılar ama kimse fark etmedi.
++ Once inside, they behaved normally, yet no doctor noticed | İçeri girince normal davrandılar ama hiçbir doktor fark etmedi | Their ordinary actions buna gönderir.
+- Most of the hospitals were in large cities | Hastanelerin çoğu büyük şehirlerdeydi | ordinary actions hazırlanmaz. #context
+- The volunteers were immediately sent home again | Gönüllüler hemen eve yollandı | Kayıtlarla çelişir. #trap
+- Hearing voices is a common sign of several illnesses | Ses duymak yaygın belirtidir | ordinary actions hazırlanmaz. #trap
+- Rosenhan was a professor at a university in California | Rosenhan Kaliforniya'da profesördü | Zincir dışı. #context
+! Their ordinary actions → normal davranış daha önce geçmiş olmalı.
+@paragraph||C|2
+? Street lights are being replaced with bright white lamps that use little electricity. ______. The new lamps contain a lot of blue light, which disturbs the sleep of people and confuses insects and birds. Some towns have already changed to models with a warmer colour.
+= Boşlukta: enerji tasarrufu iyi, ama yan etkisi var.
++ Welcome as the savings are, they come at a price | Tasarruf sevindirici olsa da bir bedeli var | the savings ← little electricity; price ← blue light.
+- The old ones had to be repaired very frequently | Eskileri sık onarılırdı | Sakıncayı hazırlamaz. #trap
+- Drivers say that the roads feel safer at night | Şoförler yolların daha güvenli olduğunu söylüyor | Sakıncayı hazırlamaz. #trap
+- Electricity is cheaper at night than during the day | Elektrik gece daha ucuz | Zincir dışı. #context
+- Birds usually fly south at the end of the summer | Kuşlar yaz sonunda güneye uçar | Zincir dışı. #trap
+! Yarar cümlesi + sakınca cümlesi arasında köprü: "ama bedeli var".
+@paragraph||H|2
+? It is commonly thought that the Great Wall of China can be seen from the Moon. ______. The wall is long, but it is only a few metres wide and has almost the same colour as the ground. From that distance, even whole cities are invisible.
+= Boşlukta: astronotlar bunun doğru olmadığını söylüyor.
++ Astronauts who have been there say that this is untrue | Oraya gitmiş astronotlar bunun doğru olmadığını söylüyor | Sonraki cümle nedenini açıklar.
+- It was built over many centuries by several dynasties | Yüzyıllarca birkaç hanedanca yapıldı | Yanılgıyı ele almaz. #trap
+- Millions of tourists walk along it every year | Her yıl milyonlarca turist yürür | Zincir dışı. #context
+- The first people landed on the Moon in 1969 | İnsanlar 1969'da Ay'a indi | Yanılgıyı ele almaz. #trap
+- This shows how enormous the structure really is | Bu, yapının ne kadar büyük olduğunu gösterir | Sonrakiyle çelişir. #trap
+! commonly thought → çürütme → neden.
+@paragraph||K|2
+? Small loans were once praised as the best weapon against poverty. ______. Careful trials in six countries found that they rarely increased a family's income. They did, however, give people more freedom to decide how to earn and spend.
+= Boşlukta: sonuçlar beklenenden mütevazı çıktı.
++ Their actual effect has proved more modest | Gerçek etkileri daha mütevazı çıktı | once praised ↔ rarely increased income.
+- Banks charge higher interest on large loans | Bankalar büyük kredide yüksek faiz alır | Zincir dışı. #trap
+- They have indeed ended poverty in several countries | Gerçekten birkaç ülkede yoksulluğu bitirdi | Sonrakiyle çelişir. #trap
+- Most of them are given to women in villages | Çoğu köydeki kadınlara verilir | Zayıf bağ. #context
+- Poverty has many different causes, of course | Elbette yoksulluğun birçok nedeni var | Denemeyi hazırlamaz. #context
+! were once praised → sonra: gerçek etki daha az.
+@paragraph||E|2
+? In Finland, children do not start formal lessons until they are seven. ______. They explore the forest, build things and learn to solve conflicts with others. By the age of fifteen, Finnish pupils read as well as those who began two years earlier elsewhere.
+= Boşlukta: o yaşa kadar günleri oyunla geçer.
++ Before that, they spend most of the day playing | Ondan önce günün çoğunu oynayarak geçirirler | Ormanı keşfetme ve kurma etkinlikleri oyunun ayrıntısı.
+- Finnish teachers must have a master's degree | Fin öğretmenlerin yüksek lisansı olmalı | They çocuklardır, öğretmen değil. #trap
+- The country has more than 180,000 lakes | Ülkede 180.000'den çok göl var | Zincir dışı. #context
+- Many parents would like them to begin earlier | Birçok ebeveyn daha erken başlamasını ister | They etkinliklerle bağlanmaz. #trap
+- School meals have been free there since 1948 | Okul yemeği 1948'den beri ücretsiz | Zincir dışı. #context
+! They'nin gönderdiği kişi çocuklar; etkinlikler oyunu açar.
+@paragraph||C|2
+? Coral reefs cover less than one per cent of the ocean floor. ______. Fish use the narrow spaces as nurseries, while sponges and crabs live on the surface. When a reef dies, the whole community disappears with it.
+= Boşlukta: yine de deniz türlerinin dörtte birini barındırır.
++ Nonetheless, they are home to about a quarter of all marine species | Yine de deniz türlerinin yaklaşık dörtte birine ev sahipliği yaparlar | Küçük alan ↔ büyük çeşitlilik; ardından canlılar.
+- This figure is based on photographs taken by satellites | Bu sayı uydu fotoğraflarına dayanır | Canlıları hazırlamaz. #context
+- The largest one lies off the coast of Australia | En büyüğü Avustralya açıklarındadır | Canlıları hazırlamaz. #trap
+- Divers should therefore avoid touching them | Bu yüzden dalgıçlar dokunmamalı | Sonrakini hazırlamaz. #trap
+- The rest of it has hardly been explored | Kalanı neredeyse hiç keşfedilmedi | it okyanus tabanı; konu kayar. #trap
+! Küçük sayı → Nonetheless → büyük sayı.
+@paragraph||H|2
+? Farm animals once lived side by side with people, often under the same roof. ______. Measles, for instance, probably developed from a virus found in cattle. When Europeans carried such diseases to the Americas, the results were catastrophic.
+= Boşlukta: bu yakınlık hastalıkların insana geçmesini sağladı.
++ This closeness allowed diseases to pass to humans | Bu yakınlık hastalıkların insana geçmesini sağladı | Measles örneği ve such diseases buna gönderir.
+- The animals provided milk, meat and warmth | Hayvanlar süt, et ve ısı sağlardı | Kızamık bunu örneklemez. #trap
+- Dogs were the first animals to be domesticated | İlk evcilleştirilen hayvan köpektir | Zincir dışı. #trap
+- Vaccination has almost eliminated many illnesses | Aşı birçok hastalığı neredeyse bitirdi | Zincir dışı. #trap
+- Today most of them are kept in large modern buildings | Bugün çoğu büyük binalarda tutuluyor | Örnekle bağlanmaz. #context
+! for instance + such diseases → boşlukta diseases geçer.

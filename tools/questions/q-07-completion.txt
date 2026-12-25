@@ -1,0 +1,513 @@
+@completion|conj-contrast|S|2
+? Although the new drug reduces pain effectively, ______.
+= Yeni ilaç ağrıyı etkili biçimde azaltsa da uzun vadeli etkileri henüz bilinmiyor.
++ its long-term effects are not yet known | uzun vadeli etkileri henüz bilinmiyor | Olumlu etki ↔ belirsizlik: gerçek karşıtlık.
+- it is quite successful in relieving discomfort | rahatsızlığı gidermede oldukça başarılı | Aynı bilgiyi yineler, karşıtlık yok. #connector
+- patients used to suffer in silence for years | hastalar eskiden yıllarca sessizce acı çekerdi | İlacın etkisiyle karşıtlık kurmaz, zaman kopuk. #context
+- because it was tested on a large group | çünkü büyük bir grupta denendi | Ana cümle yerine ikinci yan cümle. #grammar
+- so doctors are pleased to prescribe it | bu yüzden doktorlar memnuniyetle yazıyor | Although ile so birlikte kullanılmaz; anlam sonuç. #connector
+! Although + olumlu → ana cümlede olumsuz ya da beklenmedik bilgi.
+@completion|conditionals|C|2
+? If the glaciers in the Himalayas continue to shrink at the present rate, ______.
+= Himalayalar'daki buzullar bugünkü hızla küçülmeyi sürdürürse yüz milyonlarca insan güvenilir su kaynağını yitirecek.
++ hundreds of millions of people will lose a reliable source of water | yüz milyonlarca insan güvenilir su kaynağını yitirecek | If + Present, will: gerçek koşul.
+- many rivers would have dried up by the last century | birçok nehir geçen yüzyılda kurumuş olurdu | Zaman ve koşul tipi uyumsuz. #tense
+- they were much larger a hundred years ago | yüz yıl önce çok daha büyüktüler | Koşulun sonucu değil. #context
+- scientists had measured them regularly | bilim insanları onları düzenli ölçmüştü | Koşul sonucu değil, zaman uyumsuz. #tense
+- unless global temperatures were to rise | küresel sıcaklıklar yükselmedikçe | Ana cümle yok. #grammar
+! If + V1 → ana cümlede will/can/may.
+@completion|adverbial-clauses|H|2
+? By the time archaeologists reached the tomb, ______.
+= Arkeologlar mezara ulaştığında hırsızlar değerli eşyaların çoğunu almıştı.
++ thieves had already removed most of the valuable objects | hırsızlar değerli eşyaların çoğunu çoktan almıştı | By the time + V2 → had V3.
+- they will have found several gold masks | birkaç altın maske bulmuş olacaklar | Geçmiş anlatımla will have olmaz. #tense
+- the museum has been exhibiting its treasures | müze hazinelerini sergilemekte | Zaman uyumsuz. #tense
+- it is considered one of the finest in Egypt | Mısır'ın en güzellerinden sayılıyor | By the time önceki tamamlanma ister. #tense
+- since nobody had known where it was | kimse yerini bilmediği için | Ana cümle değil. #grammar
+! By the time + V2, … had V3.
+@completion|conj-cause-result|K|2
+? ______, many small shops have been forced to close.
+= Müşteriler giderek daha çok internetten alışveriş yaptığı için birçok küçük dükkân kapanmak zorunda kaldı.
++ As customers increasingly prefer to buy online | Müşteriler giderek internetten almayı yeğlediği için | Kapanmanın nedeni.
+- Even though rents have risen sharply | Kiralar hızla artmış olsa da | Kira artışı kapanmayı destekler; zıtlık bağlacı yanlış. #connector
+- So that they can attract more customers | Daha çok müşteri çekebilsinler diye | Kapanma müşteri çekmez. #connector
+- Unless they offered lower prices | Daha düşük fiyat sunmadıkça | Zaman uyumsuz, anlam bozuk. #tense
+- Despite the growth of online shopping | İnternet alışverişinin büyümesine rağmen | Büyüme kapanmanın nedenidir, engeli değil. #connector
+! Boşluk başta: önce ana cümleyi oku, sonra ilişkiyi seç.
+@completion|noun-clauses|P|3
+? What surprises researchers most about human memory is ______.
+= Araştırmacıları insan belleği konusunda en çok şaşırtan, yanlış anıların ne kadar kolay yaratılabildiğidir.
++ how easily false memories can be created | yanlış anıların ne kadar kolay yaratılabildiği | is'ten sonra isim cümleciği (düz sıra).
+- how easily can false memories be created | yanlış anılar ne kadar kolay yaratılabilir | Dolaylı soruda soru sırası olmaz. #grammar
+- that easily creating false memories | yanlış anıları kolayca yaratma | that'ten sonra çekimli fiil yok. #grammar
+- because it can hold a great deal of information | çok bilgi tutabildiği için | What … is'ten sonra isim cümleciği beklenir. #grammar
+- which people remember the past | insanların geçmişi hatırladığı | which'in görevi yok. #grammar
+! What + fiil … is + isim cümleciği (that / how / whether).
+@completion|relative|G|2
+? Tomatoes, ______, are now an essential part of Italian cooking.
+= On altıncı yüzyıla kadar Avrupa'da bilinmeyen domates bugün İtalyan mutfağının vazgeçilmez parçasıdır.
++ which were unknown in Europe until the sixteenth century | on altıncı yüzyıla kadar Avrupa'da bilinmeyen | Virgüllü sıfat cümleciği + now karşıtlığı.
+- that were unknown in Europe until the sixteenth century | (that ile aynı anlam) | Virgülden sonra that kullanılmaz. #grammar
+- they were brought from America | Amerika'dan getirildiler | İki virgül arasında bağlaçsız cümle olmaz. #grammar
+- whose farmers grow them in greenhouses | çiftçileri onları serada yetiştiren | Domatesin çiftçisi anlamı bozuk, them fazla. #context
+- where they were first eaten | ilk yendikleri yer | Domates yer değildir. #grammar
+! İsim, + which …, + fiil.
+@completion|conj-purpose|E|2
+? The university records all its lectures so that ______.
+= Üniversite, derslere katılamayan öğrenciler sonradan izleyebilsin diye bütün dersleri kaydediyor.
++ students who cannot attend can watch them later | katılamayan öğrenciler sonradan izleyebilsin | so that + can: amaç.
+- the cameras were extremely expensive | kameralar son derece pahalıydı | Amaç değil. #context
+- many students preferred to study at home | birçok öğrenci evde çalışmayı yeğledi | Zaman uyumsuz, amaç değil. #tense
+- to help students revise for exams | öğrencilerin sınava hazırlanmasına yardım etmek | so that cümle ister. #grammar
+- most of them last about an hour | çoğu yaklaşık bir saat sürüyor | Kaydın amacı değil. #context
+! so that + özne + can/will/could/would.
+@completion|adverbial-clauses|B|2
+? ______, astronomers could only study planets within our own solar system.
+= Güçlü teleskoplar geliştirilmeden önce gök bilimciler yalnızca güneş sistemimizdeki gezegenleri inceleyebiliyordu.
++ Before powerful telescopes were developed | Güçlü teleskoplar geliştirilmeden önce | Eski sınırlılığın zamanını verir.
+- Now that powerful telescopes have been developed | Artık güçlü teleskoplar geliştirildiğine göre | Sınırlılıkla çelişir, zaman uyumsuz. #tense
+- As soon as powerful telescopes are developed | Güçlü teleskoplar geliştirilir geliştirilmez | Gelecek; could only geçmiş. #tense
+- Once they had found planets around other stars | Başka yıldızların çevresinde gezegen bulduktan sonra | only … our own ile çelişir. #context
+- Since they have been using powerful telescopes | Güçlü teleskoplar kullandıklarından beri | Ana cümle perfect ister, anlam çelişir. #tense
+! could only (geçmişteki sınır) → Before/Until + V2.
+@completion|conj-contrast|D|2
+? While some cities are losing population, ______.
+= Bazı şehirler nüfus yitirirken diğerleri yeterince konut yapmakta zorlanıyor.
++ others are struggling to build enough homes | diğerleri yeterince konut yapmakta zorlanıyor | some … others karşılaştırması.
+- their populations are getting smaller every year | nüfusları her yıl küçülüyor | Aynı bilginin tekrarı. #context
+- they were empty when the factories closed | fabrikalar kapanınca boştular | Karşıtlık yok, zaman kopuk. #tense
+- as if nobody wanted to live there | sanki kimse orada yaşamak istemiyormuş gibi | Ana cümle değil. #grammar
+- but the countryside is becoming crowded | ama kırsal kalabalıklaşıyor | While ile but birlikte olmaz. #connector
+! While some …, others ….
+@completion|mixed-conditionals|H|3
+? Had the printing press not been invented, ______.
+= Matbaa icat edilmeseydi yeni fikirler Avrupa'da çok daha yavaş yayılırdı.
++ new ideas would have spread across Europe far more slowly | yeni fikirler Avrupa'da çok daha yavaş yayılırdı | Had + özne + V3 = If … had: would have V3.
+- books are much more expensive than today | kitaplar bugünkünden çok daha pahalıdır | Koşul kipi yok. #tense
+- new ideas had spread across Europe very quickly | yeni fikirler Avrupa'da çok hızlı yayılmıştı | would have gerekir, anlam ters. #tense
+- copying books by hand will take a long time | kitapları elle kopyalamak uzun sürecek | Zaman uyumsuz. #tense
+- nobody has learned to read or write | kimse okuma yazma öğrenmedi | Koşul kipi yok. #tense
+! Had + S + V3 → would/could/might have V3.
+@completion|conj-cause-result|N|2
+? The demand for electricity rose so rapidly during the heatwave that ______.
+= Sıcak hava dalgasında elektrik talebi o kadar hızlı arttı ki birkaç bölgede elektrik kesildi.
++ several districts were left without power | birkaç bölge elektriksiz kaldı | so + zarf + that + sonuç.
+- people had bought air conditioners the year before | insanlar bir yıl önce klima almıştı | Sonuç değil, önceki olay. #tense
+- to cause power cuts in several districts | birkaç bölgede kesintiye yol açmak | that cümle ister. #grammar
+- it was one of the hottest summers on record | kaydedilen en sıcak yazlardan biriydi | Talebin sonucu değil. #trap
+- unless the network was improved | şebeke iyileştirilmedikçe | Tam cümle değil. #grammar
+! so … that → doğrudan sonuç ara.
+@completion|conj-contrast|A|2
+? Despite being one of the most admired painters today, ______.
+= Bugün en beğenilen ressamlardan biri olmasına rağmen Van Gogh yaşarken çok az tablo sattı.
++ Van Gogh sold very few pictures in his lifetime | Van Gogh yaşarken çok az tablo sattı | Bugünkü ün ↔ o günkü ilgisizlik; özne uyumlu.
+- the paintings of Van Gogh were largely ignored | Van Gogh'un tabloları büyük ölçüde göz ardı edildi | Özne kopuk: ressam olan tablolar değil. #trap
+- Van Gogh is loved by people all over the world | Van Gogh bütün dünyada seviliyor | Karşıtlık yok. #connector
+- museums compete to exhibit works by Van Gogh | müzeler Van Gogh sergilemek için yarışıyor | Özne kopuk, karşıtlık yok. #grammar
+- but Van Gogh died in poverty | ama Van Gogh yoksulluk içinde öldü | Despite ile but olmaz. #connector
+! Despite + V-ing: ana cümlenin öznesi aynı kişi olmalı.
+@completion|noun-clauses|T|2
+? Historians still disagree about ______.
+= Tarihçiler Roma İmparatorluğu'nun neden çöktüğü konusunda hâlâ anlaşamıyor.
++ why the Roman Empire collapsed | Roma İmparatorluğu'nun neden çöktüğü | Edat + isim cümleciği (düz sıra).
+- why did the Roman Empire collapse | Roma İmparatorluğu neden çöktü | Soru sırası olmaz. #grammar
+- that the Roman Empire collapsed | Roma İmparatorluğu'nun çöktüğü | Edattan sonra that gelmez. #grammar
+- because the Roman Empire collapsed | Roma İmparatorluğu çöktüğü için | about'tan sonra neden cümlesi gelmez. #grammar
+- the Roman Empire has collapsed | Roma İmparatorluğu çöktü | Edattan sonra bağlaçsız cümle olmaz. #grammar
+! disagree about + why/how/whether + özne + fiil.
+@completion|conditionals|K|2
+? The company will not be able to repay its debts unless ______.
+= Satışlar önümüzdeki aylarda önemli ölçüde iyileşmedikçe şirket borçlarını ödeyemeyecek.
++ sales improve considerably in the coming months | satışlar önümüzdeki aylarda önemli ölçüde iyileşmedikçe | unless + olumlu V1.
+- it does not reduce its costs | maliyetlerini azaltmazsa | unless zaten olumsuz; anlam ters döner. #trap
+- it had borrowed too much money | çok fazla borç almıştı | Zaman uyumsuz. #tense
+- its managers were more careful with money | yöneticiler parayla daha dikkatli olsaydı | will not ile V2 uyumsuz. #tense
+- several banks refused to lend more | birkaç banka daha çok vermeyi reddetti | Koşul anlamı bozuk. #context
+! unless = if not; içindeki fiil olumlu olur.
+@completion|adverbial-clauses|S|2
+? People should not stop taking antibiotics as soon as ______.
+= İnsanlar kendilerini iyi hisseder hissetmez antibiyotik almayı bırakmamalı.
++ they begin to feel better | kendilerini iyi hissetmeye başlar başlamaz | as soon as + V1 (gelecek/genel).
+- they will feel better | iyi hissedecekler | Zaman bağlacından sonra will gelmez. #grammar
+- the infection had disappeared | enfeksiyon kaybolmuştu | Zaman uyumsuz. #tense
+- feeling much better | çok daha iyi hissederek | as soon as cümle ister. #grammar
+- their doctor has never seen them | doktorları onları hiç görmedi | Anlamca bağ yok. #context
+! when/as soon as/until + V1, will değil.
+@completion|conj-addition|C|2
+? Forests not only absorb carbon dioxide but ______.
+= Ormanlar yalnızca karbondioksiti emmekle kalmaz, sayısız türe yuva da olur.
++ also provide a home for countless species | sayısız türe yuva da sağlar | not only V but also V: paralel yapı.
+- also providing a home for countless species | (sağlayarak) | Paralel değil. #grammar
+- they are being cut down every year | her yıl kesiliyorlar | Ekleme değil, konu değişir. #context
+- to provide a home for countless species | (sağlamak için) | Paralel değil. #grammar
+- countless species also | sayısız tür de | Fiil yok. #grammar
+! not only + V1 … but also + V1.
+@completion|comparison|E|2
+? The more languages a person speaks, ______.
+= Bir insan ne kadar çok dil konuşursa yeni bir dili öğrenmesi o kadar kolaylaşır.
++ the easier it becomes to learn a new one | yenisini öğrenmek o kadar kolaylaşır | The more …, the easier ….
+- it is easier to learn a new one | yenisini öğrenmek daha kolaydır | the + karşılaştırma eksik. #grammar
+- the easiest it is to learn a new one | (en kolay) | Üstünlük değil karşılaştırma. #grammar
+- so he or she can learn a new one | bu yüzden yenisini öğrenebilir | Yapı bozuk. #grammar
+- than those who speak only one | yalnız birini konuşanlardan | the more … the more yapısı. #trap
+! The + -er …, the + -er ….
+@completion|relative|P|2
+? Children need at least one adult ______.
+= Çocukların, zor zamanlarda bel bağlayabilecekleri en az bir yetişkine ihtiyacı vardır.
++ on whom they can rely in difficult times | zor zamanlarda bel bağlayabilecekleri | rely on → on whom.
+- on who they can rely in difficult times | (on who) | Edattan sonra whom gelir. #grammar
+- whom they can rely in difficult times | (edatsız) | on eksik. #grammar
+- which they can rely on in difficult times | (which) | Kişi için which olmaz. #grammar
+- whose they can rely on in difficult times | (whose) | whose isim ister. #grammar
+! rely on somebody → on whom / who … on.
+@completion|conj-cause-result|B|3
+? The experiment could not be repeated successfully, which ______.
+= Deney başarıyla yinelenemedi; bu da ilk sonuçlara ilişkin şüphe uyandırdı.
++ raised doubts about the original results | ilk sonuçlar hakkında şüphe uyandırdı | which bütün cümleye gönderir; ardından fiil.
+- it raised doubts about the original results | (it fazla) | which varken it fazladır. #grammar
+- was carried out in a modern laboratory | modern bir laboratuvarda yapıldı | Virgüllü which olayı niteler; anlam kopuk. #context
+- proving that the original results were correct | sonuçların doğru olduğunu kanıtlayarak | Çekimli fiil yok, anlam ters. #grammar
+- scientists were delighted to hear | bilim insanları duyunca sevindi | Anlam uymaz. #context
+! Cümle, + which + tekil fiil = "bu da …".
+@completion|conj-contrast|T|2
+? ______, the majority still live within thirty kilometres of the place where they were born.
+= İnsanlar bugün her zamankinden kolay taşınabilse de çoğu hâlâ doğduğu yerin otuz kilometre çevresinde yaşıyor.
++ Even though people today can move more easily than ever | İnsanlar bugün her zamankinden kolay taşınabilse de | Kolaylık ↔ taşınmama.
+- Because people today can move more easily than ever | İnsanlar bugün kolay taşınabildiği için | Neden ilişkisi ters düşer. #connector
+- Provided that people move to other countries | İnsanlar başka ülkelere taşınmak koşuluyla | Anlam çelişir. #connector
+- In case people want to move abroad | İnsanlar yurt dışına taşınmak isterse diye | Önlem anlamı yok. #connector
+- In addition to moving to other cities | Başka şehirlere taşınmanın yanı sıra | Anlam çelişir. #connector
+! still → karşıtlık bağlacı.
+@completion|participle|H|3
+? Having lost most of his army in the winter, ______.
+= Ordusunun çoğunu kışın yitiren Napolyon Fransa'ya dönmek zorunda kaldı.
++ Napoleon was forced to return to France | Napolyon Fransa'ya dönmek zorunda kaldı | Having V3'ün öznesi Napolyon.
+- it was a disaster for Napoleon | Napolyon için felaketti | Özne kopuk. #grammar
+- the French soldiers died of cold and hunger | Fransız askerleri soğuk ve açlıktan öldü | Ordusunu yitiren askerler değil. #trap
+- the weather became even colder | hava daha da soğudu | Özne kopuk. #grammar
+- which made Napoleon return to France | bu da Napolyon'u döndürdü | Ana cümle değil. #grammar
+! Having V3, + aynı özne.
+@completion|adverbial-clauses|N|2
+? Oil prices will remain high until ______.
+= Petrol fiyatları, üretim talebe yetişene kadar yüksek kalacak.
++ production catches up with demand | üretim talebe yetişene | until + V1.
+- production will catch up with demand | (will) | Zaman bağlacından sonra will olmaz. #grammar
+- they had fallen in the previous year | önceki yıl düşmüşlerdi | Zaman uyumsuz. #tense
+- due to the shortage of supply | arz eksikliği nedeniyle | Cümle gerekir. #grammar
+- demand rose faster than production | talep üretimden hızlı arttı | Zaman uyumsuz, anlam ters. #tense
+! will … until + V1.
+@completion|noun-clauses|S|2
+? It has been claimed that ______.
+= Düzenli uyku eksikliğinin kalp hastalığı riskini artırdığı ileri sürülmüştür.
++ a regular lack of sleep increases the risk of heart disease | düzenli uyku eksikliğinin kalp hastalığı riskini artırdığı | that + tam cümle.
+- a regular lack of sleep increasing the risk of heart disease | (increasing) | Çekimli fiil yok. #grammar
+- does a lack of sleep cause heart disease | uykusuzluk kalp hastalığına yol açar mı | Soru sırası. #grammar
+- to sleep regularly for a healthy heart | sağlıklı kalp için düzenli uyumak | that'ten sonra cümle gerekir. #grammar
+- whether lack of sleep is harmful | uykusuzluğun zararlı olup olmadığı | that whether yan yana gelmez. #grammar
+! It has been claimed that + özne + fiil.
+@completion|conj-contrast|G|2
+? Organic farming is better for the soil; however, ______.
+= Organik tarım toprak için daha iyidir; ancak genellikle hektar başına daha az besin üretir.
++ it usually produces less food per hectare | genellikle hektar başına daha az besin üretir | Üstünlük ↔ sakınca.
+- it keeps the soil healthy for longer | toprağı daha uzun süre sağlıklı tutar | Aynı yönde bilgi. #connector
+- farmers use natural materials in it | çiftçiler onda doğal malzeme kullanır | Karşıtlık değil, tanım. #context
+- it is praised by many environmentalists | birçok çevreci tarafından övülür | Aynı yönde. #connector
+- which is why its popularity is growing | bu yüzden ilgi artıyor | however'dan sonra yan cümle olmaz. #grammar
+! ; however, + karşı yönde tam cümle.
+@completion|conditionals|C|3
+? The damage caused by the oil spill would have been far worse ______.
+= Kurtarma ekipleri bu kadar çabuk varmasaydı petrol sızıntısının zararı çok daha kötü olurdu.
++ if rescue teams had not arrived so quickly | kurtarma ekipleri bu kadar çabuk varmasaydı | would have V3 ← if … had V3.
+- if rescue teams did not arrive so quickly | (did not) | Geçmişe dönük koşul had V3 ister. #tense
+- when rescue teams arrived at the scene | ekipler olay yerine vardığında | Koşul kipi yok. #tense
+- unless rescue teams have arrived quickly | ekipler çabuk varmadıkça | Zaman uyumsuz. #tense
+- because rescue teams arrived too late | ekipler çok geç vardığı için | would have koşul ister. #connector
+! would have V3 ↔ if + had V3.
+@completion|modal-perfect|H|3
+? The builders of Stonehenge must have been well organised, ______.
+= Dev taşları kilometrelerce taşımak yüzlerce kişinin ortak çabasını gerektirdiği için Stonehenge'i yapanlar iyi örgütlenmiş olmalı.
++ since moving the huge stones required hundreds of people | dev taşları taşımak yüzlerce kişi gerektirdiği için | must have çıkarımının dayanağı.
+- so that they would move the huge stones | dev taşları taşısınlar diye | Çıkarımın nedeni değil. #connector
+- although hundreds of people worked together | yüzlerce kişi birlikte çalışsa da | Karşıtlık yok. #connector
+- until the stones have been put in place | taşlar yerleştirilene kadar | Zaman uyumsuz. #tense
+- in spite of the size of the stones | taşların boyutuna rağmen | Büyüklük örgütlenmeyi destekler. #connector
+! must have V3 + since/because + kanıt.
+@completion|conj-purpose|D|2
+? In order to reduce traffic in the city centre, ______.
+= Şehir merkezindeki trafiği azaltmak için belediye araçlardan günlük ücret almaya başladı.
++ the council has introduced a daily charge for cars | belediye araçlara günlük ücret getirdi | Amaç → özne (yapan) + önlem.
+- the number of cars has doubled since 2010 | araç sayısı 2010'dan beri iki katına çıktı | Amaca ters. #context
+- there are too many cars on the roads | yollarda çok fazla araç var | Önlem değil, sorun. #context
+- because public transport is unreliable | toplu taşıma güvenilmez olduğu için | Ana cümle değil. #grammar
+- so people have to walk or cycle | bu yüzden insanlar yürümek zorunda | Bağlaç fazla. #connector
+! In order to V, + o amacı güden kişi/kurum.
+@completion|conj-cause-result|E|2
+? Class sizes in the school were reduced; as a result, ______.
+= Okulda sınıf mevcutları azaltıldı; sonuç olarak öğretmenler her öğrenciye daha çok zaman ayırabildi.
++ teachers were able to give more attention to each pupil | öğretmenler her öğrenciye daha çok ilgi gösterebildi | Mantıklı sonuç.
+- there had been more than forty pupils in each class | her sınıfta kırktan çok öğrenci vardı | Önceki durum, sonuç değil. #tense
+- the school was built in the nineteenth century | okul on dokuzuncu yüzyılda yapıldı | İlgisiz. #context
+- teachers had less time for individual pupils | öğretmenlerin her öğrenciye daha az zamanı kaldı | Beklenenin tersi. #trap
+- if more teachers were hired | daha çok öğretmen alınsa | Tam cümle değil. #grammar
+! ; as a result, + beklenen sonuç.
+@completion|relative|B|2
+? The laboratory ______ has been closed for safety reasons.
+= Virüsün ilk kez tanımlandığı laboratuvar güvenlik nedeniyle kapatıldı.
++ where the virus was first identified | virüsün ilk kez tanımlandığı | Yer + where + tam cümle.
+- which the virus was first identified | (which) | in which gerekir. #grammar
+- where was the virus first identified | (soru sırası) | Yan cümlede düz sıra. #grammar
+- it first identified the virus | virüsü ilk o tanımladı | Bağlaç yok, iki fiil. #grammar
+- whose scientists they identified the virus | (they fazla) | Özne iki kez. #grammar
+! Yer adı + where (= in which) + tam cümle.
+@completion|inversion|P|3
+? Not until we lose our sense of smell ______.
+= Koku duyumuzu yitirene kadar yemekten ne kadar keyif almamızı sağladığını fark etmeyiz.
++ do we realise how much it adds to the taste of food | yemeğin tadına ne kattığını fark ederiz | Not until + … → ana cümlede devrik yapı.
+- we realise how much it adds to the taste of food | (devriksiz) | Başta Not until varsa devrik gerekir. #grammar
+- how much do we realise it adds to the taste of food | (bozuk sıra) | Yapı bozuk. #grammar
+- did we realise how much it adds to the taste of food | (did) | lose (V1) ile did uyumsuz. #tense
+- that we realise how much it adds to the taste | (that) | that yalnız It is not until … yapısında olur. #trap
+! Not until + yan cümle, + yardımcı fiil + özne.
+@completion|adverbial-clauses|K|2
+? ______, the prices of basic goods doubled within a year.
+= Ülke para birimi değerini yitirdikten sonra temel malların fiyatı bir yılda iki katına çıktı.
++ After the national currency had lost its value | Ulusal para değerini yitirdikten sonra | After + had V3, V2.
+- After the national currency loses its value | (loses) | doubled ile uyumsuz. #tense
+- Whenever the national currency will lose its value | (will) | Zaman bağlacıyla will olmaz. #grammar
+- Lest the national currency should lose its value | değerini yitirmesin diye | Anlam uymaz. #connector
+- By the time the currency has lost its value | (has lost) | V2 ile uyumsuz. #tense
+! After + had V3 / V2, … V2.
+@completion|conj-contrast|N|3
+? However efficient modern batteries may be, ______.
+= Modern piller ne kadar verimli olursa olsun petrolün içerdiği enerjinin yalnızca küçük bir bölümünü depolayabilirler.
++ they store far less energy per kilogram than petrol | kilogram başına benzinden çok daha az enerji depolar | However + sıfat (ne kadar … olursa olsun) + sınır.
+- they have become much more efficient recently | son zamanlarda çok daha verimli oldular | Karşıtlık yok. #connector
+- as they are used in millions of cars | milyonlarca araçta kullanıldıkları için | Ana cümle değil. #grammar
+- so electric cars can travel longer distances | bu yüzden elektrikli arabalar uzun yol gidebilir | Bağlaç fazla, zıtlık yok. #connector
+- nor can they be recycled easily | kolay geri dönüştürülemezler de | nor önünde olumsuz cümle ister. #grammar
+! However + sıfat + özne + may be, + sınırlayıcı ana cümle.
+@completion|conj-contrast|S|2
+? Instead of prescribing medicine straight away, ______.
+= Doktor hemen ilaç yazmak yerine hastaya beslenmesini değiştirmesini önerdi.
++ the doctor advised the patient to change her diet | doktor hastaya beslenmesini değiştirmesini önerdi | instead of V-ing: özne doktor, seçenek farklı.
+- the patient was given strong tablets | hastaya güçlü haplar verildi | Özne ve anlam uymaz. #trap
+- the doctor wrote a prescription immediately | doktor hemen reçete yazdı | Aynı eylem, çelişki. #context
+- because the illness was not serious | hastalık ciddi olmadığı için | Ana cümle değil. #grammar
+- it would have been better to wait | beklemek daha iyi olurdu | Özne kopuk, yazan kişi yok. #grammar
+! Instead of V-ing, + aynı özne + başka eylem.
+@completion|noun-clauses|D|2
+? Whether the city will be able to host the games depends on ______.
+= Şehrin oyunlara ev sahipliği yapıp yapamayacağı, yeni havaalanının ne kadar çabuk tamamlanabileceğine bağlı.
++ how quickly the new airport can be completed | yeni havaalanının ne kadar çabuk tamamlanabileceğine | depend on + isim cümleciği.
+- how quickly can the new airport be completed | (soru sırası) | Düz sıra gerekir. #grammar
+- that the new airport is completed quickly | (that) | Edattan sonra that gelmez. #grammar
+- if the new airport is completed quickly | (if) | Edattan sonra if gelmez. #grammar
+- the new airport will be completed quickly | (bağlaçsız) | Bağlaç gerekli. #grammar
+! depend on + how/whether/what + düz sıra.
+@completion|conj-cause-result|A|2
+? Because the manuscript was written in a language nobody recognised, ______.
+= El yazması kimsenin tanımadığı bir dilde yazıldığı için uzmanlar içeriğini ancak tahmin edebildi.
++ experts could only guess at its contents | uzmanlar içeriğini ancak tahmin edebildi | Neden → beklenen sonuç.
+- it was translated without difficulty | güçlük çekilmeden çevrildi | Beklenenin tersi. #trap
+- so it remained a mystery for centuries | bu yüzden yüzyıllarca gizemini korudu | Because ile so olmaz. #connector
+- experts will guess at its contents | uzmanlar tahmin edecek | Zaman uyumsuz. #tense
+- its author has been famous for his poems | yazarı şiirleriyle ünlüdür | İlgisiz ve zaman kopuk. #context
+! Because …, + sonuç (so olmadan).
+@completion|conditionals|T|2
+? Employees may work from home as long as ______.
+= Çalışanlar, görevlerini zamanında tamamladıkları sürece evden çalışabilir.
++ they complete their tasks on time | görevlerini zamanında tamamladıkları | as long as = koşuluyla + V1.
+- they completed their tasks on time | (geçmiş) | may ile V1 uygundur. #tense
+- the office was being repaired | ofis onarılıyordu | Zaman uyumsuz. #tense
+- completing their tasks on time | (V-ing) | Bağlaç cümle ister. #grammar
+- many of them dislike travelling to work | çoğu işe gidip gelmeyi sevmez | Koşul değil. #context
+! as long as / provided that + V1.
+@completion|tense-present-perfect|B|2
+? Since the first mobile phone went on sale in 1983, ______.
+= İlk cep telefonu 1983'te satışa çıktığından beri bu cihazlar iletişim biçimimizi dönüştürdü.
++ these devices have transformed the way we communicate | bu cihazlar iletişim biçimimizi dönüştürdü | Since + V2, have V3.
+- these devices transformed the way we communicate | (V2) | since ana cümlede perfect ister. #tense
+- it had cost almost four thousand dollars | dört bin dolara yakın tutmuştu | Zaman ve anlam uymaz. #tense
+- people will carry them everywhere they go | insanlar onları her yere taşıyacak | Zaman uyumsuz. #tense
+- few people were able to afford one | az kişi alabiliyordu | since ile perfect gerekir. #tense
+! Since + V2, + have/has V3.
+@completion|conj-contrast|H|2
+? The Vikings are usually remembered as violent raiders, yet ______.
+= Vikingler genellikle acımasız yağmacılar olarak anılır, oysa çoğu barışçı çiftçi ve tüccardı.
++ most of them were peaceful farmers and traders | çoğu barışçı çiftçi ve tüccardı | yet: yaygın izlenim ↔ gerçek.
+- they attacked many towns along the coast | kıyıda birçok kasabaya saldırdılar | Aynı yönde. #connector
+- they were feared throughout northern Europe | kuzey Avrupa'da korkulurlardı | Aynı yönde. #connector
+- because they destroyed churches and villages | kiliseleri yıktıkları için | yet because uymaz. #grammar
+- their ships are displayed in a museum in Oslo | gemileri Oslo'da müzede sergileniyor | Karşıtlık kurmaz. #context
+! usually remembered as X, yet + X'in tersi.
+@completion|conj-purpose|C|3
+? Visitors to the reserve must stay on the marked paths lest ______.
+= Rezerve gelen ziyaretçiler, yerde yuva yapan kuşları rahatsız etmesinler diye işaretli yollardan ayrılmamalı.
++ they disturb the birds nesting on the ground | yerde yuva yapan kuşları rahatsız ederler (diye) | lest + olumlu V1 = -mesin diye.
+- they do not disturb the birds nesting there | (olumsuz) | lest zaten olumsuzluk taşır. #trap
+- they enjoyed the beautiful scenery | manzaradan keyif aldılar | Zaman ve anlam uymaz. #tense
+- to protect the birds nesting on the ground | kuşları korumak için | lest cümle ister. #grammar
+- the birds have already left their nests | kuşlar yuvalarını çoktan terk etti | Kaçınılan sonuç değil. #context
+! lest = -mesin diye; ardından olumlu (should) V1.
+@completion|conditionals|S|2
+? Were hospitals to share their data more openly, ______.
+= Hastaneler verilerini daha açık paylaşsa nadir hastalıklar çok daha erken fark edilebilirdi.
++ rare diseases could be detected much earlier | nadir hastalıklar çok daha erken fark edilebilir | Were + S + to V = If … were to: would/could V1.
+- rare diseases have been detected much earlier | (have been) | Koşul kipi yok. #tense
+- rare diseases will be detected much earlier | (will) | Were to ile would/could kullanılır. #tense
+- they had been able to detect rare diseases | (had) | Koşul kipi yok. #tense
+- because patients' privacy must be protected | hastaların gizliliği korunmalı diye | Ana cümle değil. #grammar
+! Were + S + to V1 → would/could/might V1.
+@completion|conj-contrast|P|2
+? ______, extroverts are not necessarily happier than introverts.
+= Yaygın inanışın aksine dışa dönükler içe dönüklerden mutlaka daha mutlu değildir.
++ Contrary to popular belief | Yaygın inanışın aksine | not necessarily: yaygın kanıyı düzeltir.
+- As is widely believed | Yaygın olarak inanıldığı gibi | Cümle inanışı yadsıyor. #trap
+- For this reason alone | Yalnızca bu nedenle | Önceki neden yok. #connector
+- Because of their many friends | Çok arkadaşları olduğu için | Sonuçla çelişir. #connector
+- In order to be happy | Mutlu olmak için | Amaç ilişkisi yok. #connector
+! not necessarily → yaygın kanının düzeltilmesi.
+@completion|noun-clauses|N|2
+? The fact that solar panels have become so cheap ______.
+= Güneş panellerinin bu kadar ucuzlaması birçok hane için onları çekici kılıyor.
++ makes them attractive to many households | onları birçok hane için çekici kılıyor | The fact that … (özne) + tekil fiil.
+- making them attractive to many households | (making) | Ana fiil yok. #grammar
+- they are attractive to many households | (they) | Özne iki kez. #grammar
+- which makes them attractive to households | (which) | Ana cümle kurulmaz. #grammar
+- because many households can afford them | (because) | Ana fiil yok. #grammar
+! The fact that … = özne; ardından tekil çekimli fiil.
+@completion|adverbial-clauses|G|2
+? Just as bees are essential for fruit trees, ______.
+= Arılar meyve ağaçları için nasıl vazgeçilmezse solucanlar da sağlıklı toprak için öyledir.
++ so earthworms are vital for healthy soil | solucanlar da sağlıklı toprak için hayatidir | Just as …, so …: koşutluk.
+- but earthworms are found in most soils | ama solucanlar çoğu toprakta bulunur | Koşutluk yok. #connector
+- earthworms were ignored for a long time | solucanlar uzun süre göz ardı edildi | Koşutluk yok. #context
+- because they carry pollen from flower to flower | çiçekten çiçeğe polen taşıdıkları için | Ana cümle değil. #grammar
+- than earthworms are for healthy soil | (than) | Karşılaştırma yapısı değil. #grammar
+! Just as A …, so B …: aynı türden ilişki.
+@completion|conj-addition|A|2
+? Besides being a gifted painter, Leonardo da Vinci ______.
+= Leonardo da Vinci yetenekli bir ressam olmasının yanı sıra uçan makineler de tasarladı.
++ designed machines that were centuries ahead of their time | çağının yüzyıllarca ilerisinde makineler tasarladı | Besides: başka bir yeteneği ekler.
+- painted some of the finest portraits in the world | dünyanın en güzel portrelerinden bazılarını yaptı | Yeni yön eklemez: yine ressamlık. #trap
+- was not interested in anything but painting | resimden başka bir şeyle ilgilenmedi | Besides ile çelişir. #connector
+- having studied the anatomy of birds | kuşların anatomisini inceleyerek | Ana fiil yok. #grammar
+- who was born in a small town near Florence | Floransa yakınında doğan | Ana fiil yok. #grammar
+! Besides A → A'dan farklı ikinci özellik.
+@completion|tense-future|D|3
+? By 2050, two out of three people on Earth ______.
+= 2050'ye gelindiğinde dünyadaki her üç kişiden ikisi şehre taşınmış olacak.
++ will have moved to an urban area | kentsel alana taşınmış olacak | By + gelecek → will have V3.
+- have moved to an urban area | (have moved) | By 2050 gelecektir. #tense
+- had moved to an urban area | (had moved) | Gelecek nokta. #tense
+- moving to an urban area | (moving) | Çekimli fiil yok. #grammar
+- would have moved to an urban area | (would have) | Koşul yok. #tense
+! By + gelecek tarih → will have V3.
+@completion|conj-cause-result|C|2
+? Owing to a long period without rain, ______.
+= Uzun süren yağışsızlık nedeniyle yetkililer suyun bahçede kullanımını yasakladı.
++ the authorities banned the use of water in gardens | yetkililer bahçede su kullanımını yasakladı | Neden (isim) → sonuç.
+- the reservoirs were full to the top | barajlar ağzına kadar doluydu | Beklenenin tersi. #trap
+- it had not rained for more than three months | üç aydan uzun süredir yağmamıştı | Nedenin tekrarı. #context
+- so the authorities banned the use of water | bu yüzden yasakladı | Bağlaç fazla. #connector
+- farmers managed to harvest more than usual | çiftçiler her zamankinden çok hasat etti | Beklenenin tersi. #trap
+! Owing to + olumsuz neden → olumsuz sonuç/önlem.
+@completion|gerund-infinitive|E|2
+? It is no use ______.
+= Öğrencilere neyin önemli olduğunu açıklamadan uzun listeler ezberletmenin yararı yoktur.
++ making students memorise lists they do not understand | öğrencilere anlamadıkları listeleri ezberletmenin | It is no use + V-ing.
+- to make students to memorise long lists | (to make … to) | no use V-ing ister; make + V1. #grammar
+- that students memorise long lists | (that) | Kalıp V-ing ile. #grammar
+- made students memorise long lists | (made) | Kalıp V-ing ile. #grammar
+- for making students to memorise lists | (for) | Yapı bozuk. #grammar
+! It is no use / no good + V-ing.
+@completion|causative|H|3
+? In 1632, the emperor Shah Jahan had ______.
+= 1632'de imparator Şah Cihan eşinin anısına muhteşem bir anıt mezar yaptırdı.
++ a magnificent tomb built in memory of his wife | eşinin anısına muhteşem bir anıt mezar yaptırdı | have something done = yaptırmak.
+- a magnificent tomb build in memory of his wife | (build) | Nesne cansız: V3 gerekir. #grammar
+- to be built a magnificent tomb for his wife | (to be built) | Yapı bozuk. #grammar
+- building a magnificent tomb for his wife | (building) | Ettirgen V3 ister. #grammar
+- workers to build a tomb in memory of his wife | (workers to build) | have + kişi + V1 (to'suz). #trap
+! have + şey + V3; have + kişi + V1.
+@completion|conj-contrast|B|2
+? Dolphins may look like fish; in fact, ______.
+= Yunuslar balığa benzeyebilir; aslında havadan soluyan memelilerdir.
++ they are mammals that breathe air | hava soluyan memelilerdir | in fact: görünüş ↔ gerçek.
+- they spend their whole life in the sea | bütün ömürlerini denizde geçirirler | Görünüşü düzeltmez. #context
+- they have fins and a tail like fish | balık gibi yüzgeç ve kuyrukları vardır | Aynı yönde. #trap
+- which is why people often confuse them | bu yüzden karıştırılırlar | Ana cümle değil. #grammar
+- fish are caught in much larger numbers | balıklar çok daha büyük sayıda avlanır | Konu değişir. #context
+! may look like …; in fact, + doğrusu.
+@completion|conj-contrast|K|3
+? While it is true that tourism creates jobs, ______.
+= Turizmin iş yarattığı doğru olsa da bunların çoğu mevsimlik ve düşük ücretlidir.
++ many of them are seasonal and poorly paid | çoğu mevsimlik ve düşük ücretlidir | Kabul + sınırlama; them = jobs.
+- it is an important source of employment | önemli bir istihdam kaynağıdır | Aynı bilgi. #trap
+- hotels are built to welcome more visitors | daha çok ziyaretçi için oteller yapılır | Sınırlama yok. #context
+- however most of them are badly paid | (however) | While ile however olmaz. #connector
+- when the number of visitors increased | ziyaretçi sayısı artınca | Ana cümle değil. #grammar
+! While it is true that A, + A'nın sınırı.
+@completion|dependent-prepositions|S|2
+? Patients with this rare condition are incapable ______.
+= Bu nadir hastalığı olanlar ağrı hissedemez.
++ of feeling pain in any part of their body | vücutlarının hiçbir yerinde ağrı hissetmekten (yoksundur) | incapable of V-ing.
+- to feel pain in any part of their body | (to feel) | unable to; incapable of. #trap
+- of feel pain in any part of their body | (of feel) | Edattan sonra V-ing. #grammar
+- that they feel pain in any part of their body | (that) | Kalıp of ile. #grammar
+- in feeling pain in any part of their body | (in) | Edat of. #grammar
+! capable/incapable of V-ing; able/unable to V.
+@completion|conj-contrast|D|2
+? The new metro line was completed three years late; even so, ______.
+= Yeni metro hattı üç yıl geç tamamlandı; yine de kısa sürede kentin en işlek hattı oldu.
++ it soon became the busiest in the city | kısa sürede kentin en işleği oldu | even so = buna rağmen.
+- its cost had risen because of the delay | gecikme yüzünden maliyeti artmıştı | Aynı yönde olumsuz. #connector
+- the engineers met unexpected problems | mühendisler beklenmedik sorunlarla karşılaştı | Gecikmenin nedeni, karşıtlık yok. #context
+- residents complained about the delay | sakinler gecikmeden yakındı | Beklenen sonuç. #connector
+- although passengers were very pleased | yolcular çok memnun olsa da | Ana cümle değil. #grammar
+! even so / nevertheless + beklenmedik olumlu sonuç.
+@completion|tense-agreement|T|2
+? The minister denied that ______.
+= Bakan, hükümetin vergileri artırmayı planladığını yalanladı.
++ the government was planning to raise taxes | hükümetin vergileri artırmayı planladığını | denied (V2) → was planning.
+- the government is planning raise taxes | (planning raise) | to eksik ve zaman uyumsuz. #grammar
+- was the government planning to raise taxes | (soru sırası) | that'ten sonra düz sıra. #grammar
+- the government to raise taxes next year | (to raise) | Çekimli fiil yok. #grammar
+- would raise taxes the following year | (öznesiz) | Özne yok. #grammar
+! denied that + özne + geçmiş fiil.
+@completion|reduced-relative|A|2
+? The letters ______ give us a vivid picture of daily life in the camp.
+= Askerlerin ailelerine yazdığı mektuplar kamptaki günlük yaşamın canlı bir tablosunu sunar.
++ written by the soldiers to their families | askerlerce ailelerine yazılan | which were written → written.
+- were written by the soldiers to their families | (were written) | İkinci çekimli fiil. #grammar
+- writing by the soldiers to their families | (writing) | Mektup yazılır: V3. #grammar
+- which written by the soldiers to their families | (which written) | were eksik. #grammar
+- the soldiers were written to their families | (askerler yazıldı) | Anlam bozuk. #grammar
+! İsim + V3 … + ana fiil (give).
+@completion|quantifiers|G|2
+? There was so little rain that spring that ______.
+= O bahar o kadar az yağmur yağdı ki çiftçiler hiçbir şey ekemedi.
++ farmers were unable to plant anything | çiftçiler hiçbir şey ekemedi | so little … that: olumsuz sonuç.
+- the fields were covered with water | tarlalar suyla kaplıydı | Beklenenin tersi. #trap
+- farmers planted more than ever before | çiftçiler her zamankinden çok ekti | Beklenenin tersi. #trap
+- than in any other year | (than) | that sonuç cümlesi ister. #grammar
+- to make planting impossible | (to make) | Cümle gerekir. #grammar
+! so little + sayılamayan isim + that + sonuç.
+@completion|conj-contrast|E|2
+? Whereas private schools are free to choose their pupils, ______.
+= Özel okullar öğrencilerini seçmekte özgürken devlet okulları bölgelerinde yaşayan herkesi kabul etmek zorundadır.
++ state schools must accept everyone living in their area | devlet okulları bölgelerindeki herkesi kabul etmek zorunda | free to choose ↔ must accept everyone.
+- they often select the most successful children | çoğu zaman en başarılı çocukları seçerler | Aynı yönde. #connector
+- parents have to pay high fees every year | ebeveynler her yıl yüksek ücret öder | Karşılaştırılan öğe yok. #context
+- so do most state schools in the country | çoğu devlet okulu da öyle yapar | Benzerlik, karşıtlık değil. #trap
+- in spite of the high fees they charge | aldıkları yüksek ücrete rağmen | Ana cümle değil. #grammar
+! Whereas A …, B (A'nın karşıtı) ….
+@completion|conditionals|P|2
+? We would probably make fewer mistakes if ______.
+= Karar vermeden önce daha çok uyusak muhtemelen daha az hata yapardık.
++ we slept more before making important decisions | önemli kararlardan önce daha çok uyusak | would V1 ← if + V2.
+- we sleep more before making important decisions | (sleep) | would ile V2 gerekir. #tense
+- we would sleep more before important decisions | (would) | if içinde would olmaz. #grammar
+- sleeping more before making decisions | (sleeping) | if cümle ister. #grammar
+- we have slept more before making decisions | (have slept) | would ile V2 gerekir. #tense
+! would V1 ↔ if + V2.

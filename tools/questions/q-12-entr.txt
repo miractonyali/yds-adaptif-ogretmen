@@ -1,0 +1,312 @@
+@en_tr||S|2
+? Although the vaccine does not provide complete protection, it greatly reduces the risk of severe illness.
++ Aşı tam koruma sağlamasa da ağır hastalık riskini büyük ölçüde azaltır. | Although = -sa da; greatly = büyük ölçüde; severe = ağır.
+- Aşı tam koruma sağlamadığı için ağır hastalık riski büyük ölçüde artar. | Zıtlık nedene, azalma artışa çevrilmiş. #connector
+- Aşı ağır hastalık riskini azaltsa da tam koruma sağladığı söylenemez. | Ana cümle ile yan cümle yer değiştirmiş; greatly düşmüş. #trap
+- Aşı, tam koruma sağlamasa da hastalık riskini tamamen ortadan kaldırır. | reduce = azaltmak, ortadan kaldırmak değil. #translation
+- Aşı tam koruma sağlarsa ağır hastalık riski büyük ölçüde azalacaktır. | Koşul yok. #connector
+! Önce bağlacı (Although), sonra ana fiili (reduces) eşle.
+@en_tr||K|2
+? The company had to close two of its factories because the demand for its products had fallen sharply.
++ Şirket, ürünlerine olan talep hızla düştüğü için iki fabrikasını kapatmak zorunda kaldı. | had to = zorunda kaldı; because = için; had fallen = önceki düşüş.
+- Şirket iki fabrikasını kapattığı için ürünlerine olan talep hızla düştü. | Neden ile sonuç yer değiştirmiş. #trap
+- Şirket, ürünlerine olan talep düşerse iki fabrikasını kapatmak zorunda kalacak. | Koşul ve gelecek yok. #tense
+- Şirket, ürünlerine olan talep hızla düşmesine rağmen iki fabrikasını kapatmadı. | Zıtlık ve olumsuzluk yok. #connector
+- Şirket, ürünlerine olan talep biraz düştüğü için iki fabrikasını kapatmayı düşünüyor. | sharply ≠ biraz; kapatma gerçekleşti. #translation
+! because cümlesi Türkçede öne gelir; neden yönünü koru.
+@en_tr||C|2
+? Unless urgent measures are taken, many coral reefs will have disappeared by the end of this century.
++ Acil önlemler alınmazsa birçok mercan resifi bu yüzyılın sonuna kadar yok olmuş olacak. | unless = -mazsa; will have V3 = -mış olacak.
+- Acil önlemler alındığı için birçok mercan resifi bu yüzyılın sonunda kurtulmuş olacak. | Koşul nedene, anlam tersine dönmüş. #trap
+- Acil önlemler alınsa bile birçok mercan resifi bu yüzyılın sonuna kadar yok olacak. | unless ≠ even if. #connector
+- Acil önlemler alınmadığı için birçok mercan resifi geçen yüzyılın sonunda yok oldu. | Zaman yanlış. #tense
+- Bu yüzyılın sonuna kadar acil önlemler alınırsa bütün mercan resifleri yok olmaktan kurtulur. | by the end … ana cümleye aittir; many ≠ bütün. #trap
+! unless + olumlu fiil Türkçede olumsuz koşul olur.
+@en_tr||A|2
+? The museum, which was opened to the public in 1905, contains one of the richest collections of Islamic art in the world.
++ 1905'te halka açılan müze, dünyanın en zengin İslam sanatı koleksiyonlarından birini barındırıyor. | which cümleciği isimden önce; one of the richest = en zenginlerden biri.
+- Müze 1905'te halka açıldığında dünyanın en zengin İslam sanatı koleksiyonuna sahipti. | contains bugünkü durum; one of düşmüş. #tense
+- Dünyanın en zengin İslam sanatı koleksiyonunu barındıran müze 1905'te halka açıldı. | Ana cümle yan cümle olmuş; one of düşmüş. #trap
+- 1905'te halka açılan müze, dünyadaki zengin İslam sanatı eserlerinin çoğunu barındırıyor. | one of the richest collections ≠ eserlerin çoğu. #translation
+- 1905'te kurulan müze, İslam sanatının dünyadaki en zengin koleksiyonlarından birini halka açtı. | Açılan müzedir, koleksiyon değil. #trap
+! , which …, → Türkçede ismin önüne "-an/-en".
+@en_tr||E|2
+? Children should be encouraged to ask questions rather than simply memorise facts.
++ Çocuklar yalnızca bilgileri ezberlemek yerine soru sormaya teşvik edilmelidir. | should be encouraged = teşvik edilmeli; rather than = yerine.
+- Çocuklar soru sormak yerine bilgileri ezberlemeye teşvik edilmelidir. | Seçenekler yer değiştirmiş. #trap
+- Çocuklar hem bilgileri ezberlemeye hem de soru sormaya teşvik edilmelidir. | rather than ≠ hem … hem. #connector
+- Çocuklar, bilgileri ezberledikten sonra soru sormaya teşvik edilir. | Zaman ilişkisi ve gereklilik kaybı. #trap
+- Çocuklar soru sormaya teşvik edilirse bilgileri daha kolay ezberler. | Koşul yok. #connector
+! A rather than B: tercih edilen A'dır.
+@en_tr||D|2
+? Not only did the earthquake destroy thousands of homes, but it also cut off the city's water supply.
++ Deprem yalnızca binlerce evi yıkmakla kalmadı, şehrin su şebekesini de kesintiye uğrattı. | Not only … but also = yalnızca … kalmadı, … de.
+- Deprem binlerce evi yıkmadı, ama şehrin su şebekesini kesintiye uğrattı. | Not only olumsuzluk sanılmış. #trap
+- Deprem, şehrin su şebekesini kestiği için binlerce ev yıkıldı. | Neden ilişkisi yok. #connector
+- Deprem binlerce evi yıksa da şehrin su şebekesi kesintiye uğramadı. | Tersi. #trap
+- Deprem ya binlerce evi yıkacak ya da şehrin suyunu kesecekti. | either … or değil, zaman yanlış. #connector
+! Başta Not only → devrik yapı; anlam olumludur.
+@en_tr||H|2
+? It is widely believed that the Great Pyramid was built by slaves, but recent findings suggest otherwise.
++ Büyük Piramit'in köleler tarafından yapıldığına yaygın olarak inanılır, ancak son bulgular bunun aksini düşündürüyor. | widely believed = yaygın inanış; suggest otherwise = aksini düşündürmek.
+- Büyük Piramit'in köleler tarafından yapıldığı son bulgularla kesin olarak kanıtlanmıştır. | Tersi. #trap
+- Son bulgular Büyük Piramit'i kölelerin yaptığını düşündürse de buna pek inanan yoktur. | Bulgu ile inanış yer değiştirmiş. #trap
+- Büyük Piramit'in köleler tarafından yapıldığına inananlar son bulguları kabul etmiyor. | Kabul etmeme bilgisi yok. #context
+- Büyük Piramit'in köleler tarafından yapıldığı biliniyor, ancak son bulgular başka yapıları gösteriyor. | otherwise = aksi; başka yapılar değil. #translation
+! It is believed that = -dığına inanılır; otherwise = aksi yönde.
+@en_tr||S|2
+? The number of people suffering from food allergies has doubled over the last twenty years.
++ Besin alerjisi olan insanların sayısı son yirmi yılda iki katına çıktı. | has doubled = iki katına çıktı; over the last = son … -da.
+- Besin alerjisi olan insanların sayısı yirmi yıl içinde iki katına çıkacak. | Gelecek değil. #tense
+- Yirmi yıl önce besin alerjisi olanların sayısı bugünkünün iki katıydı. | Yön ters. #trap
+- Son yirmi yılda insanların yarısında besin alerjisi görüldü. | İki katı ≠ yarısı. #translation
+- Besin alerjisi olan insanlar son yirmi yılda iki kat daha fazla acı çekti. | suffer from = -den mustarip olmak; artan sayıdır. #trap
+! suffer from + hastalık = o hastalığı olmak.
+@en_tr||H|2
+? Had the captain listened to the warnings, the ship would not have hit the iceberg.
++ Kaptan uyarılara kulak verseydi gemi buzdağına çarpmazdı. | Had + özne + V3 = -seydi; would not have V3 = -mazdı.
+- Kaptan uyarılara kulak verdiği hâlde gemi buzdağına çarptı. | Kulak vermedi. #trap
+- Kaptan uyarılara kulak verirse gemi buzdağına çarpmaz. | Geçmişe dönük koşul. #tense
+- Gemi buzdağına çarptıktan sonra kaptan uyarılara kulak verdi. | Zaman ilişkisi değil. #connector
+- Kaptan uyarıları dinleyince geminin buzdağına çarpacağını anladı. | Koşul yok. #context
+! Had ile başlayan devrik yapı = If … had V3.
+@en_tr||P|2
+? What distinguishes humans from other animals is their ability to imagine things that do not exist.
++ İnsanları diğer hayvanlardan ayıran, var olmayan şeyleri hayal edebilmeleridir. | What … is = -en/-an şey … -dır.
+- İnsanlar, diğer hayvanların var olmayan şeyleri hayal edebildiğini anlayamaz. | Yapı ve anlam bozulmuş. #trap
+- İnsanları diğer hayvanlardan ayıran nedir ve var olmayan şeyleri nasıl hayal ederler? | What burada soru değildir. #grammar
+- Diğer hayvanlar da insanlar gibi var olmayan şeyleri hayal edebilir. | Tersi. #trap
+- İnsanların hayal edebildiği şeyler diğer hayvanlar için var değildir. | Öğeler karışmış. #translation
+! What + fiil … is … = "… -en şey, …-dır".
+@en_tr||G|2
+? Farmers are being urged to use less fertiliser so that rivers will not be polluted.
++ Nehirler kirlenmesin diye çiftçilere daha az gübre kullanmaları yönünde çağrı yapılıyor. | are being urged = çağrı yapılıyor; so that … not = -mesin diye.
+- Çiftçiler daha az gübre kullandığı için nehirler artık kirlenmiyor. | Amaç nedene, plan gerçeğe çevrilmiş. #connector
+- Nehirler kirlendiği için çiftçilerin gübre kullanması yasaklandı. | urge ≠ yasaklamak; neden ≠ amaç. #translation
+- Çiftçiler, nehirlerin kirlenmemesi için yetkililere çağrı yapıyor. | Edilgen: çağrı çiftçilere yapılıyor. #grammar
+- Çiftçilere, nehirleri kirletmeyen yeni bir gübre kullanmaları öneriliyor. | less = daha az; yeni değil. #translation
+! are being V3 = şu anda … -ılıyor (edilgen + sürme).
+@en_tr||B|2
+? The more we learn about the brain, the more complex it appears to be.
++ Beyin hakkında ne kadar çok şey öğrenirsek o kadar karmaşık görünüyor. | The more …, the more … = ne kadar … o kadar.
+- Beyin karmaşık olduğu için hakkında çok az şey öğrenebiliyoruz. | Oran nedene çevrilmiş. #connector
+- Beyin hakkında çok şey öğrendik, ancak o hâlâ en karmaşık organımız. | Oran kaybolmuş. #trap
+- Beyin ne kadar karmaşıksa öğrenmemiz o kadar kolaylaşır. | Öğeler karışmış, anlam ters. #trap
+- Beyin hakkında daha çok şey öğrenirsek karmaşıklığını çözebiliriz. | Koşul/olanak yok. #context
+! appear to be = gibi görünmek.
+@en_tr||B|2
+? Few inventions have influenced daily life as deeply as the electric light.
++ Günlük yaşamı elektrik ışığı kadar derinden etkileyen çok az buluş vardır. | few = çok az; as deeply as = kadar derinden.
+- Elektrik ışığı günlük yaşamı derinden etkileyen birkaç buluştan biridir. | few ≠ a few; karşılaştırma kaybı. #trap
+- Birçok buluş günlük yaşamı elektrik ışığından daha derinden etkilemiştir. | Tersi. #trap
+- Elektrik ışığı kadar derinden etkilenen çok az buluş vardır. | Etkileyen, etkilenen değil. #grammar
+- Elektrik ışığı günlük yaşamı bugüne dek pek az etkilemiştir. | few ışığa değil buluşlara aittir. #trap
+! few (olumsuz) = çok az, neredeyse hiç.
+@en_tr||T|2
+? The witness claimed to have seen the suspect leaving the building shortly after midnight.
++ Tanık, şüpheliyi gece yarısından kısa süre sonra binadan çıkarken gördüğünü ileri sürdü. | claimed to have seen = gördüğünü ileri sürdü; shortly after = kısa süre sonra.
+- Tanık, şüphelinin gece yarısından kısa süre önce binaya girdiğini ileri sürdü. | after ≠ önce; leaving ≠ girmek. #translation
+- Tanık gece yarısından sonra binadan çıkarken şüpheliyi gördüğünü ileri sürdü. | Çıkan şüphelidir; shortly düşmüş. #trap
+- Şüpheli, tanığın onu binadan çıkarken görmediğini ileri sürdü. | Söyleyen tanıktır. #trap
+- Tanığın şüpheliyi gece yarısından sonra binadan çıkarken gördüğü kanıtlandı. | claim ≠ kanıtlamak. #vocab
+! claim to have V3 = -dığını ileri sürmek (önceki eylem).
+@en_tr||K|2
+? Instead of raising taxes, the government intends to cut public spending.
++ Hükümet vergileri artırmak yerine kamu harcamalarını kısmayı amaçlıyor. | instead of = yerine; intend = amaçlamak; cut = kısmak.
+- Hükümet kamu harcamalarını kısmak yerine vergileri artırmayı amaçlıyor. | Seçenekler yer değiştirmiş. #trap
+- Hükümet hem vergileri artırmayı hem de kamu harcamalarını kısmayı amaçlıyor. | instead of ≠ hem hem. #connector
+- Hükümet vergileri artırdığı için kamu harcamalarını kısmadı. | Neden yok, zaman yanlış. #connector
+- Hükümet vergileri artırmadan önce kamu harcamalarını kısmıştı. | Zaman ilişkisi yok. #connector
+! Instead of A, … B: yapılacak olan B.
+@en_tr||T|2
+? No sooner had the peace treaty been signed than new conflicts broke out along the border.
++ Barış antlaşması imzalanır imzalanmaz sınır boyunca yeni çatışmalar çıktı. | No sooner … than = -r … -mez; broke out = çıktı.
+- Barış antlaşması, sınır boyunca yeni çatışmalar çıkmadan imzalanamadı. | Yapı yanlış çözülmüş. #trap
+- Sınır boyunca çıkan yeni çatışmalar yüzünden barış antlaşması imzalanmadı. | İmzalandı. #trap
+- Barış antlaşması imzalandıktan çok sonra sınırda yeni çatışmalar çıktı. | hemen sonra. #connector
+- Barış antlaşması, sınırdaki çatışmaları kısa sürede sona erdirdi. | break out = patlak vermek. #vocab
+! No sooner had A than B = A olur olmaz B.
+@en_tr||G|2
+? Because honey contains so little water, bacteria can hardly survive in it.
++ Bal çok az su içerdiği için bakteriler onun içinde neredeyse hiç yaşayamaz. | so little = çok az; hardly = neredeyse hiç.
+- Bal çok az su içerdiği için bakteriler onun içinde zor da olsa çoğalır. | hardly ≠ zor da olsa. #trap
+- Bal çok az su içermesine rağmen bakteriler onun içinde kolayca yaşar. | Zıtlık yok, anlam ters. #connector
+- Balın içinde yaşayan bakteriler suyunu büyük ölçüde azaltır. | Neden–sonuç bozulmuş. #trap
+- Bal su içermediği için içinde hiçbir zaman bakteri bulunmaz. | so little ≠ hiç; hardly ≠ never. #translation
+! hardly = neredeyse hiç (olumsuz anlam taşır).
+@en_tr||B|2
+? The findings of the study should be treated with caution, as only thirty people took part in it.
++ Çalışmaya yalnızca otuz kişi katıldığı için bulgularına temkinle yaklaşılmalıdır. | as = -dığı için; treat with caution = temkinle yaklaşmak.
+- Çalışmaya yalnızca otuz kişi katılsa da bulguları güvenle kullanılabilir. | Zıtlık ve ters anlam. #connector
+- Çalışmaya katılan otuz kişi bulgulara temkinle yaklaştı. | Yaklaşması gereken okurdur. #trap
+- Çalışmaya otuz kişi katılırken bulguları dikkatle incelendi. | as burada neden; should kaybolmuş. #connector
+- Bulguların güvenilir olması için çalışmaya en az otuz kişi katılmalıdır. | only thirty ≠ en az otuz. #trap
+! , as … cümle sonunda çoğu zaman neden bildirir.
+@en_tr||D|2
+? Many of the problems facing large cities today could have been avoided if they had been planned better.
++ Bugün büyük şehirlerin karşılaştığı sorunların birçoğu, daha iyi planlansalardı önlenebilirdi. | could have been avoided = önlenebilirdi; if … had been = -salardı.
+- Bugün büyük şehirlerin karşılaştığı sorunların birçoğu daha iyi planlanırsa önlenebilir. | Geçmişe dönük koşul. #tense
+- Büyük şehirler daha iyi planlandığı için bugün birçok sorunla karşılaşmıyor. | Gerçeğin tersi. #trap
+- Bugün büyük şehirlerin karşılaştığı sorunların hiçbiri planlamayla önlenemezdi. | many ≠ hiçbiri; anlam ters. #trap
+- Büyük şehirler daha iyi planlanmalı, yoksa birçok sorunla karşılaşabilirler. | Öneri ve gelecek yok. #tense
+! could have been V3 = -ebilirdi (ama olmadı).
+@en_tr||E|2
+? Neither the teachers nor the parents were informed about the changes in the curriculum.
++ Müfredattaki değişiklikler hakkında ne öğretmenlere ne de ebeveynlere bilgi verildi. | neither … nor = ne … ne de; were informed = bilgi verildi.
+- Müfredattaki değişiklikler hakkında ebeveynlere değil, öğretmenlere bilgi verildi. | İkisi de bilgilendirilmedi. #trap
+- Öğretmenler de ebeveynler de müfredatta değişiklik yapılmasını istemedi. | inform ≠ istemek. #vocab
+- Müfredattaki değişiklikler hakkında ya öğretmenlere ya da ebeveynlere bilgi verilecek. | either … or değil. #connector
+- Ne öğretmenler ne de ebeveynler müfredattaki değişiklikler hakkında bilgi verdi. | Edilgen etkene çevrilmiş. #grammar
+! were informed (edilgen) = bilgilendirildiler.
+@en_tr||C|2
+? Glass can be recycled again and again without losing its quality, whereas plastic becomes weaker each time.
++ Cam niteliğini yitirmeden tekrar tekrar geri dönüştürülebilirken plastik her seferinde zayıflar. | without losing = yitirmeden; whereas = -ken/oysa.
+- Cam da plastik de niteliğini yitirmeden tekrar tekrar geri dönüştürülebilir. | Karşıtlık silinmiş. #trap
+- Cam her geri dönüştürüldüğünde niteliğini yitirirken plastik zayıflamaz. | Öğeler yer değiştirmiş. #trap
+- Cam niteliğini yitirmediği için plastikten daha sık geri dönüştürülür. | Neden ve sıklık bilgisi yok. #connector
+- Cam, plastikle birlikte geri dönüştürülürse her seferinde zayıflar. | Koşul yok. #context
+! whereas iki öğeyi karşılaştırır; hangisinin ne olduğunu koru.
+@en_tr||D|2
+? By the time help arrived, the villagers had already put out the fire.
++ Yardım ulaştığında köylüler yangını çoktan söndürmüştü. | By the time + V2, had V3 = -dığında … -mıştı.
+- Yardım ulaşınca köylüler yangını söndürmeye başladı. | had already = önceden bitmiş. #tense
+- Köylüler yangını söndüremeden yardım ulaştı. | Söndürmüşlerdi. #trap
+- Yardım ulaşana kadar köylüler yangının çıktığını fark etmemişti. | put out = söndürmek. #vocab
+- Yardım zamanında ulaşsaydı köylüler yangını söndürebilirdi. | Koşul yok. #tense
+! put out a fire = yangını söndürmek.
+@en_tr||S|2
+? The success of a treatment depends not only on the drug itself but also on the patient's lifestyle.
++ Bir tedavinin başarısı yalnızca ilacın kendisine değil, hastanın yaşam tarzına da bağlıdır. | depend on = bağlı olmak; not only … but also.
+- Bir tedavinin başarısı ilaca değil, hastanın yaşam tarzına bağlıdır. | only düşmüş. #trap
+- Bir tedavinin başarısı, ilacın hastanın yaşam tarzına uygun olmasına bağlıdır. | Uygunluk bilgisi yok. #context
+- Hastanın yaşam tarzı hem ilacın hem de tedavinin başarısına bağlıdır. | İlişki ters. #trap
+- Başarılı bir tedavi hastanın yaşam tarzını da ilacını da değiştirir. | depend on yok sayılmış. #translation
+! not only A but also B: ikisi de geçerli.
+@en_tr||K|2
+? He was accused of having sold confidential information to a rival company.
++ Rakip bir şirkete gizli bilgi satmış olmakla suçlandı. | be accused of having V3 = -mış olmakla suçlanmak.
+- Rakip bir şirketi gizli bilgi satmakla suçladı. | Edilgen: suçlanan kendisi. #grammar
+- Rakip bir şirkete gizli bilgi satmayı reddetti. | accuse ≠ reddetmek. #vocab
+- Rakip bir şirkete gizli bilgi sattığını itiraf etti. | accuse ≠ itiraf. #vocab
+- Rakip bir şirketten gizli bilgi almış olmakla suçlandı. | sell to ≠ almak. #trap
+! having V3 suçlamadan önceki eylemi gösterir.
+@en_tr||N|2
+? However hard they tried, the engineers could not find the cause of the leak.
++ Ne kadar uğraşsalar da mühendisler sızıntının nedenini bulamadı. | However hard = ne kadar … -sa da.
+- Mühendisler çok uğraştı, bu yüzden sızıntının nedenini buldular. | Zıtlık ve sonuç ters. #trap
+- Ancak mühendisler sızıntının nedenini bulmak için pek uğraşmadı. | However burada "ancak" değil. #trap
+- Mühendisler daha çok uğraşsaydı sızıntının nedenini bulabilirdi. | Koşul değil. #tense
+- Mühendisler sızıntının nedenini zor da olsa sonunda buldu. | could not find. #trap
+! However + sıfat/zarf + özne = ne kadar … olursa olsun.
+@en_tr||K|2
+? The region's economy relies heavily on tourism, which makes it vulnerable to political crises.
++ Bölge ekonomisi büyük ölçüde turizme dayanır; bu da onu siyasi krizlere karşı savunmasız kılar. | , which = bu da; vulnerable to = -e karşı savunmasız.
+- Bölge ekonomisi, siyasi krizlere karşı savunmasız olan turizmden vazgeçmek zorundadır. | Vazgeçme bilgisi yok. #context
+- Siyasi krizler bölge ekonomisinin turizme dayanmasına yol açar. | Neden–sonuç ters. #trap
+- Bölge ekonomisi turizme dayandığından siyasi krizlerden pek etkilenmez. | vulnerable'ın tersi. #vocab
+- Bölge ekonomisi turizme dayansa da siyasi krizlere karşı dayanıklıdır. | Zıtlık ve ters anlam. #trap
+! Virgül + which bütün cümleye gönderir: "bu da …".
+@en_tr||S|2
+? You must not take this medicine on an empty stomach.
++ Bu ilacı aç karnına almamalısınız. | must not = yasak.
+- Bu ilacı aç karnına almanıza gerek yok. | must not ≠ don't have to. #trap
+- Bu ilacı aç karnına almalısınız. | Olumsuzluk düşmüş. #careless
+- Bu ilacı aç karnına almamış olmalısınız. | must have V3 değil. #tense
+- Bu ilacı yemekle birlikte almayabilirsiniz. | İzin değil yasak; anlam ters. #trap
+! must not = yasak; don't have to = gerek yok.
+@en_tr||C|2
+? The island is home to several species of birds that are found nowhere else on Earth.
++ Ada, yeryüzünde başka hiçbir yerde bulunmayan birkaç kuş türüne ev sahipliği yapıyor. | home to = ev sahipliği; nowhere else = başka hiçbir yerde.
+- Adada, yeryüzünün her yerinde bulunan birkaç kuş türü yaşıyor. | nowhere else'in tersi. #trap
+- Ada, yeryüzünde başka kuş türlerinin bulunmadığı tek yerdir. | Öğeler karışmış. #trap
+- Adadaki kuş türlerinin hiçbiri yeryüzünde başka bir yerde bulunmuyor. | several ≠ hepsi. #trap
+- Ada, yeryüzünde en çok kuş türünün bulunduğu yerlerden biridir. | Sayı üstünlüğü yok. #context
+! several species that … = -en birkaç tür.
+@en_tr||S|2
+? It took researchers more than ten years to work out how the disease spreads.
++ Araştırmacıların hastalığın nasıl yayıldığını çözmesi on yıldan uzun sürdü. | It took X time to V = X'in …-mesi … sürdü.
+- Araştırmacılar hastalığın on yıldan uzun süredir yayıldığını buldu. | Süre çözmeye aittir. #trap
+- Araştırmacılar hastalığın yayılmasını on yıldan kısa sürede durdurdu. | work out ≠ durdurmak; more than. #vocab
+- Araştırmacılar on yılı aşkın süredir hastalığın nasıl yayıldığını çözmeye çalışıyor. | Çözüldü. #tense
+- Hastalığın nasıl yayılacağını çözmek araştırmacıların on yılını alacak. | Gelecek değil. #tense
+! It took (someone) + süre + to V1.
+@en_tr||P|2
+? Far from being a waste of time, play is essential for a child's development.
++ Oyun, zaman kaybı olmak şöyle dursun, bir çocuğun gelişimi için vazgeçilmezdir. | far from being = olmak şöyle dursun.
+- Oyun, çocuğun gelişimi için gerekli olsa da çoğu zaman vakit kaybıdır. | far from = hiç değil. #trap
+- Zaman kaybından uzak duran çocuklar oyunla gelişir. | far from'un düz anlamı. #trap
+- Oyun oynamayan çocuklar gelişimlerinde zaman kaybeder. | Öğeler karışmış. #context
+- Oyun bir çocuğun gelişimi için ne zararlı ne de gereklidir. | essential = vazgeçilmez. #vocab
+! far from (being) X = X olmak bir yana, tam tersi.
+@en_tr||A|2
+? The language would probably have died out if a group of teachers had not started to record it.
++ Bir grup öğretmen onu kayda geçirmeye başlamasaydı dil muhtemelen yok olurdu. | would have V3 + if … had not = -masaydı … -urdu.
+- Bir grup öğretmen onu kayda geçirmeye başlamadığı için dil yok oldu. | Gerçek: başladılar. #trap
+- Bir grup öğretmen onu kayda geçirmeye başlamazsa dil muhtemelen yok olacak. | Geçmiş. #tense
+- Dil yok olduktan sonra bir grup öğretmen onu kayda geçirmeye başladı. | Yok olmadı. #trap
+- Bir grup öğretmen onu kayda geçirse bile dil muhtemelen yok olurdu. | even if değil. #connector
+! Gerçek: kaydettiler, dil yaşadı.
+@en_tr||D|2
+? As the population ages, the cost of health care is expected to rise considerably.
++ Nüfus yaşlandıkça sağlık hizmetlerinin maliyetinin önemli ölçüde artması bekleniyor. | as + değişim = -dıkça; is expected to = -mesi bekleniyor.
+- Nüfus yaşlandığı hâlde sağlık hizmetlerinin maliyeti önemli ölçüde artmadı. | Zıtlık ve olumsuz yok. #connector
+- Yaşlı nüfus, sağlık hizmetlerinin maliyetinin önemli ölçüde düşmesini bekliyor. | Edilgen; rise ≠ düşmek. #grammar
+- Nüfus arttıkça sağlık hizmetlerinin maliyetinin biraz yükselmesi bekleniyor. | age = yaşlanmak; considerably ≠ biraz. #translation
+- Sağlık hizmetlerinin maliyeti arttıkça nüfusun yaşlanması bekleniyor. | İlişki ters. #trap
+! age (fiil) = yaşlanmak.
+@en_tr||B|2
+? The author does not deny that technology has improved our lives; what he questions is the price we pay for it.
++ Yazar teknolojinin yaşamımızı iyileştirdiğini yadsımıyor; sorguladığı, bunun için ödediğimiz bedeldir. | does not deny = yadsımıyor; what he questions is = sorguladığı … -dir.
+- Yazar teknolojinin yaşamımızı iyileştirdiğini yadsıyor ve ödediğimiz bedeli sorguluyor. | not düşmüş. #careless
+- Yazar teknolojinin yaşamımızı iyileştirdiğini yadsımıyor, ama çok pahalı olduğunu söylüyor. | question = sorgulamak; pahalı demiyor. #translation
+- Yazar, teknolojinin yaşamımızı iyileştirip iyileştirmediğini sorguluyor. | Sorgulanan bedel. #trap
+- Yazar, teknoloji için ödenen bedelin yaşamımızı iyileştirdiğini savunuyor. | Öğeler karışmış. #trap
+! what he questions is … = sorguladığı şey …
+@en_tr||C|2
+? Only a small proportion of the plastic produced each year is actually recycled.
++ Her yıl üretilen plastiğin yalnızca küçük bir bölümü gerçekten geri dönüştürülüyor. | produced each year = her yıl üretilen; actually = gerçekten.
+- Her yıl geri dönüştürülen plastiğin yalnızca küçük bir bölümü yeniden kullanılıyor. | Öğeler karışmış. #trap
+- Her yıl üretilen plastiğin büyük bölümü şu anda geri dönüştürülüyor. | small ≠ büyük; actually ≠ şu anda. #trap
+- Her yıl yalnızca küçük miktarda plastik üretilip geri dönüştürülüyor. | Küçük olan geri dönüşen pay. #trap
+- Üretilen plastiğin küçük bir bölümü her yıl geri dönüştürülmelidir. | Gereklilik yok. #grammar
+! actually = gerçekten, aslında ("aktüel" değil).
+@en_tr||S|2
+? Researchers are trying to find out whether the drug can be used safely during pregnancy.
++ Araştırmacılar, ilacın gebelikte güvenle kullanılıp kullanılamayacağını öğrenmeye çalışıyor. | whether = -ıp -madığı/-mayacağı.
+- Araştırmacılar, ilacın gebelikte güvenle kullanılabileceğini kanıtladı. | whether belirsizlik; kanıt yok. #trap
+- Araştırmacılar, ilacın gebelikte neden güvenle kullanılamadığını öğrenmeye çalışıyor. | whether ≠ why. #connector
+- Araştırmacılar gebelikte güvenle kullanılabilecek bir ilaç bulmaya çalışıyor. | İlaç belli; aranan bilgi. #trap
+- Araştırmacılar, ilacın gebelikte kullanılmasını güvenli bulmuyor. | Yargı yok. #context
+! find out whether = -ıp -madığını öğrenmek.
+@en_tr||T|2
+? So convincing was his argument that even his opponents changed their minds.
++ Savı o kadar inandırıcıydı ki karşıtları bile fikrini değiştirdi. | So + sıfat + was … that = o kadar … ki.
+- Savı inandırıcı olsa da karşıtları fikrini değiştirmedi. | Sonuç ters. #trap
+- Karşıtlarının savı o kadar inandırıcıydı ki fikrini değiştirdi. | İnandırıcı olan onun savı. #trap
+- Savı, karşıtlarının fikrini değiştirecek kadar inandırıcı değildi. | Tersi. #trap
+- Karşıtları fikrini değiştirsin diye inandırıcı bir sav öne sürdü. | Amaç değil sonuç. #connector
+! So + sıfat + fiil + özne + that: vurgulu so … that.
+@en_tr||C|2
+? Scientists attribute the decline in the number of insects mainly to the use of pesticides.
++ Bilim insanları böcek sayısındaki azalmayı başlıca böcek ilacı kullanımına bağlıyor. | attribute A to B = A'yı B'ye bağlamak.
+- Bilim insanları böcek ilacı kullanımındaki azalmayı böcek sayısına bağlıyor. | Öğeler yer değiştirmiş. #trap
+- Bilim insanları böcek sayısının azalması için böcek ilacı kullanımını öneriyor. | attribute ≠ önermek. #vocab
+- Bilim insanları böcek ilaçlarının böcek sayısını az da olsa etkilediğini düşünüyor. | mainly ≠ az da olsa. #translation
+- Bilim insanları böcek sayısındaki artışı yalnızca böcek ilaçlarına bağlıyor. | decline ≠ artış; mainly ≠ yalnızca. #vocab
+! attribute sonuç to neden.
+@en_tr||D|2
+? The new railway line will enable people to travel between the two cities in less than an hour.
++ Yeni demiryolu hattı, insanların iki şehir arasında bir saatten kısa sürede yolculuk yapmasını sağlayacak. | enable X to V = X'in …-mesini sağlamak.
+- Yeni demiryolu hattı iki şehir arasındaki yolculuğu bir saat kısaltacak. | less than an hour toplam süre. #trap
+- Yeni demiryolu hattı sayesinde insanlar iki şehir arasında her saat yolculuk yapabilecek. | Sıklık değil süre. #trap
+- İnsanlar iki şehir arasında bir saatte yolculuk yapabilsin diye yeni hat yapılmalı. | Gereklilik yok. #grammar
+- Yeni demiryolu hattının yapımı iki şehir arasında bir yıldan kısa sürecek. | Yapım süresi değil. #context
+! in less than + süre = -den kısa sürede.
+@en_tr||B|2
+? Contrary to what many people think, camels do not store water in their humps.
++ Birçok kişinin sandığının aksine develer hörgüçlerinde su depolamaz. | contrary to what … think = sandığının aksine.
+- Birçok kişinin düşündüğü gibi develer hörgüçlerinde su depolar. | Contrary ve not yok sayılmış. #trap
+- Birçok kişi develerin hörgüçlerinde su depolamadığını düşünür. | Kanı tersine çevrilmiş. #trap
+- Develerin aksine birçok hayvan su depolayamaz. | Contrary kanıya bağlı. #trap
+- Develer hörgüçlerinde su değil, birçok kişinin sandığı gibi yağ depolar. | Yağ bilgisi cümlede yok; kanı ters. #context
+! contrary to + isim cümleciği (what …).

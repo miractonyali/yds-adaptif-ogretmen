@@ -1,0 +1,380 @@
+@@cloze|S|The placebo effect|2
+Patients sometimes feel better after taking a pill that contains no active medicine at all. This phenomenon, (1)____ is known as the placebo effect, has puzzled doctors for centuries. For a long time, it (2)____ as nothing more than imagination. Recent brain scans, (3)____, have shown that a placebo can trigger the release of natural painkillers. The effect also depends (4)____ how the treatment is presented: large pills tend to work better than small ones. Understanding this response could help doctors to (5)____ the benefits of real medicines.
+= Hastalar bazen hiçbir etkin madde içermeyen bir hap aldıktan sonra kendilerini daha iyi hisseder. Plasebo etkisi olarak bilinen bu olgu yüzyıllardır doktorları şaşırtmaktadır. Uzun süre bunun hayal gücünden ibaret olduğu düşünüldü. Ancak son beyin taramaları, plasebonun doğal ağrı kesicilerin salınmasını tetikleyebildiğini gösterdi. Etki, tedavinin nasıl sunulduğuna da bağlıdır: büyük haplar küçüklerden daha çok işe yarama eğilimindedir. Bu tepkiyi anlamak, doktorların gerçek ilaçların yararını artırmasına yardımcı olabilir.
+? 1|relative|Plasebo etkisi olarak bilinen bu olgu yüzyıllardır doktorları şaşırtmaktadır.
++ which | ki | Virgüllü sıfat cümleciği, özne nesne/olgu.
+- that | ki | Virgülden sonra that kullanılmaz. #grammar
+- what | -en şey | Önünde isim var. #grammar
+- who | kim | Olgu kişi değil. #grammar
+- where | -dığı yer | Ardından özne eksik. #grammar
+! Virgül + özne eksik cümle → which.
+? 2|passive|Uzun süre bunun hayal gücünden ibaret olduğu düşünüldü.
++ was dismissed | küçümsendi, geçiştirildi | For a long time geçmiş; etki geçiştirilir (edilgen).
+- dismissed | geçiştirdi | Etki kimseyi geçiştirmez. #grammar
+- is dismissing | geçiştiriyor | Etken ve şimdiki. #tense
+- has dismissed | geçiştirdi | Etken. #grammar
+- will be dismissed | geçiştirilecek | Sonraki cümle eski görüşün aşıldığını söylüyor. #tense
+! Eski görüş → bugünkü bulgu: geçmiş edilgen.
+? 3|conj-contrast|Ancak son beyin taramaları, plasebonun doğal ağrı kesicileri tetikleyebildiğini gösterdi.
++ however | ancak | Eski görüşle zıtlık.
+- therefore | bu yüzden | Sonuç değil. #connector
+- for example | örneğin | Örnek değil. #connector
+- moreover | üstelik | Yön değişiyor. #connector
+- otherwise | aksi hâlde | Koşul yok. #connector
+! Virgüller arasındaki boşluk önceki cümleye bağlanır.
+? 4|dependent-prepositions|Etki, tedavinin nasıl sunulduğuna da bağlıdır.
++ on | -e | depend on.
+- from | -den | Kalıp on ile. #grammar
+- to | -e | Kalıp on ile. #grammar
+- with | ile | Kalıp on ile. #grammar
+- at | -de | Kalıp on ile. #grammar
+! depend on = -e bağlı olmak.
+? 5|-|Bu tepkiyi anlamak, doktorların gerçek ilaçların yararını artırmasına yardımcı olabilir.
++ enhance | artırmak | benefits ile eşdizim ve olumlu amaç.
+- conceal | gizlemek | Amaçla çelişir. #vocab
+- diminish | azaltmak | Anlam ters. #vocab
+- postpone | ertelemek | Bağlama uymaz. #vocab
+- deny | inkâr etmek | Bağlama uymaz. #vocab
+! enhance the benefits / performance / quality.
+@@cloze|C|Mangrove forests|2
+Mangroves are trees that grow in salty coastal water, (1)____ few other plants can survive. Their tangled roots slow down waves and (2)____ protect villages from storms. They also provide shelter for young fish, on which local fishermen (3)____. In spite of these benefits, more than a third of the world's mangroves (4)____ since the 1980s, mostly to make room for shrimp farms. Unless this destruction is halted, coastal communities will become increasingly (5)____ to flooding.
+= Mangrovlar, başka çok az bitkinin yaşayabildiği tuzlu kıyı sularında yetişen ağaçlardır. Karmaşık kökleri dalgaları yavaşlatır ve böylece köyleri fırtınalardan korur. Yerel balıkçıların bel bağladığı yavru balıklara da barınak sağlarlar. Bu yararlara rağmen dünyadaki mangrovların üçte birinden fazlası 1980'lerden beri, çoğunlukla karides çiftliklerine yer açmak için yok edildi. Bu yıkım durdurulmazsa kıyı toplulukları sele karşı giderek daha savunmasız hâle gelecek.
+? 1|relative|Mangrovlar, başka çok az bitkinin yaşayabildiği tuzlu kıyı sularında yetişir.
++ where | -dığı yerde | Yer + tam cümle.
+- which | ki | Ardından eksik cümle gelmeliydi. #grammar
+- whose | -in | Sahiplik yok. #grammar
+- what | -en şey | Önünde isim var. #grammar
+- whom | ki onu | Kişi yok. #grammar
+! Yer + tam cümle → where.
+? 2|conj-cause-result|Karmaşık kökleri dalgaları yavaşlatır ve böylece köyleri korur.
++ thus | böylece | and'den sonra sonuç zarfı.
+- yet | yine de | Zıtlık yok. #connector
+- because | çünkü | Cümle ister. #connector
+- instead | yerine | Yer değiştirme yok. #connector
+- despite | -e rağmen | İsim ister. #connector
+! and thus + fiil = ve böylece.
+? 3|-|Yerel balıkçıların bel bağladığı yavru balıklara barınak sağlarlar.
++ depend | bağlıdır | on which … depend: edat öne alınmış.
+- approve | onaylar | approve of. #vocab
+- provide | sağlar | on ile kullanılmaz. #vocab
+- benefit | yararlanır | benefit from. #vocab
+- compete | rekabet eder | compete with/for. #vocab
+! Öne alınan edat (on which) fiili ele verir.
+? 4|tense-present-perfect|Mangrovların üçte birinden fazlası 1980'lerden beri yok edildi.
++ have been destroyed | yok edildi | since + bugüne uzanan edilgen.
+- were destroyed | yok edildi | since Present Perfect ister. #tense
+- have destroyed | yok etti | Mangrov yok edilir. #grammar
+- are destroying | yok ediyor | Etken. #grammar
+- had destroyed | yok etmişti | Etken ve zaman uyumsuz. #tense
+! since the 1980s → have been V3.
+? 5|-|Kıyı toplulukları sele karşı giderek daha savunmasız hâle gelecek.
++ vulnerable | savunmasız | vulnerable to flooding.
+- immune | bağışık | Anlam ters. #vocab
+- grateful | minnettar | Bağlama uymaz. #vocab
+- similar | benzer | Bağlama uymaz. #vocab
+- indifferent | kayıtsız | Koşulla uyuşmaz. #vocab
+! vulnerable to = -e karşı savunmasız.
+@@cloze|B|The first computer bug|2
+In 1947, engineers at Harvard University (1)____ a huge early computer when it suddenly stopped working. (2)____ the machine carefully, they discovered a dead moth trapped inside one of its switches. They removed the insect and taped it into their logbook, describing it as the first actual case of a bug being found. (3)____ the word "bug" had already been used by engineers for decades, the story made it famous. Today, software companies (4)____ large sums of money on finding errors, since even a minor fault can (5)____ planes, banks or hospitals.
+= 1947'de Harvard Üniversitesi'ndeki mühendisler dev bir ilk dönem bilgisayarını test ederken makine aniden durdu. Makineyi dikkatle inceledikten sonra anahtarlardan birine sıkışmış ölü bir güve buldular. Böceği çıkarıp kayıt defterlerine bantladılar ve onu gerçekten bulunan ilk "böcek" olarak tanımladılar. "Bug" sözcüğü mühendislerce onlarca yıldır kullanılıyor olsa da onu bu hikâye ünlü yaptı. Bugün yazılım şirketleri hata bulmaya büyük paralar harcıyor, çünkü küçük bir arıza bile uçakları, bankaları ya da hastaneleri aksatabilir.
+? 1|tense-past|1947'de mühendisler dev bir bilgisayarı test ederken makine aniden durdu.
++ were testing | test ediyordu | Süren eylem, when + stopped kesiyor.
+- have tested | test etti | 1947 kapanmış zaman. #tense
+- test | test eder | Geçmiş gerekli. #tense
+- are testing | test ediyor | Geçmiş gerekli. #tense
+- have been testing | test etmekte | 1947 ile olmaz. #tense
+! was/were V-ing … when + V2.
+? 2|participle|Makineyi dikkatle inceledikten sonra bir güve buldular.
++ Having examined | inceledikten sonra | Önce inceleme (etken), sonra keşif.
+- Examined | incelenen | Mühendisler incelenmez. #grammar
+- To be examined | incelenmek için | Edilgen. #grammar
+- They examined | incelediler | Virgülle iki cümle bağlanmaz. #grammar
+- Having been examined | incelendikten sonra | Edilgen. #grammar
+! Having V3, özne …
+? 3|conj-contrast|Sözcük onlarca yıldır kullanılıyor olsa da onu bu hikâye ünlü yaptı.
++ Although | -e rağmen | Eski kullanım ↔ sonradan gelen ün.
+- Because | çünkü | Neden değil. #connector
+- Unless | -medikçe | Koşul değil. #connector
+- Despite | -e rağmen | İsim ister. #connector
+- So that | -sin diye | Amaç değil. #connector
+! Cümle + beklenmedik sonuç → although.
+? 4|-|Yazılım şirketleri hata bulmaya büyük paralar harcıyor.
++ spend | harcar | spend money on + V-ing.
+- earn | kazanır | on ile uymaz. #vocab
+- lend | ödünç verir | Anlam uymaz. #vocab
+- owe | borçludur | Anlam uymaz. #vocab
+- cost | mal olur | Özne para harcayan. #vocab
+! spend + para + on.
+? 5|-|Küçük bir arıza bile uçakları, bankaları ya da hastaneleri aksatabilir.
++ disrupt | aksatmak | Arızanın olumsuz etkisi.
+- facilitate | kolaylaştırmak | Olumlu. #vocab
+- restore | onarmak | Olumlu. #vocab
+- imitate | taklit etmek | Bağlama uymaz. #vocab
+- postpone | ertelemek | planes/banks nesnesiyle uymaz. #vocab
+! disrupt services / flights.
+@@cloze|H|The Silk Road|2
+The Silk Road was not a single road but a network of routes (1)____ China with the Mediterranean. Merchants rarely travelled its entire length; (2)____, goods passed from one trader to another. Silk was so highly valued in Rome (3)____ it was sometimes worth its weight in gold. Ideas, religions and technologies such as paper-making also (4)____ along these routes. The network began to lose its importance in the 15th century, when sea travel became cheaper and (5)____.
+= İpek Yolu tek bir yol değil, Çin'i Akdeniz'e bağlayan bir güzergâh ağıydı. Tüccarlar yolun tamamını nadiren katederdi; bunun yerine mallar bir tüccardan diğerine geçerdi. İpek Roma'da o kadar değerliydi ki bazen ağırlığınca altın ederdi. Fikirler, dinler ve kâğıt yapımı gibi teknolojiler de bu yollar boyunca yayıldı. Ağ, deniz yolculuğunun ucuzlayıp güvenli hâle geldiği 15. yüzyılda önemini yitirmeye başladı.
+? 1|reduced-relative|Çin'i Akdeniz'e bağlayan bir güzergâh ağıydı.
++ connecting | bağlayan | which connected → connecting (etken).
+- connected | bağlanan | Edilgen anlam verir ve China nesnesi kalır. #grammar
+- was connecting | bağlıyordu | İkinci çekimli fiil. #grammar
+- connects | bağlar | İkinci çekimli fiil. #grammar
+- to be connected | bağlanacak | Edilgen. #grammar
+! Nesne alan kısaltma → V-ing.
+? 2|conj-addition|Tüccarlar yolun tamamını nadiren katederdi; bunun yerine mallar el değiştirirdi.
++ instead | bunun yerine | Olmayan durum yerine olan.
+- similarly | benzer biçimde | Benzerlik yok. #connector
+- otherwise | aksi hâlde | Koşul yok. #connector
+- for instance | örneğin | Örnek değil. #connector
+- in addition | ayrıca | Ekleme değil. #connector
+! rarely/not … ; instead ….
+? 3|conj-cause-result|İpek o kadar değerliydi ki bazen ağırlığınca altın ederdi.
++ that | ki | so … that.
+- than | -den | Karşılaştırma yok. #grammar
+- as | kadar | so … as burada kurulmaz. #grammar
+- which | ki | so ile kalıp that. #grammar
+- because | çünkü | Sonuç gerekir. #connector
+! so + sıfat + that.
+? 4|-|Fikirler, dinler ve teknolojiler de bu yollar boyunca yayıldı.
++ spread | yayıldı | ideas spread along.
+- faded | soldu, kayboldu | Paragrafla çelişir. #vocab
+- hesitated | tereddüt etti | Bağlama uymaz. #vocab
+- collapsed | çöktü | Bağlama uymaz. #vocab
+- withdrew | geri çekildi | Bağlama uymaz. #vocab
+! ideas/diseases/news spread.
+? 5|parallel|Deniz yolculuğu ucuzlayıp daha güvenli hâle geldi.
++ safer | daha güvenli | cheaper and safer: iki karşılaştırma sıfatı.
+- safely | güvenle | Zarf. #grammar
+- safe | güvenli | cheaper ile paralel değil. #grammar
+- safety | güvenlik | İsim. #grammar
+- safest | en güvenli | cheaper ile paralel değil. #grammar
+! and'in iki yanı aynı biçim.
+@@cloze|P|Why we procrastinate|2
+Most people think that those who delay important tasks are simply lazy. Psychologists, (1)____, argue that procrastination is mainly a problem of managing emotions. When a task makes us feel anxious or bored, we avoid (2)____ it in order to feel better immediately. The relief, however, does not last, and the stress returns even more (3)____. Researchers have found that people who forgive themselves for past delays are (4)____ likely to procrastinate again. Breaking a large task into small steps can also help, (5)____ it makes the work seem less threatening.
+= Çoğu insan önemli işleri erteleyenlerin yalnızca tembel olduğunu düşünür. Psikologlar ise ertelemenin temelde bir duygu yönetimi sorunu olduğunu savunur. Bir iş bizi kaygılandırdığında ya da sıktığında, hemen iyi hissetmek için onu yapmaktan kaçınırız. Ancak bu rahatlama uzun sürmez ve stres daha da güçlü biçimde geri döner. Araştırmacılar, geçmiş ertelemeleri için kendini affedenlerin yeniden erteleme olasılığının daha düşük olduğunu buldu. Büyük bir işi küçük adımlara bölmek de yardımcı olabilir, çünkü işi daha az ürkütücü gösterir.
+? 1|conj-contrast|Psikologlar ise ertelemenin bir duygu yönetimi sorunu olduğunu savunur.
++ on the other hand | ise, öte yandan | Halkın görüşüyle zıtlık.
+- as a result | sonuç olarak | Sonuç değil. #connector
+- in addition | ayrıca | Aynı yönde değil. #connector
+- for example | örneğin | Örnek değil. #connector
+- accordingly | buna göre | Sonuç değil. #connector
+! Most people think … ↔ uzmanlar: zıtlık.
+? 2|gerund-infinitive|Hemen iyi hissetmek için onu yapmaktan kaçınırız.
++ doing | yapmayı | avoid + V-ing.
+- to do | yapmak | avoid to V almaz. #grammar
+- do | yapmak | V-ing gerekir. #grammar
+- done | yapılan | V-ing gerekir. #grammar
+- to be done | yapılmak | V-ing gerekir. #grammar
+! avoid, consider, suggest + V-ing.
+? 3|-|Stres daha da güçlü biçimde geri döner.
++ strongly | güçlü biçimde | even more + zarf, returns'ü niteler.
+- rarely | nadiren | even more ile ters anlam. #vocab
+- vaguely | belirsizce | Bağlama uymaz. #vocab
+- politely | kibarca | Bağlama uymaz. #vocab
+- gratefully | minnetle | Bağlama uymaz. #vocab
+! Fiili niteleyen boşluk → zarf.
+? 4|comparison|Kendini affedenlerin yeniden erteleme olasılığı daha düşüktür.
++ less | daha az | Affetmenin olumlu etkisi: less likely.
+- fewer | daha az | İsim niteler. #grammar
+- least | en az | Superlative the ister. #grammar
+- as | kadar | as … as eksik. #grammar
+- so | o kadar | that eksik. #grammar
+! less/more likely to V.
+? 5|conj-cause-result|Küçük adımlara bölmek yardımcı olabilir, çünkü işi daha az ürkütücü gösterir.
++ as | çünkü | Neden bildiren yan cümle.
+- so | bu yüzden | Yön ters. #connector
+- although | -e rağmen | Zıtlık yok. #connector
+- unless | -medikçe | Koşul yok. #connector
+- whereas | oysa | Karşılaştırma yok. #connector
+! as, since, because + neden cümlesi.
+@@cloze|K|The sharing economy|3
+Over the past decade, companies that allow people to rent out their homes or cars (1)____ rapidly. Supporters claim that this "sharing economy" makes use of goods that would otherwise (2)____ unused. Critics, on the other hand, point (3)____ that it often avoids the rules traditional businesses must follow. In popular tourist cities, for instance, flats that once housed local families are now let to visitors, (4)____ rents to rise. Several governments have therefore introduced limits on (5)____ many nights a year a home can be rented.
+= Son on yılda insanların evlerini ya da arabalarını kiraya vermesine olanak tanıyan şirketler hızla büyüdü. Destekleyenler bu "paylaşım ekonomisi"nin aksi hâlde kullanılmadan duracak malları değerlendirdiğini öne sürüyor. Eleştirenler ise bunun, geleneksel işletmelerin uymak zorunda olduğu kurallardan çoğu zaman kaçındığına dikkat çekiyor. Örneğin gözde turizm kentlerinde bir zamanlar yerel ailelerin oturduğu daireler artık ziyaretçilere kiralanıyor ve bu da kiraların yükselmesine neden oluyor. Bu yüzden birkaç hükümet, bir evin yılda kaç gece kiralanabileceğine sınır getirdi.
+? 1|tense-present-perfect|Son on yılda bu şirketler hızla büyüdü.
++ have grown | büyüdü | Over the past decade + çoğul özne.
+- has grown | büyüdü (tekil) | Özne companies. #grammar
+- grew | büyüdü | over the past decade perfect ister. #tense
+- had grown | büyümüştü | Geçmiş referans yok. #tense
+- are grown | yetiştirilir | Edilgen anlam uymaz. #grammar
+! over the past decade → have/has V3.
+? 2|-|Aksi hâlde kullanılmadan duracak malları değerlendiriyor.
++ remain | kalmak | remain unused.
+- prevent | önlemek | Sıfat almaz. #vocab
+- provide | sağlamak | Sıfat almaz. #vocab
+- consume | tüketmek | Sıfat almaz. #vocab
+- achieve | başarmak | Sıfat almaz. #vocab
+! remain + sıfat = … hâlde kalmak.
+? 3|-|Eleştirenler kurallardan kaçınıldığına dikkat çekiyor.
++ out | (dikkat çekmek) | point out that.
+- up | yukarı | point up bu kalıpta kullanılmaz. #vocab
+- off | uzağa | Kalıp yok. #vocab
+- on | üzerine | Kalıp yok. #vocab
+- into | içine | Kalıp yok. #vocab
+! point out = belirtmek, dikkat çekmek.
+? 4|participle|Bu da kiraların yükselmesine neden oluyor.
++ causing | neden olarak | Virgül + V-ing: sonuç.
+- caused | neden olunan | Etken gerekir. #grammar
+- causes | neden olur | Bağlaçsız çekimli fiil. #grammar
+- to cause | neden olmak için | Amaç değil. #grammar
+- is causing | neden oluyor | Bağlaçsız çekimli fiil. #grammar
+! cause + nesne + to V.
+? 5|noun-clauses|Yılda kaç gece kiralanabileceğine sınır getirdi.
++ how | kaç | how many nights: dolaylı soru.
+- what | ne | many ile kurulmaz. #grammar
+- which | hangi | many nights ile sayı sormaz. #grammar
+- so | o kadar | Soru cümleciği kurmaz. #grammar
+- that | -dığı | Edattan sonra gelmez. #grammar
+! limits on + how many ….
+@@cloze|G|The story of the potato|2
+The potato was first (1)____ in the Andes more than 7,000 years ago. Spanish sailors brought it to Europe in the 16th century, but many people refused (2)____ it, believing that it caused disease. Attitudes changed gradually as governments realised how much food a small field of potatoes could (3)____. By the early 19th century, Ireland had become almost entirely dependent on the crop. (4)____, when a plant disease destroyed the harvest in 1845, about one million people died. The tragedy shows the danger of relying on a (5)____ source of food.
+= Patates ilk kez 7.000 yıldan uzun süre önce And Dağları'nda yetiştirildi. İspanyol denizciler onu 16. yüzyılda Avrupa'ya getirdi, ama birçok kişi hastalığa yol açtığına inanarak yemeyi reddetti. Hükümetler küçük bir patates tarlasının ne kadar çok besin üretebildiğini fark ettikçe tutumlar yavaş yavaş değişti. 19. yüzyılın başlarına gelindiğinde İrlanda neredeyse tümüyle bu ürüne bağımlı hâle gelmişti. Bu yüzden 1845'te bir bitki hastalığı hasadı yok edince yaklaşık bir milyon kişi öldü. Bu trajedi, tek bir besin kaynağına bel bağlamanın tehlikesini gösterir.
+? 1|-|Patates ilk kez And Dağları'nda yetiştirildi.
++ cultivated | yetiştirildi | Tarım ürünü eşdizimi.
+- manufactured | imal edildi | Fabrika ürünü için. #vocab
+- constructed | inşa edildi | Yapı için. #vocab
+- exhausted | tükendi | Bağlama uymaz. #vocab
+- persuaded | ikna edildi | Kişi için. #vocab
+! cultivate crops / land.
+? 2|gerund-infinitive|Birçok kişi onu yemeyi reddetti.
++ to eat | yemeyi | refuse + to V.
+- eating | yeme | refuse V-ing almaz. #grammar
+- eat | yemek | to gerekir. #grammar
+- to eating | yanlış yapı | to + V1. #grammar
+- eaten | yenen | to V gerekir. #grammar
+! refuse, decide, manage + to V.
+? 3|-|Küçük bir tarlanın ne kadar besin üretebildiğini fark ettiler.
++ yield | (ürün) vermek | A field yields food.
+- demand | talep etmek | Anlam ters. #vocab
+- waste | israf etmek | Olumlu değişimle uymaz. #vocab
+- import | ithal etmek | Tarla ithal etmez. #vocab
+- replace | yerini almak | Bağlama uymaz. #vocab
+! yield = ürün vermek; boyun eğmek.
+? 4|conj-cause-result|Bu yüzden 1845'te hasat yok olunca yaklaşık bir milyon kişi öldü.
++ Consequently | bu yüzden | Tek ürüne bağımlılığın sonucu.
+- Nevertheless | yine de | Zıtlık yok. #connector
+- Similarly | benzer biçimde | Benzerlik yok. #connector
+- Instead | bunun yerine | Yer değiştirme yok. #connector
+- In contrast | buna karşılık | Zıtlık yok. #connector
+! Bağımlılık → felaket: neden–sonuç.
+? 5|-|Tek bir besin kaynağına bel bağlamanın tehlikesini gösterir.
++ single | tek | Dependent on one crop fikrini toplar.
+- diverse | çeşitli | Anlam ters. #vocab
+- reliable | güvenilir | Anlam ters. #vocab
+- nutritious | besleyici | Tehlikeyi açıklamaz. #trap
+- familiar | tanıdık | Tehlikeyi açıklamaz. #vocab
+! Son cümle parçanın ana fikrini verir.
+@@cloze|A|Restoring old films|2
+Early films were made on a material that breaks down over time and catches fire easily. As a result, it is estimated that more than half of all silent films (1)____ for ever. Specialists now work (2)____ time to save those that survive. First, they clean each frame by hand; then they scan it (3)____ damaged areas can be repaired digitally. The process is (4)____ expensive that only a small number of films can be restored each year. Deciding which films (5)____ first is therefore one of the hardest parts of the job.
+= İlk filmler zamanla bozulan ve kolayca alev alan bir malzeme üzerine çekilirdi. Bunun sonucunda sessiz filmlerin yarısından fazlasının sonsuza dek kaybolduğu tahmin ediliyor. Uzmanlar bugün ayakta kalanları kurtarmak için zamana karşı çalışıyor. Önce her kareyi elle temizliyor, sonra hasarlı bölümler dijital olarak onarılabilsin diye tarıyorlar. Süreç o kadar pahalı ki her yıl yalnızca az sayıda film onarılabiliyor. Bu yüzden önce hangi filmlerin onarılacağına karar vermek işin en zor yanlarından biri.
+? 1|passive|Sessiz filmlerin yarısından fazlasının sonsuza dek kaybolduğu tahmin ediliyor.
++ have been lost | kayboldu | Bugünkü sonuç, edilgen.
+- have lost | kaybetti | Filmler kaybetmez. #grammar
+- are losing | kaybediyor | Etken. #grammar
+- had lost | kaybetmişti | Etken. #grammar
+- lose | kaybeder | Etken. #grammar
+! Özne işe uğruyorsa be V3.
+? 2|prepositions|Uzmanlar ayakta kalanları kurtarmak için zamana karşı çalışıyor.
++ against | karşı | work against time.
+- between | arasında | Kalıp değil. #grammar
+- among | arasında | Kalıp değil. #grammar
+- beneath | altında | Kalıp değil. #grammar
+- throughout | boyunca | Kalıp değil. #grammar
+! work/race against time.
+? 3|conj-purpose|Hasarlı bölümler dijital olarak onarılabilsin diye tarıyorlar.
++ so that | -sin diye | Özne + can: amaç.
+- in order to | -mek için | Yalın fiil ister. #connector
+- even though | -e rağmen | Zıtlık yok. #connector
+- as if | sanki | Benzetme yok. #connector
+- despite | -e rağmen | İsim ister. #connector
+! so that + özne + can.
+? 4|conj-cause-result|Süreç o kadar pahalı ki her yıl az sayıda film onarılabiliyor.
++ so | o kadar | so + sıfat + that.
+- such | öyle | İsim ister. #grammar
+- too | fazla | too … to. #grammar
+- very | çok | that sonuç kurmaz. #grammar
+- more | daha | than ister. #grammar
+! that'i görünce so/such ara.
+? 5|noun-clauses|Önce hangi filmlerin onarılacağına karar vermek zor.
++ should be restored | onarılması gerektiği | which films özne, onarılır.
+- should restore | onarmalı | Filmler onarmaz. #grammar
+- to be restoring | yanlış yapı | Çekim ve anlam bozuk. #grammar
+- they restore | onarırlar | Özne iki kez. #grammar
+- being restored | onarılırken | Çekimli fiil gerekir. #grammar
+! which + isim özne → çekimli fiil.
+@@cloze|E|Learning by teaching|2
+There is an old saying that the best way to learn something is to teach it, and research appears to (1)____ this. In one experiment, students who (2)____ that they would have to explain a text to others remembered more of it than those who only expected a test. (3)____ preparing to teach, learners look for the main points and organise them into a clear structure. They also notice gaps in their own knowledge that they (4)____ otherwise have missed. For this reason, some schools encourage older pupils to (5)____ younger ones in reading and mathematics.
+= Bir şeyi öğrenmenin en iyi yolunun onu öğretmek olduğuna dair eski bir söz vardır ve araştırmalar bunu doğruluyor gibi görünüyor. Bir deneyde, metni başkalarına açıklamak zorunda kalacağı söylenen öğrenciler, yalnızca sınav bekleyenlere göre metnin daha çoğunu hatırladı. Öğretmeye hazırlanırken öğrenenler ana noktaları arar ve onları açık bir düzene koyar. Kendi bilgilerindeki, aksi hâlde gözden kaçırabilecekleri boşlukları da fark ederler. Bu nedenle bazı okullar, büyük öğrencileri küçüklere okuma ve matematikte yardımcı olmaya özendirir.
+? 1|-|Araştırmalar bunu doğruluyor gibi görünüyor.
++ confirm | doğrulamak | Deney sözü destekliyor.
+- contradict | çelişmek | Sonraki örnekle çelişir. #trap
+- ignore | göz ardı etmek | Bağlama uymaz. #vocab
+- regret | pişman olmak | Araştırma pişman olmaz. #vocab
+- replace | yerini almak | Bağlama uymaz. #vocab
+! Sonraki cümledeki örnek yönü verir.
+? 2|passive|Metni başkalarına açıklamak zorunda kalacağı söylenen öğrenciler daha çok hatırladı.
++ were told | söylendi | Öğrencilere söylendi: edilgen.
+- told | söyledi | Etken; nesne ister. #grammar
+- are told | söylenir | Geçmiş deney. #tense
+- have told | söyledi | Etken. #grammar
+- were telling | söylüyordu | Etken. #grammar
+! be told that = kendisine … söylenmek.
+? 3|adverbial-clauses|Öğretmeye hazırlanırken öğrenenler ana noktaları arar.
++ While | -ken | while + V-ing (özne aynı).
+- During | sırasında | V-ing değil isim ister. #connector
+- Because of | nedeniyle | Süreç anlatılıyor. #connector
+- Unless | -medikçe | Koşul yok. #connector
+- Until | -ene kadar | Zaman sınırı değil. #connector
+! while + V-ing = -ken.
+? 4|modal-perfect|Aksi hâlde gözden kaçırabilecekleri boşlukları fark ederler.
++ might | -ebilirdi | might otherwise have missed: gerçekleşmemiş olasılık.
+- must | -mış olmalı | Güçlü çıkarım uymaz. #grammar
+- should | -meliydi | Kaçırmaları gerekmezdi. #trap
+- need | gerek | have missed ile kurulmaz. #grammar
+- can | -ebilir | can have V3 burada kullanılmaz. #grammar
+! might otherwise have V3.
+? 5|-|Büyük öğrencileri küçüklere yardımcı olmaya özendirir.
++ assist | yardımcı olmak | assist somebody in something.
+- judge | yargılamak | Amaca uymaz. #vocab
+- exclude | dışlamak | Amaca uymaz. #vocab
+- imitate | taklit etmek | Büyükler küçükleri taklit etmez. #trap
+- supply | tedarik etmek | supply with ister. #vocab
+! assist somebody in + alan.
+@@cloze|T|Counting the homeless|3
+It is surprisingly difficult to find out how many people are homeless in a large city. Official figures usually include only those (1)____ sleep in shelters or on the street. People staying temporarily with friends, (2)____, are rarely counted, even though they have no home of their own. (3)____ reliable data, it is hard for local authorities to plan services. Some researchers have suggested (4)____ information from hospitals, schools and charities. Such a method would not be perfect, but it would give a far more (5)____ picture than a single count on one winter night.
+= Büyük bir şehirde kaç kişinin evsiz olduğunu öğrenmek şaşırtıcı ölçüde zordur. Resmî rakamlar genellikle yalnızca barınaklarda ya da sokakta uyuyanları kapsar. Örneğin geçici olarak arkadaşlarının yanında kalanlar, kendilerine ait bir evleri olmadığı hâlde nadiren sayılır. Güvenilir veri olmadan yerel yönetimlerin hizmet planlaması zordur. Bazı araştırmacılar hastane, okul ve hayır kurumlarından gelen bilgileri birleştirmeyi önerdi. Böyle bir yöntem kusursuz olmazdı, ama tek bir kış gecesinde yapılan sayımdan çok daha doğru bir tablo verirdi.
+? 1|relative|Yalnızca barınaklarda ya da sokakta uyuyanları kapsar.
++ who | -en (kişi) | those who + fiil.
+- which | ki | Kişi. #grammar
+- whose | -in | Ardından isim ister. #grammar
+- whom | ki onu | Özne gerekli. #grammar
+- they | onlar | Bağlaç değil. #grammar
+! those who = -enler.
+? 2|conj-addition|Örneğin arkadaşlarının yanında kalanlar nadiren sayılır.
++ for example | örneğin | Sayım dışı kalanlara örnek.
+- as a result | sonuç olarak | Sonuç değil. #connector
+- in other words | başka deyişle | Yeniden söyleme değil. #connector
+- otherwise | aksi hâlde | Koşul yok. #connector
+- likewise | aynı şekilde | Onlar sayılmıyor, benzerlik yok. #trap
+! Genel sınırlama + özel grup → for example.
+? 3|prepositions|Güvenilir veri olmadan hizmet planlamak zordur.
++ Without | olmadan | Güçlüğün nedeni verinin yokluğu.
+- Despite | -e rağmen | Veri var anlamı verir. #trap
+- Beyond | ötesinde | Anlam uymaz. #grammar
+- Throughout | boyunca | Anlam uymaz. #grammar
+- Besides | yanı sıra | Anlam uymaz. #grammar
+! Without + isim, it is hard to ….
+? 4|gerund-infinitive|Farklı kurumlardan gelen bilgileri birleştirmeyi önerdi.
++ combining | birleştirmeyi | suggest + V-ing.
+- to combine | birleştirmek | suggest to V almaz. #grammar
+- combine | birleştirmek | V-ing gerekir. #grammar
+- combined | birleştirilmiş | Eylem öneriliyor. #trap
+- being combined | birleştirilmeyi | information nesne kalıyor, etken gerekir. #grammar
+! suggest/recommend + V-ing.
+? 5|-|Tek gecelik sayımdan çok daha doğru bir tablo verirdi.
++ accurate | doğru, kesin | an accurate picture.
+- expensive | pahalı | Yararı anlatmaz. #vocab
+- confusing | kafa karıştırıcı | Olumsuz; but olumlu yön ister. #trap
+- outdated | güncelliğini yitirmiş | Olumsuz. #vocab
+- ordinary | sıradan | Bağlama uymaz. #vocab
+! not perfect, but + olumlu.

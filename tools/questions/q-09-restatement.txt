@@ -1,0 +1,369 @@
+@restatement||S|2
+? Smoking is by far the most common cause of lung cancer.
+= Sigara, akciğer kanserinin açık farkla en yaygın nedenidir.
++ No other factor leads to lung cancer nearly as often as smoking. | Başka hiçbir etken akciğer kanserine sigara kadar sık yol açmaz. | by far the most = nothing … nearly as.
+- Everyone who smokes will eventually develop lung cancer. | Sigara içen herkes sonunda akciğer kanseri olur. | Neden sıklığı ≠ kesinlik. #trap
+- Smoking is one of several equally common causes of lung cancer. | Sigara eşit yaygınlıkta birkaç nedenden biridir. | by far üstünlük bildirir. #trap
+- Lung cancer is the most common disease among smokers. | Akciğer kanseri içiciler arasında en yaygın hastalıktır. | İlişki ters çevrilmiş. #trap
+- Lung cancer is more common now than it was in the past. | Akciğer kanseri eskisinden yaygın. | Zaman karşılaştırması yok. #context
+! by far the most X = nothing else is nearly as X.
+@restatement||B|2
+? It was not until the 1950s that scientists understood the structure of DNA.
+= Bilim insanları DNA'nın yapısını ancak 1950'lerde anladı.
++ Scientists only came to understand the structure of DNA in the 1950s. | Bilim insanları DNA'nın yapısını ancak 1950'lerde kavradı. | not until X that = only in X.
+- Scientists did not understand the structure of DNA in the 1950s. | 1950'lerde DNA'nın yapısını anlamadılar. | Olumsuzluk yanlış yere bağlanmış. #trap
+- Scientists stopped studying the structure of DNA in the 1950s. | 1950'lerde incelemeyi bıraktılar. | Öyle bir bilgi yok. #translation
+- The structure of DNA had been understood long before the 1950s. | 1950'lerden çok önce anlaşılmıştı. | Tersi. #trap
+- DNA was discovered in the 1950s by a group of scientists. | DNA 1950'lerde keşfedildi. | Keşif değil, yapının anlaşılması. #trap
+! It was not until X that Y = Y ancak X'te oldu.
+@restatement||D|2
+? The village can hardly be reached in winter.
+= Köye kışın neredeyse ulaşılamaz.
++ It is almost impossible to get to the village in winter. | Kışın köye ulaşmak neredeyse olanaksız. | hardly = almost not.
+- It is hard work to live in the village in winter. | Kışın köyde yaşamak zordur. | hardly ≠ hard; konu yaşamak değil. #trap
+- The village can never be reached in winter. | Kışın köye hiç ulaşılamaz. | hardly ≠ never. #trap
+- People rarely want to go to the village in winter. | İnsanlar kışın gitmek istemez. | İstek değil olanak. #context
+- The village is easier to reach in summer than in autumn. | Yazın sonbahardan kolay ulaşılır. | Böyle bir karşılaştırma yok. #context
+! hardly = neredeyse hiç; hard = zor.
+@restatement||D|2
+? Unless the government invests in public transport, traffic will get worse.
+= Hükümet toplu taşımaya yatırım yapmazsa trafik kötüleşecek.
++ Traffic will get worse if the government does not invest in public transport. | Hükümet yatırım yapmazsa trafik kötüleşecek. | unless = if … not.
+- Traffic will get worse if the government invests in public transport. | Yatırım yaparsa kötüleşecek. | Koşul ters çevrilmiş. #trap
+- Traffic got worse because the government did not invest in public transport. | Yatırım yapmadığı için kötüleşti. | Geçmiş olay değil. #tense
+- The government will invest in public transport although traffic is bad. | Trafik kötü olsa da yatırım yapacak. | Koşul kaybolmuş. #connector
+- The government refuses to invest in public transport despite the traffic. | Trafiğe rağmen yatırımı reddediyor. | Ret bilgisi yok. #context
+! unless + olumlu = if + olumsuz.
+@restatement||E|2
+? The conference would not have been possible without the support of local businesses.
+= Yerel işletmelerin desteği olmasaydı konferans yapılamazdı.
++ The conference took place thanks to the help given by local businesses. | Konferans yerel işletmelerin yardımı sayesinde yapıldı. | Gerçek: destek vardı, konferans yapıldı.
+- The conference was cancelled as local businesses did not support it. | Destek olmadığı için iptal edildi. | Gerçeğin tersi. #trap
+- Local businesses may support the conference if it is possible. | Mümkünse destekleyebilirler. | Geçmiş gerçek olay. #tense
+- Local businesses organised the conference without any support. | Yerel işletmeler desteksiz düzenledi. | Destekleyen onlardı. #trap
+- The conference was mainly about supporting local businesses. | Konferans yerel işletmeleri desteklemek hakkındaydı. | Konu değil koşul. #trap
+! would not have V3 without X = X sayesinde oldu.
+@restatement||C|2
+? Not all plastics can be recycled.
+= Bütün plastikler geri dönüştürülemez.
++ Some kinds of plastic cannot be recycled. | Bazı plastik türleri geri dönüştürülemez. | not all = some … not.
+- No plastics can be recycled. | Hiçbir plastik geri dönüştürülemez. | not all ≠ no. #trap
+- Most plastics are thrown away after a single use. | Çoğu plastik tek kullanımdan sonra atılır. | Başka bilgi. #context
+- All plastics should be recycled. | Bütün plastikler geri dönüştürülmeli. | Olanak ≠ gereklilik. #trap
+- Plastics are difficult and expensive to recycle. | Plastiği geri dönüştürmek zor ve pahalı. | Söylenmiyor. #context
+! Not all X can = some X cannot.
+@restatement||T|2
+? The minister is said to have known about the problem for months.
+= Bakanın sorunu aylardır bildiği söyleniyor.
++ People say that the minister had been aware of the problem for months. | İnsanlar bakanın sorundan aylardır haberdar olduğunu söylüyor. | is said to have V3 = people say that … (önceki eylem).
+- The minister said that he had known about the problem for months. | Bakan sorunu aylardır bildiğini söyledi. | Söyleyen bakan değil. #trap
+- The minister is expected to learn about the problem soon. | Bakanın yakında öğrenmesi bekleniyor. | Gelecek değil. #tense
+- People have been talking about the minister's problems for months. | İnsanlar aylardır bakanın sorunlarını konuşuyor. | Anlam kaymış. #trap
+- The minister was told about the problem by the people. | Bakana sorunu halk anlattı. | said ≠ told. #translation
+! be said to have V3 = "… -dığı söyleniyor".
+@restatement||K|2
+? The later you book, the more you will have to pay.
+= Ne kadar geç ayırtırsan o kadar çok ödemen gerekir.
++ The price increases as the time of booking is delayed. | Ayırtma geciktikçe fiyat artar. | the later … the more = doğru orantı.
+- You will have to pay more if you book too early. | Çok erken ayırtırsan daha çok ödersin. | Tersi. #trap
+- You will have to pay later if you book now. | Şimdi ayırtırsan sonra ödersin. | later'ın anlamı kaymış. #trap
+- Booking late is the only way to pay less. | Az ödemenin tek yolu geç ayırtmak. | Tersi. #trap
+- Everyone has to pay the same price when they book. | Herkes aynı fiyatı öder. | Oran bilgisi yok. #context
+! The more …, the more … = as … increases, … increases.
+@restatement||E|2
+? She regrets having turned down the scholarship.
+= Bursu geri çevirdiğine pişman.
++ She wishes she had accepted the scholarship. | Keşke bursu kabul etseydim diyor. | regret having V3 = wish + had V3 (tersi).
+- She is sorry that she was not offered the scholarship. | Burs önerilmediği için üzgün. | Önerildi, o reddetti. #trap
+- She wishes she had not accepted the scholarship. | Keşke kabul etmeseydim diyor. | Kabul etmemişti. #trap
+- She has decided to apply for the scholarship again. | Yeniden başvurmaya karar verdi. | Karar bilgisi yok. #context
+- She regrets that she will have to give back the scholarship. | Bursu geri vermek zorunda kalacağı için üzgün. | turn down = reddetmek. #vocab
+! regret + V-ing ↔ wish + had V3 (olumlu/olumsuz ters).
+@restatement||D|2
+? You needn't have bought any bread; there is plenty in the kitchen.
+= Ekmek almana gerek yoktu; mutfakta bol bol var.
++ You bought some bread, but it was unnecessary. | Ekmek aldın, ama gereksizdi. | needn't have V3 = yapıldı ama gereksizdi.
+- You didn't buy any bread because there was plenty. | Bol olduğu için almadın. | Alındı. #trap
+- You mustn't buy any bread, as there is plenty. | Bol var, almamalısın. | Yasak değil, geçmiş. #tense
+- You should have bought some bread for the kitchen. | Mutfak için ekmek almalıydın. | Tersi. #trap
+- You will not need to buy bread tomorrow. | Yarın ekmek alman gerekmeyecek. | Gelecek değil. #tense
+! needn't have V3 (yapıldı) ↔ didn't need to V1 (belirsiz/yapılmadı).
+@restatement||C|2
+? Few people realise how much water is used to produce a single cotton shirt.
+= Tek bir pamuklu gömlek üretmek için ne kadar su kullanıldığını pek az kişi fark eder.
++ Most people are unaware of the amount of water needed to make one cotton shirt. | Çoğu kişi tek bir gömlek için gereken su miktarından habersizdir. | few realise = most are unaware.
+- A few people know that cotton shirts use too much water. | Birkaç kişi gömleğin çok su kullandığını bilir. | few ≠ a few; vurgu ters. #trap
+- Very little water is needed to make a single cotton shirt. | Tek bir gömlek için çok az su gerekir. | Tersi ima ediliyor. #trap
+- People should buy fewer cotton shirts to save water. | Su tasarrufu için az gömlek alınmalı. | Öneri yok. #context
+- Everyone knows how cotton shirts are produced. | Gömleğin nasıl üretildiğini herkes bilir. | Tersi. #trap
+! few (olumsuz vurgu) = hardly any / most … not.
+@restatement||A|2
+? The painting must have been stolen during the night.
+= Tablo gece çalınmış olmalı.
++ It is almost certain that the painting was stolen during the night. | Tablonun gece çalındığı neredeyse kesin. | must have V3 = güçlü çıkarım.
+- The painting had to be stolen during the night. | Tablonun gece çalınması gerekiyordu. | Zorunluluk değil. #trap
+- The painting might have been stolen, but nobody is sure. | Çalınmış olabilir ama kimse emin değil. | Olasılık daha zayıf. #trap
+- The painting should not have been left there at night. | Tablo gece orada bırakılmamalıydı. | Eleştiri değil. #context
+- Someone tried to steal the painting during the night. | Biri gece çalmayı denedi. | Deneme değil, çalınma. #context
+! must have V3 = neredeyse kesin; may/might have V3 = olabilir.
+@restatement||K|2
+? Despite its small size, Singapore is one of the richest countries in the world.
+= Küçük olmasına rağmen Singapur dünyanın en zengin ülkelerindendir.
++ Singapore is very small, yet few countries are as rich. | Singapur çok küçük, ama onun kadar zengin az ülke var. | despite = yet; one of the richest = few as rich.
+- Singapore is rich because it is a small country. | Küçük olduğu için zengin. | Zıtlık nedene çevrilmiş. #connector
+- Singapore is the richest small country in the world. | Dünyanın en zengin küçük ülkesi. | one of ≠ the. #trap
+- Small countries are usually richer than large ones. | Küçük ülkeler genelde daha zengin. | Genelleme yok. #trap
+- Singapore would be richer if it were larger. | Daha büyük olsa daha zengin olurdu. | Koşul yok. #context
+! despite A, B = A, yet B; ilişki korunmalı.
+@restatement||D|2
+? The road was so icy that the driver lost control of the bus.
+= Yol o kadar buzluydu ki şoför otobüsün denetimini yitirdi.
++ The driver lost control of the bus as a result of the ice on the road. | Şoför yoldaki buz yüzünden denetimi yitirdi. | so … that = neden–sonuç.
+- The driver nearly lost control of the bus on the icy road. | Şoför neredeyse denetimi yitiriyordu. | Gerçekten yitirdi. #trap
+- The road was too icy for the driver to start the bus. | Yol otobüsü çalıştıramayacak kadar buzluydu. | Başka sonuç. #trap
+- The driver lost control although the road was not very icy. | Yol pek buzlu olmasa da yitirdi. | Tersi. #connector
+- The bus was stopped so that it would not slide on the ice. | Kaymasın diye durduruldu. | Amaç değil. #connector
+! so … that → as a result of / because of.
+@restatement||A|2
+? He was the last person I expected to see at the opera.
+= Operada görmeyi en az beklediğim kişiydi.
++ I was very surprised to see him at the opera. | Onu operada görünce çok şaşırdım. | the last person I expected = hiç beklemiyordum.
+- He arrived at the opera later than everybody else. | Operaya herkesten geç geldi. | last'ın düz anlamı. #trap
+- I waited for him at the opera until the end. | Onu sonuna dek bekledim. | expect ≠ wait. #translation
+- I expected him to be the last to leave the opera. | En son çıkmasını bekliyordum. | Anlam kaymış. #trap
+- I hoped that I would not see him at the opera. | Onu görmemeyi umuyordum. | İstek değil beklenti. #trap
+! the last person I expected = en beklemediğim kişi.
+@restatement||C|2
+? Only by reducing emissions can we slow down climate change.
+= İklim değişikliğini ancak salımları azaltarak yavaşlatabiliriz.
++ There is no way to slow climate change other than cutting emissions. | Salımları azaltmaktan başka yol yoktur. | only by = no way other than.
+- Reducing emissions is one of the ways to slow climate change. | Salım azaltmak yollardan biridir. | only ≠ one of. #trap
+- Climate change can be stopped only if emissions are reduced to zero. | Ancak salımlar sıfırlanırsa durur. | slow ≠ stop, sıfır bilgisi yok. #trap
+- We can only reduce emissions if climate change slows down. | İklim yavaşlarsa salım azaltabiliriz. | İlişki ters. #trap
+- Emissions have been reduced, but climate change continues. | Salımlar azaldı ama iklim değişikliği sürüyor. | Gerçekleşmiş olay yok. #tense
+! Only by X can Y = Y için tek yol X.
+@restatement||E|2
+? The number of students choosing history has halved in the past decade.
+= Tarih seçen öğrenci sayısı son on yılda yarıya indi.
++ Ten years ago, twice as many students chose history as today. | On yıl önce tarihi bugünkünün iki katı öğrenci seçiyordu. | halved = eskiden iki katı.
+- Half of all students chose history ten years ago. | On yıl önce öğrencilerin yarısı tarih seçti. | Yarıya inmek ≠ yarısı. #trap
+- Twice as many students choose history today as ten years ago. | Bugün on yıl öncekinin iki katı. | Yön ters. #trap
+- Students now spend half as much time on history as before. | Öğrenciler tarihe yarı süre ayırıyor. | Süre değil sayı. #trap
+- The number of students choosing history will soon fall by half. | Yakında yarıya inecek. | Zaman yanlış. #tense
+! halve ↔ twice as many … as (ters yönden).
+@restatement||T|2
+? Whatever the cost, the bridge has to be repaired.
+= Bedeli ne olursa olsun köprü onarılmalı.
++ The bridge must be repaired no matter how expensive it is. | Ne kadar pahalı olursa olsun onarılmalı. | whatever = no matter what/how.
+- The bridge will be repaired if it does not cost too much. | Çok tutmazsa onarılacak. | Koşulsuzluk bozulmuş. #trap
+- It is not known what the repair of the bridge will cost. | Onarımın ne tutacağı bilinmiyor. | Belirsizlik bilgisi yok. #trap
+- The bridge has been repaired at great cost. | Köprü büyük bedelle onarıldı. | Henüz onarılmadı. #tense
+- The bridge is too expensive to be repaired. | Köprü onarılamayacak kadar pahalı. | Tersi. #trap
+! whatever/however … = no matter ….
+@restatement||D|2
+? The new law prevents companies from collecting children's data.
+= Yeni yasa şirketlerin çocukların verisini toplamasını engelliyor.
++ Under the new law, companies are not allowed to gather information about children. | Yeni yasaya göre şirketler çocuklar hakkında bilgi toplayamaz. | prevent from = not allow to.
+- The new law protects companies that collect children's data. | Yasa bu şirketleri koruyor. | Tersi. #vocab
+- The new law asks companies to collect data more carefully. | Yasa daha dikkatli toplanmasını istiyor. | Tam yasak. #trap
+- Companies stopped collecting children's data before the law. | Şirketler yasadan önce bıraktı. | Öyle bilgi yok. #tense
+- The new law prevents children from giving their data to anyone. | Çocukların veri vermesini engelliyor. | Engellenen şirketler. #trap
+! prevent X from V-ing = X is not allowed to V.
+@restatement||G|2
+? Had it rained earlier, the crops would have survived.
+= Daha erken yağmur yağsaydı ekinler kurtulurdu.
++ The crops died because the rain came too late. | Yağmur geç geldiği için ekinler öldü. | Karşıolgusal koşulun gerçeği.
+- The crops survived because it rained early. | Erken yağdığı için kurtuldu. | Koşulu gerçek sanmak. #trap
+- The crops will survive if it rains soon. | Yakında yağarsa kurtulur. | Geçmiş kapandı. #tense
+- The crops died because it rained too much. | Çok yağdığı için öldü. | Miktar değil zaman. #trap
+- It rained earlier than the farmers had expected. | Beklenenden erken yağdı. | Tersi. #trap
+! Had + S + V3, would have V3 → gerçek: ikisi de olmadı.
+@restatement||E|2
+? Children learn languages more easily than adults do.
+= Çocuklar dilleri yetişkinlerden daha kolay öğrenir.
++ It is harder for adults to learn languages than it is for children. | Yetişkinlerin dil öğrenmesi çocuklardan zordur. | A more easily than B = B harder than A.
+- Adults cannot learn languages as they get older. | Yetişkinler yaşlandıkça öğrenemez. | cannot aşırı. #trap
+- Children learn languages as easily as adults do. | Çocuklar yetişkinler kadar kolay öğrenir. | Eşitlik değil. #trap
+- Children find languages easier than other school subjects. | Dilleri diğer derslerden kolay bulurlar. | Karşılaştırılan öğe farklı. #trap
+- Adults learn languages in order to help their children. | Yetişkinler çocuklarına yardım için öğrenir. | Amaç yok. #context
+! Karşılaştırmayı ters yönden kur, ölçütü değiştirme.
+@restatement||T|2
+? The report did not mention the accident, let alone explain its causes.
+= Rapor kazanın nedenlerini açıklamak şöyle dursun, kazadan söz bile etmedi.
++ The report neither mentioned the accident nor explained why it happened. | Rapor kazadan ne söz etti ne de nedenini açıkladı. | let alone = ikisi de yok.
+- The report mentioned the accident but did not explain its causes. | Söz etti ama nedenini açıklamadı. | Söz de etmedi. #trap
+- The report explained the causes without giving details. | Ayrıntısız nedenleri açıkladı. | Açıklamadı. #trap
+- The report was written before the accident happened. | Rapor kazadan önce yazıldı. | Zaman bilgisi yok. #context
+- The report was the only one that did not mention the accident. | Söz etmeyen tek rapordu. | alone yanlış anlaşılmış. #trap
+! not A, let alone B = B şöyle dursun A bile değil.
+@restatement||B|2
+? As far as I know, the museum is closed on Mondays.
+= Bildiğim kadarıyla müze pazartesileri kapalı.
++ I believe the museum does not open on Mondays, but I may be wrong. | Müzenin pazartesi açılmadığını sanıyorum, ama yanılıyor olabilirim. | as far as I know = kesin olmayan bilgi.
+- I am absolutely sure that the museum is closed on Mondays. | Kapalı olduğundan kesin eminim. | Kesinlik yok. #trap
+- The museum is too far for me to visit on Mondays. | Müze pazartesi gidemeyeceğim kadar uzak. | far düz anlamıyla alınmış. #trap
+- I have only visited the museum on Mondays. | Müzeye yalnız pazartesi gittim. | Öyle bilgi yok. #context
+- I would like to know when the museum is open. | Müzenin ne zaman açık olduğunu bilmek isterim. | İstek değil bilgi. #context
+! as far as I know = to my knowledge.
+@restatement||K|2
+? The company went bankrupt, which came as no surprise to its employees.
+= Şirket iflas etti; bu, çalışanları için sürpriz olmadı.
++ The employees had expected the company to go bankrupt. | Çalışanlar şirketin iflas etmesini bekliyordu. | no surprise = expected.
+- The employees were shocked when the company went bankrupt. | Çalışanlar iflasla sarsıldı. | Tersi. #trap
+- The employees were not told that the company was bankrupt. | Çalışanlara söylenmedi. | Öyle bilgi yok. #context
+- The company went bankrupt because of its employees. | Çalışanlar yüzünden iflas etti. | Neden yok. #trap
+- No one except the employees knew about the bankruptcy. | Çalışanlardan başka kimse bilmiyordu. | Başkaları anılmıyor. #trap
+! come as no surprise to X = X expected it.
+@restatement||S|2
+? Rather than build a new hospital, the city decided to enlarge the old one.
+= Şehir yeni hastane yapmak yerine eskisini büyütmeye karar verdi.
++ The city chose to make the existing hospital bigger instead of constructing another. | Yenisini yapmak yerine mevcudu büyütmeyi seçti. | rather than = instead of; enlarge = make bigger.
+- The city will build a new hospital that is larger than the old one. | Eskisinden büyük yeni hastane yapacak. | Seçilmeyen seçenek. #trap
+- The city closed the old hospital and built a new one. | Eskisini kapatıp yenisini yaptı. | Tersi. #trap
+- The city decided to build a new hospital as well as enlarging the old one. | Hem yeni yapıp hem büyütecek. | rather than ≠ as well as. #connector
+- The city would rather have a new hospital than the old one. | Yenisini eskisine yeğler. | Karar ters. #trap
+! rather than A, B → seçilen B'dir.
+@restatement||H|2
+? There is little evidence that this treatment works.
+= Bu tedavinin işe yaradığına dair çok az kanıt var.
++ Hardly any proof exists that the treatment is effective. | Tedavinin etkili olduğuna dair neredeyse hiç kanıt yok. | little = hardly any; works = is effective.
+- There is some evidence that the treatment is effective. | Biraz kanıt var. | little ≠ a little. #trap
+- It has been proved that the treatment does not work. | İşe yaramadığı kanıtlandı. | Kanıt azlığı ≠ çürütme. #trap
+- Little is known about how the treatment works. | Nasıl çalıştığı hakkında az şey biliniyor. | Nasıl değil, işe yarayıp yaramadığı. #trap
+- The treatment works only for a small number of patients. | Yalnız az sayıda hastada işe yarar. | Az olan kanıt. #trap
+! little (olumsuz) ↔ a little (olumlu).
+@restatement||E|2
+? Archaeologists have yet to find the entrance to the tomb.
+= Arkeologlar mezarın girişini henüz bulamadı.
++ The entrance to the tomb has not been discovered so far. | Mezarın girişi şimdiye dek keşfedilmedi. | have yet to V = have not V3 yet.
+- Archaeologists have already found the entrance to the tomb. | Girişi çoktan buldular. | yet yanlış anlaşılmış. #trap
+- Archaeologists have found the tomb but cannot enter it. | Mezarı buldular ama giremiyorlar. | Giriş bulunmadı, izin sorunu değil. #trap
+- Archaeologists have given up looking for the entrance. | Aramaktan vazgeçtiler. | Öyle bilgi yok. #context
+- The tomb probably has no entrance at all. | Mezarın muhtemelen girişi yok. | Tahmin yok. #context
+! have yet to V = henüz -medi.
+@restatement||B|2
+? Your essay is no better than your last one.
+= Denemen sonuncudan daha iyi değil.
++ You have not improved since you wrote your previous essay. | Önceki denemenden beri gelişme göstermedin. | no better = gelişme yok.
+- Your last essay was the best one you have written. | Son denemen yazdıklarının en iyisiydi. | Üstünlük bilgisi yok. #trap
+- Your essay is not as good as your last one. | Denemen sonuncu kadar iyi değil. | no better ≠ worse. #trap
+- Your essay is better than your last one, but not good enough. | Sonuncudan iyi ama yetersiz. | Tersi. #trap
+- You should not have written another essay. | Başka deneme yazmamalıydın. | Eleştiri konusu farklı. #context
+! no better than = aynı düzeyde (kötü); not as good as = daha kötü.
+@restatement||D|2
+? Provided that the weather is fine, the race will start at nine.
+= Hava güzel olursa yarış dokuzda başlayacak.
++ The race will begin at nine on condition that the weather is good. | Hava iyi olmak koşuluyla dokuzda başlayacak. | provided that = on condition that.
+- The race will begin at nine whether or not the weather is good. | Hava iyi olsun olmasın başlayacak. | Koşul silinmiş. #trap
+- The race began at nine because the weather was fine. | Hava güzel olduğu için başladı. | Gelecek ve koşul. #tense
+- The race starts at nine, when the weather is usually fine. | Hava genelde güzelken dokuzda başlar. | Koşul değil. #trap
+- The race will be postponed as the weather is not fine. | Hava kötü olduğu için ertelenecek. | Gerçekleşmiş bilgi yok. #context
+! provided that = on condition that = as long as.
+@restatement||H|2
+? Hardly had the film started when the lights went out.
+= Film başlar başlamaz ışıklar söndü.
++ The lights went out just after the film had begun. | Film başladıktan hemen sonra ışıklar söndü. | hardly … when = hemen sonra.
+- The film started as soon as the lights went out. | Işıklar sönünce film başladı. | Sıra ters. #trap
+- The film had almost finished when the lights went out. | Film neredeyse bitmişken söndü. | Başlangıçta oldu. #trap
+- The film could hardly be seen because the lights were on. | Işıklar açık olduğu için zor görülüyordu. | hardly yanlış yorumlanmış. #trap
+- The film did not start because the lights went out. | Işıklar söndüğü için başlamadı. | Başladı. #trap
+! Hardly/No sooner had A … when/than B: önce A, hemen sonra B.
+@restatement||P|2
+? The success of the campaign depended largely on volunteers.
+= Kampanyanın başarısı büyük ölçüde gönüllülere bağlıydı.
++ Volunteers were chiefly responsible for the campaign's success. | Başarıda başlıca pay gönüllülerindi. | depend largely on = chiefly responsible.
+- The campaign succeeded in finding a large number of volunteers. | Kampanya çok gönüllü buldu. | largely sayı değil. #trap
+- Volunteers were the only people involved in the campaign. | Kampanyada yalnız gönüllüler vardı. | largely ≠ only. #trap
+- The campaign would succeed if there were more volunteers. | Daha çok gönüllü olsa başarırdı. | Başardı. #tense
+- Volunteers depended on the success of the campaign. | Gönüllüler başarıya bağlıydı. | İlişki ters. #trap
+! A depends on B: B neden, A sonuç; yönü koru.
+@restatement||A|2
+? No sooner is one species saved than another becomes endangered.
+= Bir tür kurtarılır kurtarılmaz bir başkası tehlikeye giriyor.
++ As soon as one species is out of danger, a different one is threatened. | Bir tür tehlikeyi atlatır atlatmaz başka biri tehdit altına giriyor. | no sooner … than = as soon as.
+- Saving one species always puts another in danger. | Birini kurtarmak hep diğerini tehlikeye atar. | Zaman ilişkisi nedene çevrilmiş. #trap
+- One species should be saved sooner than the others. | Biri diğerlerinden önce kurtarılmalı. | sooner yanlış yorumlanmış. #trap
+- Endangered species can no longer be saved. | Tehlikedeki türler artık kurtarılamaz. | Tersi. #trap
+- Two species were saved at the same time. | İki tür aynı anda kurtarıldı. | Öyle bilgi yok. #context
+! No sooner … than = as soon as; neden–sonuç değildir.
+@restatement||C|2
+? The invention of printing made books available to ordinary people.
+= Matbaanın icadı kitapları sıradan insanlar için ulaşılabilir kıldı.
++ Thanks to printing, ordinary people were able to obtain books. | Matbaa sayesinde sıradan insanlar kitap edinebildi. | make available to = enable to obtain.
+- Printing was invented by ordinary people who loved books. | Matbaayı kitap seven sıradan insanlar icat etti. | İcat eden bilgisi yok. #trap
+- Books were unknown before the invention of printing. | Matbaadan önce kitap bilinmiyordu. | Yalnız ulaşılabilir değildi. #trap
+- Ordinary people preferred printed books to handwritten ones. | Basılı kitabı yeğlediler. | Yeğleme yok. #context
+- Printing made it possible for ordinary people to write books. | Kitap yazmalarını sağladı. | available ≠ write. #trap
+! make X available to Y = Y can get X.
+@restatement||H|2
+? He cannot have written this letter; he was in hospital at the time.
+= Bu mektubu o yazmış olamaz; o sırada hastanedeydi.
++ It is impossible that he wrote this letter, since he was in hospital then. | O sırada hastanede olduğu için bu mektubu yazması olanaksız. | cannot have V3 = olumsuz güçlü çıkarım.
+- He was unable to write letters while he was in hospital. | Hastanedeyken mektup yazamıyordu. | Yetenek değil çıkarım. #trap
+- He should not have written this letter from hospital. | Bu mektubu hastaneden yazmamalıydı. | Eleştiri değil. #trap
+- He may not have written this letter in hospital. | Hastanede yazmamış olabilir. | Olasılık daha zayıf. #trap
+- He was not allowed to write this letter in hospital. | Hastanede yazmasına izin yoktu. | İzin değil. #trap
+! cannot have V3 = -mış olamaz (kesine yakın).
+@restatement||P|2
+? It is the quality rather than the quantity of sleep that matters.
+= Önemli olan uykunun miktarı değil niteliğidir.
++ How well you sleep is more important than how long you sleep. | Ne kadar iyi uyuduğun, ne kadar uzun uyuduğundan önemlidir. | quality = how well; quantity = how long.
+- Both the quality and the quantity of sleep are important. | İkisi de önemlidir. | rather than ≠ both. #trap
+- The longer you sleep, the better the quality is. | Ne kadar uzun uyursan o kadar iyi. | Öyle ilişki yok. #trap
+- Neither the quality nor the quantity of sleep matters. | İkisi de önemsiz. | Biri önemli. #trap
+- People should sleep more in order to improve quality. | Niteliği artırmak için daha çok uyumalı. | Öneri yok. #context
+! It is A rather than B that = A more than B.
+@restatement||S|2
+? Many diseases that used to be fatal can now be treated easily.
+= Eskiden ölümcül olan birçok hastalık artık kolayca tedavi edilebiliyor.
++ Many illnesses which once killed people are no longer difficult to cure. | Bir zamanlar öldüren birçok hastalığı iyileştirmek artık zor değil. | used to be = once … no longer.
+- Many diseases are more dangerous now than they used to be. | Birçok hastalık eskisinden tehlikeli. | Tersi. #trap
+- Doctors are used to treating fatal diseases easily. | Doktorlar kolayca tedavi etmeye alışkın. | used to V1 ≠ be used to. #trap
+- All fatal diseases can be treated easily today. | Bütün ölümcül hastalıklar tedavi edilebilir. | many ≠ all. #trap
+- Many diseases were treated easily in the past. | Geçmişte kolay tedavi edilirdi. | Zaman ters. #tense
+! used to V1 = eskiden öyleydi, artık değil.
+@restatement||H|2
+? The bridge is thought to be the oldest in Europe.
+= Köprünün Avrupa'nın en eskisi olduğu düşünülüyor.
++ People believe that no bridge in Europe is older. | İnsanlar Avrupa'da daha eski köprü olmadığına inanıyor. | is thought to be = people believe; oldest = none older.
+- It has been proved that the bridge is the oldest in Europe. | En eski olduğu kanıtlandı. | Kanı ≠ kanıt. #trap
+- The bridge used to be the oldest in Europe. | Eskiden en eskisiydi. | Zaman değişmiş. #tense
+- People think that the bridges in Europe are very old. | Avrupa köprülerinin çok eski olduğu düşünülür. | Tek köprü söz konusu. #trap
+- Few bridges in Europe are as old as this one. | Avrupa'da bu kadar eski az köprü var. | Few eşit olanı kabul eder; oldest daha güçlü. #trap
+! X is thought to be = people think that X is.
+@restatement||K|2
+? Prices rose sharply, whereas wages remained the same.
+= Fiyatlar hızla artarken ücretler aynı kaldı.
++ There was a steep increase in prices but no change in wages. | Fiyatlarda dik artış oldu, ücretlerde değişiklik olmadı. | sharply = steep; remained the same = no change.
+- Prices rose sharply because wages remained the same. | Ücretler aynı kaldığı için arttı. | Karşıtlık nedene çevrilmiş. #connector
+- Both prices and wages went up at the same rate. | İkisi de aynı oranda arttı. | Ücret değişmedi. #trap
+- Wages fell while prices were rising. | Fiyatlar artarken ücretler düştü. | same ≠ fell. #trap
+- Prices rose slightly, but wages did not change. | Fiyatlar biraz arttı. | sharply ≠ slightly. #vocab
+! sharply/steeply ↔ slightly: derece sözcüğünü koru.
+@restatement||S|2
+? You had better see a specialist about that cough.
+= O öksürük için bir uzmana görünsen iyi olur.
++ I advise you to have that cough checked by a specialist. | O öksürüğü bir uzmana göstermeni öneririm. | had better = güçlü öneri.
+- You felt better after seeing a specialist. | Uzmana görününce iyileştin. | had better geçmiş değildir. #trap
+- A specialist has already treated your cough. | Uzman öksürüğünü tedavi etti. | Henüz görünmedi. #tense
+- You would rather not see a specialist about it. | Görünmemeyi yeğlersin. | Tersi. #trap
+- You were expected to see a specialist about it. | Görünmen bekleniyordu. | Geçmiş değil. #tense
+! had better V1 = should / I advise you to.
+@restatement||B|2
+? The more he explained the theory, the less we understood.
+= Kuramı ne kadar açıkladıysa o kadar az anladık.
++ His explanations only made the theory more confusing for us. | Açıklamaları kuramı bizim için daha da karıştırdı. | more explained → less understood.
+- We understood the theory only after he had explained it. | Ancak o açıklayınca anladık. | Tersi. #trap
+- He explained the theory less clearly than we had hoped. | Umduğumuzdan az açık anlattı. | Süreç ilişkisi kaybolmuş. #trap
+- We asked him to explain the theory more slowly. | Daha yavaş anlatmasını istedik. | Öyle bilgi yok. #context
+- He did not understand the theory he was explaining. | Açıkladığı kuramı kendisi anlamıyordu. | Anlamayan biziz. #trap
+! The more A, the less B = ters orantı.
+@restatement||S|2
+? Few discoveries have changed medicine as much as penicillin has.
+= Tıbbı penisilin kadar değiştiren çok az buluş vardır.
++ Penicillin is among the discoveries that have had the greatest effect on medicine. | Penisilin tıbbı en çok etkileyen buluşlar arasındadır. | few as much as = among the greatest.
+- Penicillin has changed medicine less than other discoveries. | Diğerlerinden az değiştirdi. | Tersi. #trap
+- Penicillin is the only discovery that has changed medicine. | Tıbbı değiştiren tek buluş. | few ≠ none. #trap
+- Few discoveries have been made in medicine since penicillin. | Penisilinden beri az buluş yapıldı. | Başka bilgi. #trap
+- Medicine has changed penicillin more than any discovery. | Tıp penisilini değiştirdi. | Yön ters. #trap
+! Few X as much as A = A is among the most ….

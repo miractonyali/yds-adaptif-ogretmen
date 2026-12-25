@@ -1,0 +1,304 @@
+@tr_en||S|2
+? Düzenli yürüyüş, yüksek tansiyonu ilaç kadar etkili biçimde düşürebilir.
++ Regular walking can lower high blood pressure as effectively as medicine. | Düzenli yürüyüş yüksek tansiyonu ilaç kadar etkili düşürebilir. | kadar etkili = as effectively as.
+- Regular walking can lower high blood pressure more effectively than medicine. | İlaçtan daha etkili düşürebilir. | kadar ≠ -den daha. #trap
+- Medicine can lower high blood pressure as effectively as regular walking. | İlaç yürüyüş kadar etkili düşürebilir. | Özne ile ölçüt yer değiştirmiş. #trap
+- Regular walking and medicine should be combined to lower high blood pressure. | İkisi birleştirilmeli. | Öneri yok. #context
+- Regular walking has lowered high blood pressure as well as medicine use. | Hem tansiyonu hem ilaç kullanımını düşürdü. | -ebilir = can; yapı bozuk. #tense
+! kadar + zarf → as … as.
+@tr_en||H|2
+? Arkeologlar kazıya başlamadan önce bölgenin hava fotoğraflarını incelediler.
++ The archaeologists examined aerial photographs of the area before they started to dig. | Kazıya başlamadan önce hava fotoğraflarını incelediler. | -meden önce = before + cümle.
+- The archaeologists started to dig before they examined aerial photographs of the area. | Fotoğrafları incelemeden kazıya başladılar. | Sıra ters. #trap
+- The archaeologists have been examining aerial photographs since they started to dig. | Kazıdan beri inceliyorlar. | -den beri değil. #tense
+- Aerial photographs of the area were taken by the archaeologists while they were digging. | Kazarken fotoğraf çekildi. | incelemek ≠ çekmek; sırasında değil. #translation
+- The archaeologists will examine aerial photographs of the area before they start to dig. | İnceleyecekler. | Geçmiş gerekir. #tense
+! Hangi eylem önce? before'un önündeki cümle.
+@tr_en||S|2
+? Bu ilacın çocuklar üzerindeki etkileri henüz tam olarak anlaşılmış değil.
++ The effects of this drug on children are not yet fully understood. | Etkileri henüz tam anlaşılmadı. | henüz = yet; tam olarak = fully.
+- The effects of this drug on children cannot be understood at all. | Hiç anlaşılamaz. | henüz tam değil ≠ hiç. #trap
+- This drug has not yet had any effect on children. | İlacın çocuklara etkisi olmadı. | Anlaşılmayan etkidir. #trap
+- Children do not yet fully understand the effects of this drug. | Çocuklar tam anlamıyor. | Özne yanlış. #trap
+- The effects of this drug on children were fully understood long ago. | Çok önce anlaşıldı. | Tersi. #careless
+! henüz … değil → not yet; çok önce → long ago.
+@tr_en||D|2
+? Şehirdeki trafik sorunu ancak toplu taşıma geliştirilerek çözülebilir.
++ The traffic problem in the city can only be solved by improving public transport. | Ancak toplu taşıma geliştirilerek çözülebilir. | ancak … -erek = only … by V-ing.
+- The traffic problem in the city can also be solved by improving public transport. | Geliştirilerek de çözülebilir. | ancak = only; also değil. #trap
+- However, improving public transport cannot solve the traffic problem in the city. | Ancak geliştirmek sorunu çözmez. | "Ancak" burada however değil. #trap
+- The traffic problem in the city was solved by improving public transport. | Çözüldü. | -ebilir = can. #tense
+- Public transport can only be improved if the traffic problem in the city is solved. | Toplu taşıma, trafik çözülürse gelişir. | İlişki ters. #trap
+! ancak (yalnızca) = only; ancak (ama) = however.
+@tr_en||E|2
+? Öğrencilerin çoğu, sınavdan önceki gece çok geç yatmanın yanlış olduğunu bilir.
++ Most of the students know that it is wrong to go to bed too late the night before an exam. | Öğrencilerin çoğu yanlış olduğunu bilir. | çoğu = most of; -menin … olduğu = it is … to V.
+- Many students go to bed too late the night before an exam although they know it is wrong. | Bildikleri hâlde geç yatarlar. | Cümlede geç yattıkları söylenmiyor. #trap
+- Most of the students think that they went to bed too late the night before the exam. | Geç yattıklarını düşünür. | yanlış ve genel anlam kaybolmuş. #tense
+- Most of the students should know that it is wrong to go to bed late before an exam. | Bilmeliler. | bilir ≠ bilmeli. #grammar
+- Few students know that it is wrong to go to bed too late the night before an exam. | Pek azı bilir. | çoğu ≠ pek azı. #vocab
+! Öğrencilerin çoğu = most of the students.
+@tr_en||C|2
+? Yağmur ormanları yok edildikçe henüz keşfedilmemiş pek çok tür de kayboluyor.
++ As rainforests are destroyed, many species that have not yet been discovered are also disappearing. | Yok edildikçe keşfedilmemiş türler de kayboluyor. | -dıkça = as; keşfedilmemiş = that have not been discovered.
+- Rainforests are being destroyed because many species have not yet been discovered. | Türler keşfedilmediği için yok ediliyor. | -dıkça neden değil. #connector
+- Although rainforests are destroyed, many new species are still being discovered. | Yok edilse de yeni türler keşfediliyor. | Zıtlık yok. #connector
+- As rainforests are destroyed, many recently discovered species are also disappearing. | Yeni keşfedilen türler kayboluyor. | henüz keşfedilmemiş ≠ yeni keşfedilmiş. #trap
+- Unless rainforests are destroyed, many undiscovered species will disappear. | Yok edilmezse kaybolacak. | Koşul ve anlam ters. #trap
+! -dıkça + değişim → as.
+@tr_en||K|2
+? Hükümetin aldığı önlemler enflasyonu düşürmeye yetmedi.
++ The measures taken by the government were not enough to reduce inflation. | Önlemler enflasyonu düşürmeye yetmedi. | hükümetin aldığı = taken by the government; yetmedi = not enough to.
+- The government did not take enough measures to reduce inflation. | Hükümet yeterince önlem almadı. | Yetmeyen önlemlerin gücü; sayı değil. #trap
+- The measures taken by the government reduced inflation more than enough. | Fazlasıyla düşürdü. | Tersi. #careless
+- The government was not able to take measures because of inflation. | Enflasyon yüzünden önlem alamadı. | Neden yok. #trap
+- The measures which the government will take may not be enough to reduce inflation. | Alacağı önlemler yetmeyebilir. | Geçmiş gerekir. #tense
+! -in aldığı X = X taken by ….
+@tr_en||N|2
+? Güneş enerjisinin maliyeti düştüğünden beri çatısına panel kuranların sayısı hızla arttı.
++ Since the cost of solar energy fell, the number of people installing panels on their roofs has risen rapidly. | Maliyet düştüğünden beri kuranların sayısı hızla arttı. | -den beri = since + V2, have V3.
+- As the number of people installing panels on their roofs rose, the cost of solar energy fell rapidly. | Kuranlar arttıkça maliyet düştü. | İlişki ters. #trap
+- The cost of solar energy will fall when more people install panels on their roofs. | Daha çok kişi kurunca maliyet düşecek. | Zaman ve ilişki yanlış. #tense
+- Since the cost of solar energy fell, the panels on people's roofs have become bigger. | Paneller büyüdü. | Artan sayıdır. #trap
+- Although the cost of solar energy fell, few people installed panels on their roofs. | Düşse de az kişi kurdu. | Zıtlık yok. #connector
+! -dığından beri → Since + V2, … have/has V3.
+@tr_en||H|2
+? Tarihçiler, imparatorluğun yalnızca savaşlar yüzünden değil, ekonomik sorunlar nedeniyle de çöktüğünü düşünüyor.
++ Historians think that the empire collapsed not only because of wars but also because of economic problems. | Yalnızca savaşlar değil, ekonomik sorunlar yüzünden de çöktü. | yalnızca … değil, … de = not only … but also.
+- Historians think that the empire collapsed because of economic problems rather than wars. | Savaş yerine ekonomik sorunlar yüzünden. | rather than savaşı dışlar. #trap
+- Historians think that wars were the only reason for the economic problems of the empire. | Ekonomik sorunların tek nedeni savaş. | İlişki değişmiş. #trap
+- Historians think that the empire collapsed neither because of wars nor because of economic problems. | Ne savaş ne ekonomi. | Tersi. #connector
+- Historians used to think that the empire collapsed because of wars and economic problems. | Eskiden düşünürlerdi. | düşünüyor = şimdi. #tense
+! yalnızca A değil, B de → not only A but also B.
+@tr_en||P|2
+? Bebekler konuşmaya başlamadan çok önce ana dillerinin seslerini ayırt edebilir.
++ Babies can distinguish the sounds of their mother tongue long before they start to speak. | Konuşmadan çok önce ayırt edebilirler. | çok önce = long before; ayırt etmek = distinguish.
+- Babies can distinguish the sounds of their mother tongue shortly after they start to speak. | Konuştuktan kısa süre sonra. | önce ≠ sonra. #trap
+- Babies start to speak long before they can distinguish the sounds of their mother tongue. | Ayırt etmeden çok önce konuşurlar. | Sıra ters. #trap
+- Babies must distinguish the sounds of their mother tongue before they start to speak. | Ayırt etmek zorunda. | -ebilir = can. #grammar
+- Babies can produce the sounds of their mother tongue long before they understand it. | Sesleri çıkarabilirler. | ayırt etmek ≠ çıkarmak. #vocab
+! -meden çok önce → long before + cümle.
+@tr_en||G|2
+? Çiftçilerin ürünlerini doğrudan tüketiciye satması hem fiyatları düşürüyor hem de israfı azaltıyor.
++ The fact that farmers sell their products directly to consumers both lowers prices and reduces waste. | Doğrudan satış hem fiyatı düşürüyor hem israfı azaltıyor. | -ması (özne) = The fact that …; hem … hem = both … and.
+- Farmers sell their products directly to consumers in order to lower prices and reduce waste. | Düşürmek ve azaltmak için satarlar. | Amaç değil sonuç. #trap
+- Farmers who sell their products directly to consumers want both higher prices and less waste. | Yüksek fiyat isterler. | istemek yok, anlam farklı. #translation
+- If farmers sold their products directly to consumers, either prices or waste would be reduced. | Satsaydı ya fiyat ya israf azalırdı. | Koşul ve either yok. #connector
+- Farmers sell their products directly to consumers, but neither prices nor waste is reduced. | Ne fiyat ne israf azalıyor. | Tersi. #careless
+! -ması + yüklem → The fact that … / V-ing özne.
+@tr_en||E|2
+? Keşke yabancı dil öğrenmeye daha küçük yaşta başlasaydım.
++ I wish I had started learning a foreign language at an earlier age. | Keşke daha küçük yaşta başlasaydım. | keşke + geçmiş = wish + had V3.
+- I hope I will start learning a foreign language at an early age. | Umarım başlarım. | Geçmiş pişmanlık değil. #tense
+- I wish I started learning a foreign language at an earlier age. | (V2) | Geçmiş için had V3 gerekir. #tense
+- I am glad that I started learning a foreign language at an early age. | Başladığıma memnunum. | Gerçeğin tersi. #trap
+- I should start learning a foreign language before I get older. | Yaşlanmadan başlamalıyım. | Gelecek öneri. #tense
+! keşke … -saydım → I wish I had V3.
+@tr_en||K|2
+? Toplantı, başkan hasta olduğu için gelecek haftaya ertelendi.
++ The meeting has been put off until next week because the chairperson is ill. | Başkan hasta olduğu için gelecek haftaya ertelendi. | ertelemek = put off; -e = until.
+- The meeting has been called off because the chairperson was ill last week. | Geçen hafta hasta olduğu için iptal edildi. | call off = iptal. #vocab
+- The meeting will be held next week even if the chairperson is ill. | Hasta olsa bile yapılacak. | Neden yok. #connector
+- The chairperson fell ill, so he put the meeting off last week. | Geçen hafta erteledi. | gelecek haftaya; edilgen. #trap
+- The meeting has been put off because the chairperson will be ill next week. | Gelecek hafta hasta olacağı için. | gelecek hafta ertelemeye ait. #trap
+! put off = ertelemek; call off = iptal etmek.
+@tr_en||B|2
+? Bu köprü, dünyanın en uzun asma köprülerinden biri olarak kabul ediliyor.
++ This bridge is regarded as one of the longest suspension bridges in the world. | En uzunlardan biri sayılıyor. | olarak kabul edilmek = be regarded as.
+- This bridge is regarded as longer than any other suspension bridge in the world. | Hepsinden uzun sayılıyor. | -lerinden biri düşmüş. #trap
+- This bridge used to be one of the longest suspension bridges in the world. | Eskiden öyleydi. | Şimdiki durum. #tense
+- One of the longest suspension bridges in the world is being built here. | Burada yapılıyor. | Yapım bilgisi yok. #context
+- This bridge has been accepted by the longest bridges in the world. | En uzun köprülerce kabul edildi. | Sözcük sözcük çeviri. #translation
+! olarak kabul edilir = is regarded / considered as.
+@tr_en||P|2
+? Araştırma, sosyal medyayı daha az kullanan gençlerin daha iyi uyuduğunu ortaya koydu.
++ The study revealed that young people who use social media less sleep better. | Az kullananların daha iyi uyuduğu ortaya kondu. | ortaya koymak = reveal; -an gençler = who ….
+- The study revealed that young people who sleep better use social media more. | İyi uyuyanlar daha çok kullanıyor. | Yön ve miktar ters. #trap
+- The study suggested that young people should use social media less in order to sleep better. | Az kullanmalılar. | Öneri değil bulgu. #trap
+- The study examined whether young people who use social media sleep well. | Uyuyup uyumadıklarını inceledi. | ortaya koydu ≠ inceledi. #vocab
+- Young people who took part in the study used social media less and slept better. | Katılanlar az kullandı. | Bulgu cümlesi değil. #context
+! ortaya koymak = reveal, show, find.
+@tr_en||E|2
+? Kütüphane yenilenirken kitaplar geçici olarak başka bir binada saklandı.
++ While the library was being renovated, the books were temporarily kept in another building. | Yenilenirken kitaplar geçici olarak saklandı. | -irken edilgen = was being V3; geçici olarak = temporarily.
+- While the library was renovating, the books temporarily kept in another building. | (yapı yanlış) | İki fiil de edilgen olmalı. #grammar
+- After the library was renovated, the books were permanently kept in another building. | Yenilendikten sonra kalıcı olarak. | -irken ≠ -dikten sonra; geçici ≠ kalıcı. #vocab
+- The library was temporarily moved to another building so that the books could be renovated. | Kitaplar yenilensin diye kütüphane taşındı. | Öğeler karışmış. #trap
+- The books which had been kept in another building were used while the library was renovated. | Saklanan kitaplar kullanıldı. | Kullanma bilgisi yok. #context
+! yenilenirken → while … was being renovated.
+@tr_en||E|2
+? Ne kadar çok kaynak okursan konuyu o kadar iyi anlarsın.
++ The more sources you read, the better you will understand the subject. | Ne kadar çok … o kadar iyi. | ne kadar … o kadar = the more …, the better ….
+- You have read so many sources that you understand the subject well. | O kadar çok okudun ki. | Oran değil sonuç. #trap
+- If you understand the subject better, you will read more sources. | Daha iyi anlarsan daha çok okursun. | İlişki ters. #trap
+- However many sources you read, you will not understand the subject better. | Ne kadar okusan da anlamazsın. | Anlam ters. #trap
+- You should read as many sources as possible to understand the subject. | Olabildiğince çok okumalısın. | Öneri yok. #grammar
+! ne kadar X, o kadar Y → the + -er, the + -er.
+@tr_en||C|2
+? Uzmanlar, su kaynakları bugünkü hızla tüketilirse 2050'de milyarlarca insanın susuz kalabileceği konusunda uyarıyor.
++ Experts warn that billions of people may be left without water in 2050 if water resources are consumed at the present rate. | Tüketilirse susuz kalabilir. | konusunda uyarmak = warn that; bugünkü hızla = at the present rate.
+- Experts warn that billions of people will be left without water in 2050 even if less water is consumed. | Az tüketilse bile kalacak. | Koşul değişmiş. #connector
+- Experts were warned that billions of people might consume all the water resources by 2050. | Uzmanlar uyarıldı. | Uyaran uzmanlar. #grammar
+- Experts believe that billions of people have been left without water because resources are consumed rapidly. | Susuz kaldı. | Gelecek ve koşul. #tense
+- Experts warn that water resources will be consumed faster in 2050 by billions of people. | Daha hızlı tüketilecek. | Öğeler karışmış. #trap
+! -irse … -ebilir → if + V1, may/can V1.
+@tr_en||A|2
+? Yazarın son romanı eleştirmenlerce övülse de okurlardan beklenen ilgiyi görmedi.
++ Although the author's latest novel was praised by critics, it did not receive the expected interest from readers. | Övülse de beklenen ilgiyi görmedi. | -se de = although; son = latest.
+- The author's latest novel was praised by both critics and readers, as expected. | İkisi de övdü. | Zıtlık silinmiş. #trap
+- The author's latest novel was criticised because it did not interest readers. | İlgi çekmediği için eleştirildi. | övmek ≠ eleştirmek; neden yok. #vocab
+- Although critics did not expect it, the author's latest novel was praised by readers. | Okurlar övdü. | Öğeler yer değiştirmiş. #trap
+- Unless the author's latest novel is praised by critics, readers will not be interested in it. | Övülmezse ilgilenmezler. | Koşul yok. #connector
+! son romanı = latest novel (en yeni); last = sonuncu.
+@tr_en||B|2
+? Deneyin sonuçları, bilim insanlarının beklediğinden çok farklı çıktı.
++ The results of the experiment turned out to be very different from what the scientists had expected. | Beklediklerinden çok farklı çıktı. | çıkmak = turn out; -diğinden farklı = different from what.
+- The scientists had expected the results of the experiment to be very different. | Farklı olmasını bekliyorlardı. | Beklenti ile sonuç karışmış. #trap
+- The results of the experiment were not as different as the scientists had expected. | Bekledikleri kadar farklı değildi. | Tersi. #trap
+- The scientists carried out a very different experiment from the one they had planned. | Farklı bir deney yaptılar. | Farklı olan sonuç. #trap
+- The scientists expect very different results from the next experiment. | Sonrakinden farklı sonuç bekliyorlar. | Zaman ve anlam farklı. #tense
+! different from what + özne + had expected.
+@tr_en||E|2
+? Köyde yaşayanların çoğu, okul kapatıldığından beri çocuklarını ilçeye göndermek zorunda.
++ Most of the people living in the village have had to send their children to the district since the school was closed. | Kapatıldığından beri göndermek zorunda. | -den beri = since + V2; zorunda = have had to.
+- Most of the people living in the village will have to send their children to the district if the school is closed. | Kapatılırsa zorunda kalacak. | Koşul/gelecek yok. #tense
+- Most of the people living in the village preferred to send their children to the district before the school was closed. | Kapanmadan önce yeğlediler. | zorunda ≠ yeğlemek. #vocab
+- The school was closed because most of the villagers had sent their children to the district. | Gönderdikleri için kapatıldı. | Neden–sonuç ters. #trap
+- Most of the people in the village moved to the district after the school had been closed. | İlçeye taşındılar. | Çocuk göndermek ≠ taşınmak. #translation
+! since + V2 ↔ have/has had to.
+@tr_en||S|2
+? Antibiyotikler virüslere karşı işe yaramadığı için soğuk algınlığında kullanılmamalıdır.
++ Since antibiotics do not work against viruses, they should not be used for colds. | İşe yaramadığı için kullanılmamalı. | -dığı için = since; -malıdır = should.
+- Antibiotics should not be used for colds unless they work against viruses. | İşe yaramadıkça kullanılmamalı. | Neden koşula çevrilmiş. #connector
+- Although antibiotics do not work against viruses, they are often used for colds. | Yaramasa da sık kullanılıyor. | Zıtlık ve bilgi değişmiş. #connector
+- Antibiotics used for colds do not have to work against viruses. | Yaramak zorunda değil. | Gereklilik yanlış yerde. #trap
+- Since antibiotics have not been used for colds, viruses have become stronger. | Kullanılmadığı için virüsler güçlendi. | Anlam bozuk. #trap
+! kullanılmamalı = should/must not be used.
+@tr_en||A|2
+? Kaybolan tablonun nerede olduğunu kimse bilmiyor.
++ Nobody knows where the missing painting is. | Nerede olduğunu kimse bilmiyor. | Dolaylı soru: where + özne + fiil.
+- Nobody knows where is the missing painting. | (soru sırası) | Dolaylı soruda düz sıra gerekir. #grammar
+- Nobody knows who has lost the painting. | Kimin kaybettiğini bilmiyor. | nerede ≠ kim. #translation
+- Nobody knew where the painting had been found. | Nerede bulunduğunu bilmiyordu. | Zaman ve anlam farklı. #tense
+- Somebody must know where the missing painting is. | Biri biliyor olmalı. | Çıkarım yok. #grammar
+! Dolaylı soru düz cümle sırasıyla kurulur.
+@tr_en||K|2
+? Çocuklara para yönetimini öğretmek, onlara harçlık vermekten daha önemlidir.
++ Teaching children how to manage money is more important than giving them pocket money. | Öğretmek harçlık vermekten önemlidir. | -mek (özne) = V-ing; -den daha = more … than.
+- Giving children pocket money is the best way to teach them how to manage money. | Harçlık vermek en iyi yoldur. | Karşılaştırma kaybolmuş. #trap
+- Teaching children how to manage money is as important as giving them pocket money. | Kadar önemlidir. | -den daha ≠ kadar. #trap
+- Children who are given pocket money learn how to manage money better. | Harçlık alanlar daha iyi öğrenir. | Başka bilgi. #context
+- It is more important to give children pocket money than to teach them how to manage it. | Harçlık vermek daha önemli. | Yön ters. #trap
+! A, B'den daha önemli: A is more important than B.
+@tr_en||K|2
+? Şirket, çalışanlarının görüşünü almadan yeni kurallar koymamalıydı.
++ The company should not have introduced new rules without asking its employees for their opinions. | Görüş almadan koymamalıydı. | -mamalıydı = should not have V3; -madan = without V-ing.
+- The company did not introduce new rules without asking its employees for their opinions. | Almadan koymadı. | Eleştiri kaybolmuş. #tense
+- The company must not have introduced new rules without asking its employees for their opinions. | Koymamış olmalı. | Çıkarım değil eleştiri. #trap
+- The company need not introduce new rules after asking its employees for their opinions. | Koymasına gerek yok. | Gerek değil eleştiri. #grammar
+- The company should ask its employees for their opinions about the new rules. | Görüş almalı. | Geçmiş eleştiri değil. #tense
+! -mamalıydı (ama yaptı) → should not have V3.
+@tr_en||C|2
+? Küresel sıcaklıklar arttıkça kutuplardaki buzlar daha hızlı eriyor.
++ As global temperatures increase, the ice at the poles is melting faster. | Arttıkça daha hızlı eriyor. | -dıkça = as; daha hızlı = faster.
+- As the ice at the poles melts faster, global temperatures are increasing. | Buz eridikçe sıcaklık artıyor. | İlişki ters. #trap
+- Global temperatures are increasing although the ice at the poles is melting. | Erise de artıyor. | Zıtlık yok. #connector
+- If global temperatures had increased, the ice at the poles would have melted faster. | Artsaydı erirdi. | Gerçek durum anlatılıyor. #tense
+- As global temperatures increase, the ice at the poles is melting less quickly. | Daha yavaş eriyor. | Tersi. #careless
+! X arttıkça Y → As X increases, Y ….
+@tr_en||H|2
+? Depremde ağır hasar gören tarihi cami, aslına uygun olarak onarıldı.
++ The historic mosque, which was severely damaged in the earthquake, has been restored to its original form. | Ağır hasar gören cami aslına uygun onarıldı. | hasar gören = which was damaged; aslına uygun = to its original form.
+- The historic mosque, which was restored to its original form, was severely damaged in the earthquake. | Onarılan cami hasar gördü. | Ana ve yan cümle yer değiştirmiş. #trap
+- The historic mosque was slightly damaged in the earthquake and is waiting to be restored. | Hafif hasar gördü, bekliyor. | ağır ≠ slightly; onarıldı. #vocab
+- A new mosque has been built to replace the one that was destroyed in the earthquake. | Yenisi yapıldı. | onarmak ≠ yeniden yapmak. #translation
+- The historic mosque would have been restored if it had not been damaged so severely. | Hasar görmeseydi onarılırdı. | Koşul yok. #tense
+! -en/-an + isim → isim, which …,.
+@tr_en||P|2
+? İnsanlar kendilerini güvende hissetmedikleri sürece yeni fikirlerini paylaşmaz.
++ People do not share their new ideas unless they feel safe. | Güvende hissetmedikçe paylaşmazlar. | -medikleri sürece = unless + olumlu fiil.
+- People do not share their new ideas unless they do not feel safe. | (çift olumsuz) | unless olumsuzdur; anlam ters döner. #trap
+- People share their new ideas as long as others do not feel safe. | Başkaları güvende değilken paylaşır. | Anlam bozuk. #trap
+- People who feel safe do not need to share their new ideas. | Güvende hissedenler paylaşmak zorunda değil. | Gereklilik yok. #translation
+- People did not share their new ideas because they did not feel safe. | Güvende hissetmedikleri için paylaşmadı. | Neden ve geçmiş değil. #tense
+! -medikçe / -mediği sürece = unless.
+@tr_en||A|2
+? Yüzyıllar önce yazılmış olmasına rağmen bu kitap bugün hâlâ okunuyor.
++ Despite having been written centuries ago, this book is still read today. | Yazılmış olmasına rağmen okunuyor. | -mış olmasına rağmen = despite having been V3.
+- This book, which was written centuries ago, is no longer read today. | Artık okunmuyor. | hâlâ ≠ artık değil. #trap
+- This book is still read today because it was written centuries ago. | Yazıldığı için okunuyor. | Zıtlık nedene çevrilmiş. #connector
+- Despite writing centuries ago, this book is still reading today. | (etken) | Kitap yazılır, okunur: edilgen. #grammar
+- This book was written centuries ago, but it has only recently been found. | Yeni bulundu. | Öyle bilgi yok. #context
+! edilgen + önceki eylem → having been V3.
+@tr_en||S|2
+? Doktor, hastaya en az bir hafta dinlenmesini tavsiye etti.
++ The doctor advised the patient to rest for at least a week. | En az bir hafta dinlenmesini tavsiye etti. | advise somebody to V; en az = at least.
+- The doctor advised the patient to rest for almost a week. | Yaklaşık bir hafta. | en az ≠ neredeyse. #vocab
+- The patient asked the doctor if he should rest for a week. | Hasta sordu. | Özne ve fiil farklı. #trap
+- The doctor allowed the patient to rest for at least a week. | İzin verdi. | tavsiye ≠ izin. #vocab
+- The doctor advised the patient not to rest for more than a week. | Bir haftadan çok dinlenmemesini. | Olumsuz ve sınır farklı. #careless
+! at least = en az; at most = en çok; almost = neredeyse.
+@tr_en||G|2
+? Bu bölgede yetişen bitkilerin bir kısmı geleneksel tıpta kullanılmaktadır.
++ Some of the plants growing in this region are used in traditional medicine. | Bir kısmı kullanılıyor. | yetişen = growing; bir kısmı = some of.
+- All of the plants used in traditional medicine grow in this region. | Hepsi bu bölgede yetişir. | Öğeler yer değiştirmiş; bir kısmı ≠ hepsi. #trap
+- Some of the plants growing in this region were used in traditional medicine in the past. | Eskiden kullanılırdı. | Şimdiki durum. #tense
+- Few of the plants in this region can be used in modern medicine. | Pek azı modern tıpta. | geleneksel ≠ modern. #vocab
+- Traditional medicine is used by some of the people living in this region. | Bazı insanlar kullanıyor. | Bitkiler yerine insanlar. #trap
+! -en bitkiler → plants growing (etken kısaltma).
+@tr_en||T|2
+? Kaza olduğunda sürücü telefonuyla konuşuyordu.
++ The driver was talking on the phone when the accident happened. | Olduğunda konuşuyordu. | -dığında = when + V2; konuşuyordu = was V-ing.
+- The driver talked on the phone after the accident had happened. | Kazadan sonra konuştu. | Eş zamanlı değil. #tense
+- The accident was happening when the driver talked on the phone. | (zamanlar ters) | Süren eylem konuşma. #tense
+- The accident would not have happened if the driver had not been talking on the phone. | Konuşmasaydı olmazdı. | Koşul yok. #context
+- The driver had finished talking on the phone when the accident happened. | Bitirmişti. | Sürüyordu. #tense
+! uzun eylem was V-ing, araya giren V2.
+@tr_en||E|2
+? Bu yöntem, gerekli eğitim verilmediği takdirde beklenen sonucu vermeyecektir.
++ This method will not produce the expected result unless the necessary training is given. | Eğitim verilmezse sonuç vermeyecek. | -mediği takdirde = unless / if not.
+- This method will produce the expected result even if the necessary training is not given. | Verilmese bile verecek. | Tersi. #trap
+- This method did not produce the expected result since the necessary training was not given. | Verilmediği için vermedi. | Geçmiş neden. #tense
+- This method will not produce the expected result if the necessary training is given. | Verilirse vermeyecek. | Koşul ters. #trap
+- The necessary training will be given only after this method produces the expected result. | Sonuçtan sonra verilecek. | Sıra bozuk. #trap
+! -diği takdirde = if; -mediği takdirde = unless.
+@tr_en||A|2
+? Müzik eğitimi alan çocukların matematikte daha başarılı olduğu öne sürülmektedir.
++ It is claimed that children who receive musical training are more successful in mathematics. | Öne sürülmektedir. | öne sürülmek = it is claimed that.
+- It has been proved that children who receive musical training are more successful in mathematics. | Kanıtlandı. | öne sürmek ≠ kanıtlamak. #vocab
+- It is claimed that children who are successful in mathematics should receive musical training. | Eğitim almalılar. | Öneri ve ilişki farklı. #trap
+- Children who receive musical training claim to be more successful in mathematics. | Çocuklar iddia ediyor. | Edilgen; iddia eden çocuklar değil. #trap
+- It was once claimed that musical training made children less successful in mathematics. | Daha az başarılı. | Zaman ve yön yanlış. #trap
+! öne sürülmektedir = it is claimed/argued that.
+@tr_en||D|2
+? Kentlerin büyümesi, tarım alanlarının giderek küçülmesine yol açıyor.
++ The growth of cities is causing agricultural land to shrink gradually. | Tarım alanlarının küçülmesine yol açıyor. | yol açmak = cause X to V; giderek = gradually.
+- The shrinking of agricultural land is causing cities to grow gradually. | Küçülme kentleri büyütüyor. | İlişki ters. #trap
+- Cities are growing gradually despite the shrinking of agricultural land. | Küçülmeye rağmen. | Zıtlık yok. #connector
+- The growth of cities may prevent agricultural land from shrinking. | Küçülmesini önleyebilir. | Tersi. #vocab
+- Cities have grown because agricultural land has suddenly disappeared. | Aniden yok olduğu için. | giderek ≠ aniden; ilişki ters. #trap
+! A, B'ye yol açar → A causes B / leads to B.
+@tr_en||P|2
+? Kimse sana inanmasa bile doğruyu söylemelisin.
++ You should tell the truth even if nobody believes you. | İnanmasa bile söylemelisin. | -sa bile = even if.
+- You should tell the truth so that everybody believes you. | Herkes inansın diye. | Amaç yok. #connector
+- Nobody will believe you unless you tell the truth. | Söylemezsen inanmaz. | Koşul farklı. #connector
+- You should have told the truth although nobody believed you. | Söylemeliydin. | Geçmiş değil. #tense
+- If you tell the truth, nobody will believe you. | Söylersen kimse inanmaz. | Tersi yönde. #trap
+! -sa bile → even if; -sa da/-e rağmen → although.
+@tr_en||C|2
+? Deniz seviyesinin altında kalan bu ülke, su baskınlarını önlemek için milyarlarca avro harcadı.
++ This country, which lies below sea level, has spent billions of euros on preventing floods. | Önlemek için milyarlarca harcadı. | spend money on V-ing.
+- This country, which lies below sea level, has lost billions of euros because of floods. | Seller yüzünden yitirdi. | harcamak ≠ yitirmek; amaç ≠ neden. #vocab
+- This country will be below sea level unless it spends billions of euros on preventing floods. | Harcamazsa altında kalacak. | Koşul yok. #trap
+- This country, which spent billions of euros on preventing floods, is now below sea level. | Harcayan ülke şimdi altında. | Ana ve yan cümle karışmış. #trap
+- This country, which lies above sea level, has spent millions of euros on floods. | Üstünde; milyonlarca. | altında ≠ above; milyar ≠ million. #careless
+! Ayrıntı denetimi: below/above, billion/million.
+@tr_en||C|2
+? Geri dönüşüm tek başına plastik sorununu çözmeye yetmez; daha az plastik üretmemiz de gerekiyor.
++ Recycling alone is not enough to solve the plastic problem; we also need to produce less plastic. | Tek başına yetmez; daha az üretmeliyiz de. | tek başına = alone; de = also.
+- Recycling is not needed to solve the plastic problem if we produce less plastic. | Gerekmez. | yetmez ≠ gerekmez. #trap
+- Only recycling can solve the plastic problem, since we cannot produce less plastic. | Ancak geri dönüşüm çözer. | Tersi. #trap
+- Recycling alone has solved the plastic problem, so we can produce more plastic. | Çözdü. | Tersi. #careless
+- We need to recycle less plastic in order to solve the problem of producing it. | Az geri dönüştürmeliyiz. | Öğeler karışmış. #trap
+! X tek başına yetmez = X alone is not enough.

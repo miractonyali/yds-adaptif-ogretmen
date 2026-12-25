@@ -1,0 +1,432 @@
+@grammar|tense-present|B|2
+? Light ______ faster than sound, which is why we see lightning before we hear thunder.
+= Işık sesten hızlı yol alır; bu yüzden gök gürültüsünü duymadan önce şimşeği görürüz.
++ travels | yol alır | değişmeyen bilimsel gerçek Present Simple ile anlatılır.
+- is travelling | yol alıyor | Genel gerçek için şu anki sürme anlamı gerekmez. #tense
+- travelled | yol aldı | Geçmişe kapanmış bir olay değil. #tense
+- had travelled | yol almıştı | Geçmişte daha önceki bir olay yok. #tense
+- will have travelled | yol almış olacak | Gelecekte tamamlanma anlamı yok. #tense
+! Bilimsel gerçek ve genel doğru: Present Simple.
+@grammar|tense-present|D|2
+? The number of people living alone ______ steadily in most European capitals at present.
+= Şu sıralar Avrupa başkentlerinin çoğunda yalnız yaşayanların sayısı düzenli olarak artıyor.
++ is rising | artıyor | at present ve steadily süren bir değişimi anlatır; the number of tekildir.
+- are rising | artıyor (çoğul) | The number of tekil fiil alır. #grammar
+- rose | arttı | at present geçmişle uyuşmaz. #tense
+- had risen | artmıştı | Geçmiş bir referans noktası yok. #tense
+- has been risen | yanlış yapı | rise geçişsizdir, edilgeni olmaz. #grammar
+! at present, currently + değişim → Present Continuous.
+@grammar|tense-present|G|2
+? Honey ______ mainly of natural sugars and a small amount of water.
+= Bal başlıca doğal şekerlerden ve az miktarda sudan oluşur.
++ consists | oluşur | consist durum fiilidir; genel gerçek Present Simple ister.
+- is consisting | oluşuyor | consist sürerlik (-ing) almaz. #grammar
+- is consisted | yanlış yapı | consist edilgen yapılmaz. #grammar
+- consist | oluşur (çoğul) | Honey tekildir. #grammar
+- has consisted | oluşmuştur | Bugüne uzanan süreç değil, değişmez özellik. #tense
+! consist, contain, belong durum fiilleridir: -ing almaz.
+@grammar|tense-past|H|2
+? While workers ______ a new metro tunnel in 2004, they came across the remains of a Byzantine harbour.
+= İşçiler 2004'te yeni bir metro tüneli kazarken bir Bizans limanının kalıntılarına rastladı.
++ were digging | kazıyordu | Uzun süren eylem Past Continuous, onu kesen eylem (came across) Past Simple alır.
+- have been digging | kazmaktalar | 2004 bitmiş zamandır. #tense
+- are digging | kazıyor | Ana cümle geçmiş. #tense
+- will be digging | kazıyor olacak | Gelecek anlamı yok. #tense
+- had been dug | kazılmıştı | İşçiler kazar, kazılmaz. #grammar
+! while + süren eylem (was/were V-ing), ana cümle V2.
+@grammar|tense-past|A|1
+? Mozart ______ his first symphony when he was only eight years old.
+= Mozart ilk senfonisini henüz sekiz yaşındayken yazdı.
++ wrote | yazdı | when he was eight zamanı kapatır: Past Simple.
+- has written | yazmıştır | Zamanı belli geçmişte Present Perfect kullanılmaz. #tense
+- writes | yazar | Geçmiş olay. #tense
+- was written | yazıldı | Mozart yazandır, etken gerekir. #grammar
+- would have written | yazmış olurdu | Koşul anlamı yok. #grammar
+! when + geçmiş an → Past Simple.
+@grammar|tense-past|T|2
+? Until the 1960s, few women in the region ______ outside the home.
+= 1960'lara kadar bölgede az sayıda kadın ev dışında çalışıyordu.
++ worked | çalışıyordu | until the 1960s bitmiş bir dönemdir.
+- have worked | çalışmıştır | Bitmiş dönemle kullanılmaz. #tense
+- work | çalışır | Dönem geçmişte kaldı. #tense
+- are working | çalışıyor | Şu an değil. #tense
+- will work | çalışacak | Gelecek değil. #tense
+! Kapanmış dönem (until the 1960s, in the last century) → Past Simple.
+@grammar|tense-present-perfect|S|2
+? Since the clinic opened, the number of emergency admissions ______ by almost a third.
+= Klinik açıldığından beri acil başvuru sayısı neredeyse üçte bir azaldı.
++ has fallen | azaldı (bugüne kadar) | since + V2 başlangıcı verir; ana cümle Present Perfect.
+- fell | azaldı | since'in ana cümlesinde Past Simple olmaz. #tense
+- falls | azalır | Bugüne uzanan değişim var. #tense
+- have fallen | azaldı (çoğul) | The number of tekildir. #grammar
+- had fallen | azalmıştı | Geçmiş bir bitiş noktası yok. #tense
+! since + V2, have/has + V3.
+@grammar|tense-present-perfect|C|2
+? This is the first time that the lake ______ over completely since records began.
+= Kayıtlar tutulmaya başladığından beri göl ilk kez tamamen dondu.
++ has frozen | dondu | This is the first time that … Present Perfect ister.
+- froze | dondu | Kalıp Present Perfect ister. #tense
+- is freezing | donuyor | first time kalıbıyla kullanılmaz. #tense
+- had frozen | donmuştu | This was the first time ile kullanılırdı. #tense
+- freezes | donar | Tekil bir olay anlatılıyor. #tense
+! This is the first time → have V3; This was the first time → had V3.
+@grammar|tense-present-perfect|B|3
+? Astronomers ______ the star for over a decade, yet they still cannot explain its sudden changes in brightness.
+= Gökbilimciler yıldızı on yıldan fazladır gözlemliyor, ama parlaklığındaki ani değişimleri hâlâ açıklayamıyor.
++ have been observing | gözlemliyor (süregelen) | for over a decade ve still süreci bugüne bağlar.
+- observed | gözlemledi | still cannot süreci bugüne taşıyor. #tense
+- had been observing | gözlemlemekteydi | Bitiş noktası geçmişte değil. #tense
+- are observing | gözlemliyor | for + süre ile bugüne uzanan süreç perfect ister. #tense
+- would observe | gözlemlerdi | Alışkanlık anlamı yok. #tense
+! for + süre + bugün süren iş → have been V-ing.
+@grammar|tense-present-perfect|K|2
+? Online sales ______ considerably so far this year, but shops in small towns are still struggling.
+= Çevrim içi satışlar bu yıl şimdiye kadar epey arttı, ama küçük kasabalardaki dükkânlar hâlâ zorlanıyor.
++ have increased | arttı | so far this year bitmemiş zamandır.
+- increased | arttı | so far bitmemiş dönem gösterir. #tense
+- had increased | artmıştı | Geçmiş referans yok. #tense
+- were increasing | artıyordu | Dönem sürüyor. #tense
+- will have increased | artmış olacak | Gelecek nokta yok. #tense
+! so far, up to now, this year → Present Perfect.
+@grammar|tense-past-perfect|H|2
+? When archaeologists finally opened the tomb, they realised that robbers ______ it centuries earlier.
+= Arkeologlar mezarı nihayet açtıklarında soyguncuların onu yüzyıllar önce boşalttığını fark etti.
++ had emptied | boşaltmıştı | Boşaltma, fark etmeden çok önce.
+- have emptied | boşalttı | Referans noktası geçmişte. #tense
+- emptied out by | yanlış yapı | Gereksiz edat cümleyi bozar. #grammar
+- were emptying | boşaltıyordu | centuries earlier eş zamanlı olamaz. #tense
+- would empty | boşaltacaktı | Sonraki değil önceki olay. #tense
+! Geçmişte önce olan: had V3; ipucu earlier, already.
+@grammar|tense-past-perfect|K|2
+? The firm ______ losses for six consecutive years before a new manager turned it around.
+= Yeni bir yönetici durumu tersine çevirmeden önce firma altı yıl üst üste zarar ediyordu.
++ had been making | ediyordu (o ana dek süren) | Geçmişteki bir ana kadar süren eylem: had been V-ing.
+- has been making | etmekte | Süreç geçmişte bitti. #tense
+- makes | eder | before + V2 geçmiş ister. #tense
+- is making | ediyor | Geçmiş gerekli. #tense
+- will make | edecek | Geçmiş gerekli. #tense
+! for + süre + before V2 → had been V-ing.
+@grammar|tense-past-perfect|A|3
+? No sooner ______ the curtain risen than the lights went out.
+= Perde açılır açılmaz ışıklar söndü.
++ had | -mıştı (devrik) | No sooner had + özne + V3 … than + V2.
+- has | -di | than'den sonra went geçmiştir. #tense
+- did | -di | did'den sonra yalın fiil gelir, risen gelmez. #grammar
+- was | idi | rise geçişsizdir, edilgen olmaz. #grammar
+- would | -ecekti | would'dan sonra V3 gelmez. #grammar
+! No sooner had … than = -ir -mez.
+@grammar|tense-future|N|2
+? By the end of the decade, the country ______ its last coal-fired power station.
+= Ülke bu on yılın sonuna kadar son kömür santralini kapatmış olacak.
++ will have closed | kapatmış olacak | by + gelecek nokta tamamlanmayı gösterir.
+- closes | kapatır | by ile tamamlanmışlık vermez. #tense
+- has closed | kapattı | Nokta gelecekte. #tense
+- would close | kapatırdı | Koşul ya da geçmiş yok. #tense
+- was closing | kapatıyordu | Geçmiş değil. #tense
+! by + gelecek → will have V3.
+@grammar|tense-future|B|2
+? This time next week, the probe ______ the surface of Mars and sending images back to Earth.
+= Gelecek hafta bu vakitler sonda Mars yüzeyini inceliyor ve Dünya'ya görüntü gönderiyor olacak.
++ will be exploring | inceliyor olacak | this time next week belli bir anda sürmeyi gösterir; sending ile paraleldir.
+- will explore | inceleyecek | and sending paralel -ing ister. #tense
+- explores | inceler | Gelecekte süren eylem gerekli. #tense
+- has explored | inceledi | Zaman gelecekte. #tense
+- will be explored | incelenecek | Sonda inceler, incelenmez. #grammar
+! this time next week → will be V-ing.
+@grammar|tense-future|E|2
+? The results will be announced as soon as the examiners ______ all the papers.
+= Sonuçlar, sınav görevlileri bütün kâğıtları okur okumaz açıklanacak.
++ have marked | okuyunca | as soon as'li yan cümlede will olmaz; tamamlanma Present Perfect ile verilir.
+- will mark | okuyacak | Zaman yan cümlesinde will kullanılmaz. #tense
+- marked | okudu | Ana cümle gelecek. #tense
+- had marked | okumuştu | Geçmiş değil. #tense
+- would mark | okurdu | Koşul yok. #tense
+! when, as soon as, until, once + Present / Present Perfect.
+@grammar|tense-future|S|3
+? Look at those test results: the patient ______ intensive care within the next few hours.
+= Şu test sonuçlarına bakın: hasta önümüzdeki birkaç saat içinde yoğun bakıma ihtiyaç duyacak.
++ is going to need | ihtiyaç duyacak | Görünen kanıta dayalı tahmin: be going to.
+- needed | ihtiyaç duydu | next few hours gelecek. #tense
+- has needed | ihtiyaç duydu | Gelecek gerekli. #tense
+- was going to need | ihtiyaç duyacaktı | Geçmişteki niyet. #tense
+- had needed | ihtiyaç duymuştu | Gelecek gerekli. #tense
+! Eldeki belirti + gelecek → be going to.
+@grammar|tense-agreement|T|2
+? The spokesman said that the ministry ______ a final decision the following month.
+= Sözcü, bakanlığın nihai kararı ertesi ay vereceğini söyledi.
++ would make | vereceğini | said geçmişte; gelecek anlamı would ile kayar.
+- will make | verecek | said ile zaman uyuşmaz; the following month da aktarımdır. #tense
+- makes | verir | Ana fiil geçmişte. #tense
+- has made | verdi | Sonraki ay için uygun değil. #tense
+- is making | veriyor | Ana fiil geçmişte. #tense
+! said/claimed (V2) → will→would, can→could, has→had.
+@grammar|tense-agreement|H|3
+? Early sailors believed that the world ______ flat and that ships could fall off its edge.
+= İlk denizciler dünyanın düz olduğuna ve gemilerin kenarından düşebileceğine inanıyordu.
++ was | olduğuna | believed ve could ile geçmişte uyumlu; üstelik gerçek olmayan bir inanç.
+- is | olduğu | Yanlış inanç genel doğru gibi Present alamaz. #tense
+- has been | olmuştur | Uyumsuz. #tense
+- will be | olacak | Uyumsuz. #tense
+- being | olan | that'ten sonra çekimli fiil gerekir. #grammar
+! that'li yan cümlede ana fiil V2 ise geçmişe kaydır; yalnız değişmez gerçek Present kalabilir.
+@grammar|tense-agreement|S|2
+? The nurse asked the patient whether he ______ any medicine that morning.
+= Hemşire hastaya o sabah herhangi bir ilaç alıp almadığını sordu.
++ had taken | alıp almadığını | asked'dan önceki iş: had V3.
+- has taken | aldı mı | asked geçmişte. #tense
+- takes | alır | that morning tek bir geçmiş zaman. #tense
+- will take | alacak | that morning geçmiştir. #tense
+- have taken | aldı | he tekildir ve zaman uyuşmaz. #grammar
+! Aktarımda önceki olay → had V3.
+@grammar|tense-agreement|K|3
+? Analysts ______ that the currency will recover once the elections are over.
+= Analistler seçimler bitince para biriminin toparlanacağını öngörüyor.
++ predict | öngörüyor | will recover ve are over ile Present uyumludur.
+- predicted | öngördü | Geçmiş olsaydı would recover ve were over gerekirdi. #tense
+- had predicted | öngörmüştü | will ile uyuşmaz. #tense
+- were predicting | öngörüyordu | will ile uyuşmaz. #tense
+- would have predicted | öngörürdü | Koşul yok. #tense
+! Yan cümlede will/are varsa ana fiili Present ara.
+@grammar|tense-agreement|C|3
+? By the time the rescue team ______ the village, the flood waters had already begun to fall.
+= Kurtarma ekibi köye ulaştığında sel suları çoktan çekilmeye başlamıştı.
++ reached | ulaştığında | Ana cümle had begun ise yan cümle Past Simple.
+- reaches | ulaşınca | Ana cümle geçmişte. #tense
+- has reached | ulaştı | had begun ile uyuşmaz. #tense
+- will reach | ulaşacak | Zaman yan cümlesinde will olmaz. #tense
+- would reach | ulaşacaktı | By the time'dan sonra would olmaz. #tense
+! by the time + V2 → had V3; by the time + Present → will have V3.
+@grammar|passive|A|2
+? The stolen paintings are thought ______ out of the country in a private plane.
+= Çalınan tabloların özel bir uçakla ülke dışına kaçırıldığı düşünülüyor.
++ to have been smuggled | kaçırılmış olduğu | Düşünme şimdi, kaçırma önce ve edilgen: to have been V3.
+- to smuggle | kaçırmak | Tablolar kaçırmaz, kaçırılır. #grammar
+- smuggling | kaçırarak | are thought'tan sonra to gelir. #grammar
+- to have smuggled | kaçırmış olmak | Etken yapı anlamı bozar. #grammar
+- that they smuggled | ki kaçırdılar | Kişisel edilgenden sonra that cümlesi gelmez. #grammar
+! be thought/believed/said to have been V3: geçmiş + edilgen.
+@grammar|passive|D|2
+? While the old bridge ______, drivers will have to use the ferry.
+= Eski köprü onarılırken sürücüler feribot kullanmak zorunda kalacak.
++ is being repaired | onarılırken | Köprü onarılır (edilgen) ve iş sürmektedir; while'dan sonra will gelmez.
+- is repairing | onarıyor | Köprü onarmaz. #grammar
+- repairs | onarır | Etken. #grammar
+- will be repaired | onarılacak | Zaman yan cümlesinde will olmaz. #tense
+- has repaired | onardı | Etken. #grammar
+! Sürmekte olan edilgen: is/are being V3.
+@grammar|passive|K|2
+? All applications must ______ by the end of the month.
+= Bütün başvurular ay sonuna kadar teslim edilmelidir.
++ be submitted | teslim edilmeli | Modal + be + V3.
+- submit | teslim etmek | Başvurular teslim etmez. #grammar
+- have submitted | teslim etmiş olmalı | Etken ve geçmiş çıkarım. #grammar
+- be submitting | teslim ediyor olmalı | Etken. #grammar
+- to be submitted | teslim edilmek | Modaldan sonra to gelmez. #grammar
+! Modal edilgen: must/can/should + be + V3.
+@grammar|passive|S|3
+? The outbreak ______ in a small coastal town before it was identified as a new disease.
+= Salgın, yeni bir hastalık olarak tanımlanmadan önce küçük bir kıyı kasabasında ortaya çıkmıştı.
++ had appeared | ortaya çıkmıştı | appear geçişsizdir; önceki olay olduğu için had V3.
+- had been appeared | yanlış yapı | appear edilgen yapılmaz. #grammar
+- was appeared | yanlış yapı | appear edilgen yapılmaz. #grammar
+- appears | ortaya çıkar | before + was geçmiş ister. #tense
+- has appeared | ortaya çıktı | Geçmiş noktadan öncesi had ister. #tense
+! appear, occur, happen, emerge, rise geçişsizdir: edilgeni yok.
+@grammar|passive|E|2
+? The children ______ a story by the librarian every Friday afternoon.
+= Kütüphaneci her cuma öğleden sonra çocuklara bir hikâye okur.
++ are told | anlatılır | İki nesneli fiilin edilgeni; every Friday geniş zaman.
+- tell | anlatır | by the librarian yapanı gösteriyor. #grammar
+- are telling | anlatıyor | Etken. #grammar
+- have told | anlattı | Etken. #grammar
+- is told | anlatılır (tekil) | children çoğuldur. #grammar
+! tell/give/offer somebody something → somebody is told/given something.
+@grammar|modals|S|2
+? You ______ take these tablets on an empty stomach, as they can cause severe nausea.
+= Bu tabletleri aç karnına almamalısınız, çünkü şiddetli mide bulantısına yol açabilir.
++ must not | almamalısınız | Zarar gerekçesi yasak/uyarı ister.
+- don't have to | zorunda değilsiniz | Gereksizlik, yasak değil. #grammar
+- need not | gerek yok | Gereksizlik. #grammar
+- might not | almayabilirsiniz | Olasılık bildirir, uyarı değil. #grammar
+- would not | almazdınız | Koşul yok. #grammar
+! mustn't = yasak; don't have to / needn't = gerek yok.
+@grammar|modals|E|2
+? Students ______ attend the evening lecture, as it will be recorded and put online.
+= Akşam dersi kaydedilip internete konacağı için öğrencilerin derse katılması gerekmiyor.
++ don't have to | zorunda değil | Kayıt olacağı için gerek yok.
+- must not | katılmamalı | Yasak değil. #grammar
+- cannot | katılamaz | İzin/yetenek yok anlamı verir. #grammar
+- ought to | katılmalı | Gerekçeyle çelişir. #trap
+- had to | zorundaydı | Zaman uyumsuz ve anlam ters. #tense
+! Gerekçe "gerek yok" diyorsa don't have to.
+@grammar|modals|D|2
+? That ______ be the new stadium; it is far too small to hold 40,000 people.
+= Şu, yeni stadyum olamaz; 40.000 kişiyi alamayacak kadar küçük.
++ can't | olamaz | Kanıta dayalı güçlü olumsuz çıkarım.
+- mustn't | olmamalı | Yasak bildirir, çıkarım değil. #grammar
+- may | olabilir | Kanıt olumsuz yönde. #trap
+- must | olmalı | Kanıtla çelişir. #trap
+- needn't | olması gerekmez | Gereksizlik. #grammar
+! Olumlu çıkarım must be, olumsuz çıkarım can't be.
+@grammar|modals|B|2
+? After months of failure, the engineers ______ restart the satellite's main computer yesterday.
+= Aylar süren başarısızlığın ardından mühendisler dün uydunun ana bilgisayarını yeniden başlatabildi.
++ were able to | başarabildi | Geçmişte tek bir durumda başarma: was/were able to.
+- could have | -ebilirdi | could have'den sonra V3 gerekir. #grammar
+- can | -ebilir | yesterday geçmiş ister. #tense
+- are able to | -ebiliyor | yesterday geçmiş ister. #tense
+- might | -ebilir | Gerçekleşmiş başarıyı anlatmaz. #grammar
+! Tek seferlik geçmiş başarı: was able to / managed to; could genel yetenek.
+@grammar|modal-perfect|H|2
+? The villagers left their tools and food behind; they ______ in a great hurry.
+= Köylüler aletlerini ve yiyeceklerini geride bırakmış; büyük bir aceleyle ayrılmış olmalılar.
++ must have fled | kaçmış olmalılar | Somut kanıttan geçmişe güçlü çıkarım.
+- should have fled | kaçmalıydılar | Yapılmayan iş için eleştiri. #grammar
+- must flee | kaçmalılar | Bugünkü zorunluluk. #tense
+- can't have fled | kaçmış olamazlar | Kanıtla çelişir. #trap
+- needn't have fled | boşuna kaçtılar | Kanıt gereksizliği göstermiyor. #trap
+! Kanıt + geçmiş sonuç → must have V3.
+@grammar|modal-perfect|C|2
+? The authorities ______ the beach as soon as the leak was discovered, but they waited three days.
+= Yetkililer sızıntı fark edilir edilmez plajı kapatmalıydı, ama üç gün bekledi.
++ should have closed | kapatmalıydı | but they waited yapılmadığını gösterir: eleştiri.
+- must have closed | kapatmış olmalı | Çıkarım; oysa kapatılmadı. #trap
+- should close | kapatmalı | Geçmişe ait. #tense
+- may have closed | kapatmış olabilir | Kapatmadıkları belli. #trap
+- can't have closed | kapatmış olamaz | Eleştiri değil çıkarım. #trap
+! Yapılması gereken ama yapılmayan: should have V3.
+@grammar|modal-perfect|A|2
+? You ______ tickets in advance; the gallery was almost empty.
+= Biletleri önceden almana gerek yoktu; galeri neredeyse boştu.
++ needn't have bought | almana gerek yoktu (ama aldın) | Yapıldı ama gereksizdi.
+- mustn't have bought | yanlış kullanım | mustn't have V3 bu anlamı vermez. #grammar
+- should have bought | almalıydın | Boş galeri tersini gösteriyor. #trap
+- can't have bought | almış olamazsın | Çıkarım değil. #grammar
+- needn't buy | alman gerekmez | was geçmiş gösterir. #tense
+! needn't have V3: gereksiz yere yapıldı; didn't need to V: gerekmedi.
+@grammar|modal-perfect|P|3
+? She ______ your message, because she looked genuinely surprised when I mentioned it.
+= Mesajını okumuş olamaz, çünkü ondan söz ettiğimde gerçekten şaşırmış görünüyordu.
++ can't have read | okumuş olamaz | Şaşırma, okumadığının kanıtı.
+- must have read | okumuş olmalı | Kanıtla çelişir. #trap
+- shouldn't have read | okumamalıydı | Eleştiri anlamı yok. #grammar
+- needn't have read | okumasına gerek yoktu | Gereksizlik değil. #grammar
+- can't read | okuyamaz | Geçmişe ait çıkarım gerekli. #tense
+! Olumsuz geçmiş çıkarım: can't/couldn't have V3.
+@grammar|conditionals|K|2
+? If the euro ______ further, European exports would become cheaper abroad.
+= Avro daha da değer kaybetse Avrupa'nın ihraç malları yurt dışında ucuzlardı.
++ weakened | değer kaybetse | would become ana cümlesi Tip 2 ister: If + V2.
+- weakens | kaybederse | Tip 1 will ister. #tense
+- would weaken | kaybederdi | if tarafında would olmaz. #grammar
+- had weakened | kaybetmiş olsaydı | would have V3 isterdi. #tense
+- will weaken | kaybedecek | if tarafında will olmaz. #grammar
+! would V1 ↔ If + V2.
+@grammar|conditionals|S|2
+? The outbreak could have been contained ______ the first cases had been reported promptly.
+= İlk vakalar zamanında bildirilmiş olsaydı salgın kontrol altına alınabilirdi.
++ if | eğer | could have been + had been: Tip 3 koşul.
+- unless | -medikçe | Anlamı tersine çevirir. #trap
+- although | -e rağmen | Zıtlık yok. #connector
+- so that | -sin diye | Amaç yok. #connector
+- as though | -miş gibi | Benzetme yok. #connector
+! could have V3 + had V3 → Tip 3 if.
+@grammar|conditionals|D|3
+? ______ you require any further information, please contact the city planning office.
+= Daha fazla bilgiye ihtiyaç duyarsanız lütfen şehir planlama ofisine başvurun.
++ Should | -ecek olursa | If you should require → Should you require (devrik koşul).
+- Had | -miş olsaydı | Ardından V3 gerekir. #grammar
+- Were | olsaydı | Were you to require biçimi gerekirdi. #grammar
+- Unless | -medikçe | Anlam ters. #trap
+- Would | -er miydi | Koşul devrikliği would ile kurulmaz. #grammar
+! If düşerse: Should + özne + V1, Were + özne, Had + özne + V3.
+@grammar|conditionals|C|2
+? The species will disappear within a decade ______ its breeding grounds are protected.
+= Üreme alanları korunmadığı takdirde tür on yıl içinde yok olacak.
++ unless | -medikçe | unless = if … not.
+- as long as | -dığı sürece | Koruma yok oluşa yol açmaz. #trap
+- provided that | şartıyla | Anlam ters. #trap
+- whereas | oysa | Karşılaştırma yok. #connector
+- in case | -ir diye | Önlem anlamı yok. #connector
+! Olumsuz sonuç + olumlu görünen koşul → unless.
+@grammar|conditionals|E|2
+? The scholarship is renewed every year ______ the student maintains a high average.
+= Öğrenci yüksek bir ortalamayı koruduğu sürece burs her yıl yenilenir.
++ as long as | -dığı sürece | Olumlu koşul.
+- unless | -medikçe | Anlam ters. #trap
+- even though | -e rağmen | Zıtlık yok. #connector
+- so that | -sin diye | Amaç değil. #connector
+- lest | -mesin diye | Korku/önlem anlamı. #connector
+! as long as / provided that = şartıyla.
+@grammar|mixed-conditionals|H|3
+? If the library had not been burned down, we ______ much more about the ancient world today.
+= Kütüphane yakılmamış olsaydı bugün antik dünya hakkında çok daha fazla şey biliyor olurduk.
++ would know | bilirdik | Geçmiş koşul + today: would V1.
+- would have known | bilmiş olurduk | today sonucu bugüne bağlar. #tense
+- know | biliyoruz | Gerçek dışı koşul. #grammar
+- will know | bileceğiz | Tip 1 değil. #tense
+- had known | bilmiştik | Ana cümlede had V3 olmaz. #grammar
+! had V3 + today/now → would V1.
+@grammar|mixed-conditionals|K|3
+? If she ______ more careful with money by nature, she would not have invested everything in one company last year.
+= Doğası gereği parayla daha dikkatli biri olsaydı geçen yıl her şeyini tek bir şirkete yatırmazdı.
++ were | olsaydı | by nature kalıcı özellik (şimdi de geçerli) + last year geçmiş sonuç.
+- had been | olmuş olsaydı | by nature tek seferlik geçmiş değil, sürekli özelliktir. #tense
+- is | ise | Gerçek dışı. #tense
+- would be | olurdu | if tarafında would olmaz. #grammar
+- has been | olmuşsa | would not have V3 ile uyuşmaz. #tense
+! Kalıcı özellik + geçmiş sonuç: If + were, would have V3.
+@grammar|mixed-conditionals|N|3
+? Had the pipeline been completed in 2015, the region ______ dependent on imported fuel now.
+= Boru hattı 2015'te tamamlanmış olsaydı bölge şu anda ithal yakıta bağımlı olmazdı.
++ would not be | olmazdı | Geçmiş koşul + now.
+- would not have been | olmamış olurdu | now bugünkü sonucu gösterir. #tense
+- will not be | olmayacak | Gerçek dışı koşul. #tense
+- is not | değil | Koşul sonucu would ister. #grammar
+- had not been | olmamıştı | Ana cümle had almaz. #grammar
+! Had + özne + V3 …, would V1 + now.
+@grammar|relative|T|2
+? The refugees, most of ______ had walked for days, were given food and shelter.
+= Çoğu günlerce yürümüş olan mültecilere yiyecek ve barınak sağlandı.
++ whom | ki onların (çoğu) | most of + whom (kişi).
+- who | kim | Edat öbeğinden sonra whom gelir. #grammar
+- them | onların | İki cümleyi bağlamaz. #grammar
+- which | ki (nesne) | refugees kişidir. #grammar
+- whose | -in | Ardından isim gerekir. #grammar
+! most/some/both of + whom (kişi) / which (nesne).
+@grammar|relative|G|2
+? The valley ______ the best coffee is grown lies 1,500 metres above sea level.
+= En iyi kahvenin yetiştirildiği vadi deniz seviyesinden 1.500 metre yüksektedir.
++ where | -dığı (yer) | Ardından tam cümle geliyor: the best coffee is grown.
+- which | ki | Ardından eksik cümle gelmeliydi. #grammar
+- whose | -in | the best coffee ile sahiplik kurulmaz. #grammar
+- what | -en şey | Önünde isim var. #grammar
+- whom | ki onu | Kişi değil. #grammar
+! Yer adı + tam cümle → where; eksik cümle → which/that.
+@grammar|relative|S|3
+? The speed ______ the virus mutates makes it difficult to develop a lasting vaccine.
+= Virüsün mutasyona uğrama hızı kalıcı bir aşı geliştirmeyi güçleştiriyor.
++ at which | -dığı (hız) | at a speed → the speed at which.
+- in which | içinde | speed at alır. #grammar
+- which | ki | mutates geçişsiz; edat gerekir. #grammar
+- that it | ki o | İkinci özne cümleyi bozar. #grammar
+- whose | -in | the virus zaten belirteçli. #grammar
+! Edatı isimden bul: at a speed, in a way, on a scale.
+@grammar|relative|B|2
+? He failed to save his files, ______ meant that weeks of work had to be repeated.
+= Dosyalarını kaydetmedi; bu da haftalarca süren işin yeniden yapılması anlamına geldi.
++ which | bu da | Virgülden sonra bütün cümleyi niteler.
+- that | ki | Virgülden sonra that kullanılmaz. #grammar
+- what | -en şey | Önceki cümleyi nitelemez. #grammar
+- it | o | Virgülle iki cümle bağlanmaz. #grammar
+- who | kim | Kişi değil, durum nitelenir. #grammar
+! , which = "bu da": önceki cümlenin tamamı.
+@grammar|relative|A|2
+? She is the only composer ______ works are performed in this hall every year.
+= Eserleri bu salonda her yıl çalınan tek besteci odur.
++ whose | eserleri … olan | Sahiplik: onun eserleri.
+- who | kim | Ardından isim + fiil geliyor. #grammar
+- whom | ki onu | Nesne değil, sahiplik. #grammar
+- which | ki | Kişi. #grammar
+- of whom | ki onun | of whom works dizilişi yanlıştır. #grammar
+! Boşluk + belirteçsiz isim + fiil → whose.
