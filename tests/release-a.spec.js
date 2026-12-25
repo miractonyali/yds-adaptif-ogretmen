@@ -309,24 +309,25 @@ test.describe('A3 — Jan-16 migration [P0]', () => {
 });
 
 test.describe('A4–A5 — stem kimliği, anti-repeat, remediation', () => {
-  test('19: 534 statik soru → 491 benzersiz stem, 8 çoklu grup, 43 seçilemez kardeş', async ({ page }) => {
+  test('19: gömülü 534 soru → 491 benzersiz stem, 8 çoklu grup, 43 seçilemez kardeş; yeni banka tekrar eklemez', async ({ page }) => {
     await boot(page, fixture().state);
-    const r = await page.evaluate(() => { const T = YDS.__test, idx = T.buildStemIndex(T.getContent().questions);
+    const r = await page.evaluate(() => { const T = YDS.__test, base = window.YDS_CONTENT.questions, idx = T.buildStemIndex(base);
+      const all = T.getContent().questions, allIdx = T.buildStemIndex(all);
       const multi = [...idx.groups.values()].filter(g => g.ids.length > 1);
-      const staticIds = new Set(T.getContent().questions.map(q => q.id));
-      return { n: T.getContent().questions.length, uniq: idx.groups.size, multi: multi.length, dupRecords: multi.reduce((a, g) => a + g.ids.length, 0),
+      const staticIds = new Set(all.map(q => q.id));
+      return { n: base.length, added: all.length - base.length, addedUniq: allIdx.groups.size - idx.groups.size, uniq: idx.groups.size, multi: multi.length, dupRecords: multi.reduce((a, g) => a + g.ids.length, 0),
         ns: T.getNonSelectable().filter(id => staticIds.has(id)).length }; });
-    expect(r).toEqual({ n: 534, uniq: 491, multi: 8, dupRecords: 51, ns: 43 });
+    expect(r).toEqual({ n: 534, added: 792, addedUniq: 792, uniq: 491, multi: 8, dupRecords: 51, ns: 43 });
   });
 
   test('20: current seçilemez bir kardeş olsa bile açılır ve cevaplanır', async ({ page }) => {
     await boot(page, fixture().state);
     const ns = await page.evaluate(() => YDS.__test.getNonSelectable());
-    expect(ns).toContain('x069');
-    const before = await page.evaluate(() => YDS.__test.getState().qHistory.x069.seen);
-    await answerQ(page, 'x069', true);
-    expect(await page.evaluate(() => YDS.__test.getState().qHistory.x069.seen)).toBe(before + 1);
-    expect(await page.textContent('#questionText')).toContain('Only after additional evidence');
+    expect(ns).toContain('x008'); // x080 ile aynı stem
+    const before = await page.evaluate(() => YDS.__test.getState().qHistory.x008?.seen || 0);
+    await answerQ(page, 'x008', true);
+    expect(await page.evaluate(() => YDS.__test.getState().qHistory.x008.seen)).toBe(before + 1);
+    expect(await page.textContent('#questionText')).toContain('Although the evidence was incomplete');
   });
 
   test('21: 500 görev simülasyonu — stem aralık kuralları (fixture backlog ile)', async ({ page }) => {
@@ -410,9 +411,13 @@ test.describe('A4–A5 — stem kimliği, anti-repeat, remediation', () => {
     expect(r.ids).toBe(9); expect(r.ns).toBe(8);
     expect(r.exp.seen).toBe(9);
     expect(r.ev.distinctContexts).toBe(0); expect(r.ev.successes).toBe(0); expect(r.solid).toBe(false);
-    await answerQ(page, 'x042', true);
-    const r2 = await page.evaluate(() => { const T = YDS.__test, k = T.keyOf(T.allQuestions().find(x => x.id === 'x042')); return { exp: T.selectionExposure(k), ev: T.stemEvidence(k) }; });
-    expect(r2.exp.seen).toBe(10); expect(r2.ev.distinctContexts).toBe(1); expect(r2.ev.successes).toBe(1);
+    // Bu kümenin gömülü cevap anahtarı yanlış ("did the researchers" boşluğa sığmaz): geçmiş sayaçları durur, küme artık seçilmez.
+    expect(await page.evaluate(() => { const T = YDS.__test; return [T.isEvidence({ qId: 'x042', qualityStatus: 'ok' }), T.selectableQuestions().some(q => /^Only after additional evidence/.test(q.q))]; })).toEqual([false, false]);
+    // Cevaplanan geçerli bir küme tek bağlam sayılır.
+    const seen0 = await page.evaluate(() => { const T = YDS.__test; return T.selectionExposure(T.keyOf(T.findQuestion('x080'))).seen; });
+    await answerQ(page, 'x080', true);
+    const r2 = await page.evaluate(() => { const T = YDS.__test, k = T.keyOf(T.findQuestion('x080')); return { exp: T.selectionExposure(k), ev: T.stemEvidence(k) }; });
+    expect(r2.exp.seen).toBe(seen0 + 1); expect(r2.ev.distinctContexts).toBe(1); expect(r2.ev.successes).toBe(1);
     // Legacy kelime sayaçları da kanıt sayılmaz
     expect(await page.evaluate(() => YDS.__test.wordEvidence('harvest').successes)).toBe(0);
   });
@@ -447,10 +452,10 @@ test.describe('A6–A7 — backlog freni ve sürümler', () => {
     await boot(page, fixture().state);
     expect(await page.evaluate(() => YDS.__test.backlogState())).toMatchObject({ cap: 12, level: 'recovery' });
     expect(await page.evaluate(() => YDS.__test.modeMix())).toEqual({ review: 80, new: 0, mixed: 20 });
-    const r = await page.evaluate(() => { const T = YDS.__test, st = T.getState(), idx = T.getStemIndex(); let kept = 0;
+    const r = await page.evaluate(() => { const T = YDS.__test, st = T.getState(), idx = T.getStemIndex(), ok = new Set(T.selectableQuestions().map(q => q.id)); let kept = 0;
       for (const [id, h] of Object.entries(st.qHistory)) {
         const g = idx.groups.get(T.keyOf(T.allQuestions().find(q => q.id === id)));
-        if (g.ids.length === 1 && !id.startsWith('dyn_') && kept < 15) { h.nextDue = '2026-12-20'; kept++; } else h.nextDue = '2027-02-01';
+        if (g.ids.length === 1 && ok.has(id) && kept < 15) { h.nextDue = '2026-12-20'; kept++; } else h.nextDue = '2027-02-01';
       }
       return { bl: T.backlogState(), mix: T.modeMix() }; });
     expect(r.bl.due).toBe(15); expect(r.bl.level).toBe('normal');
@@ -460,10 +465,10 @@ test.describe('A6–A7 — backlog freni ve sürümler', () => {
   test('37: appVersion yeni, contentVersion değişmedi', async ({ page }) => {
     await boot(page, fixture().state);
     const st = (await readDB(page)).state;
-    expect(st.appVersion).toBe('2026.12.24.B');
+    expect(st.appVersion).toBe('2026.12.25.C');
     expect(st.contentVersion).toBe('2026.11.22.2'); // K1: eski feed'in .1 düşürmesi düzeltildi
     expect(await page.evaluate(() => YDS.__test.getContent().version)).toBe('2026.11.22.2');
-    expect(await page.textContent('#appVersionInfo')).toContain('2026.12.24.B');
+    expect(await page.textContent('#appVersionInfo')).toContain('2026.12.25.C');
   });
 });
 

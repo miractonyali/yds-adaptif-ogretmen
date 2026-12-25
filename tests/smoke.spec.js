@@ -18,3 +18,14 @@ test('smoke: migration → cevap → hata/tekrar → reload → kaldığı yer',
   expect(db.reviews.find(e => e.id === db.state.current.reviewEventId).confidence).toBe(2);
   await page.click('nav button[data-tab="teacher"]'); await page.click('#nextBtn'); await expect(page.locator('#lessonPane')).toBeVisible();
 });
+
+test('smoke: kelime çalışması ve deneme sınavı kaydedilir, reload sonrası sürer', async ({ page }) => {
+  const errs = []; page.on('pageerror', e => errs.push(e.message));
+  await openApp(page); expect(await page.evaluate(() => YDS.__test.MODULES_OK)).toBe(true);
+  const again = async () => { await page.reload(); await page.waitForFunction(() => window.YDS && YDS.__test); await page.evaluate(() => YDS.__test.init()); };
+  await page.evaluate(() => YDS.startLex('new')); await page.evaluate(() => YDS.lexStart(YDS.__test.getState().lexCurrent.attemptId));
+  await page.evaluate(() => { const c = YDS.__test.getState().lexCurrent; return YDS.answerLex(c.task.typed ? c.task.form : c.task.ans, c.attemptId); });
+  await again(); let db = await readDB(page); expect(db.reviews).toHaveLength(1); expect(db.state.activity).toBe('lex'); expect(Object.keys(db.state.lexHistory)).toHaveLength(1);
+  await page.evaluate(() => YDS.startExam('mini')); await page.evaluate(() => YDS.examPick(2)); const id = (await readDB(page)).state.exam.id;
+  await again(); db = await readDB(page); expect(db.state.exam.id).toBe(id); expect(db.reviews).toHaveLength(1); expect(errs).toEqual([]);
+});
