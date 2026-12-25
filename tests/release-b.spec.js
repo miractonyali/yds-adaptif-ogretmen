@@ -43,7 +43,7 @@ const PACK = (o = {}) => ({ kind: 'YDS_CONTENT_PACK_V2', packId: 'test-pack', ve
   vocab: [{ word: 'zebra-word', meaning: 'zebra', note: '' }], lessons: [{ key: 'tp-lesson', title: 'Test', rules: ['kural'], match: ['zzz'] }], requires: { minAppVersion: '2026.12.20.A' }, ...o });
 const install = (page, p) => page.evaluate(p => YDS.__test.installContentPack(p), p);
 const contentInfo = (page) => page.evaluate(() => { const T = YDS.__test, c = T.getContent(); return { n: c.questions.length, v: c.vocab.length, l: c.lessons.length, version: c.version, state: T.getState().contentVersion, packs: T.getManifest().installedPacks.length }; });
-const BASE_INFO = { n: 1326, // gömülü 534 + bank-2027.js 792
+const BASE_INFO = { n: 1351, // gömülü 534 + bank-2027.js 817
   v: 858, l: 36, version: '2026.11.22.2', state: '2026.11.22.2', packs: 0 };
 
 test.describe('DB v1 → v2 migration [P0]', () => {
@@ -257,7 +257,7 @@ test.describe('İçerik paketleri [P0]', () => {
     await bootSynthetic(page);
     const s0 = (await mem(page)).state, r = await install(page, PACK());
     expect(r.ok, JSON.stringify(r)).toBe(true);
-    const want = { n: 1328, v: 859, l: 37, version: '2026.12.30.1', state: '2026.12.30.1', packs: 1 };
+    const want = { n: 1353, v: 859, l: 37, version: '2026.12.30.1', state: '2026.12.30.1', packs: 1 };
     expect(await contentInfo(page)).toEqual(want); await reload(page); expect(await contentInfo(page)).toEqual(want);
     const s1 = (await mem(page)).state; expect({ ...core(s1), contentVersion: '' }).toEqual({ ...core(s0), contentVersion: '' });
     expect((await readDB(page)).backups.some(b => b.kind === 'precontent')).toBe(true);

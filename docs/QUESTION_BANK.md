@@ -6,12 +6,12 @@ Bu dosya `node tools/questions/build.js` tarafından üretilir.
 |---|---:|
 | Gömülü bankadan kullanılan (benzersiz kök) | 410 |
 | Denetimde ayrılan gömülü soru (benzersiz kök) | 81 |
-| Yeni özgün soru | 792 |
-| **Toplam kullanılabilir** | **1202** |
+| Yeni özgün soru | 817 |
+| **Toplam kullanılabilir** | **1227** |
 
 ## Türlere göre
 
-- Dilbilgisi: 343
+- Dilbilgisi: 368
 - Kelime: 242
 - Cloze Test: 150
 - Okuma: 90
@@ -25,8 +25,8 @@ Bu dosya `node tools/questions/build.js` tarafından üretilir.
 
 ## Dilbilgisi modülüne göre (cloze ve cümle tamamlama dahil)
 
-- Geniş ve şimdiki zaman: 3
-- Geçmiş zaman: Past Simple ve Past Continuous: 4
+- Geniş ve şimdiki zaman: 8
+- Geçmiş zaman: Past Simple ve Past Continuous: 8
 - Present Perfect: 27
 - Past Perfect: 20
 - Gelecek zaman yapıları: 13
@@ -48,30 +48,30 @@ Bu dosya `node tools/questions/build.js` tarafından üretilir.
 - Gerund ve infinitive: 27
 - Ortaç öbekleri (cümle başı): 8
 - Nicelik sözcükleri: 16
-- Belirteçler ve artikeller: 6
+- Belirteçler ve artikeller: 8
 - Karşılaştırma ve derece: 19
 - Zamirler ve gönderim: 8
 - Edatlar: 10
 - Bağımlı edatlar: 20
-- Özne–fiil uyumu: 5
-- Paralel yapılar: 4
-- Ettirgen yapılar: 5
-- used to / be used to / get used to: 4
+- Özne–fiil uyumu: 8
+- Paralel yapılar: 8
+- Ettirgen yapılar: 8
+- used to / be used to / get used to: 8
 
 ## Konuya göre
 
-- Sağlık-Tıp: 150
-- Çevre-Doğa: 133
-- Bilim-Teknoloji: 129
-- Ekonomi: 128
-- Eğitim: 125
-- Tarih-Arkeoloji: 103
-- Sosyal Bilimler: 89
-- Enerji: 83
-- Demografi-Şehirleşme: 63
-- Psikoloji: 60
-- Kültür-Sanat: 58
-- Tarım-Gıda: 49
+- Sağlık-Tıp: 154
+- Çevre-Doğa: 134
+- Bilim-Teknoloji: 131
+- Ekonomi: 129
+- Eğitim: 128
+- Tarih-Arkeoloji: 105
+- Sosyal Bilimler: 92
+- Enerji: 84
+- Demografi-Şehirleşme: 66
+- Psikoloji: 62
+- Kültür-Sanat: 59
+- Tarım-Gıda: 51
 - Tarım: 32
 
 ## Ayrılan gömülü sorular

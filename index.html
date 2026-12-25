@@ -2196,7 +2196,8 @@ function planInput(){
  const core=coreStats(),w=weakAreas(),day=today(),hist=Object.entries(state.daily).filter(([d])=>d<day).sort().slice(-1)[0];
  const recent=reviews.filter(e=>isEvidence(e)&&e.day>=addDays(day,-5)).slice(-60),names=Object.fromEntries(GRAM.modules.map(m=>[m.id,m.title]));
  return {minutes:dayMinutes(),daysLeft:daysToExam(),core,dueQuestions:dueGroupCount(),weakModules:w.modules.map(x=>x.id),weakTypes:w.types.map(x=>x.id),names,
-  recentAcc:recent.length>=15?recent.filter(e=>e.ok).length/recent.length:null,recentMinutes:hist&&hist[0]===addDays(day,-1)?hist[1].minutes||0:null,openErrors:state.errors.length}
+  recentAcc:recent.length>=15?recent.filter(e=>e.ok).length/recent.length:null,recentMinutes:hist&&hist[0]===addDays(day,-1)?hist[1].minutes||0:null,openErrors:state.errors.length,
+  supply:selectableQuestions().reduce((m,q)=>{const k=!q.pid&&T2.moduleIdOf(q);if(k&&recentStemGap(keyOf(q))>=FRESH_STEM_GAP)m[k]=(m[k]||0)+1;return m},{})} // yakında görülmemiş soru sayısı: blok, konunun sorusundan uzun olmaz
 }
 const sessionToday=(s=state)=>s.session&&s.session.day===today()?s.session:null;
 const pauseSession=d=>d.session?{...d.session,paused:true}:null;

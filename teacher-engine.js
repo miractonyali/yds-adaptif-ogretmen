@@ -110,7 +110,7 @@ function buildPlan(p){
  let rest=M-blocks.reduce((a,b)=>a+b.min,0);
  const mods=(p.weakModules||[]).slice(0,M>=90?2:1),types=(p.weakTypes||[]).slice(0,M>=90?3:2);
  const gShare=lastWeek?.2:.32;
- mods.forEach((m,i)=>add("grammar",(p.names&&p.names[m])||m,Math.max(3,rest*gShare/mods.length/1.2),1.2,{focus:m}));
+ mods.forEach((m,i)=>add("grammar",(p.names&&p.names[m])||m,Math.min(Math.max(3,rest*gShare/mods.length/1.2),p.supply?Math.max(3,p.supply[m]||0):99),1.2,{focus:m}));
  const tMin=rest*.38;
  types.forEach(t=>{const T=TYPES[t],per=T.min,g=T.group||1;add("type",T.label,Math.max(g>1?g:2,Math.round(tMin/types.length/per/g)*g),per,{focus:t})});
  rest=M-blocks.reduce((a,b)=>a+b.min,0);

@@ -317,7 +317,7 @@ test.describe('A4–A5 — stem kimliği, anti-repeat, remediation', () => {
       const staticIds = new Set(all.map(q => q.id));
       return { n: base.length, added: all.length - base.length, addedUniq: allIdx.groups.size - idx.groups.size, uniq: idx.groups.size, multi: multi.length, dupRecords: multi.reduce((a, g) => a + g.ids.length, 0),
         ns: T.getNonSelectable().filter(id => staticIds.has(id)).length }; });
-    expect(r).toEqual({ n: 534, added: 792, addedUniq: 792, uniq: 491, multi: 8, dupRecords: 51, ns: 43 });
+    expect(r).toEqual({ n: 534, added: 817, addedUniq: 817, uniq: 491, multi: 8, dupRecords: 51, ns: 43 });
   });
 
   test('20: current seçilemez bir kardeş olsa bile açılır ve cevaplanır', async ({ page }) => {
