@@ -1,0 +1,27 @@
+name: Content validation
+
+# İçerik kapısı. Yeni soru ÜRETMEZ; depodaki içeriğin şema, yinelenme, cevap anahtarı ve sürüm denetimini yapar.
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  content:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: CORE-1000
+        run: node tools/core1000/build.js --check
+      - name: Question bank
+        run: node tools/questions/build.js --check
+      - name: Content feed
+        run: node tools/validate-content.js

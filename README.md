@@ -1,46 +1,35 @@
-# YDS 19 Aralık – Adaptif Öğretmen (Ücretsiz PWA)
+# YDS 16 Ocak – Adaptif Öğretmen
 
-Bu paket Replit kullanmaz. Statik HTML/CSS/JS + IndexedDB ile çalışır.
+16 Ocak 2027 e-YDS (hedef 80+) için kişisel çalışma uygulaması. Statik HTML/JS ve IndexedDB ile çalışır; sunucusu ve hesabı yoktur.
 
-## En sağlam ücretsiz kullanım: GitHub Pages
+## Ne yapar?
 
-1. GitHub'da yeni bir **public** repository oluşturun (ör. `yds-ogretmen`).
-2. Bu ZIP içindeki dosyaların tamamını repository köküne yükleyin.
-3. Repository > **Settings > Pages**.
-4. Source olarak **Deploy from a branch**, branch olarak `main`, klasör olarak `/ (root)` seçin.
-5. GitHub'ın verdiği `https://...github.io/.../` adresini açın.
-6. Telefonda veya masaüstünde tarayıcı menüsünden uygulamayı ana ekrana / uygulamalar arasına ekleyebilirsiniz.
+- **Bugün:** 30, 60, 90 veya 180 dakikalık planı her açılışta yeniden kurar; tekrar, yeni öğrenme ve karma soruyu dengeler.
+- **Kelimeler:** CORE-1000. Görmek öğrenmek sayılmaz; "Sağlam" için bağımsız doğrular, farklı bağlam, 7 gün gecikmeli hatırlama, yazarak hatırlama ve güven gerekir.
+- **Soru bankası:** 11 YDS soru türü, 32 dilbilgisi modülü. Güncel sayılar: `docs/QUESTION_BANK.md`.
+- **Deneme:** mini, karma, zayıf alan ve 80 soru / 180 dakikalık tam deneme. Puan tahmindir, sınav sonucu garantisi değildir.
 
-Bu sabit URL'de:
-- ilerleme IndexedDB'de kalır,
-- aynı cihaz/tarayıcıda kapatıp açınca kaldığınız ders/soru/açıklama aşamasından devam eder,
-- `content-feed.json` güncellendiğinde açılışta yeni içeriği birleştirebilir.
+Uygulamanın içinde yapay zekâ çalışmaz. Uyarlama, cevap geçmişinden hesaplanan kurallarla yapılır; yeni soru kendiliğinden üretilmez.
 
-## Neden önceki ChatGPT HTML önizlemesinden daha sağlam?
+## Kayıtların
 
-ChatGPT sandbox önizleme URL'leri izole/geçici origin kullanabilir. GitHub Pages tek ve sabit origin verdiği için IndexedDB aynı siteye bağlı kalır.
+İlerleme yalnız bu tarayıcıda durur; **bulut eşitlemesi yoktur**. Tarayıcı verilerini silersen kayıtlar da silinir. Haftada bir **Yedek al** ile tam yedek indir; başka cihazda **Ayarlar > İlerleme yedeği** ile aynı yerden devam edersin. Uygulama açılmıyorsa `recovery.html` kayıtları salt okunur gösterir ve indirir.
 
-## Yedek
+Uygulama bir kez açıldıktan sonra internet olmadan da çalışır (`sw.js`: önce ağ, ağ yoksa son kopya).
 
-Uygulamada **Yedek al** ile tam yedek (ilerleme, cevap geçmişi, kurulu içerik paketleri) indirin. Başka cihazda veya tarayıcı verisi silindiğinde **Ayarlar > İlerleme yedeği** ile geri yüklenir. Uygulama açılmıyorsa `/recovery.html` kayıtları salt okunur gösterir ve indirir.
+Depolama: `docs/STORAGE.md`. Sürüm geri alma: `docs/ROLLBACK.md` (**düz `git revert` kullanmayın**).
 
-Depolama mimarisi: `docs/STORAGE.md`. Sürüm geri alma: `docs/ROLLBACK.md` (**düz `git revert` kullanmayın**).
+## İçerik
 
-## Çalışma planı
+Kaynaklar `tools/core1000/` ve `tools/questions/` altındaki metin dosyalarıdır; `core1000.js`, `lex-forms.js` ve `bank-2027.js` bunlardan üretilir ve elle değiştirilmez.
 
-- Standart gün: **90 dk**
-  - 15 dk spaced review
-  - 25 dk odak grammar/kelime
-  - 35 dk karma YDS
-  - 15 dk yanlış + aktif hatırlama
-- Çok yoğun/nöbet günü: **45 dk**
-- Haftada 1 uzun gün: **150 dk**
-- Son 4 gün: yeni içerik minimum, yanlış/tekrar/hız maksimum
-- Sınav günü: 10–15 dk hafif warm-up
+```bash
+node tools/core1000/build.js        # --check yalnız denetler
+node tools/questions/build.js       # --check yalnız denetler
+node tools/validate-content.js      # content-feed.json (veya verilen paketler)
+```
 
-## Bulut senkronizasyonu
-
-Bu sürüm aynı cihaz/tarayıcıda kalıcıdır. Birden fazla cihaz arasında otomatik senkronizasyon istenirse ileride ücretsiz Supabase katmanı eklenebilir.
+Üretilen dosyalar değiştiğinde `index.html` içindeki `?v=` değerini artırın. `.github/workflows/content.yml` bu denetimleri her PR'da, deploy'dan önce ve haftada bir çalıştırır; hata deploy'u durdurur.
 
 ## Testler (Release A ve sonrası)
 
@@ -55,5 +44,5 @@ npx playwright test
 - `tests/fixtures/golden_progress_2026-12-20.json`: migration ve invariant testleri için gerçek ilerleme örneği.
 - `.github/workflows/test.yml` push ve PR'da çalışır; `pages.yml` deploy'dan önce aynı testleri çağırır, test geçmezse deploy olmaz.
 - `tests/fixtures/synthetic_release_a.json`: gerçek Release A koduyla üretilmiş sentetik kayıt (`tests/tools/make-release-a-fixture.js`).
-- `smoke.spec.js` Firefox ve WebKit'te de çalışır.
+- `release-a`, `release-b`, `release-c`: aşama testleri. `smoke.spec.js` Firefox ve WebKit'te de çalışır.
 - IndexedDB adı `yds19-adaptive-db` hiçbir sürümde değiştirilmez; `kv` store'u Release A'nın donmuş kopyasıdır.
