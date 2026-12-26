@@ -27,3 +27,5 @@ jobs:
         run: node tools/validate-content.js
       - name: Synthetic progress fixture
         run: node tests/tools/make-synthetic-progress.js --check
+      - name: App version manifest
+        run: node tools/build-version.js --check
