@@ -81,6 +81,7 @@ summary{cursor:pointer}
  h1{font-size:23px}
 }
 
+.goal-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}.goal-form label{display:grid;gap:4px;font-size:13px}.goal-form input,.goal-form select{width:100%;min-width:0}select{max-width:100%}
 </style>
 </head>
 <body>
@@ -132,10 +133,13 @@ summary{cursor:pointer}
     <div class="card">
       <h2>Bugün ne yapıyoruz?</h2>
       <div id="todayPhase" class="note"></div>
+      <div class="row" style="margin-top:10px"><label class="muted small" for="profileSelect">Sınav profili</label><select id="profileSelect" onchange="YDS.selectProfile(this.value)"></select>
+        <label class="muted small" for="studyModeSelect">Mod</label><select id="studyModeSelect" onchange="YDS.setStudyMode(this.value)"><option value="">Otomatik</option><option value="foundation">Temel</option><option value="development">Gelişim</option><option value="exam">Sınava hazırlık</option><option value="maintenance">Koruma</option></select></div>
       <div class="row" style="margin-top:10px"><span class="muted small">Bugün ne kadar vaktin var?</span>
         <button class="ghost small" data-minutes="30" onclick="YDS.setPlanMinutes(30)">30 dk</button>
         <button class="ghost small" data-minutes="60" onclick="YDS.setPlanMinutes(60)">60 dk</button>
         <button class="ghost small" data-minutes="90" onclick="YDS.setPlanMinutes(90)">90 dk</button>
+        <button class="ghost small" data-minutes="120" onclick="YDS.setPlanMinutes(120)">120 dk</button>
         <button class="ghost small" data-minutes="180" onclick="YDS.setPlanMinutes(180)">180 dk</button>
       </div>
       <div id="todayBlocks" style="margin-top:10px"></div>
@@ -280,9 +284,14 @@ summary{cursor:pointer}
       <input id="minutesSetting" type="number" min="30" max="180" step="5">
       <button class="ghost" onclick="YDS.saveSettings()">Kaydet</button>
       <hr>
-      <h3>Hedef sınav</h3>
-      <div class="row"><input type="text" id="targetName" aria-label="Sınav adı"><input type="date" id="targetDate" aria-label="Sınav tarihi"><input type="number" id="targetScoreInput" min="1" max="100" aria-label="Hedef puan" style="width:80px"><button class="ghost" onclick="YDS.setTarget()">Hedefi kaydet</button></div>
-      <div class="small muted">Tarih değişince eski hedef geçmişe taşınır; ilerlemen silinmez.</div>
+      <h3>Sınav hedefleri</h3>
+      <div id="goalList"></div>
+      <div class="row" style="margin:10px 0"><button class="ghost" onclick="YDS.newGoal()">Yeni hedef</button><select id="calendarPick" aria-label="ÖSYM takvimi" onchange="if(this.value)YDS.newGoal(this.value)"></select></div>
+      <h3 id="goalFormTitle">Etkin hedef</h3>
+      <div class="goal-form"><label>Sınav türü<select id="targetProfile"></select></label><label>Ad<input type="text" id="targetName"></label><label>Sınav tarihi (boş olabilir)<input type="date" id="targetDate"></label><label>Hedef puan<input type="number" id="targetScoreInput" min="1" max="100"></label>
+        <label>Başvuru başlangıcı<input type="date" id="targetAppStart"></label><label>Başvuru bitişi<input type="date" id="targetAppEnd"></label><label>Öncelik<select id="targetPriority"><option value="1">1 (en yüksek)</option><option value="2">2</option><option value="3">3</option></select></label><label>Durum<select id="targetStatus"></select></label></div>
+      <button class="ghost" style="margin-top:8px" onclick="YDS.setTarget()">Hedefi kaydet</button>
+      <div class="small muted" style="margin-top:6px">Hedef değişince, ertelenince veya günü geçince ilerlemen silinmez. Kelime, dilbilgisi ve yanlış kayıtların bütün sınavlarda ortaktır.</div>
       <hr>
       <label><input id="autoSyncSetting" type="checkbox"> Açılışta içerik güncellemesini kontrol et</label>
     </div>
@@ -318,6 +327,7 @@ window.YDS_CONTENT={"version":"2026.11.22.2","generatedAt":"2026-11-22","questio
 <script src="core1000.js?v=2027.1.1"></script>
 <script src="lex-engine.js?v=2027.1.1"></script>
 <script src="teacher-engine.js?v=2027.1.1"></script>
+<script src="exam-profiles.js?v=2027.1.1"></script>
 <script src="grammar-modules.js?v=2027.1.1"></script>
 <script src="bank-2027.js?v=2027.1.1"></script>
 <script>
@@ -327,9 +337,9 @@ const BASE=window.YDS_CONTENT;
 // Ek modüller. Biri yüklenemezse uygulama gömülü içerikle çalışmaya devam eder; kayıtlar etkilenmez.
 const BANK=window.YDS_BANK_2027||{version:null,questions:[],passages:{},retired:{},fixes:{}};
 const GRAM=window.YDS_GRAMMAR||{modules:[],types:{}};
-const T2=window.YDSTeacher,LX=window.YDSLexEngine;
+const T2=window.YDSTeacher,LX=window.YDSLexEngine,EX=window.YDSExams;
 const LEX=window.YDS_CORE1000&&LX?LX.create(window.YDS_CORE1000):null;
-const MODULES_OK=!!(T2&&LEX&&BANK.version&&GRAM.modules.length);
+const MODULES_OK=!!(T2&&LEX&&EX&&BANK.version&&GRAM.modules.length);
 const C={...BASE,questions:[...BASE.questions.map(q=>BANK.fixes[q.id]?{...q,q:BANK.fixes[q.id]}:q),...BANK.questions]}; // fixes: kökte eksik zaman ifadesi
 const DB_NAME="yds19-adaptive-db";
 const DB_VERSION=2;
@@ -361,8 +371,10 @@ const DYNAMIC_GENERATION_ENABLED=false;
 let db=null, state=null, content=null, currentOrder=[], installPrompt=null;
 
 const now=()=>new Date();
-const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul"}).format(new Date());
-const addDays=(d,n)=>{const x=new Date(d+"T12:00:00+03:00");x.setDate(x.getDate()+n);return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul"}).format(x)};
+const DAY_FMT=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul"}); // biçimleyici kurmak pahalıdır; soru seçimi bunu binlerce kez kullanır
+let todayMemo={min:null,day:null};
+const today=()=>{const min=Math.floor(Date.now()/60000);if(todayMemo.min!==min)todayMemo={min,day:DAY_FMT.format(new Date())};return todayMemo.day};
+const addDays=(d,n)=>new Date(Date.parse(d+"T00:00:00Z")+n*86400000).toISOString().slice(0,10);
 const daysBetween=(a,b)=>Math.ceil((new Date(b)-new Date(a))/86400000);
 const safe=(x)=>String(x??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const shuffle=(a)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -452,7 +464,7 @@ function validateStateShape(st){
  if(Number.isInteger(st.answered)&&Number.isInteger(st.correct)&&st.correct>st.answered)errs.push("correct, answered'dan büyük olamaz.");
  if(typeof st.createdAt!=="string")errs.push("createdAt eksik.");
  if(isObj(st.qHistory))for(const [id,h] of Object.entries(st.qHistory)){if(!isObj(h)||!Number.isFinite(h.seen)){errs.push(`qHistory.${id} hatalı.`);break}}
- for(const [k,f] of [["lexHistory",isObj],["exams",Array.isArray],["lessonLog",isObj]])if(st[k]!=null&&!f(st[k]))errs.push(`${k} hatalı tipte.`);
+ for(const [k,f] of [["goals",Array.isArray],["lexHistory",isObj],["exams",Array.isArray],["lessonLog",isObj]])if(st[k]!=null&&!f(st[k]))errs.push(`${k} hatalı tipte.`);
  if(isObj(st.wordHistory))for(const [w,h] of Object.entries(st.wordHistory)){if(!isObj(h)||!Number.isFinite(h.exposures)){errs.push(`wordHistory.${w} hatalı.`);break}}
  return errs
 }
@@ -489,9 +501,13 @@ function normalize(raw){
  s.recentIds=s.recentIds||[];s.recentTypes=s.recentTypes||[];s.daily=s.daily||{};
  s.current={...d.current,...(s.current||{})};
  s.generatedFingerprints=s.generatedFingerprints||[];s.generatedQuestions=s.generatedQuestions||[];
+ if(raw&&!needsMigrationA(s))ensureGoals(s);
  s.lexHistory=isObj(s.lexHistory)?s.lexHistory:{};s.lessonLog=isObj(s.lessonLog)?s.lessonLog:{};s.exams=Array.isArray(s.exams)?s.exams:[];s.lexTick=s.lexTick||0;s.activity=s.activity||"question";
  return s
 }
+
+// Hedef listesi olmayan kayıtta (eski sürüm veya eski yedek) tek hedef ve geçmişi listeye çevrilir; hiçbir alan silinmez.
+function ensureGoals(s){if(!Array.isArray(s.goals)&&EX)Object.assign(s,EX.goalsFromLegacy(s,ACTIVE_EXAM.name));return s}
 
 // ---------- Review event sözleşmesi ----------
 // Cevaptan sonra yalnızca confidence değişebilir. Aşağıdaki alanlar aynı ID altında farklıysa bu bir ÇAKIŞMADIR.
@@ -594,6 +610,7 @@ function lookupIn(s,extra=[]){
 function buildCheckpoint(raw,rawReviews,nowIso,{complete=true,reason=null}={}){
  let s=normalize(clone(raw));
  if(needsMigrationA(s))s=migrateA(s,nowIso);
+ ensureGoals(s);
  const declared=s.reviewCount;
  const {events,conflicts,missing}=canonicalizeReviews(rawReviews||s.reviewLog,lookupIn(s),s.legacyCutoff);
  if(!s.migrations.includes(MIGRATION_B))s.migrations.push(MIGRATION_B);
@@ -1147,7 +1164,7 @@ async function boot(){
   return
  }
  const trace=all.state!=null||all.reviews.length||extra.backups||extra.kv!=null||[LS_BACKUP,LS_PREIMPORT,LS_PREV2].some(k=>lsGet(k)!=null);
- if(!trace){stateLoadSource="default";await commitCheckpoint({state:defaultState(),reviews:[]},{expectedRevision:null});return}
+ if(!trace){stateLoadSource="default";await commitCheckpoint({state:ensureGoals(defaultState()),reviews:[]},{expectedRevision:null});return}
  const cand=lsValid?{raw:lsValid,source:"ls-mirror"}:isValidState(extra.kv)?{raw:extra.kv,source:"idb-legacy"}:{raw:null,source:null};
  enterRecovery({reason:"state-missing",message:all.state!=null?"Ana kayıt bozuk.":"Ana kayıt bulunamadı.",...cand,stored:all.reviews,adoptable:true})
 }
@@ -1319,12 +1336,15 @@ function dueWord(w){
  const h=wh(w);return h&&h.nextDue&&h.nextDue<=today()
 }
 function topicUse(topic){return state.qHistory?Object.values(state.qHistory).filter(x=>x.topic===topic).length:0}
-function examDay(){return String(state.examDate||ACTIVE_EXAM.examDate).slice(0,10)}
-function daysToExam(){return Math.round((Date.parse(examDay()+"T00:00:00Z")-Date.parse(today()+"T00:00:00Z"))/86400000)}
+// Etkin hedefin günü; tarihli hedef yoksa null. Program tarihsiz de çalışır.
+function examDay(){return state.examDate?String(state.examDate).slice(0,10):null}
+function daysToExam(){const x=examDay();return x?Math.round((Date.parse(x+"T00:00:00Z")-Date.parse(today()+"T00:00:00Z"))/86400000):null}
+const examAhead=day=>{const x=examDay();return x&&x>=day?x:null}; // tekrar planı yalnız önümüzdeki sınavı dikkate alır
 // Fazlar aktif examDate'e göre göreli gün sınırlarından türetilir (sabit tarih yok).
 const PHASE_BOUNDS=[["final",1,4],["targeted",5,10],["development",11,20]];
 function phase(){
  const D=daysToExam();
+ if(D===null)return "recalibration";
  if(D<0)return "post";
  if(D===0)return "exam";
  for(const [p,a,b] of PHASE_BOUNDS)if(D>=a&&D<=b)return p;
@@ -1412,6 +1432,9 @@ function chooseQuestion(s0=state,focus=null){
  const cont=groupNext(s0);
  if(cont&&(!(focus&&(focus.type||focus.module||focus.review))||focus.type===T2.typeIdOf(cont))){s0.current.mode=mode;return cont}
  let pool=selectableQuestions().filter(q=>!q.pid||q.n===1||(focus&&focus.review&&dueQuestion(q)));
+ // Sınav profili yalnız yeni ve karma soruların seçimini etkiler; tekrarlar ve öğrenme kayıtları bütün profillerde ortaktır.
+ const pf=EX?activeProfile():null;
+ if(pf&&!(focus&&(focus.type||focus.module||focus.review))){const sub=pool.filter(q=>pf.questionTypes.includes(T2.typeIdOf(q))||dueQuestion(q));if(sub.length>=60)pool=sub}
  const ff=focusFilter(focus);
  if(ff){const sub=pool.filter(q=>ff(q)&&recentStemGap(keyOf(q))>=MIN_STEM_GAP);if(sub.length)pool=sub}
  const gapOf=q=>recentStemGap(keyOf(q));
@@ -1434,6 +1457,7 @@ function chooseQuestion(s0=state,focus=null){
   if(mode==="Tekrar"&&due)s+=12;
   if(rems.some(r=>remediationMatch(r,q)))s+=20; // aynı kavram / aynı lexical hedef, FARKLI stem
   if(h.seen===0)s+=4;
+  if(pf&&pf.examDomain!=="general"&&EX.inDomain(q.topic,pf.examDomain))s+=5;
   if(h.seen>=2)s-=h.seen*2.2;
   s+=weak(q.grammar||"")*1.4;
   if(recentTypes.includes(q.type))s-=9;
@@ -1935,32 +1959,27 @@ function performanceSplit(){
  return {verified:{answered:ev.length,correct:ok(ev)},legacy:{answered:Math.max(0,state.answered-qs.length),correct:Math.max(0,state.correct-ok(qs))}}
 }
 function renderDashboard(){
- const d=Math.max(0,daysToExam()),fmt=x=>x?`${x.slice(8,10)}.${x.slice(5,7)}.${x.slice(0,4)}`:"—";
- document.getElementById("countdownBadge").textContent=`${examName()} (${fmt(examDay())}): ${daysToExam()<0?"tamamlandı":d+" gün"}`;
- document.getElementById("resultBadge").textContent=state.scoreResult!=null?`Sonuç: ${state.scoreResult}`:`Sonuç tarihi: ${fmt(state.resultDate)}`;
+ const left=daysToExam(),d=Math.max(0,left),fmt=x=>x?`${x.slice(8,10)}.${x.slice(5,7)}.${x.slice(0,4)}`:"—";
+ document.getElementById("countdownBadge").textContent=left===null?`${examName()} • sınav tarihi yok`:`${examName()} (${fmt(examDay())}): ${left<0?"tamamlandı":d+" gün"}`;
+ document.getElementById("resultBadge").textContent=state.scoreResult!=null?`Sonuç: ${state.scoreResult}`:state.resultDate?`Sonuç tarihi: ${fmt(state.resultDate)}`:"";byEl("resultBadge").classList.toggle("hidden",state.scoreResult==null&&!state.resultDate);
  document.getElementById("dailyTarget").textContent=dayMinutes()+" dk";
  const bl=backlogState();
- document.getElementById("modeText").textContent=phaseLabel()+" • "+state.dayMode+(bl.level==="recovery"?" • tekrar toparlama (birikmiş "+bl.due+" soru)":bl.level==="reduced"?" • yeni soru azaltıldı":"");
+ document.getElementById("modeText").textContent=(MODULES_OK?EX.MODES[studyMode().id].label+" modu":phaseLabel()+" • "+state.dayMode)+(bl.level==="recovery"?" • tekrar toparlama (birikmiş "+bl.due+" soru)":bl.level==="reduced"?" • yeni soru azaltıldı":"");
  const perf=performanceSplit();
  document.getElementById("overallScore").textContent=perf.verified.answered?Math.round(perf.verified.correct*100/perf.verified.answered)+"%":"—";
  document.getElementById("overallDetail").textContent=`${perf.verified.answered?`Doğrulanmış: ${perf.verified.correct}/${perf.verified.answered}`:"Henüz doğrulanmış cevap yok"} • Tarihsel kayıt: ${perf.legacy.correct}/${perf.legacy.answered}${state.historicalCheckpoint?` • İlk checkpoint: ${state.historicalCheckpoint.correct}/${state.historicalCheckpoint.answered}`:""}`;
  document.getElementById("dueCount").textContent=bl.due;byEl("targetBadge").textContent="Hedef "+state.targetScore;
  document.getElementById("contentDetail").textContent=`${selectableQuestions().length} kullanılabilir soru`;
  const mix=modeMix();
- document.getElementById("todayPhase").innerHTML=`<b>${safe(phaseLabel())}</b><br>${MODULES_OK?(bl.level==="recovery"?`<span class="muted small">Vadesi geçmiş ${bl.due} soru grubu var. Tekrar günlere bölünür; bugünün planı yeni çalışmaya da yer bırakır.</span>`:""):`Bugün: %${mix.review} tekrar • %${mix.new} yeni öğretim • %${mix.mixed} karma ölçme.${bl.level==="recovery"?`<br><span class="muted small">Vadesi geçmiş ${bl.due} soru grubu var (günlük kapasite ${bl.cap}); yeni soru geçici olarak durduruldu.</span>`:""}`}`;
+ document.getElementById("todayPhase").innerHTML=`<b>${safe(MODULES_OK?EX.MODES[studyMode().id].label+" modu":phaseLabel())}</b>${MODULES_OK?`<br><span class="small">${safe(EX.MODES[studyMode().id].goal)}.</span>`:""}<br>${MODULES_OK?(bl.level==="recovery"?`<span class="muted small">Vadesi geçmiş ${bl.due} soru grubu var. Tekrar günlere bölünür; bugünün planı yeni çalışmaya da yer bırakır.</span>`:""):`Bugün: %${mix.review} tekrar • %${mix.new} yeni öğretim • %${mix.mixed} karma ölçme.${bl.level==="recovery"?`<br><span class="muted small">Vadesi geçmiş ${bl.due} soru grubu var (günlük kapasite ${bl.cap}); yeni soru geçici olarak durduruldu.</span>`:""}`}`;
  document.getElementById("todayBlocks").innerHTML=blocks().map(([n,m])=>`<div class="teach"><b>${safe(n)}</b> — ${m} dk</div>`).join("");
- const ex=examDay(),rng=(from,to)=>from===to?fmt(from):`${fmt(from)}–${fmt(to)}`;
- const appOpen=!!state.applicationEnd&&today()<=String(state.applicationEnd);
- document.getElementById("calendarInfo").innerHTML=[
-  appOpen?`<div class="teach"><b>Başvuru:</b> ${rng(state.applicationStart,state.applicationEnd)} (${safe(examName())})</div>`:"",
-  today()<=addDays(ex,-21)?`<div class="teach"><b>${rng(today(),addDays(ex,-21))}:</b> yeniden kalibrasyon + birikmiş tekrar</div>`:"",
-  `<div class="teach"><b>${rng(addDays(ex,-20),addDays(ex,-11))}:</b> temel geliştirme</div>`,
-  `<div class="teach"><b>${rng(addDays(ex,-10),addDays(ex,-5))}:</b> hedefli düzeltme</div>`,
-  `<div class="teach"><b>${rng(addDays(ex,-4),addDays(ex,-1))}:</b> son hafta: yeni içerik minimum, yanlış/tekrar/hız</div>`,
-  `<div class="teach"><b>${fmt(ex)}:</b> 10–15 dk warm-up, sonra sınav${ACTIVE_EXAM.time?" ("+ACTIVE_EXAM.time+")":""}</div>`
- ].join("");
- byEl("postExam").classList.toggle("hidden",daysToExam()>=0);
- byEl("targetDate").value=examDay();byEl("targetName").value=examName();byEl("targetScoreInput").value=state.targetScore;
+ const rng=(from,to)=>from===to?fmt(from):`${fmt(from)}–${fmt(to)}`,open=(state.goals||[]).filter(g=>EX&&EX.OPEN.includes(g.status)).sort(EX?EX.byPriority:undefined);
+ document.getElementById("calendarInfo").innerHTML=open.map(g=>{const n=g.date?daysBetween(today(),g.date):null,app=g.applicationEnd&&today()<=g.applicationEnd;
+  return `<div class="teach"><b>${safe(g.name)}</b> <span class="pill ${g.status==="Active"?"green":""}">${EX.STATUS[g.status]}</span><br><span class="small">${g.date?`${fmt(g.date)} • ${n} gün`:"tarih yok"} • hedef ${g.targetScore}</span>${app?`<br><span class="small"><b>Başvuru:</b> ${rng(g.applicationStart||g.applicationEnd,g.applicationEnd)}</span>`:""}</div>`}).join("")||'<div class="muted">Tarihli hedef yok; program genel akademik İngilizceye göre çalışır.</div>';
+ const past=(state.goals||[]).filter(g=>g.passed&&g.result==null&&g.status==="Archived").slice(-1)[0];
+ byEl("postExam").classList.toggle("hidden",!(past||left!==null&&left<0));
+ if(past)setHtml("postExam",`<b>${safe(past.name)} tarihi geçti.</b> Girdiysen puanını yaz; girmediysen hiçbir şey yapman gerekmez. Bütün kayıtların korunur ve çalışma devam eder. <div class="row" style="margin-top:8px"><input id="goalResultInput" type="number" min="0" max="100" aria-label="Sınav puanı"><button class="ghost" onclick="YDS.saveGoalResult('${safe(past.id)}')">Puanı kaydet</button></div>`);
+ if(EX){const p=activeProfile(),sel=byEl("profileSelect");sel.innerHTML=Object.values(EX.PROFILES).map(x=>`<option value="${x.id}"${x.id===p.id?" selected":""}>${safe(x.label)}</option>`).join("");byEl("studyModeSelect").value=state.studyMode||""}
  document.getElementById("resultScoreInput").value=state.scoreResult??"";
  document.getElementById("resultSaved").textContent=state.scoreResult!=null?`Kayıtlı puan: ${state.scoreResult}. Adaptif ağırlıklar sonuç sonrası fazda bunu dikkate alır.`:"Henüz sonuç girilmedi."
 }
@@ -2000,12 +2019,13 @@ function renderSettings(){
 }
 function renderAll(){
  renderHealth();renderBackups();if(!state)return;
- renderDashboard();renderPlan();renderProgress();renderMastery();renderCore();renderVocab();renderErrors();renderSources();renderSettings();if(byEl("exam").classList.contains("active"))renderExam()}
+ renderDashboard();renderPlan();renderProgress();renderMastery();renderCore();renderGoals();renderVocab();renderErrors();renderSources();renderSettings();if(byEl("exam").classList.contains("active"))renderExam()}
 
 // Ayarlar: başka sekme ilerlediyse güncel kayıt üzerinde bir kez yeniden uygulanır.
 async function commitSetting(f){if(!state)return;await userCommit(()=>commitState(d=>{f(d)},{rebase:true}));renderAll()}
+async function saveGoalResultFromDashboard(id){const e=byEl("goalResultInput");if(e)await setGoalResult(id,e.value)}
 async function setDayMode(m){await commitSetting(d=>{d.dayMode=m;d.planMinutes=null})}
-async function saveResult(){const x=Number(document.getElementById("resultScoreInput").value);if(!Number.isFinite(x)||x<0||x>100)return alert("0–100 arası puan gir.");await commitSetting(d=>{d.scoreResult=x})}
+async function saveResult(){const x=Number(document.getElementById("resultScoreInput").value);if(!Number.isFinite(x)||x<0||x>100)return alert("0–100 arası puan gir.");const g=activeGoal();if(g)return setGoalResult(g.id,x);await commitSetting(d=>{d.scoreResult=x})}
 async function saveSettings(){const minutes=Math.max(30,Math.min(180,Number(document.getElementById("minutesSetting").value)||90)),sync=document.getElementById("autoSyncSetting").checked;await commitSetting(d=>{d.defaultMinutes=minutes;d.planMinutes=null;d.autoSync=sync})}
 function switchTab(id){document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelector(`.nav button[data-tab="${id}"]`)?.classList.add("active");if(id==="teacher")restoreTeacher();if(id==="exam"){examShown=Date.now();renderExam()}else clearInterval(examTimer)}
 function startTeacher(){switchTab("teacher");restoreTeacher()}
@@ -2020,7 +2040,7 @@ function importProgress(ev){const f=ev.target.files?.[0];if(!f)return;const r=ne
 async function resetAll(){
  if(!db||!confirm("Tüm ilerleme silinsin mi? (Önce otomatik tam yedek alınır ve saklanır.)"))return;
  let pre;try{pre=await backupBeforeOverwrite("prereset")}catch(e){alert("Yedek alınamadı; sıfırlama iptal edildi.");return}
- try{const s=defaultState();s.contentVersion=content.version;await commitCheckpoint({state:s,reviews:[]},{expectedRevision:pre.stateRevision})}catch(e){alert("Sıfırlama yazılamadı; mevcut kayıt değişmedi.");return}
+ try{const s=ensureGoals(defaultState());s.contentVersion=content.version;await commitCheckpoint({state:s,reviews:[]},{expectedRevision:pre.stateRevision})}catch(e){alert("Sıfırlama yazılamadı; mevcut kayıt değişmedi.");return}
  location.reload()
 }
 function importPack(ev){
@@ -2113,7 +2133,7 @@ async function answerLex(input,attemptId){
   if(x.phase!=="ask")throw new StaleAttemptError();
   const ok=t.typed?check.ok:input===t.ans,h0=d.lexHistory[x.lexId],prevEv=(lexEvents().get(x.lexId)||[]).slice(-1)[0],prevDay=[h0&&h0.last,h0&&h0.intro,prevEv&&prevEv.day].filter(Boolean).sort().pop()||null;
   d.lexTick++;
-  const h=LX.recordAttempt(h0,ok,day,{task:t.task,ctx:t.ctx,tick:d.lexTick});LX.planDue(h,ok,2,day,examDay()>=day?examDay():null);d.lexHistory[x.lexId]=h;
+  const h=LX.recordAttempt(h0,ok,day,{task:t.task,ctx:t.ctx,tick:d.lexTick});LX.planDue(h,ok,2,day,examAhead(day));d.lexHistory[x.lexId]=h;
   if(ok)d.remediation.forEach(m=>{if(m.status==="open"&&m.lexId===x.lexId){m.status="closed";m.closedBy=reviewIdOf(c.attemptId);m.closedAt=day}});
   x.phase="answered";x.selected=t.typed?String(input??""):input;x.ok=ok;x.typo=!!(check&&check.typo);x.reviewEventId=reviewIdOf(x.attemptId);
   const dd=d.daily[day]||(d.daily[day]={answered:0,correct:0,minutes:0});dd.lex=(dd.lex||0)+1;if(ok)dd.lexOk=(dd.lexOk||0)+1;addMinutes(d,day,ms);
@@ -2130,7 +2150,7 @@ async function rateLex(n,attemptId){
  const r=await userCommit(()=>commitState(d=>{
   sameLex(d,attemptId);const x=d.lexCurrent;if(x.phase!=="answered")throw new StaleAttemptError();
   const h=d.lexHistory[x.lexId],ev=reviews.find(e=>e.id===x.reviewEventId);if(!ev)throw new StaleAttemptError();
-  LX.planDue(h,ev.ok,n,ev.day,examDay()>=ev.day?examDay():null);
+  LX.planDue(h,ev.ok,n,ev.day,examAhead(ev.day));
   const c=d.reviewLog.find(e=>e.id===ev.id);if(c)c.confidence=n;
   advance(d);
   return {confidence:{id:ev.id,qId:ev.qId,value:n}}
@@ -2174,7 +2194,7 @@ function weakAreas(){
   return {kind,id,m,score:T2.weakness(m,prior)+hint(id)+bonus+(m.level==="strong"&&gap<7?-.4:0)+(gap===0?-.12:Math.min(gap,14)*.006)}};
  const have=new Set(content.questions.map(q=>T2.moduleIdOf(q)).filter(Boolean));
  const modules=GRAM.modules.filter(m=>have.has(m.id)).map(m=>row("module",m.id,st.mod[m.id]||[],/^conj-|^tense-/.test(m.id)?.45:.55,0)).sort((a,b)=>b.score-a.score);
- const types=Object.keys(T2.TYPES).filter(t=>t!=="grammar"&&t!=="vocabulary").map(t=>row("type",t,st.type[t]||[],T2.PRIORITY_TYPES.includes(t)?.42:.55,Math.min(.08,T2.TYPES[t].exam*.004))).sort((a,b)=>b.score-a.score);
+ const dist=EX?activeProfile().questionDistribution:Object.fromEntries(Object.entries(T2.TYPES).map(([k,t])=>[k,t.exam])),types=Object.keys(dist).filter(t=>t!=="grammar"&&t!=="vocabulary").map(t=>row("type",t,st.type[t]||[],T2.PRIORITY_TYPES.includes(t)?.42:.55,Math.min(.08,dist[t]*.004))).sort((a,b)=>b.score-a.score);
  return {modules,types}
 }
 const moduleTitle=id=>(GRAM.modules.find(m=>m.id===id)||{}).title||id;
@@ -2201,12 +2221,87 @@ function lessonNeeded(d,q){
  return daysBetween(seen.day,today())>4&&T2.measure(evs).level!=="strong"
 }
 
+// ---------- Sınav hedefleri ve profil ----------
+const activeGoal=(s=state)=>(s.goals||[]).find(g=>g.id===s.activeGoalId&&g.status==="Active")||null;
+const activeProfile=(s=state)=>{const g=activeGoal(s);return EX.profileOf(g?g.profile:s.examProfile||"academic")};
+function studyMode(recentAcc){
+ const w=GRAM.modules.filter(m=>{const x=T2.measure(learningStats().mod[m.id]||[]);return x.level==="weak"}).length;
+ if(recentAcc===undefined){const r=reviews.filter(e=>isEvidence(e)&&e.day>=addDays(today(),-5)).slice(-60);recentAcc=r.length>=15?r.filter(e=>e.ok).length/r.length:null}
+ return EX.studyMode({days:daysToExam(),override:state.studyMode,answered:reviews.filter(isEvidence).length,recentAcc,solid:coreStats().solid||0,weakModules:w})
+}
+// Etkin hedefi, uygulamanın geri kalanının okuduğu tekil alanlara yansıtır. Öğrenme kayıtlarına dokunmaz.
+function syncGoal(d){
+ const g=activeGoal(d),day=g?g.date:null,prev=d.examDate?String(d.examDate).slice(0,10):null,moved=prev!==(day||null)||d.activeExamId!==(g?g.id:null);
+ if(prev&&moved)d.examHistory=[...d.examHistory,{id:d.activeExamId+"@"+prev,name:d.examName||ACTIVE_EXAM.name,status:d.scoreResult!=null?"taken":"planned/unknown",examDate:d.examDate,resultDate:d.resultDate??null,scoreResult:d.scoreResult??null,targetScore:d.targetScore??null,archivedAt:new Date().toISOString()}];
+ d.examDate=day||null;d.activeExamId=g?g.id:null;d.examName=g?g.name:null;d.resultDate=g?g.resultDate||null:null;d.applicationStart=g?g.applicationStart||null:null;d.applicationEnd=g?g.applicationEnd||null:null;
+ d.scoreResult=g?g.result??null:null;if(g)d.targetScore=g.targetScore;
+ if(moved&&d.session&&!d.session.finishedAt)d.session=null // plan yeni hedefe göre kurulur; açık soru yerinde kalır
+}
+// Günü geçen hedefi arşivler ve varsa sıradaki hedefi etkinleştirir. Yazacak bir şey yoksa kayıt yapmaz.
+async function rolloverGoals(){
+ if(appMode!=="normal"||!EX||!state||!EX.rollover(state.goals||[],state.activeGoalId,today()).changed)return false;
+ await commitState(d=>{const r=EX.rollover(d.goals||[],d.activeGoalId,today());d.goals=r.goals;d.activeGoalId=r.activeGoalId;syncGoal(d)},{rebase:true});return true
+}
+let goalEditId=null; // Ayarlar'daki formun düzenlediği hedef; "new" = yeni hedef
+const goalById=id=>(state.goals||[]).find(g=>g.id===id)||null;
+async function saveGoal(g){
+ const errs=EX.validateGoal(g,today());if(errs.length)return {ok:false,errors:errs};
+ const id=g.id||newId();
+ const r=await userCommit(()=>commitState(d=>{
+  const old=d.goals.find(x=>x.id===id),next={createdAt:new Date().toISOString(),resultDate:null,result:null,priority:2,...(old||{}),...g,id,name:g.name||EX.profileOf(g.profile).label};
+  if(old&&old.date!==next.date&&!("resultDate" in g))next.resultDate=null;
+  d.goals=old?d.goals.map(x=>x.id===id?next:x):[...d.goals,next];
+  if(next.status==="Active"||!activeGoal(d)&&next.status==="Planned"){d.goals=EX.activate(d.goals,id);d.activeGoalId=id;d.examProfile=null}
+  else if(d.activeGoalId===id){const x=EX.rollover(d.goals,id,today());d.goals=x.goals;d.activeGoalId=x.activeGoalId} // sıradaki hedef etkinleşir
+  syncGoal(d)
+ },{rebase:true}));
+ renderAll();return {...r,id}
+}
+const setGoalStatus=(id,status)=>{const g=goalById(id);return g?saveGoal({...g,status}):{ok:false}};
+async function setGoalResult(id,score){const g=goalById(id);if(!g)return {ok:false};const x=score===""||score==null?null:Number(score);if(x!=null&&!(x>=0&&x<=100)){alert("0–100 arası puan gir.");return {ok:false}}return saveGoal({...g,result:x,status:x!=null&&g.date&&g.date<=today()?"Completed":g.status})}
+// Profil değiştirmek hiçbir öğrenme kaydına dokunmaz: açık hedefi varsa o etkinleşir, yoksa tarihsiz çalışılır.
+async function selectProfile(id){
+ if(!EX.PROFILES[id])return {ok:false};
+ const r=await userCommit(()=>commitState(d=>{
+  const g=d.goals.filter(x=>x.profile===id&&EX.OPEN.includes(x.status)).sort(EX.byPriority)[0];
+  if(g){d.goals=EX.activate(d.goals,g.id);d.activeGoalId=g.id;d.examProfile=null}
+  else{d.goals=EX.activate(d.goals,null);d.activeGoalId=null;d.examProfile=id}
+  syncGoal(d);if(d.session&&!d.session.finishedAt)d.session=null
+ },{rebase:true}));
+ goalEditId=null;renderAll();return r
+}
+async function setStudyMode(m){await commitSetting(d=>{d.studyMode=EX.MODES[m]?m:null;if(d.session&&d.session.pos<=0)d.session=null})}
+function fillGoalForm(g){
+ byEl("targetProfile").value=g.profile;byEl("targetName").value=g.name||"";byEl("targetDate").value=g.date||"";byEl("targetAppStart").value=g.applicationStart||"";byEl("targetAppEnd").value=g.applicationEnd||"";
+ byEl("targetScoreInput").value=g.targetScore??80;byEl("targetPriority").value=String(g.priority||2);byEl("targetStatus").value=g.status||"Planned"
+}
+function editGoal(id){goalEditId=id;fillGoalForm(goalById(id));renderGoals();byEl("targetName").focus()}
+function newGoal(calId){
+ goalEditId="new";const [cid,pid]=String(calId||"").split("|"),c=EX.CALENDAR.find(x=>x.id===cid);
+ fillGoalForm(c?{profile:pid,name:c.name+(c.profiles.length>1?" "+EX.profileOf(pid).label.replace("YÖKDİL ",""):""),date:c.date,applicationStart:c.applicationStart,applicationEnd:c.applicationEnd,targetScore:80,priority:2,status:"Planned"}:{profile:"yokdil_health",targetScore:80,priority:2,status:"Planned"});renderGoals()
+}
+const dmy=x=>x?`${x.slice(8,10)}.${x.slice(5,7)}.${x.slice(0,4)}`:"tarih yok";
+function renderGoals(){
+ if(!EX||!byEl("goalList"))return;
+ const act=activeGoal(),opt=(o,v)=>Object.entries(o).map(([k,t])=>`<option value="${k}"${k===v?" selected":""}>${safe(t.label||t)}</option>`).join("");
+ if(!byEl("targetProfile").options.length){byEl("targetProfile").innerHTML=opt(EX.PROFILES);byEl("targetStatus").innerHTML=opt(EX.STATUS)}
+ setHtml("calendarPick",'<option value="">ÖSYM takviminden seç…</option>'+EX.CALENDAR.filter(c=>c.date>today()).flatMap(c=>c.profiles.map(p=>`<option value="${c.id}|${p}">${dmy(c.date)} • ${safe(c.name)}${c.profiles.length>1?" "+safe(EX.profileOf(p).label.replace("YÖKDİL ","")):""}</option>`)).join(""));
+ const goals=[...(state.goals||[])].sort((a,b)=>(EX.OPEN.includes(b.status)-EX.OPEN.includes(a.status))||EX.byPriority(a,b));
+ setHtml("goalList",goals.map(g=>`<div class="teach${g.id===goalEditId?" on":""}"><b>${safe(g.name)}</b> <span class="pill ${g===act||g.status==="Active"?"green":""}">${EX.STATUS[g.status]}</span><br><span class="small muted">${safe(EX.profileOf(g.profile).label)} • ${dmy(g.date)} • hedef ${g.targetScore??"—"}${g.applicationStart?` • başvuru ${dmy(g.applicationStart)}–${dmy(g.applicationEnd)}`:""}${g.result!=null?` • sonuç ${g.result}`:""}</span>
+  <div class="row" style="margin-top:6px"><button class="ghost small" data-goal="edit" data-id="${safe(g.id)}">Düzenle</button>${g.status!=="Active"&&EX.OPEN.includes(g.status)&&(!g.date||g.date>=today())?`<button class="ghost small" data-goal="Active" data-id="${safe(g.id)}">Etkinleştir</button>`:""}${EX.OPEN.includes(g.status)?`<button class="ghost small" data-goal="Archived" data-id="${safe(g.id)}">Arşivle</button>`:""}</div></div>`).join("")||'<div class="muted">Henüz hedef yok. Tarihsiz de çalışabilirsin.</div>');
+ byEl("goalList").onclick=e=>{const b=e.target.closest("[data-goal]");if(b)b.dataset.goal==="edit"?editGoal(b.dataset.id):setGoalStatus(b.dataset.id,b.dataset.goal)};
+ if(goalEditId===null){const g=act;if(g)fillGoalForm(g);else fillGoalForm({profile:state.examProfile||"eyds",targetScore:state.targetScore||80,priority:1,status:"Active"})}
+ byEl("goalFormTitle").textContent=goalEditId==="new"?"Yeni hedef":goalEditId?"Hedefi düzenle":act?"Etkin hedef":"Yeni hedef"
+}
+
 // ---------- Günlük oturum ----------
 function planInput(){
  const core=coreStats(),w=weakAreas(),day=today(),hist=Object.entries(state.daily).filter(([d])=>d<day).sort().slice(-1)[0];
  const recent=reviews.filter(e=>isEvidence(e)&&e.day>=addDays(day,-5)).slice(-60),names=Object.fromEntries(GRAM.modules.map(m=>[m.id,m.title]));
- return {minutes:dayMinutes(),daysLeft:daysToExam(),core,dueQuestions:dueGroupCount(),weakModules:w.modules.map(x=>x.id),weakTypes:w.types.map(x=>x.id),names,
-  recentAcc:recent.length>=15?recent.filter(e=>e.ok).length/recent.length:null,recentMinutes:hist&&hist[0]===addDays(day,-1)?hist[1].minutes||0:null,openErrors:state.errors.length,
+ const recentAcc=recent.length>=15?recent.filter(e=>e.ok).length/recent.length:null,mode=studyMode(recentAcc),band=EX.bandOf(daysToExam()),pf=activeProfile();
+ return {minutes:dayMinutes(),daysLeft:daysToExam(),core,mode:mode.id,modeWhy:`${EX.MODES[mode.id].label} modu (${mode.why})`,newShare:band?band.newShare:mode.id==="foundation"?.17:mode.id==="maintenance"?.10:null,bandLabel:band&&band.label,
+  mixedLabel:pf.examType?`Karma ${pf.examType==="YÖKDİL"?"YÖKDİL":"YDS"}`:"Karma sorular",dueQuestions:dueGroupCount(),weakModules:w.modules.map(x=>x.id),weakTypes:w.types.map(x=>x.id),names,
+  recentAcc,recentMinutes:hist&&hist[0]===addDays(day,-1)?hist[1].minutes||0:null,openErrors:state.errors.length,
   supply:selectableQuestions().reduce((m,q)=>{const k=!q.pid&&T2.moduleIdOf(q);if(k&&recentStemGap(keyOf(q))>=FRESH_STEM_GAP)m[k]=(m[k]||0)+1;return m},{})} // yakında görülmemiş soru sayısı: blok, konunun sorusundan uzun olmaz
 }
 const sessionToday=(s=state)=>s.session&&s.session.day===today()?s.session:null;
@@ -2242,6 +2337,7 @@ function advance(d){
 async function startSession(restart=false){
  if(!state)return;
  if(!MODULES_OK)return startTeacher();
+ await rolloverGoals().catch(()=>{});
  const r=await userCommit(()=>commitState(d=>{
   d.freeFocus=null;const s=sessionToday(d);
   if(s&&!restart&&!s.finishedAt){s.paused=false;if(d.activity==="done"){advance(d)}return}
@@ -2342,12 +2438,13 @@ async function setErrorType(k,evId){if(!T2.ERRORS[k])return;const r=await userCo
 let examShown=null;
 const examMs=()=>examShown==null?0:Math.min(20*60000,Date.now()-examShown);
 function examElapsed(x=state.exam){return (x?x.elapsed:0)+(x&&x.phase==="running"?examMs():0)}
-async function startExam(mode){
+async function startExam(mode,arg=null){
+ const pf=EX&&activeProfile(),dom=mode==="domain"?arg:pf&&pf.examDomain!=="general"?pf.examDomain:null;
  if(!MODULES_OK||!state)return;
  if(state.exam&&state.exam.phase==="running"&&!confirm("Yarım bir deneme var. Silinip yenisi başlatılsın mı?"))return;
- const e=T2.buildExam(selectableQuestions(),{mode,seenOf:q=>selectionExposure(keyOf(q)).seen,weakTypes:weakAreas().types.map(x=>x.id)});
+ const e=T2.buildExam(selectableQuestions(),{mode,seenOf:q=>selectionExposure(keyOf(q)).seen,weakTypes:weakAreas().types.map(x=>x.id),profile:pf,typeId:mode==="type"?arg:null,domainOf:dom?q=>EX.inDomain(q.topic,dom):null});
  if(!e.ids.length)return banner("Bu deneme için yeterli soru yok.");
- const r=await userCommit(()=>commitState(d=>{d.exam={id:newId(),mode,ids:e.ids,minutes:e.minutes,missing:e.missing,orders:Object.fromEntries(e.ids.map(id=>[id,optionOrder(findQuestion(id))])),answers:{},idx:0,elapsed:0,phase:"running",startedAt:new Date().toISOString()}}));
+ const r=await userCommit(()=>commitState(d=>{d.exam={id:newId(),mode,arg,profile:pf.id,seen:e.seen,inDomain:e.inDomain,ids:e.ids,minutes:e.minutes,missing:e.missing,orders:Object.fromEntries(e.ids.map(id=>[id,optionOrder(findQuestion(id))])),answers:{},idx:0,elapsed:0,phase:"running",startedAt:new Date().toISOString()}}));
  if(r.ok){examShown=Date.now();renderExam()}return r
 }
 async function examAct(f){
@@ -2370,20 +2467,22 @@ async function finishExam(force=false){
    d.current={...keep.current,attemptId:`${x.id}_${i}`,mode:"Deneme",qId:id};evs.push(applyAnswer(d,q,a.sel,a.ms||0));
    d.daily[day].minutes=Math.round((d.daily[day].minutes-Math.min(d.daily[day].minutes,(a.ms||0)/60000))*100)/100});
   d.current=keep.current;
-  const s=T2.scoreExam(x,findQuestion);x.phase="done";x.result=s;
-  d.exams=[...d.exams,{id:x.id,mode:x.mode,day,at:new Date().toISOString(),ms:x.elapsed,...s,wrongIds:s.wrongIds}].slice(-30);
+  const s=T2.scoreExam(x,findQuestion);x.phase="done";x.result={...s,seen:x.seen,inDomain:x.inDomain,mode:x.mode};
+  d.exams=[...d.exams,{id:x.id,mode:x.mode,arg:x.arg||null,profile:x.profile||null,seen:x.seen??null,inDomain:x.inDomain??null,goalId:d.activeGoalId||null,day,at:new Date().toISOString(),ms:x.elapsed,...s,wrongIds:s.wrongIds}].slice(-30);
   return {addReviews:evs}
  }));
  if(r.ok)renderAll();renderExam();return r
 }
 async function closeExam(){const r=await userCommit(()=>commitState(d=>{d.exam=null}));if(r.ok)renderExam();return r}
-const EXAM_MODE={mini:"Mini test",mixed:"Karma test",weak:"Zayıf alan testi",full:"Tam deneme"};
+const EXAM_MODE={mini:"Mini test",mixed:"Karma test",weak:"Zayıf alan testi",full:"Tam deneme",type:"Soru türü testi",domain:"Alan testi"};
+const examTitle=x=>x.mode==="type"?`${T2.TYPES[x.arg].label} testi`:x.mode==="domain"?`Alan testi: ${EX.DOMAINS[x.arg].label}`:x.mode==="full"&&x.profile&&x.profile!=="academic"?`Tam ${EX.profileOf(x.profile).label} denemesi`:EXAM_MODE[x.mode];
 const fmtClock=ms=>{const s=Math.max(0,Math.round(ms/1000)),h=Math.floor(s/3600);return `${h?h+":":""}${String(Math.floor(s%3600/60)).padStart(h?2:1,"0")}:${String(s%60).padStart(2,"0")}`};
 function examResultHtml(r,withReview){
  const acc=o=>`${o.ok}/${o.n}`,rows=(m,name,f=()=>true)=>Object.entries(m||{}).filter(([k,o])=>f(k,o)).sort((a,b)=>a[1].ok/a[1].n-b[1].ok/b[1].n);
  const gaps=rows(r.byModule,0,(k,o)=>o.ok<o.n),weak=rows(r.byType)[0],lex=(r.wrongIds||[]).map(findQuestion).filter(q=>q&&T2.typeIdOf(q)==="vocabulary").map(q=>q.opts[q.ans]);
  return `<h2>Sonuç: ${r.correct} doğru, ${r.wrong} yanlış, ${r.blank} boş</h2>
  <p><b>Tahmini puan: ${r.score}</b>${r.range?` <span class="muted">(olası aralık ${r.range[0]}–${r.range[1]})</span>`:""}<br><span class="muted small">Bu bir tahmindir, garanti değildir: sorular özgün hazırlanmıştır, ÖSYM'nin zorluk ayarı bilinmez.${r.total<80?" Soru sayısı az olduğu için aralık geniştir.":""} Süre: ${fmtClock(r.ms)}.</span></p>
+ ${r.seen?`<p class="small muted">Bu denemede daha önce gördüğün ${r.seen} soru vardı; gerçek puanın bundan düşük olabilir.</p>`:""}${r.inDomain!=null&&r.mode!=="domain"?`<p class="small muted">${r.inDomain} soru seçtiğin alandan, kalanı diğer akademik konulardan.</p>`:""}
  <table><thead><tr><th>Soru türü</th><th>Doğru</th><th>Ortalama süre</th></tr></thead><tbody>${rows(r.byType).map(([k,o])=>`<tr><td>${safe(T2.TYPES[k].label)}</td><td>${acc(o)}</td><td>${Math.round(o.ms/o.n/1000)} sn${(r.slow||[]).includes(k)?' <span class="pill warn">yavaş</span>':""}</td></tr>`).join("")}</tbody></table>
  <p><b>Dilbilgisi eksikleri:</b> ${gaps.length?gaps.slice(0,6).map(([k,o])=>`${safe(moduleTitle(k))} (${acc(o)})`).join(", "):"bu denemede görünmedi"}</p>
  <p><b>Kelime eksikleri:</b> ${lex.length?lex.map(safe).join(", "):"bu denemede görünmedi"}</p>
@@ -2397,14 +2496,17 @@ function renderExam(){
  if(!MODULES_OK){box.innerHTML='<div class="note">Deneme modülü yüklenemedi. Bağlantını kontrol edip sayfayı yenile.</div>';return}
  const x=state.exam;
  if(!x){
-  box.innerHTML=`<h2>Deneme</h2><div class="grid two">${[["mini","22 soru, yaklaşık 50 dakika. Bütün türlerden kısa bir ölçüm."],["mixed","40 soru, 90 dakika. Yarım sınav uzunluğunda karma test."],["weak","En zayıf üç soru türünden yoğun test."],["full","80 soru, 180 dakika. e-YDS ile aynı soru sayısı, süre ve tür dağılımı."]].map(([m,t])=>`<div class="note"><b>${EXAM_MODE[m]}</b><p class="small muted">${t}</p><button class="${m==="full"?"primary":"ghost"}" data-exam="${m}">Başlat</button></div>`).join("")}</div>
-  <h3 style="margin-top:16px">Önceki sonuçlar</h3>${state.exams.length?[...state.exams].reverse().map(r=>`<details class="teach"><summary>${safe(r.day)} • ${EXAM_MODE[r.mode]} • ${r.correct}/${r.total} • tahmini ${r.score}</summary>${examResultHtml(r,false)}</details>`).join(""):'<div class="muted">Henüz deneme yok.</div>'}`;
-  box.querySelectorAll("[data-exam]").forEach(b=>b.onclick=()=>startExam(b.dataset.exam));return
+  const pf=activeProfile();
+  box.innerHTML=`<h2>Deneme</h2><p class="small muted">Profil: <b>${safe(pf.label)}</b>. ${Object.entries(pf.questionDistribution).map(([t,n])=>`${safe(T2.TYPES[t].label)} ${n}`).join(", ")}.${pf.officialSource.length?` Kaynak: ${pf.officialSource.map(o=>`<a href="${safe(o.url)}" target="_blank" rel="noopener" style="color:#8dc5ff">${safe(o.title)}</a>`).join("; ")} (${dmy(pf.verifiedAt)}).`:""} ${safe(pf.note||"")}</p><div class="grid two">${[["mini","Yaklaşık 22 soru, 50 dakika. Sınavındaki bütün türlerden kısa bir ölçüm."],["mixed","Yaklaşık 40 soru, 90 dakika. Yarım sınav uzunluğunda karma test."],["weak","En zayıf üç soru türünden yoğun test."],["full",`${pf.totalQuestions} soru, ${pf.duration} dakika. ${pf.examType||"YDS"} ile aynı soru sayısı, süre ve tür dağılımı.`]].map(([m,t])=>`<div class="note"><b>${EXAM_MODE[m]}</b><p class="small muted">${t}</p><button class="${m==="full"?"primary":"ghost"}" data-exam="${m}">Başlat</button></div>`).join("")}
+   <div class="note"><b>Soru türü testi</b><p class="small muted">Tek türden yaklaşık 12 soru.</p><div class="row"><select id="examType" aria-label="Soru türü">${pf.questionTypes.map(t=>`<option value="${t}">${safe(T2.TYPES[t].label)}</option>`).join("")}</select><button class="ghost" id="examTypeGo">Başlat</button></div></div>
+   <div class="note"><b>Alan testi</b><p class="small muted">Seçtiğin bilim alanının konularından yaklaşık 25 soru.</p><div class="row"><select id="examDomain" aria-label="Alan">${Object.entries(EX.DOMAINS).map(([k,d])=>`<option value="${k}"${k===pf.examDomain?" selected":""}>${safe(d.label)}</option>`).join("")}</select><button class="ghost" id="examDomainGo">Başlat</button></div></div></div>
+  <h3 style="margin-top:16px">Önceki sonuçlar</h3>${state.exams.length?[...state.exams].reverse().map(r=>`<details class="teach"><summary>${safe(r.day)} • ${safe(examTitle(r))} • ${r.correct}/${r.total} • tahmini ${r.score}</summary>${examResultHtml(r,false)}</details>`).join(""):'<div class="muted">Henüz deneme yok.</div>'}`;
+  box.querySelectorAll("[data-exam]").forEach(b=>b.onclick=()=>startExam(b.dataset.exam));byEl("examTypeGo").onclick=()=>startExam("type",byEl("examType").value);byEl("examDomainGo").onclick=()=>startExam("domain",byEl("examDomain").value);return
  }
  if(x.phase==="done"){box.innerHTML=examResultHtml(x.result?{...x.result,ms:x.elapsed}:{},true)+'<button class="primary" style="margin-top:14px" onclick="YDS.closeExam()">Kapat</button>';return}
  if(examShown==null)examShown=Date.now();
  const id=x.ids[x.idx],q=findQuestion(id),a=x.answers[id]||{},answered=x.ids.filter(i=>(x.answers[i]||{}).sel!=null).length;
- box.innerHTML=`<div class="row" style="justify-content:space-between"><b>${EXAM_MODE[x.mode]} • Soru ${x.idx+1}/${x.ids.length}</b><span class="pill" id="examClock"></span><span class="pill">${answered} cevaplı</span></div>
+ box.innerHTML=`<div class="row" style="justify-content:space-between"><b>${safe(examTitle(x))} • Soru ${x.idx+1}/${x.ids.length}</b><span class="pill" id="examClock"></span><span class="pill">${answered} cevaplı</span></div>${x.seen?`<div class="small muted">${x.seen} soruyu daha önce gördün.</div>`:""}
  ${q&&q.pid?passageHtml(BANK.passages[q.pid]):""}<h2 id="examQ" style="line-height:1.45;margin-top:12px">${safe(q?q.q:"Bu soru içerikte bulunamadı; atlayabilirsin.")}</h2><div id="examChoices"></div>
  <div class="row" style="margin-top:12px"><button class="ghost" id="examPrev">Önceki</button><button class="primary" id="examNext">${x.idx===x.ids.length-1?"Listeye dön":"Sonraki"}</button><button class="ghost${a.flag?" on":""}" id="examFlag">${a.flag?"İşaretli":"Sonra bak"}</button><button class="ghost" id="examFinish">Bitir</button></div>
  <div class="exam-grid" id="examGrid">${x.ids.map((i,n)=>{const z=x.answers[i]||{};return `<button class="${n===x.idx?"cur ":""}${z.sel!=null?"done ":""}${z.flag?"flag":""}" data-n="${n}" aria-label="Soru ${n+1}">${n+1}</button>`}).join("")}</div>
@@ -2418,18 +2520,12 @@ function renderExam(){
 }
 
 // ---------- Hedef sınav ----------
-const examName=()=>state.examName||ACTIVE_EXAM.name;
+const examName=()=>state.examName||activeProfile().label;
 async function setTarget(){
- const day=byEl("targetDate").value,name=byEl("targetName").value.trim(),score=Number(byEl("targetScoreInput").value);
- if(!/^\d{4}-\d\d-\d\d$/.test(day)||day<today())return alert("Bugünden sonra bir sınav tarihi seç.");
- if(!(score>=1&&score<=100))return alert("Hedef puan 1–100 arası olmalı.");
- await commitSetting(d=>{applyTarget(d,{day,name,score})})
-}
-// Eski hedef geçmişe taşınır; ilerleme, kelime ve cevap kayıtları aynen kalır.
-function applyTarget(d,{day,name,score}){
- if(d.examDate!==day)d.examHistory=[...d.examHistory,{id:d.activeExamId+"@"+String(d.examDate).slice(0,10),name:d.examName||ACTIVE_EXAM.name,status:d.scoreResult!=null?"taken":"planned/unknown",examDate:d.examDate,resultDate:d.resultDate??null,scoreResult:d.scoreResult??null,targetScore:d.targetScore??null,archivedAt:new Date().toISOString()}];
- if(d.examDate!==day){d.scoreResult=null;d.resultDate=null;d.applicationStart=null;d.applicationEnd=null}
- d.examDate=day;d.examName=name||"Hedef sınav";d.targetScore=score;d.session=null
+ const v=id=>byEl(id).value.trim()||null,edit=goalEditId&&goalEditId!=="new"?goalById(goalEditId):goalEditId===null?activeGoal():null;
+ const r=await saveGoal({...(edit?{id:edit.id}:{}),profile:v("targetProfile"),name:v("targetName"),date:v("targetDate"),applicationStart:v("targetAppStart"),applicationEnd:v("targetAppEnd"),targetScore:Number(v("targetScoreInput")),priority:Number(v("targetPriority"))||2,status:v("targetStatus")||"Planned"});
+ if(r.errors)alert(r.errors.join("\n"));else if(r.ok)goalEditId=null;
+ renderGoals();return r
 }
 async function setPlanMinutes(m){if(!T2.PLAN_MINUTES.includes(m))return;await commitSetting(d=>{d.planMinutes=m;d.dayMode=m<=60?"minimum":m>=180?"long":"standard";const s=d.session;if(s&&s.day===today()&&s.pos<=0)d.session=null})}
 function renderCore(){
@@ -2444,17 +2540,23 @@ function renderCore(){
  setHtml("coreCount",`${rows.length} kelime`);
  setHtml("coreTable",`<table><thead><tr><th>Kelime</th><th>Anlam</th><th>Durum</th><th>Sonraki</th></tr></thead><tbody>${rows.slice(0,200).map(({u,s})=>{const h=state.lexHistory[u.id];return `<tr><td><details><summary><b>${safe(u.w)}</b></summary>${lexCardHtml(u)}${lexSolidHtml(u.id)}</details></td><td>${safe(u.m)}</td><td>${LX.STATUS_TR[s]}${h&&h.cal?`<br><span class="muted small">beyan: ${LX.CAL[h.cal]}</span>`:""}</td><td>${h&&h.due||"—"}</td></tr>`}).join("")}</tbody></table>${rows.length>200?'<p class="muted small">İlk 200 satır gösteriliyor; arama veya filtre kullan.</p>':""}`)
 }
+// Deneme önerisi: sınav yakınlığına ve son denemeye göre; oturumu zorunlu kılmaz.
+function examHintHtml(){
+ if(state.exam&&state.exam.phase==="running")return '<div class="note small" style="margin-top:8px">Yarım kalan bir denemen var. <button class="ghost small" onclick="YDS.switchTab(\'exam\')">Denemeye dön</button></div>';
+ const l=state.exams[state.exams.length-1];if(!EX.examDue(daysToExam(),l?daysBetween(l.day,today()):null,studyMode().id)||reviews.length<60)return "";
+ return `<div class="note small" style="margin-top:8px">${l?`Son denemenin üzerinden ${daysBetween(l.day,today())} gün geçti.`:"Henüz deneme çözmedin."} Uygun bir günde kısa bir deneme çöz. <button class="ghost small" onclick="YDS.switchTab('exam')">Denemeler</button></div>`
+}
 function renderPlan(){
  const el=byEl("todayBlocks");if(!el||!MODULES_OK)return;
  const s=sessionToday(),p=s||T2.buildPlan(planInput()),c=coreStats(),w=weakAreas(),d=state.daily[today()]||{};
- setHtml("todayBlocks",p.blocks.map(b=>`<div class="teach">${b.done>=b.n?"✓ ":""}<b>${safe(b.label)}</b> <span class="muted">${b.done?`${Math.min(b.done,b.n)}/`:""}${b.n} görev • ~${b.min} dk</span></div>`).join("")+(p.reason?`<div class="small muted">Neden bu plan: ${safe(p.reason)}.</div>`:""));
+ setHtml("todayBlocks",p.blocks.map(b=>`<div class="teach">${b.done>=b.n?"✓ ":""}<b>${safe(b.label)}</b> <span class="muted">${b.done?`${Math.min(b.done,b.n)}/`:""}${b.n} görev • ~${b.min} dk</span></div>`).join("")+(p.reason?`<div class="small muted">Neden bu plan: ${safe(p.reason)}.</div>`:"")+examHintHtml());
  byEl("startBtn").textContent=s&&!s.finishedAt&&s.pos>=0?"Kaldığın yerden devam et":s&&s.finishedAt?"Yeni bir plan daha":"Bugünkü çalışmaya başla";
  byEl("startBtn").onclick=()=>startSession(!!(s&&s.finishedAt));
  document.querySelectorAll("[data-minutes]").forEach(b=>b.classList.toggle("on",Number(b.dataset.minutes)===dayMinutes()));
  byEl("doneToday").textContent=s?`${s.blocks.reduce((a,b)=>a+Math.min(b.done,b.n),0)}/${s.queue.length}`:String((d.answered||0)+(d.lex||0));
  byEl("doneTodayDetail").textContent=`${d.answered||0} soru, ${d.lex||0} kelime, ${Math.round(d.minutes||0)} dk`;
  byEl("solidCount").textContent=`${c.by.Solid}/1000`;byEl("solidDetail").textContent=`${c.by.Reviewing} tekrarda • ${c.by.Learning+c.by.Fragile} öğreniliyor • ${c.due} vadesi gelen`;
- const last=state.exams[state.exams.length-1];byEl("lastExam").textContent=last?last.score:"—";byEl("lastExamDetail").textContent=last?`${EXAM_MODE[last.mode]}, ${last.day}, ${last.correct}/${last.total}`:"Henüz deneme yok";
+ const last=state.exams[state.exams.length-1];byEl("lastExam").textContent=last?last.score:"—";byEl("lastExamDetail").textContent=last?`${examTitle(last)}, ${last.day}, ${last.correct}/${last.total}`:"Henüz deneme yok";
  const all=[...w.modules,...w.types].sort((a,b)=>b.score-a.score).slice(0,5);
  setHtml("priorityRadar",all.map(a=>`<div style="margin:8px 0"><div class="row"><b>${safe(areaName(a))}</b><span class="muted small">${a.m.answered?`${a.m.correct}/${a.m.answered} • `:""}${T2.LEVEL_TR[a.m.level]}</span></div></div>`).join(""));
  const days=[...Array(7)].map((_,i)=>addDays(today(),i-6));
@@ -2526,6 +2628,7 @@ async function init(){
  document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{if(state)switchTab(b.dataset.tab)});
  await boot();
  rebuildStemIndex();
+ await rolloverGoals().catch(e=>console.warn("hedef güncellenemedi",e));
  if(appMode==="recovery")banner(recovery.message);
  renderRecovery();renderAll();
  if(db)refreshBackupIndex().catch(()=>{});
@@ -2536,8 +2639,8 @@ async function init(){
  if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});// yalnız çevrimdışı açılış; kayıt sistemiyle ilgisi yok
  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;const b=document.getElementById("installBtn");b.hidden=false;b.onclick=async()=>{await installPrompt.prompt();installPrompt=null;b.hidden=true}});
 }
-window.YDS={startSession,startLex,lexStart,answerLex,rateLex,startCalibration,saveCalibration,skipActivity,backToQuestions,setErrorType,startExam,examPick,examGo,finishExam,closeExam,setTarget,setPlanMinutes,renderCore,
- practiceModule:m=>practice({module:m}),practiceType:t=>practice({type:t}),startTeacher,setDayMode,saveResult,saveSettings,showQuestion,answer,setConfidence,nextTask,exportProgress,importProgress,resetAll,importPack,syncFeed,restoreLatestBackup,restoreBackup,rollbackContentPack,adoptRecovery,ui};
+window.YDS={startSession,startLex,lexStart,answerLex,rateLex,startCalibration,saveCalibration,skipActivity,backToQuestions,setErrorType,startExam,examPick,examGo,finishExam,closeExam,setTarget,saveGoal,setGoalStatus,setGoalResult,selectProfile,setStudyMode,newGoal,editGoal,switchTab,setPlanMinutes,renderCore,
+ practiceModule:m=>practice({module:m}),practiceType:t=>practice({type:t}),startTeacher,setDayMode,saveResult,saveSettings,showQuestion,answer,setConfidence,nextTask,exportProgress,importProgress,resetAll,importPack,syncFeed,restoreLatestBackup,restoreBackup,rollbackContentPack,adoptRecovery,saveGoalResult:saveGoalResultFromDashboard,ui};
 // Test kancaları: yalnızca okuma/çağırma; uygulama davranışını değiştirmez.
 window.YDS.__test={getState:()=>state,getReviews:()=>reviews,save,migrateA,needsMigrationA,validateProgressFile,applyImportedProgress,
  stemKeyOfText,buildStemIndex,rebuildStemIndex,getStemIndex:()=>stemIdx,getNonSelectable:()=>[...nonSelectable],selectionExposure,stemEvidence,wordEvidence,isSolid,isEvidence,
@@ -2545,7 +2648,7 @@ window.YDS.__test={getState:()=>state,getReviews:()=>reviews,save,migrateA,needs
  DYNAMIC_GENERATION_ENABLED,INVALID_QUESTION_IDS,AUDIT_FAILED_STEMS,chooseQuestion,currentQuestion,findQuestion,phase,daysToExam,modeMix,backlogState,keyOf,recentStemGap,dueGroupCount,performanceSplit,
  allQuestions,getContent:()=>content,getManifest:()=>manifest,getContentConflicts:()=>contentConflicts,validateContentPack,mergeContentPack,installContentPack,parseVersion,compareVersions,checksumOf,
  writeBackup,latestBackup,getBackup,buildExport,buildCheckpoint,canonicalizeReviews,migrationReport:()=>migrationReport,mode:()=>appMode,recovery:()=>recovery,loadSource:()=>stateLoadSource,health:()=>healthStatus()[0],
- LEX,LX,T2,BANK,GRAM,MODULES_OK,lexStatus,lexEvents,coreStats,weakAreas,learningStats,planInput,newSession,applyTarget,lessonOf,examElapsed,errorCounts,
+ LEX,LX,T2,BANK,GRAM,MODULES_OK,lexStatus,lexEvents,coreStats,weakAreas,learningStats,planInput,newSession,activeGoal,activeProfile,studyMode,rolloverGoals,EX,lessonOf,examElapsed,errorCounts,
  checkForeign,APP_VERSION,ACTIVE_EXAM,init:()=>initDone};
 const initDone=init().catch(e=>{console.error(e);banner("Uygulama başlatılamadı; kayıtlarına dokunulmadı: "+e.message)});
 })();
