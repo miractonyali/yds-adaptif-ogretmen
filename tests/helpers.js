@@ -38,6 +38,8 @@ async function seededRandom(page, seed = 12345) {
 
 async function openApp(page, { url = '/index.html' } = {}) {
   if (!page.__dialogs) { page.__dialogs = true; page.on('dialog', d => d.accept()); }
+  // Yayındaki içerik paketleri testlere kendiliğinden kurulmaz; paket testleri kendi bildirimini verir.
+  if (!page.__manifest) { page.__manifest = true; await page.route('**/content/manifest.json*', r => r.fulfill({ json: { kind: 'YDS_CONTENT_MANIFEST_V1', packs: [] } })); }
   await page.goto(url);
   await page.waitForFunction(() => window.YDS && window.YDS.__test);
   await page.evaluate(() => window.YDS.__test.init());

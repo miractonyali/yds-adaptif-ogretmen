@@ -8,7 +8,7 @@ const sum = o => Object.values(o).reduce((a, b) => a + b, 0);
 
 async function boot(page, state, { now = '2026-12-26T10:00:00+03:00', manifest = null, packs = {} } = {}) {
   await page.clock.install({ time: new Date(now) });
-  if (manifest) await page.route('**/content/manifest.json*', r => r.fulfill({ json: manifest }));
+  if (manifest) { page.__manifest = true; await page.route('**/content/manifest.json*', r => r.fulfill({ json: manifest })); }
   for (const [f, p] of Object.entries(packs)) await page.route('**/' + f + '*', r => typeof p === 'number' ? r.fulfill({ status: p, body: '' }) : r.fulfill({ json: p }));
   await seed(page, state); await openApp(page);
 }
@@ -141,5 +141,63 @@ test.describe('Uygulama güncellemesi', () => {
       st.overlay = {}; await reload(page); expect(await ver(page)).toEqual(['2030.1.1.A', '2030.1.1.A', true]); // eski kopya sunan ağ geriye götüremez
       await ctx.setOffline(true); await reload(page); expect(await ver(page)).toEqual(['2030.1.1.A', '2030.1.1.A', true]); await ctx.close();
     } finally { await st.close(); }
+  });
+});
+
+// ---------- İçerik bildirimi ----------
+const REAL = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/manifest.json'), 'utf8')), PACK = JSON.parse(fs.readFileSync(path.join(ROOT, REAL.packs[0].url), 'utf8'));
+const { checksum } = require('../tools/build-packs.js');
+const one = (over = {}, pack = PACK) => ({ kind: REAL.kind, packs: [{ ...REAL.packs[0], checksum: checksum(pack), ...over }] });
+const withPack = { manifest: { kind: REAL.kind, packs: [REAL.packs[0]] }, packs: { [REAL.packs[0].url]: PACK } };
+const sync = page => page.evaluate(() => YDS.syncContent(true));
+test.describe('Otomatik içerik güncellemesi', () => {
+  test('D-CON-01: paket açılışta kendiliğinden kurulur, kalıcıdır, yedek alınır, açık soru ve ilerleme değişmez; geri alınınca yeniden kurulmaz', async ({ page }) => {
+    await boot(page, fixture().state, withPack); await sync(page);
+    const info = () => page.evaluate(() => { const T = YDS.__test, c = T.getContent(); return [c.version, c.questions.length, c.units.length, Object.keys(c.guides).length, T.LEX.more.length]; });
+    const a = await info(); expect(a[0]).toBe(PACK.version); expect(a.slice(2)).toEqual([PACK.units.length, Object.keys(PACK.guides).length, PACK.units.length]);
+    const db = await readDB(page); expect(db.backups.some(b => b.kind === 'precontent')).toBe(true); const old = LEARNING.filter(k => k in fixture().state); expect(pick(await S(page), old)).toEqual(pick(fixture().state, old));
+    await reload(page); expect(await info()).toEqual(a); expect((await sync(page)).status).toBe('noop');
+    const cur = (await S(page)).current; await page.evaluate(() => YDS.rollbackContentPack()); expect((await info())[2]).toBe(0); expect((await S(page)).current.qId).toBe(cur.qId);
+    expect((await sync(page)).status).toBe('blocked'); expect((await info())[2]).toBe(0);
+  });
+  test('D-CON-02: bozuk, denetimsiz, anahtarı uyuşmayan, erişilemeyen ve yeni uygulama isteyen paketler kurulmaz', async ({ page }) => {
+    const st = { m: { kind: REAL.kind, packs: [] }, p: PACK };
+    await page.route('**/content/packs/**', r => typeof st.p === 'number' ? r.fulfill({ status: st.p, body: '' }) : r.fulfill({ json: st.p }));
+    await boot(page, fixture().state, { manifest: { kind: REAL.kind, packs: [] } }); await page.route('**/content/manifest.json*', r => typeof st.m === 'string' ? r.fulfill({ body: st.m }) : r.fulfill({ json: st.m }));
+    await sync(page); const before = await page.evaluate(() => YDS.__test.getContent().version), id = PACK.questions[0].id;
+    const wrong = { ...PACK, qa: { ...PACK.qa, solved: { ...PACK.qa.solved, [id]: (PACK.questions[0].ans + 1) % 5 } } }, draft = { ...PACK, qa: { ...PACK.qa, status: 'structural_validated' } };
+    for (const [m, p, why] of [[one({ checksum: 'sha256:00' }), PACK, 'bütünlük'], [one({ qa: 'draft' }), PACK, 'denetimi'], [one({}, draft), draft, 'anlam denetimi'], [one({}, wrong), wrong, 'uyuşmuyor'], [one(), 503, 'HTTP 503'], [one({ url: 'https://example.com/x.json' }), PACK, 'adres']]) {
+      Object.assign(st, { m, p }); const r = await sync(page); expect(r.status, why).toBe('rejected'); expect(r.errors[0]).toContain(why);
+    }
+    st.m = one({ minAppVersion: '2099.1.1' }); st.p = PACK; expect((await sync(page)).status).toBe('noop'); st.m = '<html>'; expect((await sync(page)).status).toBe('failed');
+    expect(await page.evaluate(() => YDS.__test.getContent().version)).toBe(before); expect((await readDB(page)).backups.some(b => b.kind === 'precontent')).toBe(false);
+    st.m = one(); expect((await sync(page)).status).toBe('installed');
+  });
+  test('D-CON-03: bildirilen soru sorulmaz ve ölçüme girmez; geçmiş korunur, bildirim geri alınabilir', async ({ page }) => {
+    await boot(page, fixture().state); const id = await answer(page), look = () => page.evaluate(id => { const T = YDS.__test; return [T.selectableQuestions().some(q => q.id === id), T.getReviews().filter(T.isEvidence).length, T.getReviews().length, T.reportList().length]; }, id);
+    const a = await look(); await page.evaluate(() => YDS.switchTab('teacher')); await page.locator('#reportBox summary').click(); await page.selectOption('#reportReason', { index: 1 }); await page.fill('#reportNote', 'iki doğru var'); await page.click('#reportSend'); await expect(page.locator('#reportUndo')).toBeVisible();
+    expect(await look()).toEqual([false, a[1] - 1, a[2], 1]); await reload(page); expect((await look())[3]).toBe(1);
+    await page.evaluate(id => YDS.undoReport(id), id); expect(await look()).toEqual(a);
+  });
+});
+
+test.describe('Kelime katmanları', () => {
+  test('D-LAY-01: ek katmanlar CORE-1000 sayısını değiştirmez; alan kelimesi yalnız kendi profilinde öne geçer', async ({ page }) => {
+    await boot(page, fixture().state, withPack); await sync(page);
+    const news = p => page.evaluate(async p => { await YDS.selectProfile(p); const T = YDS.__test; return [T.LEX.units.length, T.coreStats().layerNew]; }, p);
+    const [c1, h] = await news('yokdil_health'), [c2, e] = await news('eyds'); expect([c1, c2]).toEqual([1000, 1000]); expect(h).toBe(PACK.units.filter(u => u.layer === 'health').length); expect(e).toBe(0);
+    await page.evaluate(() => YDS.switchTab('vocab')); await page.selectOption('#coreLayer', 'health'); await expect(page.locator('#coreTable')).toContainText('prevalence');
+  });
+  test('D-LAY-02: kişisel kelime eklenir, kalıcıdır, çekirdekteki kelimenin kopyası açılmaz, silinince kaydı kalır', async ({ page }) => {
+    await boot(page, fixture().state); await page.evaluate(() => YDS.switchTab('vocab')); await page.getByText('Kendi kelimeni ekle').click();
+    await page.fill('#pvWord', 'serendipity'); await page.fill('#pvMeaning', 'mutlu rastlantı'); await page.fill('#pvSentence', 'The discovery was a case of pure serendipity.'); await page.fill('#pvTr', 'Buluş tam bir mutlu rastlantıydı.'); await page.locator('#vocab button', { hasText: 'Ekle' }).first().click(); await expect(page.locator('#pvStatus')).toContainText('Eklendi');
+    await reload(page); expect(await page.evaluate(() => YDS.__test.LEX.byId.get('lx_p_serendipity').m)).toBe('mutlu rastlantı');
+    const r = await page.evaluate(() => YDS.addPersonalWord({ w: 'abandon', m: 'terk etmek', pos: 'v' })); expect(r.existing).toBe('lx_abandon'); expect((await S(page)).personalVocab).toHaveLength(1);
+    await page.evaluate(() => YDS.removePersonalWord('lx_p_serendipity')); expect(await page.evaluate(() => YDS.__test.LEX.byId.has('lx_p_serendipity'))).toBe(false);
+  });
+  test('D-LAY-03: paketteki her kelime için bütün görevler kurulabilir ve doğru şık tektir', async ({ page }) => {
+    await boot(page, fixture().state, withPack); await sync(page);
+    const bad = await page.evaluate(() => { const T = YDS.__test, L = T.LEX, out = []; for (const u of L.more) for (const k of ['tr_en', 'en_tr', 'cloze', 'recall', 'colloc', 'trans', 'reading']) { const t = L.build(u.id, k); if (!t) { out.push(u.w + ':' + k); continue; } if (t.opts && (new Set(t.opts).size !== t.opts.length || !(t.ans >= 0 && t.ans < t.opts.length))) out.push(u.w + ':' + k + ':şık'); } return out; });
+    expect(bad).toEqual([]);
   });
 });

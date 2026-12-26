@@ -107,7 +107,7 @@ function buildPlan(p){
  if(low||tired)newShare*=.7;
  const calShare=lastWeek?0:p.core.uncalibrated>0?.07:0;
  add("calibration","Hızlı kelime kalibrasyonu",Math.min(Math.ceil(p.core.uncalibrated/8),Math.max(calShare?1:0,M*calShare/CAL)),CAL);
- add("lexNew","Yeni kelime",Math.min(p.core.newAvailable,M*newShare/NEW),NEW);
+ add("lexNew","Yeni kelime",Math.min(p.core.newAvailable+(p.core.layerNew||0),M*newShare/NEW),NEW);
  add("qReview","Soru tekrarı",Math.min(p.dueQuestions,M*.15/1.2),1.2);
  let rest=M-blocks.reduce((a,b)=>a+b.min,0);
  const mods=(p.weakModules||[]).slice(0,M>=90?2:1),types=(p.weakTypes||[]).slice(0,M>=90?3:2);

@@ -1,16 +1,16 @@
 {
  "kind": "YDS_APP_VERSION_V1",
  "appVersion": "2026.12.26.D",
- "buildId": "c5d8bce79949b062",
+ "buildId": "668f660b8b383b1d",
  "files": {
   "lex-forms.js?v=37483936af66": "37483936af667edf79fae3fa983f1416b0b92e0cc5d6e56e84a225451e85b801",
   "core1000.js?v=43344811febb": "43344811febb6e940d8319a8434af0b5edfc3ec1263541c2788dca74f3b1487a",
-  "lex-engine.js?v=820b77bd0e64": "820b77bd0e640f8c6bb712476e5e56e56746e9146481485b99a76db99ca706d3",
-  "teacher-engine.js?v=387399e96fbe": "387399e96fbe12a204c26d301dad014e0473624be84e31934d5bc74f22bc192c",
+  "lex-engine.js?v=bec7634f6c95": "bec7634f6c9589514bf740d27e9a4cb98e800bbaf58dafd2857a37169183a6a5",
+  "teacher-engine.js?v=d3cf687dd4b7": "d3cf687dd4b7bed46996cdeea4eccb5392c94ce22b5c55d49fb0fcace4459925",
   "exam-profiles.js?v=78a2f9f4317f": "78a2f9f4317f63504c93ce98a36b7a8fcdaca98d905cab5ba8b9b0c085be9ab1",
   "grammar-modules.js?v=7b7462ce9ab2": "7b7462ce9ab206b358da5cf2445b14aab74eb9c764f5237934ac63722b21e03e",
   "bank-2027.js?v=6c32f6f7f838": "6c32f6f7f83898ebb109c661bb7b9db01502ce266402ef5795beaa31240c44ac",
-  "./": "e95a4f23b61f6293140a37516044bae63a66ea169e60c92b3bb59844795c70e3",
+  "./": "c27cc9bb58a9b7ff0404c45b1e26dc002390e5175b3956a25eecabd556787dd7",
   "manifest.webmanifest": "3742945c9d93d9d5b31164add73016024081ff03958ccf4e5bd4ff5cebb6496c",
   "recovery.html": "555e5bc8d64297341d3b642e6e46b7e95ff6d0ec77cedd4707268613da624a52"
  }

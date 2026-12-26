@@ -106,15 +106,18 @@ function planDue(h,ok,confidence,day,examDay){
 
 // ---------- Havuz ----------
 const tokens=s=>String(s||"").toLocaleLowerCase("tr").replace(/\([^)]*\)/g," ").split(/[^\p{L}]+/u).filter(x=>x.length>=4&&!/^(olan|etmek|olmak|bir|için|göre|yapmak|ilgili|daha|şey|şeyi)$/.test(x)).map(x=>x.slice(0,5));
-function create(core,rng=Math.random){
- const units=core.units,byId=new Map(units.map(u=>[u.id,u])),byForm=new Map(),byHead=new Map();
+// extra: CORE-1000 dışındaki katmanlar (layer alanlı) ve kişisel kelimeler. units her zaman yalnız CORE-1000'dir.
+function create(core,rng=Math.random,extra=[]){
+ const units=core.units,heads=new Set(units.map(u=>F.spellingKey(u.w))),more=[];
+ for(const u of extra){const k=F.spellingKey(u.w);if(heads.has(k))continue;heads.add(k);more.push(u)}
+ const all=[...units,...more],byId=new Map(all.map(u=>[u.id,u])),byForm=new Map(),byHead=new Map();
  const key=F.spellingKey;
- for(const u of units)byHead.set(key(u.w),u.id);
+ for(const u of all)byHead.set(key(u.w),u.id);
  for(const [w,id] of Object.entries(core.alias||{}))if(byId.has(id)&&!byHead.has(key(w)))byForm.set(key(w),id);
- for(const u of units)for(const f of Object.values(F.formsOf(u.w,u.pos))){const k=key(f);if(!byHead.has(k)&&!byForm.has(k))byForm.set(k,u.id)}
+ for(const u of all)for(const f of Object.values(F.formsOf(u.w,u.pos))){const k=key(f);if(!byHead.has(k)&&!byForm.has(k))byForm.set(k,u.id)}
  const resolve=w=>{const k=key(w);return byHead.get(k)||byForm.get(k)||null};
- const meta=new Map(units.map(u=>[u.id,{gloss:new Set(tokens([u.m,...(u.alt||[])].join(" "))),rel:new Set([u.w,...(u.fam||[]),...(u.syn||[])].map(key))}]));
- const byPos={};for(const u of units)(byPos[u.pos]=byPos[u.pos]||[]).push(u);
+ const meta=new Map(all.map(u=>[u.id,{gloss:new Set(tokens([u.m,...(u.alt||[])].join(" "))),rel:new Set([u.w,...(u.fam||[]),...(u.syn||[])].map(key))}]));
+ const byPos={};for(const u of all.filter(u=>u.layer!=="personal"))(byPos[u.pos]=byPos[u.pos]||[]).push(u);
  const pick=a=>a[Math.floor(rng()*a.length)];
  const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  function related(a,b){
@@ -153,6 +156,8 @@ function create(core,rng=Math.random){
   return ds&&mc(u,cap(form,start),ds,x=>cap(formIn(x),start))
  }
  const ctxName=i=>["p1","p2","s"][i];
+ // Kişisel kelimenin bağlamı eksik olabilir; olmayan bağlam için görev üretilmez.
+ const has=(u,i)=>!!(u.c&&u.c[i]);
  function build(id,task,ctx){
   const u=byId.get(id);if(!u)return null;
   const base={lexId:id,task,ctx:ctx||"word"};
@@ -165,11 +170,12 @@ function create(core,rng=Math.random){
   if(task==="family"){
    if(!(u.fam||[]).length)return null;const ds=distractors(u,4,{ok:x=>(x.fam||[]).length&&!x.fam[0].includes(" ")}),o=ds&&mc(u,u.fam[0],ds,x=>x.fam[0]);
    return o&&{...base,ctx:"word",ask:"Bu anlamdaki kelimenin ailesinden olan hangisi?",prompt:gloss(u),...o}}
-  if(task==="reading"){const ds=distractors(u,4),o=ds&&mc(u,gloss(u),ds,gloss),[t,f]=u.c[2];return o&&{...base,ctx:"s",ask:"Cümledeki koyu kelime ne anlama geliyor?",prompt:t.replace("___",`**${/^\s*___/.test(t)?cap(f,true):f}**`),...o}}
-  if(task==="colloc"){const i=ctx==="p2"?1:0,o=gapOptions(u,i);return o&&{...base,ctx:ctxName(i),ask:"Kalıbı tamamlayan kelime hangisi?",prompt:u.c[i][0],cue:u.c[i][2],...o}}
-  if(task==="cloze"){const o=gapOptions(u,2);return o&&{...base,ctx:"s",ask:"Boşluğa hangi kelime gelir?",prompt:u.c[2][0],cue:"Aranan anlam: "+gloss(u),...o}}
+  if(task==="reading"){if(!has(u,2))return null;const ds=distractors(u,4),o=ds&&mc(u,gloss(u),ds,gloss),[t,f]=u.c[2];return o&&{...base,ctx:"s",ask:"Cümledeki koyu kelime ne anlama geliyor?",prompt:t.replace("___",`**${/^\s*___/.test(t)?cap(f,true):f}**`),...o}}
+  if(task==="colloc"){const i=ctx==="p2"?1:0;if(!has(u,i))return null;const o=gapOptions(u,i);return o&&{...base,ctx:ctxName(i),ask:"Kalıbı tamamlayan kelime hangisi?",prompt:u.c[i][0],cue:u.c[i][2],...o}}
+  if(task==="cloze"){if(!has(u,2))return null;const o=gapOptions(u,2);return o&&{...base,ctx:"s",ask:"Boşluğa hangi kelime gelir?",prompt:u.c[2][0],cue:"Aranan anlam: "+gloss(u),...o}}
   const hint=`${u.w.charAt(0)} ile başlıyor`+(u.w.includes(" ")?`, ${u.w.split(" ").length} kelime`:"");
-  if(task==="recall"){const i=ctx==="p2"?1:0;return {...base,ctx:ctxName(i),ask:"Kelimeyi yaz.",prompt:gloss(u),cue:`${u.c[i][0]} (${u.c[i][2]})`,hint,typed:true,form:u.c[i][1]}}
+  if(task==="recall"){const i=ctx==="p2"?1:0;if(!has(u,i))return i?null:{...base,ctx:"word",ask:"Kelimeyi yaz.",prompt:gloss(u),hint,typed:true,form:u.w};return {...base,ctx:ctxName(i),ask:"Kelimeyi yaz.",prompt:gloss(u),cue:`${u.c[i][0]} (${u.c[i][2]})`,hint,typed:true,form:u.c[i][1]}}
+  if(task==="trans"&&!has(u,2))return null;
   if(task==="trans")return {...base,ctx:"s",ask:"Çeviriyi tamamlayan kelimeyi yaz.",prompt:u.c[2][2],cue:u.c[2][0],hint,typed:true,form:u.c[2][1]};
   return null
  }
@@ -232,6 +238,11 @@ function create(core,rng=Math.random){
  const CAL_PRIORITY={confused:4,unknown:3.5,partly:3};
  // Yeni kelime önceliği: kalibrasyon beyanı + genel İngilizce sıklığı (metinde karşılaşma olasılığı) + bankadaki varlığı.
  // Bu bir çalışma sırasıdır; YDS'de çıkma olasılığı iddiası değildir.
+ // layers: CORE-1000'e ek olarak hangi katmanlardan yeni kelime alınacağı. Her dört yeni kelimeden biri ek katmandan gelir; çekirdek bitince hepsi.
+ function newLayer(hist,layers){
+  const n=Object.values(hist).filter(h=>h.intro).length,rank=u=>layers.indexOf(u.layer),free=more.filter(u=>layers.includes(u.layer)&&!(hist[u.id]&&(hist[u.id].seen||hist[u.id].intro)));
+  return {turn:n%4===3,list:free.sort((a,b)=>rank(a)-rank(b)||hashOf(a.id)-hashOf(b.id)).map(u=>u.id)}
+ }
  function newList(hist,{recentTopics=[]}={}){
   const score=u=>{const h=hist[u.id];return (h&&h.cal?CAL_PRIORITY[h.cal]||0:1)+(u.src==="bank"?.6:0)+(u.z?Math.max(0,1-Math.abs(u.z-4.1)/2):.5)-(recentTopics.includes(u.t)?.5:0)+hashOf(u.id)%100/400};
   return units.filter(u=>{const h=hist[u.id];return !h||(!h.seen&&!h.intro&&h.cal!=="known")}).map(u=>[score(u),u.id]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])
@@ -241,7 +252,7 @@ function create(core,rng=Math.random){
   for(const u of units){const h=hist[u.id];if(!h||!h.cal)continue;out.asked++;out[h.cal]++;const b=out.byLevel[u.d]=out.byLevel[u.d]||{asked:0,known:0};b.asked++;if(h.cal==="known")b.known++}
   return out
  }
- return {units,byId,resolve,build,checkTyped,chooseTask,distractors,related,calibrationBatch,applyCalibration,calibrationSummary,dueList,newList,calOrder}
+ return {units,all,more,newLayer,byId,resolve,build,checkTyped,chooseTask,distractors,related,calibrationBatch,applyCalibration,calibrationSummary,dueList,newList,calOrder}
 }
 return {STATUS,STATUS_TR,TASKS,CAL,INTERVALS,SOLID_RULE,SAME_SESSION_GAP,evidence,solidChecks,isSolid,statusOf,recordAttempt,planDue,create,dayDiff,addDay}
 });
