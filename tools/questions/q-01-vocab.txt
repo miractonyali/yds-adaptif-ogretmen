@@ -1,0 +1,344 @@
+@vocabulary||S|2
+? The new vaccine ______ long-term protection against several strains of the virus.
+= Yeni aşı, virüsün çeşitli türlerine karşı uzun süreli koruma sağlıyor.
+~ provides | prevents; requires; delays; abandons
+? Doctors warned that the infection could ______ rapidly in crowded shelters.
+= Doktorlar enfeksiyonun kalabalık barınaklarda hızla yayılabileceği konusunda uyardı.
+~ spread | shrink; hesitate:tereddüt etmek; settle; retain
+? Regular exercise can significantly ______ the risk of heart disease.
+= Düzenli egzersiz kalp hastalığı riskini önemli ölçüde azaltabilir.
+~ reduce | extend; discover; imitate:taklit etmek; accuse:suçlamak
+? The patient made a full ______ within three weeks of the operation.
+= Hasta ameliyattan sonraki üç hafta içinde tamamen iyileşti.
+~ recovery | discovery; delivery:teslimat, doğum; inquiry:soruşturma; injury
+? Some people carry the virus without showing any obvious ______.
+= Bazı insanlar hiçbir belirgin belirti göstermeden virüsü taşır.
+~ symptoms | remedies:çareler; proportions; devices; motives
+? The side effects were mild and usually ______ within a day.
+= Yan etkiler hafifti ve genellikle bir gün içinde kayboluyordu.
+~ disappeared | accumulated; emerged; intensified; persisted
+@vocabulary||C|2
+? Rising sea temperatures pose a serious ______ to coral reefs.
+= Yükselen deniz sıcaklıkları mercan resifleri için ciddi bir tehdit oluşturmaktadır.
+~ threat | benefit; remedy; reward; asset
+? Many species are unable to ______ to sudden changes in their environment.
+= Birçok tür, çevresindeki ani değişikliklere uyum sağlayamaz.
+~ adapt | adopt; admit; adhere:bağlı kalmak; appeal
+? The factory was fined for ______ toxic waste into the river.
+= Fabrika, nehre zehirli atık boşalttığı için para cezasına çarptırıldı.
+~ releasing | absorbing; purifying:arıtmak; preserving; inspecting:denetlemek
+? The island's plant life is remarkably ______, with over 900 species recorded.
+= Adanın bitki örtüsü 900'den fazla kayıtlı türle dikkat çekici ölçüde çeşitlidir.
+~ diverse | scarce; uniform; hostile; fragile
+? Forests ______ large quantities of carbon dioxide from the atmosphere.
+= Ormanlar atmosferden büyük miktarda karbondioksit emer.
+~ absorb | emit; ignite:tutuşturmak; exhaust; generate
+? The oil spill caused ______ damage from which the bay never recovered.
+= Petrol sızıntısı, körfezin hiçbir zaman toparlanamadığı kalıcı bir hasara yol açtı.
+~ permanent | temporary; trivial; reversible:geri döndürülebilir; superficial
+@vocabulary||B|2
+? The engineers managed to ______ the fault before the launch.
+= Mühendisler arızayı fırlatmadan önce tespit etmeyi başardı.
+~ detect | neglect; provoke; imitate:taklit etmek; prolong
+? Early computers were so ______ that a single machine filled an entire room.
+= İlk bilgisayarlar o kadar büyük ve hantaldı ki tek bir makine bütün bir odayı kaplardı.
+~ bulky:hantal, çok yer kaplayan | portable:taşınabilir; delicate:narin; transparent; reliable
+? The device ______ sunlight into electricity with very little loss.
+= Cihaz güneş ışığını çok az kayıpla elektriğe dönüştürür.
+~ converts | confines; compares; conceals; consults
+? The software failed because its designers had ______ how many people would use it.
+= Yazılım başarısız oldu, çünkü tasarımcıları onu kaç kişinin kullanacağını olduğundan az tahmin etmişti.
+~ underestimated | exaggerated; announced; approved; guaranteed:garanti etmek
+? Scientists have made a major ______ in the treatment of blindness.
+= Bilim insanları körlük tedavisinde büyük bir atılım gerçekleştirdi.
+~ breakthrough | setback; shortage; drawback; compromise
+? The results were ______ with those obtained in earlier experiments.
+= Sonuçlar önceki deneylerde elde edilenlerle tutarlıydı.
+~ consistent | indifferent; reluctant; obsessed:takıntılı; crowded:kalabalık
+@vocabulary||E|2
+? Small classes ______ teachers to give each pupil more attention.
+= Küçük sınıflar öğretmenlerin her öğrenciyle daha çok ilgilenmesini sağlar.
+~ enable | forbid; prevent; discourage; accuse:suçlamak
+? The university offers financial ______ to students from low-income families.
+= Üniversite, düşük gelirli ailelerden gelen öğrencilere mali destek sunmaktadır.
+~ assistance | resistance; insistence:ısrar; hesitation:tereddüt; punishment:ceza
+? Children who are read to regularly ______ a richer vocabulary.
+= Kendisine düzenli kitap okunan çocuklar daha zengin bir kelime dağarcığı edinir.
+~ acquire | abandon; require; expire:süresi dolmak; dismiss
+? The course is ______ for beginners, as it assumes a good knowledge of statistics.
+= Ders, iyi bir istatistik bilgisi varsaydığı için yeni başlayanlara uygun değildir.
+~ unsuitable:uygun olmayan | ideal:ideal; accessible; compulsory; affordable
+? Her lectures are popular because she can explain ______ ideas in simple language.
+= Karmaşık fikirleri sade bir dille açıklayabildiği için dersleri çok seviliyor.
+~ complex | obvious; familiar; trivial; identical
+? The head teacher ______ parents that the building was completely safe.
+= Okul müdürü velilere binanın tamamen güvenli olduğu konusunda güvence verdi.
+~ assured:güvence vermek | warned; blamed:suçlamak; deceived:kandırmak; questioned:sorgulamak
+@vocabulary||K|2
+? The company was forced to ______ two of its factories because of falling sales.
+= Şirket, düşen satışlar nedeniyle iki fabrikasını kapatmak zorunda kaldı.
+~ shut down:kapatmak | set up; take over; carry out; bring about
+? The government plans to ______ taxes on imported cars.
+= Hükümet, ithal otomobillere vergi koymayı planlıyor.
+~ impose | expose; oppose; dispose:düzenlemek; suppose:varsaymak
+? The merger will ______ in the loss of around 300 jobs.
+= Birleşme yaklaşık 300 kişinin işini kaybetmesiyle sonuçlanacak.
+~ result | rely; recover; specialise:uzmanlaşmak; participate
+? Demand for the product has fallen, so the firm has a large ______ of unsold goods.
+= Ürüne talep düştüğü için firmanın elinde büyük miktarda satılmamış mal fazlası var.
+~ surplus | shortage; deficit; scarcity; absence
+? The bank refused to ______ him the money without a guarantee.
+= Banka, teminat olmadan ona parayı ödünç vermeyi reddetti.
+~ lend:ödünç vermek | borrow:ödünç almak; owe:borçlu olmak; earn:kazanmak; inherit
+? Small businesses often find it difficult to ______ with large international chains.
+= Küçük işletmeler büyük uluslararası zincirlerle rekabet etmekte çoğu zaman zorlanır.
+~ compete | complain:şikâyet etmek; comply; coincide; conform
+@vocabulary||T|2
+? The constitution ______ any form of torture, and officers who break this rule go to prison.
+= Anayasa her türlü işkenceyi yasaklar ve bu kuralı çiğneyen görevliler hapse girer.
+~ prohibits | promotes; tolerates; encourages; imitates:taklit etmek
+? Voters expressed their ______ with the government by staying at home.
+= Seçmenler hükümetten duydukları memnuniyetsizliği evde kalarak gösterdi.
+~ dissatisfaction:memnuniyetsizlik | agreement; familiarity; cooperation; enthusiasm
+? The two sides finally ______ an agreement after months of negotiation.
+= İki taraf aylar süren müzakerelerin ardından nihayet bir anlaşmaya vardı.
+~ reached | rejected; violated; delayed; ignored
+? In many societies, elderly people are treated with great ______.
+= Birçok toplumda yaşlılara büyük saygı gösterilir.
+~ respect | contempt:küçümseme; suspicion; hostility; neglect
+? The minister ______ from office following the scandal.
+= Bakan, skandalın ardından görevinden istifa etti.
+~ resigned:istifa etmek | benefited; emerged; originated; suffered
+? Social media can ______ public opinion within a matter of hours.
+= Sosyal medya, kamuoyunu birkaç saat içinde şekillendirebilir.
+~ shape | import; replace; imitate:taklit etmek; inherit
+@vocabulary||H|2
+? The city was ______ by an earthquake in 1509 and later rebuilt.
+= Şehir 1509'da bir depremle yıkıldı ve daha sonra yeniden inşa edildi.
+~ destroyed | founded; governed; decorated:süslemek; occupied
+? The manuscript is believed to ______ from the ninth century.
+= El yazmasının dokuzuncu yüzyıldan kalma olduğuna inanılıyor.
+~ date | differ; suffer; escape:kaçmak; benefit
+? The empire gradually ______ after losing control of its trade routes.
+= İmparatorluk, ticaret yollarının denetimini yitirdikten sonra yavaş yavaş geriledi.
+~ declined | expanded; flourished; prospered; triumphed:zafer kazanmak
+? Thousands of soldiers ______ their lives in the battle.
+= Binlerce asker savaşta hayatını kaybetti.
+~ lost:kaybetmek | spared:esirgemek; devoted; enriched:zenginleştirmek; extended
+? The treasure lay ______ beneath the temple for nearly two thousand years.
+= Hazine, tapınağın altında yaklaşık iki bin yıl gömülü kaldı.
+~ buried | exposed; displayed; scattered; exchanged
+? The king ______ the throne to his eldest daughter.
+= Kral tahtı en büyük kızına bıraktı.
+~ passed on:devretmek, bırakmak | put off; took over; looked into; called off
+@vocabulary||N|2
+? Wind farms now ______ for almost a third of the country's electricity.
+= Rüzgâr santralleri artık ülke elektriğinin neredeyse üçte birini oluşturuyor.
+~ account | search:aramak; compensate; substitute; apologise:özür dilemek
+? The country is trying to reduce its ______ on imported gas.
+= Ülke, ithal gaza olan bağımlılığını azaltmaya çalışıyor.
+~ dependence | influence; emphasis; impact; evidence
+? The power cut ______ thousands of homes in the northern districts.
+= Elektrik kesintisi kuzey ilçelerindeki binlerce evi etkiledi.
+~ affected | supplied; constructed; heated:ısıtmak; illuminated:aydınlatmak
+? Old power stations are being ______ by cleaner and more efficient ones.
+= Eski santrallerin yerini daha temiz ve verimli olanlar alıyor.
+~ replaced | imitated:taklit etmek; repeated:tekrarlamak; inspired; followed
+? If oil reserves are ______, prices will rise sharply.
+= Petrol rezervleri tükenirse fiyatlar hızla yükselecek.
+~ exhausted | discovered; replenished:yeniden doldurmak; doubled:iki katına çıkarmak; preserved
+@vocabulary||G|2
+? Farmers use insects such as ladybirds to control ______ naturally.
+= Çiftçiler zararlıları doğal yolla denetlemek için uğur böceği gibi böcekler kullanır.
+~ pests | crops; seeds; fertilisers; tools
+? The soil has become less ______ after years of intensive farming.
+= Toprak, yıllarca süren yoğun tarımın ardından daha az verimli hâle geldi.
+~ fertile | toxic; barren:çorak; hostile; severe
+? A long drought ______ most of the wheat harvest.
+= Uzun bir kuraklık buğday hasadının büyük bölümünü mahvetti.
+~ ruined:mahvetmek | nourished:beslemek; stored; exported:ihraç etmek; improved
+? Salt was once so ______ that it was used as a form of money.
+= Tuz bir zamanlar o kadar değerliydi ki para yerine kullanılırdı.
+~ valuable | worthless:değersiz; abundant; harmful; ordinary
+? Olive trees can ______ long dry summers better than most fruit trees.
+= Zeytin ağaçları uzun ve kurak yazlara çoğu meyve ağacından daha iyi dayanır.
+~ withstand | withdraw; neglect; exclude; postpone
+@vocabulary||P|2
+? People tend to ______ information that contradicts their beliefs.
+= İnsanlar inançlarıyla çelişen bilgileri görmezden gelme eğilimindedir.
+~ ignore | seek; welcome:hoş karşılamak; publicise:duyurmak; memorise:ezberlemek
+? Lack of sleep can ______ our ability to concentrate.
+= Uykusuzluk, dikkatimizi toplama yeteneğimizi zayıflatabilir.
+~ impair | sharpen:keskinleştirmek; confirm; restore; reward
+? Children who feel secure are more ______ to explore new places.
+= Kendini güvende hisseden çocuklar yeni yerler keşfetmeye daha yatkındır.
+~ likely | reluctant; unable; frightened:korkmuş; unwilling
+? The study ______ that smiling may actually improve our mood.
+= Çalışma, gülümsemenin ruh hâlimizi gerçekten iyileştirebileceğini öne sürüyor.
+~ suggests | denies; regrets:pişman olmak; forbids; forgets:unutmak
+? Fear is a natural ______ to danger.
+= Korku, tehlikeye verilen doğal bir tepkidir.
+~ response | cause; barrier; exception; alternative
+@vocabulary||A|2
+? The museum will ______ a collection of rare maps next month.
+= Müze gelecek ay nadir haritalardan oluşan bir koleksiyonu sergileyecek.
+~ display | conceal; destroy; consume; forbid
+? The novel was ______ by the author's childhood in a fishing village.
+= Romana, yazarın bir balıkçı köyünde geçen çocukluğu ilham verdi.
+~ inspired | rejected; translated; prevented; criticised
+? Although the painting looks authentic, experts believe it is a ______.
+= Tablo özgün görünse de uzmanlar onun sahte olduğuna inanıyor.
+~ forgery:sahte eser | masterpiece:başyapıt; portrait:portre; treasure:hazine; monument
+? The festival ______ visitors from all over the world.
+= Festival dünyanın her yerinden ziyaretçi çeker.
+~ attracts | distracts:dikkatini dağıtmak; excludes; replaces; avoids
+? The composer's work was largely ______ during his lifetime but is admired today.
+= Bestecinin eserleri yaşadığı dönemde büyük ölçüde göz ardı edildi, ama bugün hayranlık uyandırıyor.
+~ overlooked:gözden kaçırmak | celebrated:kutlamak, övmek; rewarded; imitated:taklit etmek; preserved
+@vocabulary||D|2
+? The city's population has ______ from two to six million in thirty years.
+= Şehrin nüfusu otuz yılda iki milyondan altı milyona çıktı.
+~ grown:büyümek | shrunk; differed; departed:ayrılmak; escaped:kaçmak
+? Heavy traffic is one of the main ______ of living in a large city.
+= Yoğun trafik, büyük şehirde yaşamanın başlıca dezavantajlarından biridir.
+~ drawbacks | advantages; purposes; achievements; benefits
+? Many young people ______ rural areas in search of better jobs.
+= Pek çok genç daha iyi iş bulmak için kırsal bölgelerden ayrılıyor.
+~ leave:ayrılmak | occupy; defend:savunmak; cultivate; inhabit
+? The old harbour district has been ______ into a lively cultural centre.
+= Eski liman bölgesi canlı bir kültür merkezine dönüştürüldü.
+~ transformed | translated; transferred; divided:bölmek; forced
+? The new railway will ______ travel time between the two cities by half.
+= Yeni demiryolu iki şehir arasındaki yolculuk süresini yarıya indirecek.
+~ cut:kısaltmak, azaltmak | waste:israf etmek; prolong; extend; measure
+@vocabulary||S|3
+? The surgeon performed a ______ examination before recommending an operation.
+= Cerrah, ameliyat önermeden önce kapsamlı bir muayene yaptı.
+~ thorough | shallow; hasty:aceleyle yapılan; reckless:pervasız; vague
+? Antibiotics are ______ against viruses and should not be prescribed for colds.
+= Antibiyotikler virüslere karşı etkisizdir ve soğuk algınlığı için yazılmamalıdır.
+~ ineffective:etkisiz | potent; harmful; essential; adequate
+? The drug was withdrawn after it was found to ______ liver damage.
+= İlaç, karaciğer hasarına yol açtığı anlaşılınca piyasadan çekildi.
+~ cause | cure:iyileştirmek; reverse; prevent; relieve:hafifletmek
+? Vaccination programmes have almost completely ______ polio worldwide.
+= Aşılama programları çocuk felcini dünya genelinde neredeyse tamamen ortadan kaldırdı.
+~ eradicated:kökünü kazımak | aggravated:kötüleştirmek; imported; diagnosed; provoked
+? The nurse noticed a ______ change in the patient's breathing that others had missed.
+= Hemşire, hastanın solunumunda başkalarının gözden kaçırdığı ince bir değişikliği fark etti.
+~ subtle | drastic; blatant:apaçık; massive; striking
+@vocabulary||B|3
+? The theory was once widely accepted but has since been ______ by new data.
+= Kuram bir zamanlar geniş kabul görüyordu, ama o zamandan beri yeni verilerle çürütüldü.
+~ refuted:çürütmek | reinforced; confirmed; illustrated; inspired
+? The satellite is equipped with ______ sensors that can detect tiny movements of the ground.
+= Uydu, yerdeki küçücük hareketleri saptayabilen son derece hassas algılayıcılarla donatılmıştır.
+~ sophisticated | primitive; clumsy:hantal, sakar; faulty:arızalı; obsolete
+? Researchers must be careful not to let personal expectations ______ their interpretation of the data.
+= Araştırmacılar, kişisel beklentilerin veri yorumlarını çarpıtmasına izin vermemeye dikkat etmelidir.
+~ distort | clarify; justify; confirm; simplify:basitleştirmek
+? The discovery was entirely ______: the team had been looking for something else.
+= Keşif tamamen rastlantısaldı; ekip başka bir şey arıyordu.
+~ accidental:rastlantısal | deliberate; predictable; inevitable; systematic
+? The two species look alike, but genetic analysis can ______ between them.
+= İki tür birbirine benziyor, ama genetik analiz onları birbirinden ayırt edebilir.
+~ distinguish | mediate:arabuluculuk etmek; alternate; hesitate:tereddüt etmek; commute:işe gidip gelmek
+@vocabulary||K|3
+? The central bank cut interest rates in an attempt to ______ economic growth.
+= Merkez bankası ekonomik büyümeyi canlandırmak amacıyla faiz oranlarını düşürdü.
+~ stimulate | suppress; hinder; undermine; postpone
+? Investors were ______ to put money into the project until its risks had been assessed.
+= Yatırımcılar, riskleri değerlendirilene kadar projeye para yatırmaya isteksizdi.
+~ reluctant | eager:istekli; bound:mutlaka yapacak; keen:hevesli; prepared:hazır
+? The two firms agreed to ______ the cost of developing the new engine.
+= İki firma yeni motoru geliştirme maliyetini paylaşma konusunda anlaştı.
+~ share:paylaşmak | exceed; conceal; exaggerate; ignore
+? After a decade of rapid expansion, the market has finally reached ______.
+= On yıllık hızlı büyümenin ardından pazar nihayet doygunluğa ulaştı.
+~ saturation:doygunluk | bankruptcy:iflas; ambition:hırs; prosperity; novelty
+? The report paints a ______ picture of the economy, predicting years of slow growth.
+= Rapor, yıllarca sürecek yavaş büyüme öngörerek ekonomi hakkında karamsar bir tablo çiziyor.
+~ gloomy:karamsar, kasvetli | promising; cheerful:neşeli; flawless:kusursuz; colourful:renkli
+@vocabulary||H|3
+? Historians still disagree over who was ______ for the fire that destroyed the library.
+= Tarihçiler, kütüphaneyi yok eden yangından kimin sorumlu olduğu konusunda hâlâ anlaşamıyor.
+~ responsible | famous:ünlü; grateful:minnettar; suitable; available
+? The treaty was ______ by both parliaments in 1921 and came into force the following year.
+= Antlaşma 1921'de iki parlamento tarafından onaylandı ve ertesi yıl yürürlüğe girdi.
+~ ratified:onaylamak | violated; drafted:taslağını hazırlamak; rejected; breached:ihlal etmek
+? The tribe led a ______ life, moving with their animals from season to season.
+= Kabile, hayvanlarıyla mevsimden mevsime göç ederek göçebe bir yaşam sürüyordu.
+~ nomadic:göçebe | sedentary:yerleşik, hareketsiz; urban; solitary:yalnız, münzevi; luxurious:lüks
+? The invention of printing ______ the spread of new ideas across Europe.
+= Matbaanın icadı, yeni fikirlerin Avrupa'da yayılmasını hızlandırdı.
+~ accelerated | hindered; halted:durdurmak; delayed; reversed
+@vocabulary||T|3
+? Critics argue that the policy will ______ rather than reduce inequality.
+= Eleştirmenler politikanın eşitsizliği azaltmak yerine daha da kötüleştireceğini savunuyor.
+~ exacerbate:kötüleştirmek | alleviate; eliminate; diminish; tackle
+? The witness gave a detailed ______ of what had happened that night.
+= Tanık, o gece olanların ayrıntılı bir anlatımını yaptı.
+~ account | excuse:mazeret; warning; verdict:karar, hüküm; apology:özür
+? The committee's decision was ______: every member voted in favour.
+= Kurulun kararı oy birliğiyle alındı; bütün üyeler lehte oy kullandı.
+~ unanimous:oy birliğiyle alınan | controversial; arbitrary; provisional:geçici; ambiguous
+? The charity ______ on donations from the public to run its shelters.
+= Hayır kurumu, barınaklarını işletmek için halkın bağışlarına bel bağlar.
+~ relies | insists; comments:yorum yapmak; reflects; concentrates
+@vocabulary||P|3
+? Praise can be ______ if it is given for tasks that require no effort.
+= Övgü, çaba gerektirmeyen işler için verilirse ters etki yapabilir.
+~ counterproductive:ters etki yapan | rewarding:tatmin edici; indispensable; motivating:motive edici; constructive
+? Witnesses' memories are surprisingly ______ and can be altered by leading questions.
+= Tanıkların anıları şaşırtıcı ölçüde güvenilmezdir ve yönlendirici sorularla değişebilir.
+~ unreliable:güvenilmez | accurate; stable; vivid:canlı; durable
+? Some patients ______ their anxiety by breathing slowly and deeply.
+= Bazı hastalar kaygılarını yavaş ve derin nefes alarak hafifletir.
+~ relieve:hafifletmek | trigger; deepen:derinleştirmek; provoke; prolong
+? The experiment showed how easily people ______ to group pressure.
+= Deney, insanların grup baskısına ne kadar kolay boyun eğdiğini gösterdi.
+~ yield:boyun eğmek | object; contribute; refer; appeal
+@vocabulary||A|3
+? The architect's design ______ traditional materials with modern technology, so both can be seen side by side in every room.
+= Mimarın tasarımı geleneksel malzemeleri modern teknolojiyle birleştiriyor; böylece ikisi her odada yan yana görülebiliyor.
+~ combines | accuses:suçlamak; replaces; imitates:taklit etmek; excludes
+? Restoring the fresco was a ______ task that took five years to complete.
+= Freskin onarımı, tamamlanması beş yıl süren zahmetli bir işti.
+~ painstaking:zahmetli, titizlik isteyen | effortless:zahmetsiz; trivial; hasty:aceleyle yapılan; straightforward
+? The play was so ______ that it was banned in several cities.
+= Oyun o kadar tartışmalıydı ki birkaç şehirde yasaklandı.
+~ controversial | conventional; harmless:zararsız; tedious:sıkıcı; amusing:eğlenceli
+@vocabulary||C|3
+? The government has introduced strict rules to ______ illegal fishing.
+= Hükümet, yasa dışı balıkçılığı dizginlemek için sıkı kurallar getirdi.
+~ curb | foster; sustain; tolerate; legalise:yasallaştırmak
+? Once introduced to the lake, the foreign fish soon ______ the native species.
+= Yabancı balık göle girdikten sonra kısa sürede yerli türlerden sayıca fazla hâle geldi.
+~ outnumbered:sayıca üstün gelmek | accompanied:eşlik etmek; nourished:beslemek; sheltered:barındırmak; resembled
+? Glaciers are ______ at an alarming rate, threatening water supplies.
+= Buzullar endişe verici bir hızla geri çekiliyor ve su kaynaklarını tehdit ediyor.
+~ retreating:geri çekilmek | expanding; advancing:ilerlemek; thickening:kalınlaşmak; stabilising
+@vocabulary||D|3
+? High rents have made the city centre ______ for most young families.
+= Yüksek kiralar şehir merkezini çoğu genç aile için karşılanamaz hâle getirdi.
+~ unaffordable:maddi olarak karşılanamaz | accessible; attractive; spacious:ferah, geniş; convenient
+? The region is ______ populated, with fewer than two people per square kilometre.
+= Bölge, kilometrekareye iki kişiden az düşen seyrek nüfuslu bir yerdir.
+~ sparsely:seyrek biçimde | densely:yoğun biçimde; heavily; evenly:eşit biçimde; increasingly
+? An ageing population will ______ considerable strain on the pension system.
+= Yaşlanan nüfus, emeklilik sistemine ciddi bir yük bindirecek.
+~ put:koymak, bindirmek | relieve:hafifletmek; ease:kolaylaştırmak; remove; avoid
+@vocabulary||N|3
+? Engineers are working to ______ the energy lost during transmission.
+= Mühendisler iletim sırasında kaybedilen enerjiyi en aza indirmek için çalışıyor.
+~ minimise:en aza indirmek | maximise:en üst düzeye çıkarmak; triple:üçe katlamak; consume; double:ikiye katlamak
+? The success of the solar project ______ on government support.
+= Güneş enerjisi projesinin başarısı devlet desteğine bağlıdır.
+~ hinges:bağlı olmak | insists; expands; intrudes:izinsiz girmek; imposes
+@vocabulary||G|3
+? Overfishing has ______ stocks of cod to a dangerously low level.
+= Aşırı avlanma, morina stoklarını tehlikeli derecede düşük bir düzeye indirdi.
+~ depleted | restored; replenished:yeniden doldurmak; multiplied:çoğaltmak; protected
+? The recipe has been ______ from one generation to the next.
+= Tarif bir kuşaktan diğerine aktarılmıştır.
+~ handed down:kuşaktan kuşağa aktarmak | called off; turned into; accounted for; ruled out

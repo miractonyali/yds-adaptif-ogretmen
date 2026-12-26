@@ -1,0 +1,350 @@
+@@reading|H|The Rosetta Stone|2
+For centuries, nobody could read the writing of ancient Egypt. The breakthrough came in 1799, when French soldiers rebuilding a fort near the town of Rosetta found a stone carved with the same decree in three scripts: hieroglyphs, a simpler Egyptian script and ancient Greek. Because scholars knew Greek, they had a key to the other two. Progress was nevertheless slow, since most experts assumed that hieroglyphs were purely symbolic pictures. It was only in 1822 that Jean-François Champollion showed that many of the signs represented sounds. His knowledge of Coptic, a late form of the Egyptian language, proved decisive. The stone itself says little of interest, as it merely records honours given to a king, but it opened the door to three thousand years of history.
+= Yüzyıllar boyunca eski Mısır yazısını kimse okuyamadı. Büyük adım 1799'da, Rosetta kasabası yakınında bir kaleyi yeniden yapan Fransız askerleri aynı buyruğun üç yazıyla kazındığı bir taş bulunca geldi: hiyeroglif, daha sade bir Mısır yazısı ve eski Yunanca. Uzmanlar Yunanca bildiği için diğer ikisinin anahtarına sahipti. Yine de ilerleme yavaş oldu, çünkü uzmanların çoğu hiyerogliflerin tümüyle simgesel resimler olduğunu varsayıyordu. Jean-François Champollion ancak 1822'de işaretlerin çoğunun sesleri gösterdiğini ortaya koydu. Mısır dilinin geç bir biçimi olan Kıptîce bilgisi belirleyici oldu. Taşın kendisi pek ilginç bir şey söylemez, yalnızca bir krala verilen onurları kaydeder, ama üç bin yıllık tarihin kapısını açtı.
+? According to the passage, the stone was useful to scholars because ______.
+= Parçaya göre taş uzmanlar için yararlıydı, çünkü ______.
++ it carried the same text in a language they could already read | bildikleri bir dilde aynı metni taşıyordu | Yunanca metin diğer iki yazının anahtarıydı.
+- it was the oldest example of Egyptian writing | Mısır yazısının en eski örneğiydi | Parçada yaşıyla ilgili bilgi yok. #reading
+- it contained a detailed history of Egypt | Mısır'ın ayrıntılı tarihini içeriyordu | Taş yalnızca bir krala verilen onurları kaydeder. #trap
+- it was found together with a dictionary | bir sözlükle birlikte bulundu | Parçada yok. #reading
+- it had been translated by French soldiers | Fransız askerlerince çevrilmişti | Askerler yalnızca buldu. #trap
+! because → kanıt cümlesi: Because scholars knew Greek, they had a key.
+? What delayed the reading of hieroglyphs after 1799?
+= 1799'dan sonra hiyerogliflerin okunmasını ne geciktirdi?
++ A wrong assumption about how the signs worked | İşaretlerin işleyişine dair yanlış bir varsayım | Uzmanlar onları salt simgesel resim sanıyordu.
+- The poor condition of the stone | Taşın kötü durumda olması | Parçada yok. #reading
+- A lack of interest among scholars | Uzmanların ilgisizliği | Uzmanlar çalışıyordu. #reading
+- The fact that nobody could read Greek | Kimsenin Yunanca okuyamaması | Tam tersi söyleniyor. #trap
+- The refusal of the French to share the stone | Fransızların taşı paylaşmayı reddetmesi | Parçada yok. #reading
+! nevertheless slow, since … → neden hemen ardından.
+? It can be inferred that Champollion's success was partly due to ______.
+= Champollion'un başarısının kısmen ______ kaynaklandığı çıkarılabilir.
++ his knowledge of a later form of the language | dilin daha geç bir biçimini bilmesinden | Kıptîce bilgisi belirleyici oldu.
+- his discovery of a second stone | ikinci bir taş keşfetmesinden | Parçada yok. #reading
+- his experience as a soldier in Egypt | Mısır'da asker olarak deneyiminden | Parçada yok. #trap
+- his belief that the signs were pictures | işaretlerin resim olduğuna inanmasından | Bunu çürüten kişi oydu. #trap
+- the help he received from the king | kraldan aldığı yardımdan | Parçada yok. #reading
+! proved decisive = belirleyici oldu; şık aynı bilgiyi başka sözle verir.
+? What is the main idea of the passage?
+= Parçanın ana fikri nedir?
++ An object of little interest in itself made it possible to read ancient Egyptian. | Kendi başına pek ilginç olmayan bir nesne eski Mısır dilinin okunmasını sağladı. | Son cümle parçayı özetler.
+- Greek was more important than Egyptian in the ancient world. | Yunanca eski dünyada Mısır dilinden önemliydi. | Karşılaştırma yok. #reading
+- Hieroglyphs are simply pictures without any sound. | Hiyeroglifler sessiz resimlerden ibarettir. | Çürütülen görüş. #trap
+- French soldiers were interested in archaeology. | Fransız askerleri arkeolojiyle ilgiliydi. | Rastlantıyla buldular. #trap
+- Kings in Egypt received too many honours. | Mısır'da krallara çok fazla onur verilirdi. | Ayrıntı ve yorum. #reading
+! Ana fikir bütün parçayı kapsar; genellikle ilk ve son cümlede.
+@@reading|S|Hand washing in Vienna|2
+In the 1840s, one maternity ward in a Vienna hospital had a terrible reputation: about one mother in ten died of fever after giving birth. In a second ward, run by midwives, the figure was far lower. The Hungarian doctor Ignaz Semmelweis noticed that the doctors in the first ward often came straight from examining dead bodies. He suspected that they were carrying something harmful on their hands and ordered them to wash with a chlorine solution. Within months, deaths fell by about ninety per cent. Yet many colleagues were offended by the idea that doctors themselves could be spreading disease, and since Semmelweis could not explain exactly why washing worked, his advice was widely ignored. Germ theory, which would have supported him, was accepted only after his death.
+= 1840'larda Viyana'daki bir hastanenin bir doğum koğuşunun çok kötü bir ünü vardı: yaklaşık on anneden biri doğumdan sonra ateşli hastalıktan ölüyordu. Ebelerin yönettiği ikinci koğuşta oran çok daha düşüktü. Macar doktor Ignaz Semmelweis, birinci koğuştaki doktorların çoğu zaman doğrudan ceset incelemesinden geldiğini fark etti. Ellerinde zararlı bir şey taşıdıklarından şüphelendi ve klorlu bir çözeltiyle yıkanmalarını emretti. Birkaç ay içinde ölümler yaklaşık yüzde doksan azaldı. Ancak birçok meslektaşı, hastalığı doktorların yayıyor olabileceği fikrinden alındı ve Semmelweis yıkamanın neden işe yaradığını tam açıklayamadığı için önerisi büyük ölçüde göz ardı edildi. Onu destekleyecek olan mikrop kuramı ancak ölümünden sonra kabul gördü.
+? What was the main difference between the two wards?
+= İki koğuş arasındaki temel fark neydi?
++ The staff of one ward had contact with dead bodies. | Bir koğuşun personeli cesetlerle temas ediyordu. | Birinci koğuşun doktorları ceset incelemesinden geliyordu.
+- One ward admitted only wealthy patients. | Bir koğuş yalnızca varlıklı hastaları kabul ediyordu. | Parçada yok. #reading
+- The second ward had better medicines. | İkinci koğuşun ilaçları daha iyiydi. | Parçada yok. #reading
+- Midwives washed their hands with chlorine. | Ebeler ellerini klorla yıkıyordu. | Klor doktorlara emredildi. #trap
+- The first ward was much larger. | Birinci koğuş çok daha büyüktü. | Parçada yok. #reading
+! Fark sorusunda iki yanı ayrı ayrı parçada bul.
+? Many doctors rejected Semmelweis's advice because ______.
+= Birçok doktor Semmelweis'in önerisini reddetti, çünkü ______.
++ it implied that they were responsible for the deaths | ölümlerden kendilerinin sorumlu olduğunu ima ediyordu | offended by the idea that doctors … could be spreading disease.
+- the chlorine damaged their skin | klor ciltlerine zarar veriyordu | Parçada yok. #reading
+- the number of deaths did not change | ölüm sayısı değişmedi | Yüzde doksan azaldı. #trap
+- they already believed in germ theory | mikrop kuramına zaten inanıyorlardı | Kuram sonra kabul edildi. #trap
+- he was not a qualified doctor | nitelikli bir doktor değildi | Doktor olduğu söyleniyor. #reading
+! Neden sorusu: offended by … cümlesinin yakın anlamlısını ara.
+? It can be understood from the passage that Semmelweis ______.
+= Parçadan Semmelweis'in ______ anlaşılabilir.
++ had good evidence but no theory to explain it | sağlam kanıtı olduğu ama onu açıklayacak kuramı olmadığı | Sonuç vardı, nedenini açıklayamadı.
+- was the first person to see germs | mikropları gören ilk kişi olduğu | Parçada yok. #reading
+- became famous during his lifetime | yaşarken ünlendiği | Önerisi göz ardı edildi. #trap
+- refused to share his results | sonuçlarını paylaşmayı reddettiği | Parçada yok. #reading
+- worked only with midwives | yalnızca ebelerle çalıştığı | Doktorlara emir verdi. #reading
+! understood sorusunda iki ayrı cümleyi birleştir.
+? The best title for the passage would be "______".
+= Parça için en iyi başlık "______" olurdu.
++ A Life-Saving Idea Ahead of Its Time | Çağının ilerisinde, hayat kurtaran bir fikir | Doğru ama sonradan anlaşılan öneri.
+- The History of Viennese Hospitals | Viyana hastanelerinin tarihi | Fazla geniş. #reading
+- Why Midwives Are Better Than Doctors | Ebeler neden doktorlardan iyidir | Parçanın savı değil. #trap
+- How Germ Theory Was Discovered | Mikrop kuramı nasıl keşfedildi | Yalnızca anılıyor. #trap
+- The Dangers of Chlorine | Klorun tehlikeleri | Parçada yok. #reading
+! Başlık ne çok dar ne çok geniş olmalı.
+@@reading|C|Light pollution|2
+Most people think of pollution as something that affects air or water, but artificial light can also harm the environment. Newly hatched sea turtles find their way to the ocean by heading for the brightest horizon, which for millions of years was the moonlit sea. Today many of them crawl towards hotel lights instead and die of exhaustion. Migrating birds are drawn to tall illuminated buildings, and insects circle street lamps until they drop, depriving other animals of food. Unlike most forms of pollution, however, this one could be reduced overnight. Shielding lamps so that they shine only downwards, using warmer colours and switching off unnecessary lights all help. Such measures also save money, which makes it all the more surprising that so few cities have adopted them.
+= Çoğu insan kirliliği havayı ya da suyu etkileyen bir şey olarak düşünür, ama yapay ışık da çevreye zarar verebilir. Yumurtadan yeni çıkan deniz kaplumbağaları, milyonlarca yıl boyunca ay ışığındaki deniz olan en parlak ufka yönelerek okyanusa ulaşır. Bugün çoğu bunun yerine otel ışıklarına doğru sürünüp bitkinlikten ölüyor. Göçmen kuşlar yüksek ışıklı binalara çekiliyor, böcekler sokak lambalarının çevresinde düşene dek dönüyor ve böylece diğer hayvanlar besinden yoksun kalıyor. Ancak çoğu kirlilik türünün aksine bu, bir gecede azaltılabilir. Lambaları yalnızca aşağı ışık verecek biçimde siperlemek, daha sıcak renkler kullanmak ve gereksiz ışıkları söndürmek yardımcı olur. Bu önlemler para da kazandırır; bu yüzden bu kadar az şehrin bunları benimsemiş olması daha da şaşırtıcıdır.
+? Why do young sea turtles move towards hotels?
+= Yavru deniz kaplumbağaları neden otellere doğru gider?
++ They mistake the lights for the bright horizon over the sea. | Işıkları deniz üzerindeki parlak ufuk sanırlar. | En parlak ufka yönelme içgüdüsü.
+- They are looking for food left by tourists. | Turistlerin bıraktığı yiyeceği ararlar. | Parçada yok. #reading
+- They try to escape from birds. | Kuşlardan kaçmaya çalışırlar. | Parçada yok. #reading
+- They are too tired to reach the ocean. | Okyanusa ulaşamayacak kadar yorgundurlar. | Yorgunluk sonuçtur, neden değil. #trap
+- They prefer warm places at night. | Gece sıcak yerleri yeğlerler. | Parçada yok. #reading
+! Neden ile sonucu ayır: die of exhaustion sonuçtur.
+? According to the passage, light pollution differs from other kinds of pollution in that ______.
+= Parçaya göre ışık kirliliği diğer kirlilik türlerinden ______ bakımından ayrılır.
++ it could be cut very quickly | çok hızlı azaltılabilmesi | could be reduced overnight.
+- it does not harm animals | hayvanlara zarar vermemesi | Tersi anlatılıyor. #trap
+- it is found only in cities | yalnızca şehirlerde görülmesi | Söylenmiyor. #reading
+- it is more expensive to prevent | önlenmesinin daha pahalı olması | Tersi: para kazandırır. #trap
+- it has been studied for longer | daha uzun süredir incelenmesi | Parçada yok. #reading
+! Unlike … however cümlesi farkı verir.
+? The insects mentioned in the passage are an example of ______.
+= Parçada sözü edilen böcekler ______ örneğidir.
++ how light can affect a whole food chain | ışığın bütün bir besin zincirini nasıl etkileyebildiğine | depriving other animals of food.
+- animals that benefit from street lamps | sokak lambalarından yararlanan hayvanlara | Ölüyorlar. #trap
+- species that migrate at night | gece göç eden türlere | O kuşlar için. #reading
+- pests that damage hotels | otellere zarar veren zararlılara | Parçada yok. #reading
+- creatures that avoid light | ışıktan kaçınan canlılara | Işığa çekiliyorlar. #trap
+! Örneğin ne işe yaradığını soran soruda ardından gelen öbeğe bak.
+? What is the writer's attitude towards cities that have not acted?
+= Yazarın harekete geçmeyen şehirlere karşı tutumu nedir?
++ Surprised, because the solutions are easy and cheap | Şaşkın, çünkü çözümler kolay ve ucuz | all the more surprising that so few ….
+- Sympathetic, because the measures are costly | Anlayışlı, çünkü önlemler pahalı | Önlemler para kazandırır. #trap
+- Indifferent, because the harm is limited | Kayıtsız, çünkü zarar sınırlı | Zararları anlatıyor. #reading
+- Grateful, because they protect tourism | Minnettar, çünkü turizmi koruyorlar | Parçada yok. #reading
+- Hopeful, because most have promised to change | Umutlu, çünkü çoğu söz vermiş | Parçada yok. #reading
+! Tutum sorusunda değer bildiren sözcüğü bul: surprising.
+@@reading|P|The marshmallow test|3
+In a famous experiment of the late 1960s, young children were offered a choice: they could eat one marshmallow at once or wait fifteen minutes and receive two. Follow-up studies reported that those who had waited tended to do better at school years later, and the test came to be seen as proof that self-control in childhood determines success. More recent research has painted a less simple picture. When a team repeated the study with a larger and more varied group, the link became much weaker once family income and home environment were taken into account. A child who has learned that promises are often broken, or that food may not be there later, may be quite sensible to eat at once. What looks like a lack of willpower may in fact be a reasonable response to an unreliable world.
+= 1960'ların sonundaki ünlü bir deneyde küçük çocuklara bir seçenek sunuldu: bir marşmelovu hemen yiyebilir ya da on beş dakika bekleyip iki tane alabilirlerdi. İzleme çalışmaları, bekleyenlerin yıllar sonra okulda daha başarılı olma eğiliminde olduğunu bildirdi ve test, çocukluktaki öz denetimin başarıyı belirlediğinin kanıtı sayıldı. Daha yeni araştırmalar daha karmaşık bir tablo çizdi. Bir ekip çalışmayı daha büyük ve daha çeşitli bir grupla yineleyince, aile geliri ve ev ortamı hesaba katıldığında bağlantı çok zayıfladı. Sözlerin sıkça tutulmadığını ya da yiyeceğin sonra bulunmayabileceğini öğrenmiş bir çocuğun hemen yemesi gayet mantıklı olabilir. İrade eksikliği gibi görünen şey aslında güvenilmez bir dünyaya verilen makul bir tepki olabilir.
+? How was the original experiment generally interpreted?
+= Özgün deney genel olarak nasıl yorumlandı?
++ As evidence that early self-control leads to later success | Erken öz denetimin ileride başarıya yol açtığının kanıtı olarak | came to be seen as proof that ….
+- As proof that sweets harm school performance | Tatlıların okul başarısına zarar verdiğinin kanıtı olarak | Parçada yok. #reading
+- As a sign that children cannot make choices | Çocukların seçim yapamadığının işareti olarak | Parçada yok. #reading
+- As evidence that income matters most | En çok gelirin önemli olduğunun kanıtı olarak | Bu sonraki araştırmanın bulgusu. #trap
+- As a failure that should be forgotten | Unutulması gereken bir başarısızlık olarak | Ünlü oldu. #reading
+! original ↔ more recent: hangi dönemin sorulduğuna dikkat et.
+? What did the later study find?
+= Sonraki çalışma ne buldu?
++ Family background explained much of the original link. | Aile koşulları özgün bağlantının büyük bölümünü açıklıyordu. | Gelir ve ev ortamı hesaba katılınca bağlantı zayıfladı.
+- Children who waited always came from poor homes. | Bekleyen çocuklar hep yoksul evlerden geliyordu. | always yok; tersine yakın. #trap
+- The link became stronger in a larger group. | Bağlantı daha büyük grupta güçlendi. | Zayıfladı. #trap
+- The number of sweets had no effect. | Tatlı sayısının etkisi yoktu. | İncelenmedi. #reading
+- Self-control cannot be measured at all. | Öz denetim hiç ölçülemez. | Aşırı genelleme. #trap
+! once … taken into account = hesaba katılınca.
+? According to the writer, a child who eats the marshmallow at once ______.
+= Yazara göre marşmelovu hemen yiyen bir çocuk ______.
++ may be acting sensibly in view of past experience | geçmiş deneyimi düşünülünce mantıklı davranıyor olabilir | quite sensible to eat at once.
+- will probably fail at school | muhtemelen okulda başarısız olacaktır | Yazar bunu sorguluyor. #trap
+- does not understand the rules | kuralları anlamıyordur | Parçada yok. #reading
+- should be taught more willpower | daha çok irade öğretilmelidir | Yazar önermiyor. #reading
+- is certainly hungry | kesinlikle açtır | certainly aşırı. #trap
+! may, in fact yazarın temkinli görüşünü gösterir.
+? The main purpose of the passage is to ______.
+= Parçanın temel amacı ______.
++ question a popular conclusion drawn from a well-known study | ünlü bir çalışmadan çıkarılan yaygın bir sonucu sorgulamak | Klasik yorum → yeni bulgu → yeni açıklama.
+- explain how to run experiments with children | çocuklarla nasıl deney yapılacağını açıklamak | Yöntem anlatılmıyor. #reading
+- persuade parents to give fewer sweets | ebeveynleri daha az tatlı vermeye ikna etmek | Parçada yok. #reading
+- praise the design of the original test | özgün testin tasarımını övmek | Övgü yok. #trap
+- describe the life of a psychologist | bir psikoloğun hayatını anlatmak | Parçada yok. #reading
+! Amaç sorusunda parçanın hareketini fiille söyle: question, compare, describe.
+@@reading|B|Learning from lotus leaves|2
+However muddy the pond, the leaves of the lotus plant are always clean. Under a microscope, the reason becomes clear: their surface is covered with tiny wax-coated bumps, which prevent water from spreading. Instead, drops roll off, collecting dirt as they go. In the 1990s, the German botanist Wilhelm Barthlott realised that the same principle could be used in industry, and paints that keep walls clean were soon on sale. Engineers have since produced glass that needs little washing and fabrics that resist stains. The approach has its limits, however. The microscopic structures are delicate, and repeated rubbing destroys them, whereas a living leaf can simply grow new wax. Finding a surface that repairs itself as a plant does is now the main goal of researchers in this field.
+= Gölet ne kadar çamurlu olursa olsun nilüfer yaprakları her zaman temizdir. Mikroskop altında neden anlaşılır: yüzeyleri, suyun yayılmasını önleyen, mumla kaplı minik çıkıntılarla kaplıdır. Damlalar bunun yerine yuvarlanır ve giderken kiri toplar. 1990'larda Alman botanikçi Wilhelm Barthlott aynı ilkenin sanayide kullanılabileceğini fark etti ve duvarları temiz tutan boyalar kısa sürede satışa çıktı. O zamandan beri mühendisler az yıkama gerektiren cam ve lekeye dayanıklı kumaşlar üretti. Ancak yaklaşımın sınırları var. Mikroskobik yapılar narindir ve sürekli sürtünme onları yok eder; oysa canlı bir yaprak yeniden mum üretebilir. Bir bitki gibi kendini onaran bir yüzey bulmak bugün bu alandaki araştırmacıların başlıca hedefidir.
+? What keeps lotus leaves clean?
+= Nilüfer yapraklarını temiz tutan nedir?
++ Water drops that roll off and carry dirt away | Yuvarlanıp kiri götüren su damlaları | drops roll off, collecting dirt.
+- A chemical that dissolves mud | Çamuru çözen bir kimyasal | Parçada yok. #reading
+- The clean water of the pond | Göletin temiz suyu | Gölet çamurlu. #trap
+- Insects that eat the dirt | Kiri yiyen böcekler | Parçada yok. #reading
+- A perfectly smooth surface | Kusursuz pürüzsüz bir yüzey | Yüzey çıkıntılı. #trap
+! Düzeneği adım adım izle: çıkıntı → damla → kir.
+? Products based on the lotus leaf ______.
+= Nilüfer yaprağına dayanan ürünler ______.
++ lose their effect if they are rubbed too often | çok sık sürtülürse etkisini yitirir | repeated rubbing destroys them.
+- are made from real lotus leaves | gerçek nilüfer yapraklarından yapılır | İlke kullanılıyor. #trap
+- can only be used on glass | yalnızca camda kullanılabilir | Boya ve kumaş da var. #reading
+- grow new wax when damaged | zarar görünce yeni mum üretir | Bunu canlı yaprak yapar. #trap
+- were first developed in the 1960s | ilk kez 1960'larda geliştirildi | 1990'lar. #reading
+! Canlı yaprak ile ürünü karıştırma.
+? The word "delicate" in the passage is closest in meaning to ______.
+= Parçadaki "delicate" sözcüğü anlamca ______ en yakındır.
++ easily damaged | kolay zarar gören (sözcüğüne) | rubbing destroys them.
+- very expensive | çok pahalı | Bağlam zarar görmeyi anlatıyor. #vocab
+- hard to see | görülmesi zor | Bağlam zarar görmeyi anlatıyor. #trap
+- brightly coloured | parlak renkli | Bağlama uymaz. #vocab
+- quick to dry | çabuk kuruyan | Bağlama uymaz. #vocab
+! Sözcük sorusunda aynı cümledeki sonucu kullan.
+? What do researchers in this field mainly hope to achieve?
+= Bu alandaki araştırmacılar başlıca neyi başarmayı umuyor?
++ A material that can restore its own surface | Kendi yüzeyini yenileyebilen bir malzeme | a surface that repairs itself.
+- A lotus plant that needs no water | Su istemeyen bir nilüfer | Parçada yok. #reading
+- A cheaper microscope | Daha ucuz bir mikroskop | Parçada yok. #reading
+- A paint that attracts water | Suyu çeken bir boya | İlkeyle çelişir. #trap
+- A way of growing leaves in factories | Fabrikada yaprak yetiştirme yolu | Parçada yok. #reading
+! Son cümle geleceği ve hedefi verir.
+@@reading|K|Why queues feel longer than they are|2
+Businesses have learned that customers' complaints about waiting depend less on the length of the wait than on how it feels. An airport in Houston once received many complaints about slow baggage delivery. Hiring more staff cut the wait to eight minutes, yet the complaints continued. Managers then noticed that passengers walked for one minute and stood at the baggage belt for seven. So they moved the arrival gates further away. Passengers now had to walk six times longer, but the complaints almost disappeared. Occupied time, psychologists say, seems shorter than empty time. Mirrors beside lifts work for the same reason. Fairness matters as well: people will wait patiently in a single line, but become angry if someone who arrived later is served first.
+= İşletmeler, müşterilerin beklemeyle ilgili şikâyetlerinin, bekleme süresinden çok onun nasıl hissettirdiğine bağlı olduğunu öğrendi. Houston'daki bir havaalanı bir zamanlar bagajların yavaş gelmesi hakkında çok şikâyet alıyordu. Daha çok personel almak beklemeyi sekiz dakikaya indirdi, ama şikâyetler sürdü. Yöneticiler sonra yolcuların bir dakika yürüyüp yedi dakika bagaj bandında durduğunu fark etti. Bunun üzerine varış kapılarını daha uzağa taşıdılar. Yolcular artık altı kat uzun yürümek zorundaydı, ama şikâyetler neredeyse kayboldu. Psikologlara göre dolu zaman boş zamandan kısa gelir. Asansörlerin yanındaki aynalar da aynı nedenle işe yarar. Adalet de önemlidir: insanlar tek bir sırada sabırla bekler, ama sonradan gelen birine önce hizmet verilirse öfkelenir.
+? Why did the complaints stop at the airport in Houston?
+= Houston'daki havaalanında şikâyetler neden sona erdi?
++ Passengers spent more of the time walking than standing. | Yolcular sürenin daha çoğunu ayakta durarak değil yürüyerek geçirdi. | Kapılar uzağa taşındı, zaman doldu.
+- More staff were hired to carry the bags. | Bagajları taşımak için daha çok personel alındı. | Bu adımdan sonra şikâyet sürdü. #trap
+- Bags were delivered in one minute. | Bagajlar bir dakikada teslim edildi. | Bir dakika yürüme süresiydi. #trap
+- Passengers were given a discount. | Yolculara indirim yapıldı. | Parçada yok. #reading
+- Mirrors were placed near the baggage belt. | Bagaj bandının yanına ayna kondu. | Aynalar asansör örneği. #trap
+! İlk çözüm işe yaramadı; ikinci çözüme bak.
+? What do the mirrors beside lifts illustrate?
+= Asansörlerin yanındaki aynalar neyi örnekler?
++ People mind waiting less when they have something to do. | İnsanlar yapacak bir şeyleri olunca beklemekten daha az rahatsız olur. | for the same reason: occupied time.
+- Lifts are usually too slow. | Asansörler genellikle çok yavaştır. | Örneğin amacı değil. #reading
+- Customers care about their appearance more than service. | Müşteriler görünüşlerini hizmetten çok önemser. | Aşırı yorum. #trap
+- Fairness is the most important factor. | En önemli etken adalettir. | Ayrı bir nokta. #trap
+- Mirrors make small spaces look bigger. | Aynalar küçük alanları büyük gösterir. | Parçada yok. #reading
+! for the same reason önceki cümleye gönderir.
+? According to the passage, people waiting in line become angry when ______.
+= Parçaya göre sırada bekleyenler ______ öfkelenir.
++ the order of arrival is not respected | geliş sırasına uyulmadığında | someone who arrived later is served first.
+- there is only one line | tek sıra olduğunda | Tek sırada sabırla beklerler. #trap
+- the wait is longer than eight minutes | bekleme sekiz dakikayı aştığında | Sayı başka örneğe ait. #trap
+- they are asked to walk | yürümeleri istendiğinde | Yürümek şikâyeti azalttı. #trap
+- staff do not speak to them | personel onlarla konuşmadığında | Parçada yok. #reading
+! Şık, parçadaki cümlenin başka sözlerle anlatımıdır.
+? The passage is mainly about ______.
+= Parça esas olarak ______ hakkındadır.
++ the psychology behind how waiting is experienced | beklemenin nasıl yaşandığının ardındaki psikoloji | İlk cümle: how it feels.
+- the best way to design an airport | havaalanı tasarlamanın en iyi yolu | Yalnızca örnek. #trap
+- the cost of hiring extra staff | fazladan personel almanın maliyeti | Ayrıntı. #reading
+- the history of queues | sıraların tarihi | Parçada yok. #reading
+- the dangers of slow baggage delivery | yavaş bagaj tesliminin tehlikeleri | Parçada yok. #reading
+! Örnekler ana fikir değildir; ilk cümleye dön.
+@@reading|T|The language of whistles|2
+On the steep island of La Gomera, in the Canary Islands, people can hold a conversation across a valley without a telephone. They use Silbo, a whistled form of Spanish in which the words of the language are replaced by two vowels and four consonants. A skilled whistler can be heard up to three kilometres away. In the 1950s, Silbo began to disappear as roads were built, families left the island and children came to think of it as a habit of the poor. Rather than let it die, the local government made it a compulsory school subject in 1999. Brain scans have shown that experienced whistlers process Silbo in the same areas used for spoken language, which suggests that the human brain is remarkably flexible about what it will accept as speech.
+= Kanarya Adaları'ndan sarp La Gomera'da insanlar telefonsuz, bir vadinin iki yakasından sohbet edebilir. Dilin sözcüklerinin iki ünlü ve dört ünsüzle değiştirildiği, İspanyolcanın ıslıkla söylenen biçimi olan Silbo'yu kullanırlar. Usta bir ıslıkçı üç kilometre öteden duyulabilir. 1950'lerde yollar yapılıp aileler adadan ayrıldıkça ve çocuklar onu yoksulların alışkanlığı olarak görmeye başlayınca Silbo kaybolmaya yüz tuttu. Yerel yönetim onun ölmesine izin vermek yerine 1999'da onu zorunlu ders yaptı. Beyin taramaları, deneyimli ıslıkçıların Silbo'yu konuşma dili için kullanılan bölgelerde işlediğini gösterdi; bu da insan beyninin neyi konuşma sayacağı konusunda dikkat çekici ölçüde esnek olduğunu düşündürüyor.
+? Silbo is best described as ______.
+= Silbo en iyi ______ olarak tanımlanır.
++ Spanish expressed through whistling | ıslıkla anlatılan İspanyolca | a whistled form of Spanish.
+- a separate language unrelated to Spanish | İspanyolcayla ilgisiz ayrı bir dil | İspanyolcanın bir biçimi. #trap
+- a collection of traditional songs | geleneksel şarkılar derlemesi | Parçada yok. #reading
+- a code invented by the government | yönetimin icat ettiği bir şifre | Yönetim yalnızca okula koydu. #trap
+- a way of calling animals | hayvan çağırma yolu | Parçada yok. #reading
+! Tanım sorusunda virgüller arası açıklamaya bak.
+? Which of the following contributed to the decline of Silbo?
+= Aşağıdakilerden hangisi Silbo'nun gerilemesine katkıda bulundu?
++ Its association with poverty | Yoksullukla özdeşleştirilmesi | a habit of the poor.
+- Its being taught at school | Okulda öğretilmesi | Bu onu kurtaran adım. #trap
+- A law against whistling | Islığı yasaklayan bir yasa | Parçada yok. #reading
+- The invention of new consonants | Yeni ünsüzlerin icadı | Parçada yok. #reading
+- Its limited range of a few metres | Birkaç metrelik menzili | Üç kilometre. #trap
+! as'li cümlede üç neden sayılıyor.
+? The local government responded to the decline by ______.
+= Yerel yönetim gerilemeye ______ karşılık verdi.
++ requiring children to learn it | çocukların öğrenmesini zorunlu kılarak | a compulsory school subject.
+- building better roads | daha iyi yollar yaparak | Yollar gerilemenin nedeni. #trap
+- paying families to return | ailelere dönmeleri için para vererek | Parçada yok. #reading
+- recording the last whistlers | son ıslıkçıları kaydederek | Parçada yok. #reading
+- replacing it with the telephone | yerine telefonu koyarak | Parçada yok. #reading
+! compulsory = requiring: eş anlamlı anlatım.
+? What do the brain scans suggest?
+= Beyin taramaları neyi düşündürüyor?
++ The brain can treat unusual sounds as language. | Beyin alışılmadık sesleri dil olarak ele alabilir. | flexible about what it will accept as speech.
+- Whistlers have larger brains than others. | Islıkçıların beyni diğerlerinden büyüktür. | Parçada yok. #reading
+- Whistling damages the ability to speak. | Islık konuşma yeteneğine zarar verir. | Parçada yok. #reading
+- Silbo is processed in the same way as music. | Silbo müzikle aynı biçimde işlenir. | Konuşma dili bölgeleri. #trap
+- Only children can learn Silbo. | Silbo'yu yalnızca çocuklar öğrenebilir. | Parçada yok. #reading
+! which suggests that … çıkarımı doğrudan verir.
+@@reading|G|Saving seeds in the Arctic|2
+Deep inside a mountain in the Norwegian archipelago of Svalbard lies a store containing more than a million packets of seeds. The Svalbard Global Seed Vault was opened in 2008 as a kind of insurance policy. Countries around the world keep their own seed collections, but these can be lost through war, floods or simple lack of money. Duplicate samples sent to Svalbard remain the property of the country that deposited them, and only that country may ask for them back. The first withdrawal took place in 2015, after fighting in Syria had made an important collection near Aleppo impossible to use. The site was chosen because it is remote, politically stable and naturally cold, so that even if the power failed, the seeds would stay frozen for a long time.
+= Norveç'e bağlı Svalbard takımadalarındaki bir dağın derinliklerinde bir milyondan fazla tohum paketi içeren bir depo bulunur. Svalbard Küresel Tohum Deposu 2008'de bir tür sigorta olarak açıldı. Dünyadaki ülkelerin kendi tohum koleksiyonları vardır, ama bunlar savaş, sel ya da yalnızca para yokluğu yüzünden kaybolabilir. Svalbard'a gönderilen eş örnekler onları yatıran ülkenin malı olarak kalır ve yalnızca o ülke geri isteyebilir. İlk çekim, Suriye'deki çatışmalar Halep yakınındaki önemli bir koleksiyonu kullanılamaz hâle getirdikten sonra 2015'te yapıldı. Alan uzak, siyasi olarak istikrarlı ve doğal olarak soğuk olduğu için seçildi; böylece elektrik kesilse bile tohumlar uzun süre donmuş kalır.
+? Why is the vault compared to an insurance policy?
+= Depo neden bir sigortaya benzetiliyor?
++ It provides a backup if national collections are lost. | Ulusal koleksiyonlar kaybolursa yedek sağlar. | Koleksiyonlar savaş, sel, parasızlıkla kaybolabilir.
+- It is paid for by insurance companies. | Parasını sigorta şirketleri öder. | Parçada yok. #trap
+- It sells seeds at a fixed price. | Tohumu sabit fiyatla satar. | Parçada yok. #reading
+- It protects farmers against low prices. | Çiftçileri düşük fiyatlardan korur. | Parçada yok. #reading
+- It guarantees a good harvest every year. | Her yıl iyi hasat garanti eder. | Parçada yok. #reading
+! Benzetmenin açıklaması sonraki cümlededir.
+? The seeds kept in Svalbard ______.
+= Svalbard'da tutulan tohumlar ______.
++ can be taken back only by those who sent them | yalnızca gönderenlerce geri alınabilir | only that country may ask for them back.
+- belong to the Norwegian government | Norveç hükümetine aittir | Yatıran ülkenin malıdır. #trap
+- are available to any farmer who asks | isteyen her çiftçiye verilir | Yalnızca o ülke. #trap
+- come mainly from Syria | başlıca Suriye'den gelir | Suriye tek örnek. #trap
+- are replaced every year | her yıl yenilenir | Parçada yok. #reading
+! only içeren cümle sık sorulur.
+? The seeds were first withdrawn because ______.
+= Tohumlar ilk kez ______ çekildi.
++ a war had put another collection out of use | bir savaş başka bir koleksiyonu kullanılamaz hâle getirdiği için | fighting in Syria … impossible to use.
+- the vault had been flooded | depoyu su bastığı için | Parçada yok. #reading
+- the power supply had failed | elektrik kesildiği için | Varsayımsal durum. #trap
+- the seeds were too old to grow | tohumlar filizlenemeyecek kadar eskidiği için | Parçada yok. #reading
+- Norway needed the space | Norveç'in yere ihtiyacı olduğu için | Parçada yok. #reading
+! even if'li varsayımı gerçek olay sanma.
+? Which of the following is NOT given as a reason for choosing the site?
+= Aşağıdakilerden hangisi alanın seçilme nedeni olarak verilmemiştir?
++ Its closeness to farmland | Tarım arazisine yakınlığı | Parçada geçmez; alan uzaktır.
+- Its low temperature | Düşük sıcaklığı | naturally cold: verilmiş. #reading
+- Its distance from other places | Diğer yerlere uzaklığı | remote: verilmiş. #reading
+- Its political stability | Siyasi istikrarı | politically stable: verilmiş. #reading
+- Its ability to keep seeds frozen without power | Elektriksiz de tohumu donmuş tutabilmesi | even if the power failed: verilmiş. #reading
+! NOT sorusunda dört şıkkı parçada tek tek işaretle.
+@@reading|A|Who painted it?|3
+When a painting is sold as the work of a great master, its price may be a thousand times higher than that of a copy. Yet deciding who really painted a picture is rarely simple. Traditionally, the opinion of a respected expert was enough. Today that judgement is supported by science: X-rays reveal earlier versions hidden beneath the surface, and chemical analysis shows whether a pigment existed when the picture was supposedly made. Science, however, can only prove that a work is false; it cannot prove that it is genuine, since a talented pupil working beside the master would have used the same materials. Many pictures once attributed to Rembrandt are now thought to be by his students. Their beauty has not changed at all, but museums have moved some of them from the main rooms to the store.
+= Bir tablo büyük bir ustanın eseri olarak satıldığında fiyatı bir kopyanınkinden bin kat yüksek olabilir. Ancak bir resmi gerçekte kimin yaptığına karar vermek nadiren basittir. Geleneksel olarak saygın bir uzmanın görüşü yeterliydi. Bugün bu yargıyı bilim destekliyor: röntgen, yüzeyin altında gizli önceki hâlleri ortaya çıkarıyor, kimyasal analiz de bir boyar maddenin resmin yapıldığı söylenen tarihte var olup olmadığını gösteriyor. Ancak bilim yalnızca bir eserin sahte olduğunu kanıtlayabilir, gerçek olduğunu kanıtlayamaz; çünkü ustanın yanında çalışan yetenekli bir öğrenci de aynı malzemeleri kullanmış olurdu. Bir zamanlar Rembrandt'a atfedilen birçok resmin bugün öğrencilerine ait olduğu düşünülüyor. Güzellikleri hiç değişmedi, ama müzeler bazılarını ana salonlardan depoya taşıdı.
+? Why can science not prove that a painting is genuine?
+= Bilim bir tablonun gerçek olduğunu neden kanıtlayamaz?
++ Others in the same workshop used the same materials. | Aynı atölyedeki başkaları da aynı malzemeleri kullanıyordu. | a talented pupil … would have used the same materials.
+- X-rays damage old paintings. | Röntgen eski tablolara zarar verir. | Parçada yok. #reading
+- Experts refuse to accept its results. | Uzmanlar sonuçlarını kabul etmez. | Bilim yargıyı destekliyor. #reading
+- Pigments change completely over time. | Boyalar zamanla tümüyle değişir. | Parçada yok. #reading
+- Copies are always made of modern paint. | Kopyalar hep modern boyayla yapılır. | Dönemin öğrencileri de var. #trap
+! since'ten sonra neden gelir.
+? Chemical analysis is useful because it ______.
+= Kimyasal analiz yararlıdır, çünkü ______.
++ shows whether the paint fits the supposed date | boyanın iddia edilen tarihe uyup uymadığını gösterir | whether a pigment existed when ….
+- reveals the name of the artist | sanatçının adını ortaya çıkarır | Bunu yapamaz. #trap
+- uncovers earlier versions of the picture | resmin önceki hâllerini ortaya çıkarır | Bu röntgenin işi. #trap
+- makes the colours look brighter | renkleri daha parlak gösterir | Parçada yok. #reading
+- determines the price of the work | eserin fiyatını belirler | Parçada yok. #reading
+! İki yöntem yan yana: hangisinin ne yaptığını eşle.
+? What happened to some pictures once believed to be by Rembrandt?
+= Bir zamanlar Rembrandt'ın sanılan bazı resimlere ne oldu?
++ They were removed from the main exhibition rooms. | Ana sergi salonlarından kaldırıldılar. | moved … from the main rooms to the store.
+- They were destroyed by museums. | Müzelerce yok edildiler. | Depoya taşındılar. #trap
+- They were returned to his students. | Öğrencilerine iade edildiler. | Parçada yok. #reading
+- They were sold for higher prices. | Daha yüksek fiyata satıldılar. | Parçada yok. #reading
+- They were repainted by experts. | Uzmanlarca yeniden boyandılar. | Parçada yok. #reading
+! Son cümledeki eylemi başka sözcüklerle ara.
+? With the last sentence, the writer implies that ______.
+= Yazar son cümleyle ______ ima ediyor.
++ the value we give art depends heavily on the artist's name | sanata verdiğimiz değerin büyük ölçüde sanatçının adına bağlı olduğunu | Güzellik aynı, konum değişti.
+- students of Rembrandt had no talent | Rembrandt'ın öğrencilerinin yeteneksiz olduğunu | talented pupil deniyor. #trap
+- museums do not have enough space | müzelerin yeri olmadığını | Neden bu değil. #trap
+- beautiful paintings are usually false | güzel tabloların genellikle sahte olduğunu | Söylenmiyor. #reading
+- science should not be used in museums | bilimin müzelerde kullanılmaması gerektiğini | Söylenmiyor. #reading
+! imply: Beauty has not changed … but … karşıtlığından sonuç çıkar.
+@@reading|N|The problem with old solar panels|2
+Solar panels are usually guaranteed for about twenty-five years, which means that the first large generation of them is now reaching the end of its life. By 2050, the world may have to deal with nearly eighty million tonnes of waste panels. In theory, almost everything in them can be reused: glass, aluminium, copper, silver and silicon. In practice, most end up buried in the ground, because separating the thin layers costs more than the recovered materials are worth. The European Union requires manufacturers to pay for recycling, but many countries have no such rules. Some engineers believe the real answer lies earlier in the process. If panels were designed from the start to be taken apart, they argue, recycling would soon become profitable without any help from governments.
+= Güneş panelleri genellikle yaklaşık yirmi beş yıl garantilidir; bu da ilk büyük kuşağın artık ömrünün sonuna geldiği anlamına gelir. 2050'ye kadar dünya yaklaşık seksen milyon ton atık panelle uğraşmak zorunda kalabilir. Kuramsal olarak içlerindeki hemen her şey yeniden kullanılabilir: cam, alüminyum, bakır, gümüş ve silisyum. Uygulamada ise çoğu toprağa gömülür, çünkü ince katmanları ayırmak, elde edilen malzemelerin değerinden daha pahalıdır. Avrupa Birliği üreticilerin geri dönüşümü ödemesini zorunlu kılar, ama birçok ülkede böyle bir kural yok. Bazı mühendisler gerçek çözümün sürecin daha başında yattığına inanıyor. Onlara göre paneller baştan sökülebilecek biçimde tasarlansaydı geri dönüşüm, devletlerin yardımı olmadan kısa sürede kârlı hâle gelirdi.
+? Why are most old panels buried rather than recycled?
+= Eski panellerin çoğu neden geri dönüştürülmek yerine gömülüyor?
++ Recovering the materials is not economical. | Malzemeleri geri kazanmak ekonomik değil. | costs more than the recovered materials are worth.
+- They contain nothing that can be reused. | Yeniden kullanılabilecek bir şey içermezler. | Hemen her şey kullanılabilir. #trap
+- Burying them produces energy. | Gömmek enerji üretir. | Parçada yok. #reading
+- Manufacturers want to keep them secret. | Üreticiler gizli tutmak ister. | Parçada yok. #reading
+- The law forbids separating the layers. | Yasa katmanları ayırmayı yasaklar. | Parçada yok. #reading
+! In theory … In practice: ikinci cümle gerçeği verir.
+? The European Union is mentioned as an example of ______.
+= Avrupa Birliği ______ örneği olarak anılıyor.
++ a place where producers must cover recycling costs | üreticilerin geri dönüşüm maliyetini karşılamak zorunda olduğu bir yer | requires manufacturers to pay.
+- a region with the largest amount of waste | en çok atığa sahip bölge | Parçada yok. #reading
+- an authority that has banned solar panels | güneş panellerini yasaklayan bir otorite | Parçada yok. #reading
+- a market where recycling is already profitable | geri dönüşümün zaten kârlı olduğu bir pazar | Kârlılık varsayımsal. #trap
+- a leader in the design of new panels | yeni panel tasarımında öncü | Parçada yok. #reading
+! but many countries … karşıtlığı örneğin işlevini gösterir.
+? According to some engineers, the best solution is to ______.
+= Bazı mühendislere göre en iyi çözüm ______.
++ make panels that are easy to take apart | kolay sökülebilen paneller yapmaktır | designed from the start to be taken apart.
+- extend the guarantee to fifty years | garantiyi elli yıla uzatmaktır | Parçada yok. #reading
+- increase government payments | devlet ödemelerini artırmaktır | without any help from governments. #trap
+- stop using silver and copper | gümüş ve bakır kullanmamaktır | Parçada yok. #reading
+- bury the panels more safely | panelleri daha güvenli gömmektir | Parçada yok. #reading
+! the real answer lies … cümlesinden sonrasını oku.
+? It can be inferred from the passage that the amount of panel waste ______.
+= Parçadan panel atığı miktarının ______ çıkarılabilir.
++ is going to grow considerably in the coming decades | önümüzdeki on yıllarda epey artacağı | By 2050 … eighty million tonnes.
+- has already reached its highest level | en yüksek düzeyine ulaştığı | İlk kuşak yeni bitiyor. #trap
+- is falling because panels last longer | paneller daha uzun dayandığı için azaldığı | Parçada yok. #reading
+- is limited to European countries | Avrupa ülkeleriyle sınırlı olduğu | Dünya geneli. #reading
+- cannot be predicted at all | hiç öngörülemeyeceği | Tahmin veriliyor. #trap
+! Çıkarımda tarih ve sayı ipucudur.

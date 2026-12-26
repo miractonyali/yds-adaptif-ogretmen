@@ -8,7 +8,8 @@ module.exports = defineConfig({
   fullyParallel: true,
   workers: process.env.CI ? 2 : undefined,
   reporter: [['list'], ['json', { outputFile: 'test-results/results.json' }]],
-  use: { baseURL: 'http://127.0.0.1:4173', timezoneId: 'Europe/Istanbul' },
+  use: { baseURL: 'http://127.0.0.1:4173', timezoneId: 'Europe/Istanbul',
+    serviceWorkers: 'block' /* page.route ile çakışmasın; çevrimdışı testi kendi bağlamında açar */ },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'], channel: process.env.PW_CHANNEL || undefined, launchOptions: { executablePath } } },
     { name: 'firefox', testMatch: /smoke\.spec\.js/, use: { ...devices['Desktop Firefox'] } },

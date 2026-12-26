@@ -29,8 +29,35 @@ IndexedDB `yds19-adaptive-db` (ad değişmez), sürüm 2.
 | `words` | Kelime tekrar aralığı için kullanılan ham liste (scheduling) |
 | `incidentalLexicalExposure` | Soruda görülen ama ölçülmeyen kelimeler. **Mastery kanıtı değildir.** |
 | `assessedLexicalTargets` | Sorunun gerçekten ölçtüğü kelime. Eski event'lerde boş kalır. |
-| `assessmentKind` | `grammar`, `contextual_cloze`, `meaning_recognition`, `reading_recognition`, `other`. `active_recall` ve `collocation` Release C'ye ayrılmıştır. |
+| `assessmentKind` | `grammar`, `contextual_cloze`, `meaning_recognition`, `reading_recognition`, `other`; kelime görevlerinde ayrıca `form_recognition`, `active_recall`, `collocation_cloze`, `synonym_discrimination`. |
 | `enriched` | Migration'da içerikten türetilen alanların adları |
+
+### Release C alanları
+
+Veritabanı sürümü değişmedi (v2). Aşağıdakiler `state` içinde eklenen alanlardır; eksik olmaları hata değildir, açılışta boş değerle tamamlanır.
+
+| Alan | Anlam |
+|---|---|
+| `lexHistory` | CORE-1000 birimi başına tekrar planı ve kalibrasyon. **Durum burada saklanmaz**, `reviews` içinden hesaplanır. |
+| `lexCurrent`, `calib`, `activity` | Yarım kalan kelime görevi, kalibrasyon grubu ve ekrandaki etkinlik |
+| `session`, `planMinutes` | Bugünkü görev kuyruğu ve seçilen süre |
+| `exam`, `exams` | Süren deneme ve biten denemelerin özeti |
+| `lessonLog` | Dilbilgisi modülünün en son ne zaman gösterildiği |
+
+### Uzun vadeli sürümün alanları
+
+Yine yalnız `state` içinde eklenen alanlardır; veritabanı sürümü değişmedi.
+
+| Alan | Anlam |
+|---|---|
+| `goals`, `activeGoalId`, `examProfile`, `studyMode` | Sınav hedefleri, seçili profil ve çalışma modu. Değişmeleri öğrenme kayıtlarına dokunmaz. |
+| `personalVocab`, `readingNotes` | Kişisel kelimeler ve okuma özetleri |
+| `reports` | Soruda hata bildirimleri. Açık bildirimdeki sorunun cevapları kanıt sayılmaz; event silinmez. |
+| `localQuestions` | Türetilmiş alıştırmaların kimliği ve günü. Sorunun kendisi kimlikten yeniden kurulur; bu yüzden yayımlanmış bir `lg_…` kimliğinin içeriği değiştirilmemelidir. |
+
+Otomatik yedekler `backups` içinde `daily` (7), `weekly` (4) ve `preupdate` türleridir; yer azsa atlanır ve Kayıt sağlığı bölümünde yazar.
+
+"Sağlam" kuralı (`lex-engine.js`, `solidChecks`): en az 3 bağımsız doğru, 2 bağlam, 2 gün, en az 7 gün aradan sonra doğru, 1 yazarak hatırlama, son 3 ölçümün hepsinde güven işareti ve ortalaması en az 2, son iki ölçüm doğru. Kalibrasyon ve soruda geçme kanıt sayılmaz.
 
 ## `rebuildQuestionStatsFromReviews(events, {baseline})` (tasarım; uygulanmadı)
 
@@ -43,7 +70,7 @@ IndexedDB `yds19-adaptive-db` (ad değişmez), sürüm 2.
 ## Yeni içerik paketi
 
 ```json
-{"kind":"YDS_CONTENT_PACK_V2","packId":"ornek","version":"2027.1.5.1","createdAt":"…","questions":[],"vocab":[],"lessons":[],"requires":{"minAppVersion":"2026.12.24.B"}}
+{"kind":"YDS_CONTENT_PACK_V2","packId":"ornek","version":"2027.1.5.1","createdAt":"…","questions":[],"vocab":[],"lessons":[],"requires":{"minAppVersion":"2026.12.25.C"}}
 ```
 Sürüm `YYYY.M.D[.n]` olarak ayrıştırılır. Tek hatalı veya çelişen soru paketin tamamını reddettirir; birebir tekrarlar atlanır. Yayınlanmış bir `packId` + `version` içeriği değiştirilemez. Yeni bir deploy'daki temel içerik kurulu paketle çelişirse iki taraf da seçimden çıkar ve "Kayıt sağlığı"nda görünür.
 

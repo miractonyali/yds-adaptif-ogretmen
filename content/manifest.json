@@ -1,0 +1,19 @@
+{
+ "kind": "YDS_CONTENT_MANIFEST_V1",
+ "packs": [
+  {
+   "packId": "katman-2027-1",
+   "version": "2027.1.10",
+   "title": "Alan kelimeleri ve sağlık metinleri",
+   "url": "content/packs/katman-2027-1-2027.1.10.json",
+   "checksum": "sha256:06f525c48ae41c6bd095a2d9ead082b5dd08b915d1885e894a8a778428a7f8ad",
+   "minAppVersion": "2026.12.26.D",
+   "qa": "published",
+   "counts": {
+    "questions": 24,
+    "units": 43,
+    "guides": 23
+   }
+  }
+ ]
+}

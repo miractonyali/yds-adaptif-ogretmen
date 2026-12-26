@@ -1,0 +1,259 @@
+// Soru sayısı az kalan dilbilgisi modülleri için ek ölçüm bağlamları.
+@grammar|tense-present|B|1
+? Water ______ at a lower temperature at high altitudes because the air pressure there is lower.
+= Yüksek rakımlarda hava basıncı daha düşük olduğu için su daha düşük sıcaklıkta kaynar.
++ boils | kaynar | Bilimsel gerçek: Simple Present; tekil özne -s alır.
+- is boiling | kaynıyor | Genel gerçek için sürerlik kullanılmaz. #tense
+- boil | kaynar (çoğul) | "Water" tekildir; -s gerekir. #grammar
+- was boiling | kaynıyordu | Geçmişte süren tek olay anlatılmıyor. #tense
+- had boiled | kaynamıştı | Daha geçmiş bir olay yok. #tense
+! Bilimsel gerçek ve değişmeyen durum = Simple Present.
+@grammar|tense-present|E|2
+? At present, the ministry ______ a new curriculum, which it expects to introduce next autumn.
+= Bakanlık şu anda, gelecek sonbaharda uygulamaya koymayı beklediği yeni bir müfredat hazırlıyor.
++ is preparing | hazırlıyor | "At present" + geçici, süren iş: Present Continuous.
+- prepared | hazırladı | "At present" geçmişle kullanılmaz. #tense
+- was preparing | hazırlıyordu | "At present" geçmiş sürerlikle uyuşmaz. #tense
+- had prepared | hazırlamıştı | Past Perfect geçmiş bir nokta ister. #tense
+- are preparing | hazırlıyorlar | "the ministry" burada "it" ile sürüyor; tekil fiil gerekir. #grammar
+! At present, currently, at the moment → çoğunlukla am/is/are + V-ing.
+@grammar|tense-present|G|2
+? Each spring, farmers in the valley ______ the canals before the first irrigation begins.
+= Vadideki çiftçiler her ilkbahar, ilk sulama başlamadan önce kanalları temizler.
++ clean | temizler | "Each spring" tekrar eden alışkanlık; "begins" ile uyumlu Simple Present.
+- are cleaning | temizliyorlar | Şu anda süren tek bir iş değil, her yılki alışkanlık. #tense
+- cleans | temizler (tekil) | Özne "farmers" çoğuldur. #grammar
+- had cleaned | temizlemişti | Yan cümle "begins" şimdiki zamandadır. #tense
+- were cleaning | temizliyorlardı | "begins" ile geçmiş sürerlik uyuşmaz. #tense
+! Yan cümledeki zamanı (begins) ipucu olarak kullan.
+@grammar|tense-present|T|3
+? Although the two theories ______ in several respects, they lead to the same practical conclusion.
+= İki kuram birkaç açıdan farklılık gösterse de aynı pratik sonuca götürür.
++ differ | farklılık gösterir | Durum bildiren fiil; "lead" ile uyumlu Simple Present.
+- differs | farklılık gösterir (tekil) | Özne "the two theories" çoğuldur. #grammar
+- are differed | yanlış yapı | "differ" geçişsizdir, edilgen olmaz. #grammar
+- differing | farklılık gösteren | "Although + özne"den sonra çekimli fiil gerekir. #grammar
+- had differed | farklılık göstermişti | Ana cümle "lead" şimdiki zamandadır. #tense
+! Durum fiilleri (differ, contain, belong) sürerlik ve edilgen almaz.
+@grammar|tense-present|S|2
+? The clinic ______ patients without an appointment on weekdays, but on Saturdays it only accepts emergencies.
+= Klinik hafta içi randevusuz hasta kabul eder, ancak cumartesileri yalnızca acil durumları kabul eder.
++ sees | bakar, kabul eder | Kalıcı düzen; "accepts" ile aynı zaman.
+- is seeing | bakıyor (şu sıralar) | "accepts" ile verilen kalıcı düzen sürerlik istemez. #tense
+- see | bakar (çoğul) | "The clinic" tekildir. #grammar
+- was seeing | bakıyordu | İkinci cümle şimdiki zamandadır. #tense
+- has been seen | görülmüştür | Klinik hastaları kabul eder; etken yapı gerekir. #grammar
+! Paralel cümledeki fiilin zamanı (accepts) çoğu kez anahtardır.
+
+@grammar|tense-past|H|2
+? While workers ______ the foundations of a new library in 1994, they came across a Roman mosaic.
+= İşçiler 1994'te yeni bir kütüphanenin temellerini kazarken bir Roma mozaiğine rastladılar.
++ were digging | kazıyorlardı | Süren eylem (while) + araya giren kısa olay (came across).
+- have dug | kazdılar | "in 1994" Present Perfect ile kullanılmaz. #tense
+- are digging | kazıyorlar | Ana cümle geçmiştedir. #tense
+- were dug | kazıldılar | İşçiler kazar; etken gerekir. #grammar
+- will be digging | kazıyor olacaklar | Geçmiş bir olay anlatılıyor. #tense
+! While + was/were V-ing, … V2: süren iş ve araya giren olay.
+@grammar|tense-past|H|1
+? The Ottoman fleet ______ the harbour in 1522 after a siege that lasted several months.
+= Osmanlı donanması, birkaç ay süren bir kuşatmanın ardından limanı 1522'de ele geçirdi.
++ captured | ele geçirdi | Belirli geçmiş tarih: Past Simple.
+- has captured | ele geçirmiştir | "in 1522" bitmiş tarihtir. #tense
+- captures | ele geçirir | "lasted" geçmiş zamandır. #tense
+- was captured | ele geçirildi | Nesne (the harbour) var; etken gerekir. #grammar
+- has been capturing | ele geçirmektedir | Bitmiş tarihle kullanılmaz. #tense
+! in + geçmiş yıl → V2.
+@grammar|tense-past|P|2
+? The participants ______ quietly when an alarm suddenly interrupted the experiment.
+= Katılımcılar sessizce okurken bir alarm aniden deneyi böldü.
++ were reading | okuyorlardı | "when + V2" ile bölünen süren eylem: Past Continuous.
+- are reading | okuyorlar | "interrupted" geçmiştedir. #tense
+- have read | okudular | Geçmişte bölünen bir eylem Present Perfect almaz. #tense
+- were read | okundular | Katılımcılar okur; etken gerekir. #grammar
+- was reading | okuyordu | Özne çoğuldur. #grammar
+! …were V-ing when + V2: süren eylem kısa olayla bölünür.
+@grammar|tense-past|K|2
+? When the last factory ______ in 1987, hundreds of families left the town within a year.
+= Son fabrika 1987'de kapandığında yüzlerce aile bir yıl içinde kasabadan ayrıldı.
++ closed | kapandı | Belirli geçmişte art arda iki olay: ikisi de Past Simple.
+- has closed | kapanmıştır | "in 1987" ile Present Perfect olmaz. #tense
+- closes | kapanır | Ana cümle "left" geçmiştedir. #tense
+- would close | kapanırdı | Bir kez gerçekleşen olay; tekrar eden alışkanlık değil. #tense
+- is closing | kapanıyor | Tarih geçmiştedir. #tense
+! When + V2, … V2: art arda gelen geçmiş olaylar.
+
+@grammar|parallel|E|2
+? The course teaches students to read critically, to write clearly and ______ their arguments with evidence.
+= Ders, öğrencilere eleştirel okumayı, açık yazmayı ve savlarını kanıtla desteklemeyi öğretir.
++ to support | desteklemeyi | to read, to write and to support: aynı yapı.
+- supporting | destekleme | Listede to + V1 var; V-ing paralelliği bozar. #grammar
+- supported | destekledi | V2/V3 listeyle uyuşmaz. #grammar
+- they support | desteklerler | Listeye çekimli cümle girmez. #grammar
+- support for | için destek | İsim öbeği listeye uymaz. #grammar
+! X, Y and Z: üç öge de aynı biçimde olmalı.
+@grammar|parallel|S|2
+? The new treatment is both effective ______ relatively inexpensive.
+= Yeni tedavi hem etkili hem de görece ucuzdur.
++ and | ve (hem … hem de) | both … and ikilisi iki sıfatı bağlar.
+- or | ya da | "either" ile kullanılır. #connector
+- nor | ne de | "neither" ile kullanılır. #connector
+- but also | aynı zamanda | "not only" ile kullanılır. #connector
+- as well | de, da | Cümle sonunda kullanılır; iki sıfatı bağlamaz. #connector
+! both…and, either…or, neither…nor, not only…but also.
+@grammar|parallel|N|3
+? The success of the project depends not on how much electricity is generated but on ______.
+= Projenin başarısı ne kadar elektrik üretildiğine değil, elektriğin ne kadar verimli kullanıldığına bağlıdır.
++ how efficiently it is used | ne kadar verimli kullanıldığına | not on how … but on how …: aynı isim cümleciği yapısı.
+- it is used efficiently | verimli kullanılır | "on"dan sonra çekimli bağımsız cümle gelmez. #grammar
+- to use it efficiently | onu verimli kullanmak | Edattan sonra to + V1 gelmez. #grammar
+- is it used efficiently | verimli mi kullanılır | Dolaylı yapıda soru sırası olmaz. #grammar
+- efficiently used it | yanlış yapı | Edattan sonra isim görevinde öge gerekir. #grammar
+! not on X but on Y: X ve Y aynı yapıda olmalı.
+@grammar|parallel|S|2
+? People who volunteer regularly tend to feel healthier and ______ longer than those who do not.
+= Düzenli gönüllülük yapanlar, yapmayanlara göre daha sağlıklı hissetme ve daha uzun yaşama eğilimindedir.
++ live | yaşamaya | tend to feel … and (to) live: iki yalın fiil.
+- living | yaşayan | "tend to"ya bağlı ikinci fiil de yalın olmalı. #grammar
+- lives | yaşar | "to"ya bağlı fiil -s almaz. #grammar
+- lived | yaşadı | "to feel" ile paralel değildir. #grammar
+- have lived | yaşamış olmak | Genel eğilim; "feel" ile aynı yalın biçim gerekir. #grammar
+! to V1 and V1: ikinci "to" düşebilir, biçim değişmez.
+
+@grammar|causative|A|2
+? The museum had the damaged paintings ______ by a team of specialists.
+= Müze, hasarlı tabloları bir uzman ekibine onarttı.
++ restored | onarılmış (onarttı) | have + nesne + V3: iş başkasına yaptırılır.
+- restore | onarmak | V1, nesne işi yapan kişi olduğunda gelir. #grammar
+- to restore | onarmaya | "have" ettirgeni "to" almaz. #grammar
+- restoring | onaran | Tablolar onarmaz, onarılır. #grammar
+- have restored | onarmış | Çekimli yardımcı fiil bu kalıba girmez. #grammar
+! have/get + şey + V3 (by …) = bir şeyi yaptırmak.
+@grammar|causative|D|2
+? Rising rents have made many young couples ______ to the outskirts of the city.
+= Artan kiralar birçok genç çifti şehrin kenar semtlerine taşınmak zorunda bıraktı.
++ move | taşınmaya | make + kişi + V1.
+- to move | taşınmaya | Etken "make" yapısında "to" kullanılmaz. #grammar
+- moving | taşınan | make + kişi + V-ing olmaz. #grammar
+- moved | taşınmış | make + kişiden sonra V1 gerekir. #grammar
+- to be moving | taşınıyor olmaya | "make" sonrasında "to" gelmez. #grammar
+! make/let/have + kişi + V1; edilgende be made to V1.
+@grammar|causative|S|3
+? The doctor finally got the patient ______ a healthier diet.
+= Doktor sonunda hastayı daha sağlıklı bir beslenme düzenine uymaya ikna etti.
++ to follow | uymaya | get + kişi + to V1 = ikna etmek, yaptırmak.
+- follow | uymak | V1 yalnız have/make/let ile gelir. #grammar
+- followed | uyulan | V3 nesne "şey" olduğunda gelir; hasta diyete uyar. #grammar
+- follows | uyar | Nesneden sonra çekimli fiil gelmez. #grammar
+- have followed | uymuş | "get" + kişi sonrasında to V1 gerekir. #grammar
+! get somebody TO do; have somebody do.
+
+@grammar|sv-agreement|D|2
+? The number of people living alone ______ steadily since the 1970s.
+= Yalnız yaşayan insanların sayısı 1970'lerden bu yana düzenli olarak artmaktadır.
++ has risen | artmıştır | "The number of …" tekil fiil alır; since ile Present Perfect.
+- have risen | artmışlardır | Çoğul fiil "a number of" ile kullanılır. #grammar
+- rise | artar | Çoğul fiil ve since ile uyumsuz zaman. #grammar
+- are rising | artıyorlar | Özne tekildir. #grammar
+- were rising | artıyorlardı | Özne tekildir; since Present Perfect ister. #grammar
+! The number of + çoğul isim + TEKİL fiil; a number of + ÇOĞUL fiil.
+@grammar|sv-agreement|B|2
+? Neither the engineers nor the project manager ______ aware of the fault before the test.
+= Testten önce ne mühendisler ne de proje yöneticisi arızanın farkındaydı.
++ was | -dı | neither … nor: fiil yakın özneye (manager) uyar.
+- were | -dılar | Yakın özne tekildir. #grammar
+- have been | olmuşlardır | Tekil özne ve geçmiş nokta ile uyuşmaz. #grammar
+- being | olan | Çekimli fiil gerekir. #grammar
+- are | -dırlar | Yakın özne tekildir. #grammar
+! either…or / neither…nor: fiil en yakın özneye uyar.
+@grammar|sv-agreement|G|3
+? The quality of the olives harvested in these villages ______ largely on the amount of winter rain.
+= Bu köylerde hasat edilen zeytinlerin kalitesi büyük ölçüde kış yağışı miktarına bağlıdır.
++ depends | bağlıdır | Asıl özne "The quality" tekildir.
+- depend | bağlıdırlar | "olives/villages" özne değil, tamlayandır. #grammar
+- are depending | bağlı oluyorlar | Özne tekildir; durum fiili sürerlik almaz. #grammar
+- depending | bağlı olan | Cümlenin çekimli fiili eksik kalır. #grammar
+- have depended | bağlı olmuşlardır | Çoğul yardımcı fiil tekil özneyle olmaz. #grammar
+! Özneyi bul: "of …" ve "harvested …" kısımlarını parantez içine al.
+
+@grammar|determiners|C|2
+? The two islands are close to ______, yet they have quite different climates.
+= İki ada birbirine yakındır, ama iklimleri oldukça farklıdır.
++ each other | birbirine | İki varlık arasında karşılıklı ilişki.
+- another | bir başka | Tekil bir isim ya da başka bir varlık ister; karşılıklılık bildirmez. #grammar
+- other | diğer | Tek başına zamir olamaz, isim gerekir. #grammar
+- every other | her diğer | Karşılıklılık bildirmez. #grammar
+- others | diğerleri | Karşılıklılık bildirmez; iki adadan söz ediliyor. #grammar
+! each other = birbirini/birbirine.
+@grammar|determiners|T|2
+? Of the two proposals discussed at the meeting, one was accepted and ______ was postponed.
+= Toplantıda görüşülen iki öneriden biri kabul edildi, diğeri ertelendi.
++ the other | diğeri | İkiliden geriye kalan tek öge: one … the other.
+- another | bir başkası | Sayı ikiyle sınırlıysa kalan belirlidir. #grammar
+- other | diğer | Tek başına kullanılmaz. #grammar
+- others | diğerleri | Geriye bir öneri kaldı; "was" da tekildir. #grammar
+- the others | diğerleri | Çoğuldur; "was" ile uyuşmaz. #grammar
+! İki öge: one … the other. Üç ve fazlası: one … another … the others.
+
+@grammar|used-to|D|1
+? This quiet district ______ to be the commercial centre of the city until the port moved.
+= Bu sessiz semt, liman taşınana kadar şehrin ticaret merkeziydi.
++ used | -ırdı, eskiden öyleydi | used to V1: artık geçerli olmayan geçmiş durum.
+- is used | kullanılır | "is used to be" yapısı burada anlam vermez. #grammar
+- was using | kullanıyordu | "was using to be" yanlış yapıdır. #grammar
+- gets used | alışır | get used to + V-ing/isim ister. #grammar
+- uses | kullanır | "uses to be" yanlış yapıdır. #grammar
+! used to be = eskiden …-dı (artık değil).
+@grammar|used-to|P|3
+? People who ______ working in noisy offices often find complete silence distracting.
+= Gürültülü ofislerde çalışmaya alışkın kişiler tam sessizliği çoğu kez dikkat dağıtıcı bulur.
++ are used to | alışkındır | be used to + V-ing = alışkın olmak.
+- used to | -ırdı | used to + V1 gerekir; "working" gelmez. #grammar
+- are used | kullanılır | "to" olmadan alışkınlık bildirmez. #grammar
+- use to | yanlış yapı | Olumlu cümlede bu biçim yoktur. #grammar
+- would | -ırdı | would + V1 gerekir. #grammar
+! Boşluktan sonraki biçime bak: V-ing → be used to; V1 → used to.
+@grammar|used-to|E|2
+? Before online databases became common, researchers used to ______ days searching through printed journals.
+= Çevrimiçi veri tabanları yaygınlaşmadan önce araştırmacılar basılı dergileri taramak için günlerini harcardı.
++ spend | harcamak | used to + V1: geçmiş alışkanlık.
+- spending | harcamaya | V-ing "be used to" ile gelir. #grammar
+- spent | harcadı | used to sonrasında V1 gerekir. #grammar
+- be spent | harcanmak | Araştırmacılar günlerini harcar; etken gerekir. #grammar
+- have spent | harcamış olmak | Alışkanlık için yalın V1 gerekir. #grammar
+! Before + V2, … used to V1: eski alışkanlık.
+@grammar|used-to|T|2
+? Older residents are slowly ______ used to paying for goods by phone rather than in cash.
+= Yaşlı sakinler ürünleri nakit yerine telefonla ödemeye yavaş yavaş alışıyor.
++ getting | -maya başlıyor (alışıyor) | get used to = alışma süreci; "slowly" ipucudur.
+- being | olarak | "are being used to paying" alışma anlamı vermez. #grammar
+- doing | yapıyor | "do used to" kalıbı yoktur. #grammar
+- having | sahip oluyor | "have used to" kalıbı yoktur. #grammar
+- making | yapıyor | "make used to" kalıbı yoktur. #grammar
+! be used to = alışkın (durum); get used to = alışmak (süreç).
+@grammar|tense-future|G|2
+? By the time the last coal plant closes in 2035, wind farms ______ more than half of the country's electricity for several years.
+= Son kömür santrali 2035'te kapandığında rüzgâr santralleri birkaç yıldır ülke elektriğinin yarısından fazlasını sağlıyor olacak.
++ will have been supplying | birkaç yıldır sağlıyor olacak | By the time + Present ve "for several years": gelecekteki noktaya kadar süren eylem.
+- have been supplying | sağlamaktadır | Bugüne kadar olan süreyi anlatır; cümle 2035'e bakıyor. #tense
+- had been supplying | sağlamaktaydı | Geçmişteki bir noktadan önceki süreyi anlatır. #tense
+- were supplying | sağlıyordu | Geçmiş; closes gelecek anlatıyor. #tense
+- supplied | sağladı | Geçmiş; "by the time … closes" ile uyuşmaz. #tense
+! By the time + Present, for + süre → will have been V-ing / will have V3.
+@grammar|tense-future|H|2
+? If the patient keeps to the plan, she ______ the whole course of injections before she leaves hospital next Friday.
+= Hasta plana uyarsa gelecek cuma hastaneden çıkmadan önce iğne kürünün tamamını bitirmiş olacak.
++ will have completed | bitirmiş olacak | before + Present: çıkıştan önce tamamlanmış olacak iş.
+- has completed | bitirmiştir | Bugüne kadar bitmiş işi anlatır; koşul henüz gerçekleşmedi. #tense
+- had completed | bitirmişti | Geçmişteki bir noktadan öncesini anlatır. #tense
+- completed | bitirdi | Geçmiş; "next Friday" ile uyuşmaz. #tense
+- would have completed | bitirmiş olurdu | If + Present ile kullanılmaz; gerçekleşmemiş geçmiş ister. #tense
+! Gelecekte bir andan önce bitecek iş: will have + V3.
+@grammar|tense-future|E|1
+? Please do not call Dr Aydın at ten tomorrow morning, because she ______ an important lecture then.
+= Lütfen yarın sabah onda Dr. Aydın'ı aramayın, çünkü o sırada önemli bir ders veriyor olacak.
++ will be giving | veriyor olacak | at ten tomorrow … then: gelecekte belirli bir anda sürmekte olan eylem.
+- gave | verdi | Geçmiş; tomorrow ile uyuşmaz. #tense
+- has given | vermiştir | Bugüne kadar bitmiş işi anlatır. #tense
+- was giving | veriyordu | Geçmişte süren eylem; zaman yarın. #tense
+- had given | vermişti | Geçmişteki bir noktadan öncesini anlatır. #tense
+! Gelecekte belli bir anda sürüyor olacak iş: will be V-ing.

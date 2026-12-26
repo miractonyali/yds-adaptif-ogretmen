@@ -1,0 +1,360 @@
+@dialogue||E|2
+? Emma: I've decided to give up my engineering course and study music instead.\nTom: That's a big step. ______\nEmma: Not yet. I'm planning to talk to them this weekend, but I'm quite nervous.\nTom: Just be honest. They'll probably understand.
+= Tom, Emma'nın ailesine söyleyip söylemediğini sorar; yanıt "Henüz değil, hafta sonu konuşacağım" olur.
++ Have you told your parents about it? | Ailene bundan söz ettin mi? | Not yet ve talk to them bu soruyu gerektirir.
+- Which instrument do you play best? | En iyi hangi çalgıyı çalıyorsun? | Not yet ile yanıtlanmaz. #context
+- When does the music course begin? | Müzik bölümü ne zaman başlıyor? | them zamirinin karşılığı yok. #context
+- Why don't you like engineering? | Mühendisliği neden sevmiyorsun? | Neden sorusuna Not yet denmez. #context
+- Did your parents want you to study music? | Ailen müzik okumanı istiyor muydu? | Not yet ile uyuşmaz. #trap
+! Boşluktan sonraki yanıtı ve zamirleri (them) çöz.
+@dialogue||C|2
+? Reporter: Your team has just discovered a new species of frog in Borneo. How did you know it was new?\nBiologist: ______\nReporter: So a sound led you to it, not its appearance?\nBiologist: Exactly. To look at, it is almost identical to a common species.
+= Biyolog, kurbağanın sesinin bilinen hiçbir türe benzemediğini söylemiş olmalı.
++ Its call was unlike anything we had recorded before. | Sesi daha önce kaydettiğimiz hiçbir şeye benzemiyordu. | So a sound led you to it bunu özetliyor.
+- Its bright red skin was impossible to miss. | Parlak kırmızı derisi gözden kaçmazdı. | Görünüş değil denmiş. #trap
+- We have been working in Borneo for ten years. | On yıldır Borneo'da çalışıyoruz. | Soruyu yanıtlamaz. #context
+- A local farmer brought it to our camp. | Yerel bir çiftçi kampımıza getirdi. | Sesle ilgisi yok. #context
+- We are still waiting for the results of the tests. | Hâlâ test sonuçlarını bekliyoruz. | Sesle ilgisi yok. #context
+! So …? cümlesi önceki sözün özetidir.
+@dialogue||S|2
+? Patient: Doctor, I've been taking these tablets for a week, but I still can't sleep.\nDoctor: ______\nPatient: Usually three or four cups, the last one after dinner.\nDoctor: That may well be the reason. Try stopping after midday.
+= Doktor, hastanın günde ne kadar kahve içtiğini sorar.
++ How much coffee do you drink a day? | Günde ne kadar kahve içiyorsunuz? | three or four cups miktar yanıtıdır.
+- Did you take the tablets after dinner? | Hapları yemekten sonra mı aldınız? | cups ile yanıtlanmaz. #trap
+- How many hours do you usually sleep? | Genellikle kaç saat uyuyorsunuz? | Yanıt saat değil fincan. #trap
+- Have you ever had this problem before? | Bu sorunu daha önce yaşadınız mı? | Miktar yanıtına uymaz. #context
+- Would you like me to change your medicine? | İlacınızı değiştireyim mi? | Miktar yanıtına uymaz. #context
+! Yanıttaki birim (cups) soruyu belirler.
+@dialogue||A|2
+? Lucy: The museum wants to charge visitors for the first time. I think that's a terrible idea.\nMark: I don't agree. ______\nLucy: But couldn't the government find that money instead?\nMark: In theory, yes. In practice, culture is always the first thing to be cut.
+= Mark, müzenin binayı onaracak paraya ihtiyacı olduğunu söylemiş olmalı.
++ Without the extra income, the building can't be repaired. | Ek gelir olmadan bina onarılamaz. | that money bu gelire gönderir.
+- Museums have always been free in this country. | Bu ülkede müzeler hep ücretsizdi. | Lucy'yi destekler. #trap
+- Most tourists prefer to visit the castle anyway. | Turistlerin çoğu zaten kaleyi yeğliyor. | that money karşılıksız kalır. #context
+- I went there last month and really enjoyed it. | Geçen ay gittim, çok beğendim. | Gerekçe değil. #context
+- Students would no longer be able to visit it. | Öğrenciler artık gidemezdi. | Mark'ın görüşüne ters. #trap
+! that money → boşlukta paradan söz edilmeli.
+@dialogue||T|2
+? Anna: Did you hear that the old theatre is going to be turned into a car park?\nPeter: Yes, and I'm not surprised. ______\nAnna: That's true. The last time I went, there were only about twenty people.\nPeter: Exactly. No business can survive like that.
+= Peter, neredeyse kimsenin artık oraya gitmediğini söylemiş olmalı.
++ Hardly anybody goes there any more. | Artık oraya neredeyse kimse gitmiyor. | only about twenty people onu doğrular.
+- The city needs far more parking spaces. | Şehrin daha çok otoparka ihtiyacı var. | Yirmi kişilik örnek bunu doğrulamaz. #trap
+- The building is over a hundred years old. | Bina yüz yaşını geçti. | Seyirci sayısıyla ilgisiz. #context
+- The tickets were always sold out weeks ahead. | Biletler haftalar önce tükenirdi. | Tersini söyler. #trap
+- I've never been interested in the theatre. | Tiyatroyla hiç ilgilenmedim. | That's true ile uyumsuz. #context
+! That's true + örnek → boşluk genel ifadedir.
+@dialogue||S|2
+? Host: Professor, many people believe that we use only ten per cent of our brains.\nProfessor: ______\nHost: Then where does the idea come from?\nProfessor: Probably from a misunderstanding of early research in the 1900s.
+= Profesör bunun bir efsane olduğunu söylemiş olmalı.
++ That is simply a myth; scans show activity in every region. | Bu bir efsane; taramalar her bölgede etkinlik gösteriyor. | Then where does the idea come from? bir yalanlamayı izler.
+- That is correct, and it explains why learning is hard. | Doğru, bu da öğrenmenin neden zor olduğunu açıklıyor. | Misunderstanding ile çelişir. #trap
+- The brain weighs about one and a half kilograms. | Beyin yaklaşık bir buçuk kilodur. | Yanıt değil. #context
+- I first studied the brain in the 1990s. | Beyni ilk kez 1990'larda inceledim. | Yanıt değil. #context
+- Nobody knows how many cells the brain contains. | Beyinde kaç hücre olduğunu kimse bilmez. | Yanıt değil. #context
+! Then where does the idea come from? → görüş çürütülmüştür.
+@dialogue||D|2
+? Sam: I'd love to live in the countryside. It's so peaceful.\nKate: I grew up in a village, and believe me, it isn't always easy. ______\nSam: Really? I never thought of that. I suppose I'd have to buy a car.\nKate: You certainly would.
+= Kate, günde yalnızca bir otobüs olduğunu söylemiş olmalı.
++ There was only one bus a day, for instance. | Örneğin günde yalnızca bir otobüs vardı. | I'd have to buy a car bunu izler.
+- The neighbours always helped each other. | Komşular hep birbirine yardım ederdi. | Olumlu; easy değil ile uyuşmaz. #trap
+- The air was much cleaner than in the city. | Hava şehirdekinden çok daha temizdi. | Olumlu bilgi. #trap
+- My parents still live there with my sister. | Ailem hâlâ kız kardeşimle orada yaşıyor. | Arabayla ilgisiz. #context
+- The internet connection was terribly slow. | İnternet çok yavaştı. | Olumsuz ama arabayı gerektirmez. #trap
+! Boşluktan sonraki sonuç (araba almak) nedeni seçtirir.
+@dialogue||N|2
+? Manager: We need to cut our energy costs by a fifth. Any suggestions?\nEngineer: ______\nManager: Wouldn't that be expensive to install?\nEngineer: At first, yes, but it would pay for itself within four years.
+= Mühendis çatıya güneş paneli kurmayı önermiş olmalı.
++ We could cover the factory roof with solar panels. | Fabrika çatısını güneş paneliyle kaplayabiliriz. | install, pay for itself kurulacak bir sisteme gönderir.
+- We could ask everyone to turn off the lights. | Herkesten ışıkları kapatmasını isteyebiliriz. | Kurulum gerekmez. #trap
+- Energy prices have doubled since last year. | Enerji fiyatları geçen yıldan beri iki katına çıktı. | Öneri değil. #context
+- We should reduce the number of working hours. | Çalışma saatlerini azaltmalıyız. | install ile uyumsuz. #trap
+- I'm afraid our machines are already quite old. | Korkarım makinelerimiz epey eski. | Öneri değil. #context
+! that … install → kurulabilir bir şey öneriliyor.
+@dialogue||A|2
+? Interviewer: You've written twelve novels. Do you ever run out of ideas?\nWriter: ______\nInterviewer: So how do you choose the one that finally becomes a book?\nWriter: I wait. If an idea is still bothering me after a year, I start writing.
+= Yazar, sorununun fikir azlığı değil çokluğu olduğunu söylemiş olmalı.
++ On the contrary, I have far more than I can ever use. | Tam tersine, kullanabileceğimden çok daha fazlası var. | So how do you choose …? çokluk gerektirir.
+- Yes, it happens to me almost every year. | Evet, neredeyse her yıl başıma geliyor. | Seçme sorusuyla çelişir. #trap
+- My first novel was refused by nine publishers. | İlk romanımı dokuz yayınevi geri çevirdi. | Soruyu yanıtlamaz. #context
+- I usually write early in the morning. | Genellikle sabah erkenden yazarım. | Soruyu yanıtlamaz. #context
+- I'd rather not talk about my next book. | Sonraki kitabımdan söz etmek istemem. | choose sorusu bağlanmaz. #context
+! choose → birden çok seçenek var.
+@dialogue||T|2
+? Ben: How was your trip to Iceland?\nSue: Wonderful, although we didn't see the northern lights.\nBen: What a pity! ______\nSue: Not really. The sky was covered with clouds the whole week.
+= Ben, hiç şansları olup olmadığını sormuş olmalı.
++ Was there no chance at all? | Hiç şansınız olmadı mı? | Not really + bulutlu hava bunu açıklar.
+- Where did you stay in the capital? | Başkentte nerede kaldınız? | Not really ile yanıtlanmaz. #context
+- What was the weather like at home? | Memlekette hava nasıldı? | Not really ile yanıtlanmaz. #trap
+- How long did the flight take? | Uçuş ne kadar sürdü? | Not really ile yanıtlanmaz. #context
+- Why did you choose Iceland? | Neden İzlanda'yı seçtiniz? | Not really ile yanıtlanmaz. #context
+! Not really evet/hayır sorusunun yanıtıdır.
+@dialogue||P|2
+? Clara: My son spends hours playing video games. I'm seriously thinking of banning them.\nDavid: ______\nClara: You mean something like an hour a day after homework?\nDavid: Exactly. Complete bans usually make games even more attractive.
+= David, yasaklamak yerine açık bir sınır koymayı önermiş olmalı.
++ Why not agree on clear limits instead? | Bunun yerine açık sınırlar üzerinde anlaşsanız? | an hour a day bir sınır örneğidir.
+- You're right; they should be illegal. | Haklısın, yasa dışı olmalılar. | Sonraki söz yasağa karşı. #trap
+- What kind of games does he like? | Ne tür oyunlar seviyor? | You mean …? ile bağlanmaz. #context
+- My daughter has never liked computers. | Kızım bilgisayarı hiç sevmedi. | Bağlanmaz. #context
+- Has he finished his homework today? | Bugün ödevini bitirdi mi? | You mean …? ile bağlanmaz. #trap
+! You mean something like …? önerinin örneğini verir.
+@dialogue||H|2
+? Guide: This bridge was built by the Romans almost two thousand years ago.\nTourist: And it still carries traffic? ______\nGuide: Part of the secret is the shape. An arch grows stronger as weight is placed on it.\nTourist: So the heavier the load, the more stable it is. Amazing.
+= Turist, bu kadar uzun nasıl dayandığını sormuş olmalı.
++ How has it managed to last so long? | Bu kadar uzun dayanmayı nasıl başarmış? | Part of the secret nasıl sorusuna yanıttır.
+- When was it opened to traffic? | Trafiğe ne zaman açıldı? | Tarih değil sır yanıtlanıyor. #trap
+- Who paid for its construction? | Yapımının parasını kim ödedi? | Yanıt uymaz. #context
+- Is it the only bridge in the town? | Kasabadaki tek köprü mü? | Yanıt uymaz. #context
+- Why don't they build a new one? | Neden yenisini yapmıyorlar? | Yanıt uymaz. #context
+! the secret is … → How …?
+@dialogue||S|2
+? Julia: I read that eating chocolate every day is good for the heart.\nDoctor Hill: I'd be careful with headlines like that. ______\nJulia: Ah, so they had a good reason to want that result.\nDoctor Hill: Precisely. Always check who is behind the research.
+= Doktor, çalışmanın parasını bir çikolata üreticisinin ödediğini söylemiş olmalı.
++ The study was paid for by a chocolate company. | Çalışmanın parasını bir çikolata şirketi ödedi. | they had a good reason to want that result.
+- Dark chocolate contains less sugar than milk chocolate. | Bitter çikolatada sütlüden az şeker var. | they karşılıksız kalır. #trap
+- Heart disease is the leading cause of death. | Kalp hastalığı başlıca ölüm nedenidir. | they karşılıksız kalır. #context
+- I eat a small piece every evening myself. | Ben de her akşam küçük bir parça yerim. | Uyarıyla çelişir. #context
+- The study lasted for more than ten years. | Çalışma on yıldan uzun sürdü. | who is behind ile bağlanmaz. #trap
+! who is behind the research → kaynak/çıkar.
+@dialogue||E|2
+? Nina: I can't believe the exam is only three weeks away.\nOmar: Don't panic. ______\nNina: That's the problem. I've been reading the same notes over and over, and nothing stays in my mind.\nOmar: Then stop reading and start testing yourself.
+= Omar, nasıl çalıştığını sormuş olmalı.
++ How have you been studying so far? | Şimdiye kadar nasıl çalışıyorsun? | reading the same notes yöntemi anlatır.
+- Where will the exam be held? | Sınav nerede yapılacak? | Yanıt yöntemle ilgili. #context
+- When did you register for it? | Ne zaman kaydoldun? | Yanıt yöntemle ilgili. #context
+- Who else is taking the exam? | Sınava başka kim giriyor? | Yanıt yöntemle ilgili. #context
+- Is it harder than last year's? | Geçen yılınkinden zor mu? | Yanıt yöntemle ilgili. #context
+! have been + V-ing yanıtı → have you been … sorusu.
+@dialogue||S|2
+? Customer: I bought this jacket yesterday, but there's a hole in the sleeve.\nAssistant: I'm sorry about that. ______\nCustomer: I'd prefer my money back, if possible. It was the last one in my size.\nAssistant: Of course. May I see your receipt?
+= Tezgâhtar, değiştirmek isteyip istemediğini sormuş olmalı.
++ Would you like to exchange it for another one? | Başka biriyle değiştirmek ister misiniz? | I'd prefer my money back seçenek sunulduğunu gösterir.
+- Did you wash it before you wore it? | Giymeden önce yıkadınız mı? | I'd prefer ile yanıtlanmaz. #context
+- How much did you pay for it? | Ne kadar ödediniz? | Yanıt fiyat değil. #trap
+- Are you sure you bought it here? | Buradan aldığınızdan emin misiniz? | Yanıt uymaz. #context
+- What size do you usually wear? | Genellikle kaç beden giyersiniz? | Yanıt uymaz. #trap
+! I'd prefer X → karşısında başka seçenek vardır.
+@dialogue||G|2
+? Alan: Farmers in our region are planting trees between their crops. Isn't that a waste of land?\nRosa: ______\nAlan: I hadn't thought about the wind. Does it make a real difference?\nRosa: Yes. In dry years, the harvest is up to a third larger.
+= Rosa, ağaçların ürünleri rüzgârdan koruduğunu söylemiş olmalı.
++ Not at all. The trees protect the soil from strong winds. | Hiç de değil. Ağaçlar toprağı sert rüzgârdan koruyor. | I hadn't thought about the wind.
+- Yes, they should grow more wheat instead. | Evet, onun yerine daha çok buğday ekmeliler. | Sonraki yanıtlarla çelişir. #trap
+- Not at all. The wood can be sold at a good price. | Hiç de değil. Odun iyi fiyata satılabilir. | wind'e değinmez. #trap
+- I'm not sure; I have always lived in a city. | Emin değilim, hep şehirde yaşadım. | Rosa bilgi veriyor. #context
+- It depends on what kind of trees they are. | Ağaçların türüne bağlı. | wind'e değinmez. #context
+! I hadn't thought about X → X boşlukta geçer.
+@dialogue||D|2
+? Leo: Our flight has been cancelled because of the storm.\nMia: Oh no! ______\nLeo: The airline says nothing will take off before tomorrow afternoon.\nMia: Then we'd better look for a hotel.
+= Mia, bir sonraki uçağın ne zaman olduğunu sormuş olmalı.
++ When is the next one? | Sonraki ne zaman? | before tomorrow afternoon zaman yanıtıdır.
+- Did they give us our money back? | Paramızı geri verdiler mi? | Zaman yanıtına uymaz. #context
+- Where did you hear about it? | Nereden duydun? | Zaman yanıtına uymaz. #context
+- How strong is the storm? | Fırtına ne kadar güçlü? | Zaman yanıtına uymaz. #context
+- Should we call a taxi now? | Şimdi taksi çağıralım mı? | Zaman yanıtına uymaz. #context
+! Zaman yanıtı → When?
+@dialogue||A|2
+? Student: Why do we still study Latin if nobody speaks it?\nTeacher: ______\nStudent: So it could actually help me with French and Spanish?\nTeacher: Definitely, and with a good part of your English vocabulary, too.
+= Öğretmen, birçok modern dilin Latinceden geldiğini söylemiş olmalı.
++ Because many modern languages grew out of it. | Çünkü birçok modern dil ondan doğdu. | French and Spanish ile bağlanır.
+- Because it is the hardest language in the world. | Çünkü dünyanın en zor dili. | Yardımla ilgisiz. #trap
+- Because the headmaster insists on it. | Çünkü müdür ısrar ediyor. | So … help ile bağlanmaz. #context
+- Because it was the language of the Roman army. | Çünkü Roma ordusunun diliydi. | So … help ile bağlanmaz. #trap
+- Actually, a few priests still speak it. | Aslında birkaç rahip hâlâ konuşuyor. | Neden sorusunu yanıtlamaz. #context
+! So it could help … → boşluk nedenini verir.
+@dialogue||T|2
+? Grace: I've been offered a job in Canada, but I'm not sure whether to accept it.\nHenry: ______\nGrace: Mainly leaving my parents. They're both over seventy.\nHenry: I see. Perhaps you could ask for a one-year contract first.
+= Henry, onu neyin durdurduğunu sormuş olmalı.
++ What is holding you back? | Seni alıkoyan ne? | Mainly leaving my parents engeli söyler.
+- How did you find the job? | İşi nasıl buldun? | Yanıt engel. #context
+- Who offered you the job? | İşi kim önerdi? | Yanıt uymaz. #context
+- What do your parents do? | Annenle baban ne iş yapar? | Yanıt leaving … olamaz. #trap
+- When would you have to start? | Ne zaman başlaman gerekir? | Yanıt uymaz. #context
+! Mainly + V-ing → What …? (sorun/neden).
+@dialogue||T|2
+? Tourist: Excuse me, is it possible to walk to the castle from here?\nLocal: ______\nTourist: Then I think I'll take the bus. I have a bad knee.\nLocal: Good idea. The stop is just round the corner.
+= Yerli, mümkün ama yolun çok dik olduğunu söylemiş olmalı.
++ It is, but the path is very steep. | Mümkün, ama yol çok dik. | bad knee ile otobüse yönlendirir.
+- Yes, it's a short and pleasant walk. | Evet, kısa ve hoş bir yürüyüş. | Then I'll take the bus ile çelişir. #trap
+- The castle was built in 1270. | Kale 1270'te yapıldı. | Soruyu yanıtlamaz. #context
+- No, it is closed on Mondays. | Hayır, pazartesileri kapalı. | O zaman otobüse binilmez. #trap
+- There are no buses on Sundays. | Pazarları otobüs yok. | Otobüs kararıyla çelişir. #trap
+! Then I'll take the bus → yürümeyi zorlaştıran bilgi.
+@dialogue||P|2
+? Journalist: Your charity gives poor families cash rather than food. Aren't you afraid they will waste it?\nDirector: ______\nJournalist: That's encouraging. What did they spend it on?\nDirector: Mostly school fees, tools and repairs to their homes.
+= Yönetici, araştırmaların çoğunun parayı akıllıca kullandığını gösterdiğini söylemiş olmalı.
++ Our surveys show that very few of them do. | Araştırmalarımız çok azının öyle yaptığını gösteriyor. | do = waste it; encouraging ile uyumlu.
+- Yes, and that is why we stopped the programme. | Evet, bu yüzden programı durdurduk. | encouraging ile çelişir. #trap
+- Food is much more expensive to transport. | Yiyecek taşımak çok daha pahalı. | they spent ile bağlanmaz. #trap
+- We have offices in eleven countries. | On bir ülkede büromuz var. | Soruyu yanıtlamaz. #context
+- We would rather not answer that question. | O soruyu yanıtlamamayı yeğleriz. | encouraging ile uyuşmaz. #context
+! That's encouraging → olumlu bilgi gerekir.
+@dialogue||N|2
+? Ella: Have you noticed that Jack hasn't posted anything online for weeks?\nRob: Yes, I asked him about it. ______\nElla: Good for him! Does he feel any better?\nRob: He says he sleeps longer and reads more.
+= Rob, Jack'in sosyal medyaya ara verdiğini söylemiş olmalı.
++ He is taking a break from social media. | Sosyal medyaya ara veriyor. | Good for him; feel better.
+- His phone was stolen on the bus. | Telefonu otobüste çalındı. | Good for him ile uyuşmaz. #trap
+- He has a new job in a bank. | Bankada yeni işi var. | feel any better ile bağlanmaz. #trap
+- He said he would call you soon. | Yakında seni arayacağını söyledi. | Bağlanmaz. #context
+- He has been posting under another name. | Başka adla paylaşıyor. | Daha iyi hissetmeyle bağlanmaz. #context
+! Good for him! → bilinçli, olumlu karar.
+@dialogue||S|2
+? Professor Lane: The Dead Sea is shrinking by about a metre every year.\nStudent: Is climate change to blame?\nProfessor Lane: Partly. ______\nStudent: You mean the river that feeds it never reaches the sea?\nProfessor Lane: Only a small amount does.
+= Profesör, asıl nedenin nehir suyunun tarımda kullanılması olduğunu söylemiş olmalı.
++ But most of the river water is now used for farming. | Ama nehir suyunun çoğu artık tarımda kullanılıyor. | the river that feeds it ile bağlanır.
+- But tourists still come to swim in it. | Ama turistler hâlâ yüzmeye geliyor. | Neden değil. #context
+- But the water is too salty for fish. | Ama su balıklar için fazla tuzlu. | Neden değil. #trap
+- But it is the lowest place on Earth. | Ama yeryüzünün en alçak yeri. | Neden değil. #trap
+- But temperatures have risen everywhere. | Ama sıcaklıklar her yerde arttı. | Zaten iklim; nehirle bağlanmaz. #trap
+! Partly. But … → ikinci neden.
+@dialogue||A|2
+? Olivia: The council is going to close our street to cars on Sundays.\nJames: Great news! ______\nOlivia: So are mine. They've already painted a football pitch on the road.\nJames: I hope the drivers don't complain too much.
+= James, çocuklarının çok heyecanlı olduğunu söylemiş olmalı.
++ My children are really excited about it. | Çocuklarım gerçekten çok heyecanlı. | So are mine: be fiili + çoğul iyelik.
+- My children have been asking for a dog. | Çocuklarım köpek istiyor. | So have mine gerekir. #grammar
+- I usually drive to work on Sundays. | Pazarları işe arabayla giderim. | So are mine uymaz. #context
+- My son loves playing football. | Oğlum futbolu sever. | So does mine gerekir. #grammar
+- The shops will lose a lot of money. | Dükkânlar çok para yitirecek. | Great news ile çelişir. #context
+! So are mine → önceki cümlede are + my + çoğul isim.
+@dialogue||E|2
+? Coach: You ran the last kilometre far too slowly. What happened?\nRunner: ______\nCoach: That's a common mistake. Next time, keep something in reserve.\nRunner: I will. It was hard to hold back with everyone cheering.
+= Koşucu, başta çok hızlı koştuğunu söylemiş olmalı.
++ I started too fast and had no energy left. | Çok hızlı başladım, gücüm kalmadı. | keep something in reserve; hold back.
+- I hurt my ankle in training last week. | Geçen hafta antrenmanda bileğimi incittim. | common mistake değildir. #trap
+- The other runners were much older than me. | Diğer koşucular benden çok yaşlıydı. | Hata değil. #context
+- I didn't hear the crowd at all. | Kalabalığı hiç duymadım. | everyone cheering ile çelişir. #trap
+- My shoes were stolen before the race. | Ayakkabılarım yarıştan önce çalındı. | Hata değil. #context
+! That's a common mistake → kişinin kendi hatası.
+@dialogue||H|2
+? Maya: The archaeologists have covered the ancient mosaic with sand again. Why would they do that?\nDaniel: ______\nMaya: But then nobody can see it.\nDaniel: True, but at least it will still exist in a hundred years.
+= Daniel, bunun onu korumanın en iyi yolu olduğunu söylemiş olmalı.
++ It is the safest way to protect it. | Onu korumanın en güvenli yolu bu. | it will still exist ile uyumlu.
+- They found out that it was a copy. | Kopya olduğunu öğrendiler. | Korumayla ilgisiz. #trap
+- They want visitors to walk on it. | Ziyaretçilerin üstünde yürümesini istiyorlar. | nobody can see ile çelişir. #context
+- It was discovered by accident in 1998. | 1998'de rastlantıyla bulundu. | Nedeni söylemez. #context
+- The museum has already bought it. | Müze onu çoktan satın aldı. | Kumla örtmeyi açıklamaz. #context
+! Why? + At least it will still exist → koruma.
+@dialogue||E|2
+? Paul: I've started learning Japanese with an app.\nYuki: That's great! ______\nPaul: The writing, without a doubt. There seem to be thousands of characters.\nYuki: Don't worry. You can read a newspaper with about two thousand.
+= Yuki, en zor bulduğu yönü sormuş olmalı.
++ What do you find most difficult? | En çok neyi zor buluyorsun? | The writing, without a doubt.
+- How long have you been learning it? | Ne kadardır öğreniyorsun? | Yanıt süre değil. #context
+- Why did you choose Japanese? | Neden Japoncayı seçtin? | Binlerce karakter yakınması uymaz. #trap
+- Do you practise every day? | Her gün çalışıyor musun? | Evet/hayır yanıtı yok. #context
+- Which app are you using? | Hangi uygulamayı kullanıyorsun? | Yanıt uygulama değil. #context
+! Tek öğelik yanıt (The writing) → What …?
+@dialogue||E|2
+? Mrs Reed: The school wants to replace all our textbooks with tablets.\nMr Fox: I have mixed feelings about it. ______\nMrs Reed: And what worries you?\nMr Fox: Children already spend too much time in front of screens.
+= Mr Fox önce olumlu yanı söylemiş olmalı.
++ Of course, their bags would be much lighter. | Elbette çantaları çok daha hafif olurdu. | mixed feelings: önce artı, sonra And what worries you?
+- Screens are bad for children's eyes. | Ekran çocukların gözüne zararlı. | Olumsuz; soru gereksiz kalır. #trap
+- The tablets will arrive in September. | Tabletler eylülde gelecek. | Duygu/görüş değil. #context
+- I have never used one in my life. | Hayatımda hiç kullanmadım. | Artı yön değil. #context
+- Parents were not even asked. | Ebeveynlere sorulmadı bile. | Olumsuz. #trap
+! mixed feelings + And what worries you? → boşluk olumlu yan.
+@dialogue||H|2
+? Zoe: Is it true that you once met Nelson Mandela?\nGrandfather: ______\nZoe: What did he say to you?\nGrandfather: He asked me about my family. He seemed to have all the time in the world.
+= Büyükbaba evet, kısaca, diye yanıtlamış olmalı.
++ Yes, though only for a few minutes. | Evet, ama yalnızca birkaç dakika. | What did he say …? karşılaşmayı doğrular.
+- No, but my brother worked with him. | Hayır, ama kardeşim onunla çalıştı. | Konuştukları söyleniyor. #trap
+- He became president in 1994. | 1994'te başkan oldu. | Soruyu yanıtlamaz. #context
+- I read his book when I was young. | Gençken kitabını okudum. | Karşılaşmayı doğrulamaz. #trap
+- I would have liked to, but I was ill. | İsterdim ama hastaydım. | Görüşmediğini söyler. #trap
+! What did he say to you? → görüşme gerçekleşmiş.
+@dialogue||D|2
+? Architect: We've designed the new library without any air conditioning.\nMayor: ______\nArchitect: Cool night air is stored in the thick concrete walls and released during the day.\nMayor: Impressive. I hope it works in August.
+= Belediye başkanı, içerisinin nasıl serin kalacağını sormuş olmalı.
++ Then how will it stay cool in summer? | Peki yazın nasıl serin kalacak? | Yanıt serinletme düzenini anlatır.
+- When will the building be completed? | Bina ne zaman tamamlanacak? | Yanıt tarih değil. #context
+- How much money will that save us? | Bu bize ne kadar kazandırır? | Yanıt tutar değil. #trap
+- Why are the walls so thick? | Duvarlar neden bu kadar kalın? | Duvar henüz anılmadı. #trap
+- Who will pay for the electricity? | Elektriği kim ödeyecek? | Yanıt kişi değil. #context
+! Yanıt bir düzeneği anlatıyor → How …?
+@dialogue||N|2
+? Helen: I'm thinking of becoming a vegetarian.\nChris: For health reasons?\nHelen: ______\nChris: I didn't know farming animals had such an effect on the climate.\nHelen: It produces more greenhouse gases than all the world's cars.
+= Helen, daha çok çevre için olduğunu söylemiş olmalı.
++ No, mainly for the sake of the environment. | Hayır, daha çok çevre için. | effect on the climate.
+- Yes, my doctor recommended it. | Evet, doktorum önerdi. | climate ile bağlanmaz. #trap
+- No, I simply don't like the taste. | Hayır, tadını sevmiyorum. | climate ile bağlanmaz. #trap
+- Yes, I want to lose some weight. | Evet, kilo vermek istiyorum. | climate ile bağlanmaz. #trap
+- No, meat has become too expensive. | Hayır, et çok pahalandı. | climate ile bağlanmaz. #trap
+! Sonraki sözde geçen konu (climate) boşlukta tanıtılır.
+@dialogue||T|2
+? Kevin: This report has to be on the director's desk by five o'clock.\nLaura: ______\nKevin: Would you? If you could check the figures, I'll finish the conclusion.\nLaura: No problem. Send them to me now.
+= Laura yardım önermiş olmalı.
++ I can give you a hand if you like. | İstersen yardım edebilirim. | Would you? yardım önerisine karşılıktır.
+- You should have started it earlier. | Daha erken başlamalıydın. | Would you? ile bağlanmaz. #trap
+- The director is away this week. | Müdür bu hafta yok. | Would you? ile bağlanmaz. #context
+- What is the report about? | Rapor ne hakkında? | Would you? ile bağlanmaz. #context
+- I handed mine in yesterday. | Benimkini dün verdim. | Would you? ile bağlanmaz. #context
+! Would you? (= gerçekten yapar mısın?) → öneri/teklif.
+@dialogue||B|2
+? Interviewer: Why do volcanoes attract so many farmers, in spite of the danger?\nGeologist: ______\nInterviewer: So the harvest is worth the risk?\nGeologist: For many families, it is. Eruptions may be centuries apart.
+= Yer bilimci, volkanik toprağın son derece verimli olduğunu söylemiş olmalı.
++ Volcanic ash makes the soil extremely fertile. | Volkanik kül toprağı son derece verimli yapar. | the harvest is worth the risk.
+- Most volcanoes can be seen from far away. | Çoğu volkan uzaktan görülebilir. | Hasatla bağlanmaz. #context
+- Modern instruments can predict eruptions. | Modern aygıtlar patlamaları öngörebilir. | Hasatla bağlanmaz. #trap
+- Land near a volcano is difficult to reach. | Volkan yakınındaki araziye ulaşmak zor. | Çekici olmasını açıklamaz. #trap
+- Many farmers have left the area recently. | Birçok çiftçi son zamanlarda ayrıldı. | Soruyla çelişir. #context
+! So the harvest is worth …? → verim bilgisi.
+@dialogue||T|2
+? Tina: You look exhausted. Didn't you sleep well?\nGeorge: ______\nTina: Again? You should talk to them about it.\nGeorge: I have, twice. They promise to turn the music down, but they never do.
+= George, komşularının yine parti verdiğini söylemiş olmalı.
++ My neighbours had another party last night. | Komşularım dün gece yine parti verdi. | Again?, them, music.
+- I had to finish an essay for today. | Bugüne bir deneme bitirmem gerekti. | them ve music karşılıksız. #context
+- I had a terrible headache all night. | Bütün gece başım ağrıdı. | them karşılıksız. #trap
+- My bed is not very comfortable. | Yatağım pek rahat değil. | them karşılıksız. #context
+- I stayed up to watch a film. | Film izlemek için geç yattım. | them karşılıksız. #trap
+! them + music + Again? üç ipucu birlikte.
+@dialogue||T|2
+? Librarian: Since we stopped fining people for late books, more books have come back.\nVisitor: That's odd. ______\nLibrarian: Quite the opposite. Many people stayed away because they were afraid of paying.\nVisitor: So the fines were actually keeping books out of the library.
+= Ziyaretçi, insanların daha az geri getireceğini beklediğini söylemiş olmalı.
++ I would have expected fewer people to return them. | Daha az kişinin geri getirmesini beklerdim. | Quite the opposite bu beklentiyi çürütür.
+- I always return my books on time. | Kitaplarımı hep zamanında veririm. | Quite the opposite bağlanmaz. #trap
+- I think the fines were too high. | Bence cezalar çok yüksekti. | Quite the opposite bağlanmaz. #trap
+- I didn't know the library was open. | Kitaplığın açık olduğunu bilmiyordum. | Bağlanmaz. #context
+- I'd like to borrow a book today. | Bugün bir kitap almak istiyorum. | Bağlanmaz. #context
+! Quite the opposite → boşluktaki beklentinin tersi.
+@dialogue||E|2
+? Parent: My daughter is ten and still counts on her fingers. Should I stop her?\nTeacher: ______\nParent: So it actually helps?\nTeacher: Research suggests it does. Children who use their fingers often understand numbers better.
+= Öğretmen, bunu sorun olarak görmediğini söylemiş olmalı.
++ I wouldn't; it is a useful tool, not a bad habit. | Ben olsam engellemezdim; yararlı bir araç, kötü alışkanlık değil. | So it actually helps?
+- Yes, she is far too old for that. | Evet, bunun için fazla büyük. | Yararlı denmesiyle çelişir. #trap
+- Yes, but do it gently and slowly. | Evet, ama yavaş yavaş yapın. | Yararlı denmesiyle çelişir. #trap
+- She is one of the best students in the class. | Sınıfın en iyilerinden biri. | Soruyu yanıtlamaz. #context
+- Perhaps she needs a new pair of glasses. | Belki yeni gözlüğe ihtiyacı var. | İlgisiz. #context
+! So it actually helps? → olumlu değerlendirme.
+@dialogue||S|2
+? Nurse: Before the operation, you mustn't eat anything after midnight.\nPatient: ______\nNurse: Yes, but only plain water, and no more than a glass.\nPatient: All right. I'll set an alarm to remind myself.
+= Hasta, içecek bir şey içip içemeyeceğini sormuş olmalı.
++ Am I allowed to drink something? | Bir şey içmeme izin var mı? | Yes, but only plain water.
+- What time will the operation start? | Ameliyat kaçta başlayacak? | Yes ile yanıtlanmaz. #context
+- Can I have breakfast in the morning? | Sabah kahvaltı edebilir miyim? | Yemek yasak. #trap
+- Will the operation be painful? | Ameliyat ağrılı mı olacak? | Su yanıtı uymaz. #context
+- Should I bring my own clothes? | Kendi giysimi getireyim mi? | Su yanıtı uymaz. #context
+! Yes, but only water → içme izni sorusu.
+@dialogue||D|2
+? Vera: I'm surprised you sold your car. How do you get around?\nMax: ______\nVera: Doesn't it get unpleasant in winter?\nMax: Not with proper gloves and a good coat. And I've never been fitter.
+= Max, her yere bisikletle gittiğini söylemiş olmalı.
++ I cycle everywhere, even to work. | Her yere, işe bile, bisikletle gidiyorum. | gloves, coat, fitter.
+- I borrow my brother's car. | Kardeşimin arabasını ödünç alıyorum. | fitter ile uyuşmaz. #trap
+- I take the underground most days. | Çoğu gün metroya biniyorum. | gloves, fitter ile uyuşmaz. #trap
+- I work from home these days. | Bugünlerde evden çalışıyorum. | winter sorusuyla uyuşmaz. #trap
+- I needed the money for a new flat. | Yeni daire için paraya ihtiyacım vardı. | How sorusunu yanıtlamaz. #trap
+! gloves + coat + fitter → bisiklet/yürüyüş.
+@dialogue||K|2
+? Economist: Raising the minimum wage doesn't always destroy jobs.\nStudent: But our textbook says that higher wages mean fewer workers.\nEconomist: ______\nStudent: Such as?\nEconomist: Workers stay longer, so companies spend less on training new ones.
+= Ekonomist, ders kitabının bazı etkileri dikkate almadığını söylemiş olmalı.
++ That simple model leaves out several other effects. | O basit model başka birkaç etkiyi dışarıda bırakır. | Such as? örnek ister: etkiler.
+- That is exactly what happens in every case. | Her durumda olan tam olarak budur. | İlk sözüyle çelişir. #trap
+- I wrote that textbook myself ten years ago. | O kitabı on yıl önce ben yazdım. | Such as? bağlanmaz. #context
+- You should have read the whole chapter. | Bütün bölümü okumalıydın. | Such as? bağlanmaz. #trap
+- Most students find the subject difficult. | Çoğu öğrenci konuyu zor bulur. | Such as? bağlanmaz. #context
+! Such as? → boşlukta sayılabilir, örneklenebilir bir çoğul isim var.
+@dialogue||C|2
+? Tour organiser: Only twelve people a day are allowed into the cave.\nVisitor: Twelve! ______\nTour organiser: Their breath. Too much moisture destroys the paintings.\nVisitor: I see. I'd rather wait a year than damage something so old.
+= Ziyaretçi, çok ziyaretçinin ne zararı olabileceğini sormuş olmalı.
++ What harm could a few more visitors do? | Birkaç ziyaretçi daha ne zarar verebilir ki? | Their breath … destroys.
+- How old are the paintings? | Resimler kaç yaşında? | Yanıt nefes. #trap
+- How much does a ticket cost? | Bilet kaç para? | Yanıt nefes. #context
+- Is it dangerous to go inside? | İçeri girmek tehlikeli mi? | Zarar resme, ziyaretçiye değil. #trap
+- How long does the tour last? | Tur ne kadar sürüyor? | Yanıt nefes. #context
+! Their breath → What harm …? sorusunun yanıtı.

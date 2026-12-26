@@ -1,0 +1,209 @@
+@@reading|S|The first fair test|2
+In the eighteenth century, more sailors died of scurvy than in battle. After weeks at sea their gums bled, old wounds opened and many became too weak to stand. In 1747 James Lind, a doctor on a British warship, chose twelve sailors who were equally ill and gave them the same food. He then divided them into six pairs, and each pair received a different treatment, such as cider, vinegar or sea water. The two men who were given oranges and lemons recovered so quickly that one of them was fit for work within six days. The experiment is often described as one of the first controlled trials in medicine. Its author, however, did not fully trust his own result, and in his book the discovery is hidden among hundreds of pages of older theories. It was more than forty years before the navy ordered lemon juice for all its ships.
+= On sekizinci yüzyılda savaştan çok iskorbütten denizci ölüyordu. Denizde geçen haftaların ardından diş etleri kanıyor, eski yaralar açılıyor ve birçoğu ayakta duramayacak kadar güçsüz düşüyordu. 1747'de bir İngiliz savaş gemisinin doktoru James Lind, aynı derecede hasta on iki denizci seçti ve onlara aynı yiyeceği verdi. Sonra onları altı çifte ayırdı ve her çift elma şarabı, sirke veya deniz suyu gibi farklı bir tedavi aldı. Portakal ve limon verilen iki kişi o kadar çabuk iyileşti ki biri altı gün içinde çalışabilecek duruma geldi. Deney çoğu zaman tıptaki ilk kontrollü denemelerden biri olarak anlatılır. Ancak yapan kişi kendi sonucuna tam güvenmedi; kitabında bu buluş, eski kuramlarla dolu yüzlerce sayfanın arasında gizli kalmıştır. Donanmanın bütün gemileri için limon suyu emretmesi kırk yıldan uzun sürdü.
+? Why did Lind give all twelve sailors the same food?
+= Lind neden on iki denizcinin hepsine aynı yiyeceği verdi?
++ So that any difference would come from the treatments | Fark varsa tedavilerden kaynaklansın diye | equally ill, the same food → controlled trial.
+- Because there was very little food left on the ship | Gemide çok az yiyecek kaldığı için | Parçada yok. #reading
+- Because he believed that food was the cause of the disease | Hastalığın nedeninin yiyecek olduğuna inandığı için | Böyle bir inançtan söz edilmiyor. #trap
+- So that they would not complain about unfair treatment | Haksızlıktan yakınmasınlar diye | Parçada yok. #reading
+- Because the navy had ordered him to do so | Donanma öyle emrettiği için | Donanmanın emri limon suyuyla ilgili ve çok sonra. #trap
+! Kontrollü denemede tek değişen tedavidir.
+? The passage states that oranges and lemons ______.
+= Parça portakal ve limonun ______ belirtiyor.
++ produced a rapid improvement | hızlı bir iyileşme sağladığını | recovered so quickly.
+- were given to all the sailors on the ship | gemideki bütün denizcilere verildiğini | Yalnız iki kişiye. #trap
+- worked only when mixed with cider | yalnız elma şarabıyla karıştırıldığında işe yaradığını | Elma şarabı ayrı bir tedaviydi. #trap
+- had the same effect as sea water | deniz suyuyla aynı etkiyi gösterdiğini | İyileşme yalnız bu çiftte öne çıkıyor. #trap
+- were too expensive for the navy | donanma için pahalı olduğunu | Parçada yok. #reading
+! so quickly that … sonuç bildirir.
+? What is said about Lind's book?
+= Lind'in kitabı hakkında ne söyleniyor?
++ It did not make the importance of his finding clear. | Bulgusunun önemini açıkça göstermedi. | hidden among hundreds of pages.
+- It convinced the navy to act immediately. | Donanmayı hemen harekete geçirdi. | Kırk yıldan uzun sürdü. #trap
+- It proved that all older theories were wrong. | Eski kuramların hepsinin yanlış olduğunu kanıtladı. | Kitap eski kuramlarla dolu. #trap
+- It was published after his death. | Ölümünden sonra yayımlandı. | Parçada yok. #reading
+- It described only his own experiments. | Yalnız kendi deneylerini anlattı. | older theories da var. #trap
+! hidden = gizli; buluşun görünmediğini anlatır.
+? It can be inferred from the passage that ______.
+= Parçadan ______ çıkarılabilir.
++ good evidence does not always lead to quick action | iyi kanıtın her zaman hızlı eyleme yol açmadığı | It was more than forty years before …
+- scurvy was the only disease found on ships | iskorbütün gemilerde görülen tek hastalık olduğu | Parçada yok. #trap
+- Lind was not respected by the sailors | denizcilerin Lind'e saygı duymadığı | Parçada yok. #reading
+- battles became less common after 1747 | 1747'den sonra savaşların azaldığı | Parçada yok. #reading
+- sea water is a useful treatment for wounds | deniz suyunun yaralara iyi geldiği | Parçada yok. #trap
+! Son cümledeki gecikme çıkarımın dayanağıdır.
+@@reading|S|When a scan finds too much|3
+Modern scanners can reveal details of the body that were once visible only during surgery. This is clearly a benefit for people who are ill, but it creates a difficulty when healthy people are examined. Many of us carry small irregularities that would never cause any trouble. Once such a finding appears on a screen, however, it is hard to ignore. The patient may be sent for further tests, some of which carry risks of their own, and may spend months in fear. In South Korea, for example, after a cheap neck scan was offered to the public, the number of thyroid cancers diagnosed rose about fifteenfold, yet the number of deaths from the disease did not change. The scans had mostly found tumours that did not need treatment. For this reason, many specialists now argue that a test should be offered only when finding a disease early is known to improve the outcome.
+= Modern tarayıcılar, bedenin bir zamanlar yalnız ameliyatta görülebilen ayrıntılarını ortaya çıkarabilir. Bu, hasta insanlar için açıkça bir yarardır; ancak sağlıklı insanlar incelendiğinde bir güçlük yaratır. Birçoğumuz hiçbir zaman sorun çıkarmayacak küçük düzensizlikler taşırız. Ne var ki böyle bir bulgu bir kez ekranda belirince görmezden gelmek zordur. Hasta, bazıları kendi risklerini taşıyan başka testlere gönderilebilir ve aylarını korku içinde geçirebilir. Örneğin Güney Kore'de halka ucuz bir boyun taraması sunulduktan sonra tanı konan tiroit kanseri sayısı yaklaşık on beş kat arttı, ama hastalıktan ölenlerin sayısı değişmedi. Taramalar çoğunlukla tedavi gerektirmeyen tümörleri bulmuştu. Bu nedenle birçok uzman artık bir testin ancak hastalığı erken bulmanın sonucu iyileştirdiği biliniyorsa sunulması gerektiğini savunuyor.
+? The South Korean example is given to show that ______.
+= Güney Kore örneği ______ göstermek için verilmiştir.
++ more diagnoses do not necessarily save more lives | daha çok tanının mutlaka daha çok hayat kurtarmadığını | rose fifteenfold, yet deaths did not change.
+- thyroid cancer is spreading rapidly in Asia | tiroit kanserinin Asya'da hızla yayıldığını | Artan, hastalık değil tanı. #trap
+- cheap scans are usually of poor quality | ucuz taramaların genellikle kalitesiz olduğunu | Parçada yok. #trap
+- early treatment has reduced the number of deaths | erken tedavinin ölümleri azalttığını | did not change. #trap
+- most people refuse to be examined | çoğu insanın muayeneyi reddettiğini | Parçada yok. #reading
+! yet iki sayıyı karşıtlaştırır: soru bu karşıtlığı sorar.
+? According to the passage, small irregularities in healthy people ______.
+= Parçaya göre sağlıklı insanlardaki küçük düzensizlikler ______.
++ are often harmless | çoğu zaman zararsızdır | would never cause any trouble.
+- can only be seen during surgery | yalnız ameliyatta görülebilir | Artık taramada da görülür. #trap
+- always develop into cancer | her zaman kansere dönüşür | Tersi. #trap
+- are caused by repeated scanning | yinelenen taramalardan kaynaklanır | Parçada yok. #reading
+- disappear after a few months | birkaç ay sonra kaybolur | Parçada yok. #reading
+! would never = hiçbir zaman …mayacak.
+? Why may a finding on a scan harm a healthy person?
+= Taramadaki bir bulgu sağlıklı birine neden zarar verebilir?
++ It can lead to risky tests and long periods of worry. | Riskli testlere ve uzun süren kaygıya yol açabilir. | carry risks of their own … months in fear.
+- The scanner itself damages the thyroid. | Tarayıcı tiroide zarar verir. | Parçada yok. #reading
+- Doctors tend to ignore such findings. | Doktorlar böyle bulguları görmezden gelir. | hard to ignore. #trap
+- Patients have to pay for the treatment. | Hastalar tedaviyi ödemek zorundadır. | Parçada yok. #reading
+- It makes the tumour grow more quickly. | Tümörün daha hızlı büyümesine yol açar. | Parçada yok. #reading
+! Zararı anlatan cümlede iki öge var: tests ve fear.
+? Many specialists believe that a screening test should be offered ______.
+= Birçok uzman, bir tarama testinin ______ sunulması gerektiğine inanıyor.
++ if early discovery is known to make a difference | erken bulmanın fark yarattığı biliniyorsa | only when finding a disease early is known to improve the outcome.
+- to everyone who can afford it | parası yeten herkese | Parçada yok. #reading
+- as soon as it becomes cheap enough | yeterince ucuzlar ucuzlamaz | Ucuz tarama sorun yarattı. #trap
+- only after the patient has had surgery | yalnız hasta ameliyat olduktan sonra | Parçada yok. #reading
+- whenever a patient is afraid of cancer | hasta kanserden korktuğunda | Parçada yok. #trap
+! only when … koşulu yanıtın kendisidir.
+@@reading|S|The gut and the brain|3
+Scientists have long known that the brain influences the digestive system; most people have felt their stomach tighten before an important examination. More surprising is the discovery that messages also travel in the opposite direction. The intestines contain billions of bacteria, and some of these produce chemicals that affect the nervous system. When researchers transferred gut bacteria from anxious mice to calm ones, the calm mice became more cautious. Findings of this kind have led some companies to sell products that promise to improve mood by changing the bacteria in the gut. The evidence from human studies, however, is still weak. Most of these studies have been small, and people who take part often change their diet at the same time, which makes it difficult to say what caused the improvement. The connection is real, but turning it into a treatment will take many more years.
+= Bilim insanları beynin sindirim sistemini etkilediğini uzun süredir biliyor; çoğu kişi önemli bir sınavdan önce midesinin kasıldığını hissetmiştir. Daha şaşırtıcı olan, iletilerin ters yönde de gittiğinin bulunmasıdır. Bağırsaklarda milyarlarca bakteri vardır ve bunların bazıları sinir sistemini etkileyen kimyasallar üretir. Araştırmacılar kaygılı farelerin bağırsak bakterilerini sakin farelere aktardığında sakin fareler daha temkinli oldu. Bu tür bulgular, bazı şirketleri bağırsaktaki bakterileri değiştirerek ruh hâlini iyileştirme sözü veren ürünler satmaya yöneltti. Ancak insan çalışmalarından gelen kanıt hâlâ zayıf. Bu çalışmaların çoğu küçüktü ve katılanlar çoğu zaman aynı anda beslenmesini de değiştiriyor; bu da iyileşmeye neyin yol açtığını söylemeyi zorlaştırıyor. Bağlantı gerçek, ama onu bir tedaviye dönüştürmek daha uzun yıllar alacak.
+? What do the scientists find more surprising?
+= Bilim insanları neyi daha şaşırtıcı buluyor?
++ That the digestive system can also influence the brain | Sindirim sisteminin de beyni etkileyebilmesi | in the opposite direction.
+- That the brain controls the movement of the stomach | Beynin mide hareketini denetlemesi | Bu zaten biliniyordu. #trap
+- That examinations make people feel anxious | Sınavların insanları kaygılandırması | Bilinen örnek. #trap
+- That bacteria can live inside the brain | Bakterilerin beyinde yaşayabilmesi | Parçada yok. #trap
+- That mice have fewer bacteria than humans | Farelerde insanlardan az bakteri olması | Parçada yok. #reading
+! More surprising is … hemen ardından gelen bilgiyi sorar.
+? In the experiment, the calm mice ______.
+= Deneyde sakin fareler ______.
++ changed their behaviour after receiving new bacteria | yeni bakteri aldıktan sonra davranışını değiştirdi | became more cautious.
+- made the anxious mice feel calmer | kaygılı fareleri sakinleştirdi | Aktarım ters yönde yapıldı. #trap
+- lost most of the bacteria in their gut | bağırsak bakterilerinin çoğunu kaybetti | Parçada yok. #reading
+- were given a different diet | farklı bir beslenmeye geçirildi | Beslenme, insan çalışmalarıyla ilgili. #trap
+- showed no reaction to the transfer | aktarıma tepki vermedi | Tersi. #trap
+! from anxious mice to calm ones: yönü doğru izle.
+? The writer mentions the change in diet in order to ______.
+= Yazar beslenmedeki değişiklikten ______ için söz ediyor.
++ explain why the results of human studies are unclear | insan çalışmalarının sonuçlarının neden belirsiz olduğunu açıklamak | difficult to say what caused the improvement.
+- recommend a healthier way of eating | daha sağlıklı beslenmeyi önermek | Öneri yok. #trap
+- prove that bacteria have no effect on mood | bakterilerin ruh hâline etkisi olmadığını kanıtlamak | The connection is real. #trap
+- criticise the companies for their high prices | şirketleri yüksek fiyatlar nedeniyle eleştirmek | Fiyattan söz edilmiyor. #reading
+- describe how the mice were fed | farelerin nasıl beslendiğini anlatmak | Farelerle ilgisi yok. #trap
+! which makes it difficult … amacı kendisi söyler.
+? The writer's attitude towards the products on sale is ______.
+= Yazarın satıştaki ürünlere karşı tutumu ______.
++ cautious | temkinli | evidence is still weak … many more years.
+- enthusiastic | hevesli | still weak bununla çelişir. #trap
+- indifferent | kayıtsız | Konuyu tartışıyor, kayıtsız değil. #reading
+- admiring | hayranlık dolu | Övgü yok. #trap
+- amused | eğlenen | Alaycı ya da eğlenen bir ton yok. #reading
+! Tutum sorusunda however sonrasını oku.
+@paragraph||S|2
+? Antibiotics are among the most valuable drugs ever discovered, yet they are losing their power. ______. The few that survive a treatment multiply, and the next generation is harder to kill. For this reason, doctors now try to prescribe antibiotics only when they are really necessary.
+= Boşlukta: bakterilerin ilaca uyum sağladığı söylenir.
++ Bacteria adapt quickly to the substances that are used against them | Bakteriler kendilerine karşı kullanılan maddelere hızla uyum sağlar | The few that survive bakterilere gönderir.
+- The first antibiotic was found by chance in a London laboratory | İlk antibiyotik bir Londra laboratuvarında rastlantıyla bulundu | The few'a gönderge sağlamaz. #trap
+- Patients often forget to take their tablets in the evening | Hastalar akşam haplarını almayı sık sık unutur | The next generation ile bağlanmaz. #trap
+- Viruses are much smaller than bacteria and live inside cells | Virüsler bakterilerden çok daha küçüktür | Direnç zincirine girmez. #context
+- Many of these drugs can be bought without a prescription | Bu ilaçların çoğu reçetesiz alınabilir | survive bu cümleye bağlanmaz. #trap
+! The few that survive: "hayatta kalan birkaçı" neyi anlatıyor?
+@paragraph||S|2
+? Older people often fall because their muscles have become weaker. ______. Some hospitals have therefore started classes in which patients learn simple exercises that they can repeat at home. In one study, those who attended such a class fell a third less often than those who did not.
+= Boşlukta: kas gücünün ileri yaşta da artırılabildiği söylenir.
++ Fortunately, strength can be improved even at an advanced age | Neyse ki güç ileri yaşta bile artırılabilir | therefore → egzersiz dersleri bu olanağın sonucudur.
+- A broken hip is one of the most serious results of a fall | Kalça kırığı düşmenin en ağır sonuçlarından biridir | Egzersiz derslerini gerekçelendirmez. #trap
+- Most falls happen in the bathroom or on the stairs | Düşmelerin çoğu banyoda veya merdivende olur | Sonuç egzersiz değil, ev düzeni olurdu. #trap
+- Younger people recover from such injuries more quickly | Gençler böyle yaralanmalardan daha hızlı iyileşir | Konu dışı. #context
+- Hospitals are usually crowded during the winter months | Hastaneler kışın genellikle kalabalıktır | Konu dışı. #context
+! therefore'un nedeni boşluktaki cümle olmalı.
+@paragraph||S|3
+? A new drug is first tested on a small number of healthy volunteers. The purpose at this stage is not to find out whether it works. ______. Only if it is shown to be safe does the drug move on to trials with patients.
+= Boşlukta: ilk aşamanın gerçek amacı verilir.
++ Researchers simply want to learn whether it causes any harm | Araştırmacılar yalnızca zarar verip vermediğini öğrenmek ister | not to … karşıtı + shown to be safe.
+- Volunteers are usually paid for the time that they give | Gönüllülere genellikle ayırdıkları süre için ödeme yapılır | Amacı açıklamaz. #context
+- Most drugs are taken in the form of tablets or capsules | Çoğu ilaç tablet veya kapsül olarak alınır | Amacı açıklamaz. #context
+- The final trials may include thousands of patients | Son denemeler binlerce hastayı içerebilir | Aşama sırasını bozar. #trap
+- It is compared with the best treatment already available | Eldeki en iyi tedaviyle karşılaştırılır | Bu, işe yararlığı ölçer; sonraki aşamadır. #trap
+! not to find out whether … cümlesinden sonra gerçek amaç beklenir.
+@irrelevant||S|2
+? (I) Sunlight helps the skin to produce vitamin D, which the body needs to build strong bones. (II) In northern countries, however, the winter sun is too weak for this process. (III) Sunglasses first became popular among film actors in the 1920s. (IV) People who live there may therefore need to obtain the vitamin from food such as oily fish. (V) Some governments even add it to milk or bread.
+= Parça D vitamini gereksiniminin nasıl karşılandığını anlatır.
+- I | Konuyu tanıtır: güneş ve D vitamini.
+- II | however ile kışın güneşin yetmediğini söyler.
++ III | Güneş gözlüğünün tarihi D vitaminiyle ilgili değildir.
+- IV | there kuzey ülkelerine, the vitamin D vitaminine gönderir.
+- V | it D vitaminidir; çözümü sürdürür.
+! IV'teki there, II'deki northern countries'e bağlanır; III arayı böler.
+@irrelevant||S|3
+? (I) Pain that lasts for months changes the way in which nerves carry signals. (II) After some time, even a light touch may be felt as painful. (III) This explains why the original injury may have healed while the pain remains. (IV) Treatment therefore aims to calm the nerves rather than to repair the tissue. (V) Broken bones usually heal faster in children than in adults.
+= Parça süregen ağrının sinirlerde yarattığı değişikliği anlatır.
+- I | Konuyu tanıtır: süregen ağrı ve sinirler.
+- II | Değişikliğin sonucunu verir.
+- III | This önceki iki cümleyi toplar.
+- IV | therefore ile tedaviye geçer.
++ V | Kırıkların çocuklarda hızlı iyileşmesi süregen ağrıyla ilgili değildir.
+! Son cümle de fazla olabilir: IV zaten sonuç cümlesidir.
+@irrelevant||S|2
+? (I) Most medicines are sold with a date after which they should not be used. (II) Pharmacies in many towns stay open during the night. (III) This date shows how long the manufacturer guarantees the full strength of the drug. (IV) Some medicines may remain effective for years beyond it. (V) Others, such as liquid antibiotics, lose their power soon after they have been opened.
+= Parça ilaçların son kullanma tarihini anlatır.
+- I | Konuyu tanıtır: son kullanma tarihi.
++ II | Eczanelerin gece açık olması tarihle ilgisizdir.
+- III | This date, I'e gönderir.
+- IV | beyond it: it tarihtir.
+- V | Others, IV'teki Some ile eşleşir.
+! This date'in hemen önünde tarih geçen cümle olmalı.
+@completion|adverbial-clauses|S|2
+? Although the new vaccine has proved highly effective in adults, ______.
+= Yeni aşı yetişkinlerde çok etkili olsa da çocuklar üzerinde henüz denenmemiştir.
++ it has not yet been tested on children | çocuklar üzerinde henüz denenmemiştir | Although bir eksiklik/karşıtlık bekler.
+- it has therefore been approved in many countries | bu yüzden birçok ülkede onaylandı | therefore sonuç; Although ile karşıtlık kurmaz. #connector
+- because it protects them for several years | çünkü onları birkaç yıl korur | Ana cümle yok. #grammar
+- adults are now protected against the disease | yetişkinler artık hastalığa karşı korunuyor | Karşıtlık yok, aynı yönde. #trap
+- so that hospitals could use it more often | hastaneler daha sık kullanabilsin diye | Ana cümle yok. #grammar
+! Although + olumlu → ana cümlede sınırlama ara.
+@completion|conditionals|S|2
+? If the infection is not treated within the first few days, ______.
+= Enfeksiyon ilk birkaç günde tedavi edilmezse akciğerlere yayılabilir.
++ it may spread to the lungs | akciğerlere yayılabilir | If + present → may + yalın fiil.
+- it would have spread to the lungs | akciğerlere yayılmış olurdu | Type 3 sonucu; present ile uyuşmaz. #tense
+- the patient recovered completely | hasta tamamen iyileşti | Geçmiş; koşul geleceğe bakıyor. #tense
+- unless the patient has a high fever | hastanın ateşi yüksek olmadıkça | Ana cümle yok. #grammar
+- it had already reached the lungs | akciğerlere zaten ulaşmıştı | Past perfect uymaz. #tense
+! If + is not treated (present) → sonuçta may/will/can.
+@en_tr||S|2
+? Patients who are given clear information before an operation tend to recover more quickly than those who are not.
++ Ameliyattan önce kendilerine açık bilgi verilen hastalar, verilmeyenlere göre daha hızlı iyileşme eğilimindedir. | Edilgen, tend to ve karşılaştırma tam.
+- Ameliyattan önce açık bilgi isteyen hastalar, istemeyenlere göre daha hızlı iyileşme eğilimindedir. | are given = verilen, isteyen değil. #translation
+- Ameliyattan sonra kendilerine açık bilgi verilen hastalar, verilmeyenlere göre daha hızlı iyileşme eğilimindedir. | before = önce. #translation
+- Ameliyattan önce kendilerine açık bilgi verilen hastalar, verilmeyenler kadar hızlı iyileşme eğilimindedir. | more quickly than = daha hızlı. #translation
+- Ameliyattan önce kendilerine açık bilgi verilen bütün hastalar, verilmeyenlerden daha hızlı iyileşir. | tend to kaybolmuş, all eklenmiş. #translation
+! Dört noktayı denetle: are given, before, tend to, more … than.
+@en_tr||S|3
+? It was not until the 1950s that the link between smoking and lung cancer was clearly established.
++ Sigara ile akciğer kanseri arasındaki bağlantı ancak 1950'lerde açıkça ortaya konmuştur. | not until … that = ancak …-de.
+- Sigara ile akciğer kanseri arasındaki bağlantı 1950'lere kadar açıkça biliniyordu. | Olumsuzluk ve anlam ters dönmüş. #translation
+- Sigara ile akciğer kanseri arasındaki bağlantı 1950'lerden beri açıkça tartışılmaktadır. | established = ortaya konmak; since yok. #translation
+- Sigaranın akciğer kanserine yol açtığı ilk kez 1950'lerde ileri sürülmüştür. | clearly established ileri sürmek değildir. #translation
+- Sigara ile akciğer kanseri arasındaki bağlantı 1950'lerde bile açıkça ortaya konamamıştır. | Olumsuz sonuç yanlış. #translation
+! It was not until X that … → "ancak X'te".
+@tr_en||S|2
+? Uzmanlara göre, düzenli yürüyüş yapmak kalp hastalığı riskini önemli ölçüde azaltabilir.
++ According to experts, taking regular walks can reduce the risk of heart disease considerably. | Uzmanlara göre, düzenli yürüyüş yapmak kalp hastalığı riskini önemli ölçüde azaltabilir. | -ebilir = can; önemli ölçüde = considerably.
+- According to experts, taking regular walks has reduced the risk of heart disease considerably. | Uzmanlara göre, düzenli yürüyüş yapmak kalp hastalığı riskini önemli ölçüde azaltmıştır. | azaltmıştır anlamında; -ebilir yok. #translation
+- According to experts, taking regular walks can remove the risk of heart disease completely. | Uzmanlara göre, düzenli yürüyüş yapmak kalp hastalığı riskini tamamen ortadan kaldırabilir. | remove completely = tamamen yok etmek. #translation
+- According to experts, those at risk of heart disease should take regular walks. | Uzmanlara göre, kalp hastalığı riski olanlar düzenli yürüyüş yapmalıdır. | Öneri cümlesi; anlam değişmiş. #translation
+- Experts who take regular walks can reduce their risk of heart disease considerably. | Düzenli yürüyüş yapan uzmanlar kalp hastalığı risklerini önemli ölçüde azaltabilir. | Özne uzmanlar olmuş. #translation
+! Özneyi bul: "düzenli yürüyüş yapmak" → gerund özne.
+@tr_en||S|3
+? Ameliyat edilen hastaların yarısından fazlası bir yıl içinde işlerine geri dönmüştü.
++ More than half of the patients operated on had returned to their jobs within a year. | Ameliyat edilen hastaların yarısından fazlası bir yıl içinde işlerine geri dönmüştü. | dönmüştü = had returned; edilen = operated on.
+- More than half of the patients operated on would return to their jobs within a year. | Ameliyat edilen hastaların yarısından fazlası bir yıl içinde işlerine geri dönecekti. | would return = dönecekti. #tense
+- Fewer than half of the patients operated on had returned to their jobs within a year. | Ameliyat edilen hastaların yarısından azı bir yıl içinde işlerine geri dönmüştü. | Fewer than half = yarısından azı. #translation
+- More than half of the patients had been operated on within a year of leaving their jobs. | Hastaların yarısından fazlası, işlerinden ayrıldıktan sonraki bir yıl içinde ameliyat edilmişti. | İlişki değişmiş. #translation
+- More than half of the patients operated on had looked for new jobs within a year. | Ameliyat edilen hastaların yarısından fazlası bir yıl içinde yeni iş aramıştı. | looked for new jobs = yeni iş aramak. #translation
+! -mişti → past perfect; "-ilen hastalar" → kısaltılmış edilgen sıfat cümleciği.

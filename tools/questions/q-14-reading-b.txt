@@ -1,0 +1,350 @@
+@@reading|K|The price of being on time|3
+Several day-care centres in Israel had the same problem: parents often arrived late to collect their children, so a teacher had to stay behind. Two economists persuaded some of the centres to charge a small fine for each late arrival. They expected the number of late parents to fall. Instead, it almost doubled. Before the fine, parents had felt guilty about keeping a teacher waiting. Once there was a price, lateness became a service that they could buy with a clear conscience. When the centres later abolished the fine, the parents did not return to their former behaviour; they continued to arrive late. A social rule, it seems, is easy to replace with a market rule but very difficult to bring back.
+= İsrail'deki birkaç kreş aynı sorunu yaşıyordu: ebeveynler çocuklarını almaya sık sık geç geliyordu ve bir öğretmenin geride kalması gerekiyordu. İki ekonomist bazı kreşleri her gecikme için küçük bir ceza almaya ikna etti. Geç kalan ebeveyn sayısının düşmesini bekliyorlardı. Oysa neredeyse iki katına çıktı. Cezadan önce ebeveynler bir öğretmeni beklettikleri için suçluluk duyuyordu. Bir fiyat konunca gecikme, gönül rahatlığıyla satın alınabilen bir hizmete dönüştü. Kreşler sonradan cezayı kaldırınca ebeveynler eski davranışlarına dönmedi; geç gelmeyi sürdürdü. Görünen o ki toplumsal bir kuralı piyasa kuralıyla değiştirmek kolay, geri getirmek çok zordur.
+? What was the effect of the fine?
+= Cezanın etkisi ne oldu?
++ More parents came late than before. | Eskisinden çok ebeveyn geç geldi. | it almost doubled.
+- Parents began to arrive on time. | Ebeveynler zamanında gelmeye başladı. | Beklenen buydu, olmadı. #trap
+- Teachers refused to stay behind. | Öğretmenler kalmayı reddetti. | Parçada yok. #reading
+- Some parents moved to other centres. | Bazıları başka kreşe geçti. | Parçada yok. #reading
+- The centres earned less money. | Kreşler daha az kazandı. | Parçada yok. #reading
+! They expected … Instead … → gerçek sonuç Instead'den sonra.
+? The fine changed parents' behaviour because it ______.
+= Ceza ebeveynlerin davranışını değiştirdi, çünkü ______.
++ removed their feeling of guilt | suçluluk duygularını ortadan kaldırdı | with a clear conscience = suçluluk duymadan.
+- was too high for most families | çoğu aile için çok yüksekti | small fine deniyor. #trap
+- was not explained clearly | açıkça anlatılmadı | Parçada yok. #reading
+- made them angry with the teachers | onları öğretmenlere kızdırdı | Parçada yok. #reading
+- applied only to a few of them | yalnız birkaçına uygulandı | Parçada yok. #reading
+! felt guilty ↔ clear conscience karşıtlığı.
+? What happened when the fine was removed?
+= Ceza kaldırılınca ne oldu?
++ The lateness continued. | Gecikme sürdü. | they continued to arrive late.
+- Parents stopped arriving late. | Ebeveynler geç gelmeyi bıraktı. | did not return. #trap
+- The centres had to close. | Kreşler kapandı. | Parçada yok. #reading
+- Teachers asked for more pay. | Öğretmenler zam istedi. | Parçada yok. #reading
+- Parents demanded their money back. | Ebeveynler parasını geri istedi. | Parçada yok. #reading
+! former behaviour = cezadan önceki davranış.
+? Which statement would the writer most probably agree with?
+= Yazar büyük olasılıkla hangi görüşe katılır?
++ Putting a price on behaviour can have lasting side effects. | Davranışa fiyat koymanın kalıcı yan etkileri olabilir. | Son cümle bunu genelleştirir.
+- Fines are the best way to change habits. | Alışkanlık değiştirmenin en iyi yolu cezadır. | Örnek tersini gösterir. #trap
+- Parents should be fined more heavily. | Ebeveynler daha ağır cezalandırılmalı. | Söylenmiyor. #reading
+- Economists should not study schools. | Ekonomistler okulları incelememeli. | Söylenmiyor. #reading
+- Market rules never influence social life. | Piyasa kuralları toplumsal yaşamı etkilemez. | Tersi. #trap
+! Son cümledeki genelleme yazarın görüşüdür.
+@@reading|C|How trees survive winter|2
+When water freezes, it expands, and this can tear living cells apart. Trees in cold regions cannot move to warmer places, so they prepare. As the days grow shorter in autumn, long before the first frost, they stop growing and begin to change the chemistry of their cells. Water is moved out into the spaces between cells, where ice can form without doing much harm, while the liquid left inside becomes thick with sugar and does not freeze easily. It is the length of the day, not the temperature, that starts this process. This is a wise arrangement, since a warm week in October may be followed by a sudden frost. However, it also means that trees planted near street lamps sometimes prepare too late and lose branches.
+= Su donunca genleşir ve bu, canlı hücreleri parçalayabilir. Soğuk bölgelerdeki ağaçlar sıcak yerlere gidemediği için hazırlanır. Sonbaharda günler kısalınca, ilk dondan çok önce büyümeyi durdurur ve hücrelerinin kimyasını değiştirmeye başlarlar. Su, buzun pek zarar vermeden oluşabileceği hücre aralarına taşınır; içeride kalan sıvı ise şekerle koyulaşır ve kolay donmaz. Bu süreci başlatan sıcaklık değil gün uzunluğudur. Bu akıllıca bir düzendir, çünkü ekimdeki sıcak bir haftanın ardından ani don gelebilir. Ancak bu aynı zamanda sokak lambası yakınına dikilen ağaçların bazen çok geç hazırlanıp dal yitirdiği anlamına gelir.
+? What signals to a tree that winter is coming?
+= Ağaca kışın geldiğini ne bildirir?
++ The shortening of the days | Günlerin kısalması | the length of the day, not the temperature.
+- The first frost of the year | Yılın ilk donu | long before the first frost. #trap
+- A fall in temperature | Sıcaklığın düşmesi | not the temperature. #trap
+- A lack of water in the soil | Toprakta su azlığı | Parçada yok. #reading
+- The loss of its leaves | Yapraklarını dökmesi | Parçada yok. #reading
+! It is A, not B, that …: yanıt A.
+? Why does the liquid inside the cells not freeze easily?
+= Hücre içindeki sıvı neden kolay donmaz?
++ It contains a great deal of sugar. | Çok şeker içerir. | thick with sugar.
+- It is kept warm by the bark. | Kabuk onu sıcak tutar. | Parçada yok. #reading
+- It moves constantly through the tree. | Ağaçta sürekli dolaşır. | Parçada yok. #reading
+- It is replaced by air. | Yerini hava alır. | Parçada yok. #reading
+- It is protected by ice outside the cell. | Hücre dışındaki buz onu korur. | Buz zararsız oluşur, koruduğu söylenmiyor. #trap
+! while'dan sonraki yarı cümleyi oku.
+? The writer calls the arrangement "wise" because ______.
+= Yazar düzeni "akıllıca" bulur, çünkü ______.
++ temperature can be a misleading sign in autumn | sonbaharda sıcaklık yanıltıcı bir işaret olabilir | warm week … followed by a sudden frost.
+- trees save energy by growing in winter | ağaçlar kışın büyüyerek enerji biriktirir | Büyüme durur. #trap
+- warm weeks help trees to recover | sıcak haftalar ağaçları iyileştirir | Söylenmiyor. #reading
+- frost never comes suddenly | don hiç aniden gelmez | sudden frost deniyor. #trap
+- it allows trees to move to warmer places | sıcak yere gitmelerini sağlar | Gidemezler. #trap
+! since'ten sonraki örneği genelleştir.
+? What can be inferred about trees near street lamps?
+= Sokak lambası yakınındaki ağaçlar hakkında ne çıkarılabilir?
++ Artificial light makes them "think" the days are still long. | Yapay ışık onlara günlerin hâlâ uzun olduğunu "sandırır". | Gün uzunluğu + geç hazırlanma.
+- They are warmer and so never freeze. | Daha sıcaktırlar, donmazlar. | Dal yitirirler. #trap
+- They grow faster than trees in forests. | Ormandakilerden hızlı büyürler. | Parçada yok. #reading
+- They prepare for winter earlier than others. | Daha erken hazırlanırlar. | too late. #trap
+- They need more water in summer. | Yazın daha çok su isterler. | Parçada yok. #reading
+! Çıkarım = iki bilgiyi birleştir: ışık + gün uzunluğu.
+@@reading|E|The value of handwriting|2
+Now that nearly every student owns a laptop, taking notes by hand may seem old-fashioned. Yet in a series of experiments, students who wrote with a pen understood lectures better than those who typed. The reason lies in speed. A fast typist can record almost every word, and so hardly needs to think about what is being said. People who write by hand are too slow for that; they have to select, shorten and rephrase, and this effort fixes the ideas in memory. When the typists were asked not to write down everything, most of them continued to do so. Later studies have found smaller differences, and researchers point out that laptops remain useful for other purposes. What counts is not the tool but whether it makes us think.
+= Artık neredeyse her öğrencinin dizüstü bilgisayarı olduğuna göre elle not almak modası geçmiş görünebilir. Ancak bir dizi deneyde kalemle yazan öğrenciler dersleri klavyeyle yazanlardan daha iyi anladı. Neden hızda yatıyor. Hızlı yazan biri neredeyse her sözcüğü kaydedebilir, bu yüzden söyleneni düşünmesine pek gerek kalmaz. Elle yazanlar bunun için çok yavaştır; seçmek, kısaltmak ve başka sözlerle söylemek zorundadırlar ve bu çaba düşünceleri belleğe yerleştirir. Klavye kullananlardan her şeyi yazmamaları istendiğinde çoğu yazmayı sürdürdü. Sonraki çalışmalar daha küçük farklar buldu ve araştırmacılar bilgisayarların başka amaçlar için yararlı olduğunu belirtiyor. Önemli olan araç değil, bizi düşündürüp düşündürmediğidir.
+? Handwriting helped students because it ______.
+= Elle yazmak öğrencilere yardım etti, çünkü ______.
++ forced them to process what they heard | duyduklarını işlemeye zorladı | select, shorten and rephrase.
+- allowed them to record every word | her sözcüğü kaydetmelerini sağladı | Bu klavyenin özelliği. #trap
+- was faster than typing | klavyeden hızlıydı | too slow for that. #trap
+- made their notes easier to read | notları okunaklı yaptı | Parçada yok. #reading
+- kept them away from the internet | internetten uzak tuttu | Parçada yok. #reading
+! The reason lies in … cümlesinden sonrası.
+? What happened when typists were told not to write everything?
+= Klavye kullananlara her şeyi yazmamaları söylenince ne oldu?
++ Most of them ignored the instruction in practice. | Çoğu uygulamada yönergeye uymadı. | most of them continued to do so.
+- They began to write by hand. | Elle yazmaya başladılar. | Parçada yok. #reading
+- They understood the lecture better. | Dersi daha iyi anladılar. | Söylenmiyor. #trap
+- They stopped taking notes. | Not almayı bıraktılar. | Parçada yok. #reading
+- They wrote more slowly. | Daha yavaş yazdılar. | Parçada yok. #reading
+! do so = write down everything.
+? What does the passage say about later studies?
+= Parça sonraki çalışmalar hakkında ne diyor?
++ They found the advantage of handwriting to be smaller. | Elle yazmanın üstünlüğünü daha küçük buldular. | smaller differences.
+- They proved the first experiments wrong. | İlk deneyleri çürüttüler. | smaller ≠ wrong. #trap
+- They showed that laptops should be banned. | Bilgisayarın yasaklanması gerektiğini gösterdiler. | remain useful. #trap
+- They were carried out with younger children. | Küçük çocuklarla yapıldılar. | Parçada yok. #reading
+- They compared different kinds of pens. | Kalemleri karşılaştırdılar. | Parçada yok. #reading
+! smaller differences: fark var ama az.
+? The writer concludes that ______.
+= Yazar ______ sonucuna varır.
++ a tool is as good as the thinking it causes | bir aracın değeri düşündürdüğü ölçüdedir | whether it makes us think.
+- laptops have no place in education | bilgisayarın eğitimde yeri yoktur | remain useful. #trap
+- students should record lectures | öğrenciler dersi kaydetmeli | Parçada yok. #reading
+- handwriting will soon disappear | elle yazma yakında kaybolacak | Parçada yok. #trap
+- fast typists make the best students | hızlı yazanlar en iyi öğrencidir | Tersi. #trap
+! What counts is not A but B → sonuç B.
+@@reading|S|When a placebo is not a secret|3
+Doctors have long known that patients may feel better after taking a tablet that contains no active drug. It was always assumed that this "placebo effect" depended on deception: the patient had to believe that the tablet was real. In 2010, Ted Kaptchuk of Harvard tested this assumption. He gave patients with a painful bowel condition tablets in a bottle clearly marked "placebo" and explained that they contained nothing but sugar. Another group received no treatment. After three weeks, 59 per cent of the first group reported relief, compared with 35 per cent of the second. The act of being cared for and following a routine may in itself be helpful. Kaptchuk warns, however, that placebos relieve symptoms such as pain and tiredness; they do not shrink tumours or cure infections.
+= Doktorlar, hastaların etkin madde içermeyen bir hap aldıktan sonra kendilerini daha iyi hissedebildiğini uzun zamandır biliyor. Bu "plasebo etkisi"nin aldatmaya bağlı olduğu, hastanın hapın gerçek olduğuna inanması gerektiği hep varsayıldı. 2010'da Harvard'dan Ted Kaptchuk bu varsayımı sınadı. Ağrılı bir bağırsak rahatsızlığı olan hastalara, üzerinde açıkça "plasebo" yazan bir şişede haplar verdi ve içlerinde şekerden başka bir şey olmadığını açıkladı. Başka bir gruba tedavi verilmedi. Üç hafta sonra birinci grubun yüzde 59'u rahatladığını bildirdi; ikincide bu oran yüzde 35'ti. İlgilenilmek ve bir düzeni izlemek başlı başına yararlı olabilir. Ancak Kaptchuk, plaseboların ağrı ve yorgunluk gibi belirtileri hafiflettiği, tümörleri küçültmediği ya da enfeksiyonları iyileştirmediği konusunda uyarıyor.
+? What assumption did Kaptchuk test?
+= Kaptchuk hangi varsayımı sınadı?
++ That patients must be deceived for a placebo to work | Plasebonun işe yaraması için hastanın aldatılması gerektiğini | depended on deception.
+- That sugar is harmful to the bowel | Şekerin bağırsağa zararlı olduğunu | Parçada yok. #trap
+- That placebos can cure infections | Plasebonun enfeksiyonu iyileştirdiğini | Uyarıda reddediliyor. #trap
+- That patients rarely take their tablets | Hastaların haplarını almadığını | Parçada yok. #reading
+- That painful conditions need strong drugs | Ağrıya güçlü ilaç gerektiğini | Parçada yok. #reading
+! this assumption önceki cümleye gönderir.
+? What was unusual about the tablets in the study?
+= Çalışmadaki hapların olağan dışı yanı neydi?
++ The patients knew that they were not real medicine. | Hastalar gerçek ilaç olmadıklarını biliyordu. | clearly marked "placebo".
+- They contained a small amount of a new drug. | Az miktarda yeni ilaç içeriyorlardı. | nothing but sugar. #trap
+- They were given to healthy people. | Sağlıklılara verildi. | Hastalara verildi. #reading
+- They had to be taken for a year. | Bir yıl alındı. | Üç hafta. #reading
+- They were described as painkillers. | Ağrı kesici diye tanıtıldı. | Plasebo yazıyordu. #trap
+! Deneyin yeniliği varsayımın tersini uygulamasıdır.
+? According to the results, ______.
+= Sonuçlara göre ______.
++ some untreated patients improved as well | tedavi almayan bazı hastalar da iyileşti | 35 per cent of the second.
+- all those who took the tablets recovered | hap alan herkes iyileşti | Yüzde 59. #trap
+- the two groups did equally well | iki grup eşit sonuç aldı | 59 ↔ 35. #trap
+- no one in the second group felt better | ikinci grupta kimse iyileşmedi | Yüzde 35. #trap
+- the tablets made most patients feel worse | haplar çoğunu kötüleştirdi | Parçada yok. #reading
+! Her iki yüzdeyi de yorumla.
+? Kaptchuk warns that placebos ______.
+= Kaptchuk plaseboların ______ konusunda uyarıyor.
++ affect how patients feel but not the disease itself | hastanın hissini etkilediği ama hastalığın kendisini etkilemediği | symptoms ↔ tumours, infections.
+- should be sold only by hospitals | yalnız hastanelerce satılması gerektiği | Parçada yok. #reading
+- may cause tiredness and pain | yorgunluk ve ağrı yapabildiği | Bunları hafifletir. #trap
+- work only if they are expensive | yalnız pahalıysa işe yaradığı | Parçada yok. #reading
+- are dangerous for patients with bowel problems | bağırsak hastaları için tehlikeli olduğu | Onlara yararı oldu. #trap
+! relieve symptoms ≠ cure.
+@@reading|D|A city without cars|2
+Pontevedra, a town of about eighty thousand people in north-west Spain, was once choked with traffic. When Miguel Lores became mayor in 1999, he argued that owning a car does not give anyone the right to occupy public space. Within a month, his team had closed the historic centre to cars. Shopkeepers feared that they would lose customers, but the opposite occurred: people who walk past a shop window are more likely to go in than people who drive past it. Emissions fell by more than sixty per cent, and no one has been killed in a road accident in the centre for over a decade. Drivers are not banned completely. Deliveries are allowed at certain hours, and large free car parks have been built on the edge of the town, within fifteen minutes' walk.
+= İspanya'nın kuzeybatısındaki yaklaşık seksen bin nüfuslu Pontevedra bir zamanlar trafikten boğuluyordu. Miguel Lores 1999'da belediye başkanı olunca araç sahibi olmanın kimseye kamusal alanı işgal etme hakkı vermediğini savundu. Ekibi bir ay içinde tarihî merkezi araçlara kapattı. Esnaf müşteri yitirmekten korktu, ama tersi oldu: bir vitrinin önünden yürüyerek geçenlerin içeri girme olasılığı arabayla geçenlerden yüksektir. Salımlar yüzde altmıştan fazla düştü ve merkezde on yılı aşkın süredir trafik kazasında ölen olmadı. Sürücüler bütünüyle yasaklanmış değil. Belirli saatlerde teslimata izin veriliyor ve kasabanın kıyısında, on beş dakika yürüme mesafesinde büyük ücretsiz otoparklar yapıldı.
+? The mayor's main argument was that ______.
+= Başkanın temel savı ______ idi.
++ public space does not belong to car owners | kamusal alanın araç sahiplerine ait olmadığı | owning a car does not give … the right.
+- cars were too expensive for most residents | araçların çoğu sakin için pahalı olduğu | Parçada yok. #reading
+- shops needed more parking spaces | dükkânların otoparka ihtiyacı olduğu | Parçada yok. #trap
+- the town had too few inhabitants | nüfusun az olduğu | Parçada yok. #reading
+- walking was better for people's health | yürümenin sağlığa iyi geldiği | Söylenmiyor. #trap
+! argued that … cümlesinin yakın anlamlısı.
+? Why did shops not lose customers?
+= Dükkânlar neden müşteri yitirmedi?
++ Pedestrians enter shops more readily than drivers do. | Yayalar dükkâna sürücülerden daha kolay girer. | more likely to go in.
+- They lowered their prices. | Fiyatlarını düşürdüler. | Parçada yok. #reading
+- Tourists came from other countries. | Turistler geldi. | Parçada yok. #reading
+- They moved to the edge of the town. | Kasabanın kıyısına taşındılar. | Kıyıda otopark var. #trap
+- They were paid by the town hall. | Belediyeden para aldılar. | Parçada yok. #reading
+! the opposite occurred: iki noktadan sonra neden.
+? Which of the following is true according to the passage?
+= Parçaya göre hangisi doğrudur?
++ Vehicles may enter the centre at certain times. | Araçlar belirli zamanlarda merkeze girebilir. | Deliveries are allowed at certain hours.
+- Cars are forbidden everywhere in the town. | Araçlar her yerde yasak. | not banned completely. #trap
+- Parking outside the centre is expensive. | Merkez dışında park pahalı. | free car parks. #trap
+- The change took more than ten years. | Değişim on yıldan uzun sürdü. | Within a month. #trap
+- The population has doubled since 1999. | Nüfus iki katına çıktı. | Parçada yok. #reading
+! Aşırı sözcükler (everywhere, completely) sık elenir.
+? What is the writer's purpose in the last three sentences?
+= Yazarın son üç cümledeki amacı nedir?
++ To show that the policy also takes drivers' needs into account | Politikanın sürücülerin ihtiyacını da gözettiğini göstermek | Teslimat saatleri ve otoparklar.
+- To criticise the town for building car parks | Otopark yaptığı için kasabayı eleştirmek | Eleştiri yok. #trap
+- To explain how the emissions were measured | Salımın nasıl ölçüldüğünü açıklamak | Parçada yok. #reading
+- To suggest that the policy has failed | Politikanın başarısız olduğunu ima etmek | Başarı anlatılıyor. #trap
+- To persuade readers to visit Spain | Okuru İspanya'ya çağırmak | Parçada yok. #reading
+! Amaç sorusunda cümlelerin ortak işlevini bul.
+@@reading|A|The first novels in letters|3
+In the eighteenth century, many of the most successful novels were written entirely in the form of letters. The best known, Samuel Richardson's Pamela, tells the story of a young servant through the letters she sends to her parents. The form had an obvious attraction: readers felt that they were looking directly into another person's mind, without a narrator standing in the way. Letters were also familiar to everyone who could read, whereas the novel itself was still a new and slightly suspicious kind of book. The method had its weaknesses. Characters had to find time to write long letters in the middle of dramatic events, which critics found absurd. By 1800, most novelists had turned to other techniques. Even so, the form has never died, and some recent novels consist of nothing but e-mails and text messages.
+= On sekizinci yüzyılda en başarılı romanların birçoğu bütünüyle mektup biçiminde yazıldı. En ünlüsü, Samuel Richardson'ın Pamela'sı, genç bir hizmetçinin öyküsünü ailesine yolladığı mektuplarla anlatır. Biçimin açık bir çekiciliği vardı: okurlar, araya bir anlatıcı girmeden doğrudan başka birinin zihnine baktıklarını hissediyordu. Ayrıca mektup okuryazar herkese tanıdıktı, oysa romanın kendisi hâlâ yeni ve biraz kuşkuyla bakılan bir kitap türüydü. Yöntemin zayıf yanları vardı. Karakterler çarpıcı olayların ortasında uzun mektuplar yazacak zaman bulmak zorundaydı; eleştirmenler bunu saçma buluyordu. 1800'e gelindiğinde romancıların çoğu başka tekniklere yönelmişti. Yine de biçim hiç ölmedi ve bazı yeni romanlar yalnızca e-posta ve kısa mesajlardan oluşuyor.
+? Readers enjoyed novels in letters mainly because ______.
+= Okurlar mektup romanlarını başlıca ______ seviyordu.
++ they showed a character's private thoughts | karakterin düşüncelerine doğrudan ulaşma duygusu verdikleri için | looking directly into another person's mind.
+- they were shorter than other books | diğer kitaplardan kısa oldukları için | Parçada yok. #reading
+- they were based on real letters | gerçek mektuplara dayandıkları için | Söylenmiyor. #trap
+- the narrator explained everything | anlatıcı her şeyi açıkladığı için | without a narrator. #trap
+- they were written by servants | hizmetçilerce yazıldıkları için | Karakter hizmetçi. #trap
+! obvious attraction: iki noktadan sonrası.
+? What did critics find absurd?
+= Eleştirmenler neyi saçma buluyordu?
++ That characters wrote at length during exciting events | Karakterlerin heyecanlı olaylar sırasında uzun uzun yazmasını | in the middle of dramatic events.
+- That a servant could be the main character | Bir hizmetçinin ana karakter olmasını | Söylenmiyor. #trap
+- That novels were read by everyone | Romanları herkesin okumasını | Söylenmiyor. #reading
+- That letters were sent to parents | Mektupların aileye yollanmasını | Ayrıntı. #trap
+- That novels were so expensive | Romanların pahalı olmasını | Parçada yok. #reading
+! , which … önceki bütün cümleye gönderir.
+? The word "suspicious" in the passage describes ______.
+= Parçadaki "suspicious" sözcüğü ______ niteler.
++ how people regarded the novel at that time | insanların o dönemde romana nasıl baktığını | new and slightly suspicious kind of book.
+- the character of Pamela's parents | Pamela'nın ailesinin karakterini | Kitap niteleniyor. #reading
+- the way letters were delivered | mektupların teslim biçimini | İlgisiz. #reading
+- the behaviour of literary critics | eleştirmenlerin davranışını | İlgisiz. #trap
+- the feelings of the narrator | anlatıcının duygularını | Anlatıcı yok. #trap
+! Sıfatın hangi isme bağlı olduğuna bak.
+? What is suggested about the form today?
+= Biçimin bugünkü durumu hakkında ne söyleniyor?
++ It has adapted to new ways of communicating. | Yeni iletişim yollarına uyum sağladı. | e-mails and text messages.
+- It is used only in children's books. | Yalnız çocuk kitaplarında kullanılıyor. | Parçada yok. #reading
+- It disappeared completely around 1800. | 1800'lerde bütünüyle kayboldu. | has never died. #trap
+- It is more popular than ever before. | Her zamankinden yaygın. | some recent novels. #trap
+- It is considered too difficult for readers. | Okur için zor sayılıyor. | Parçada yok. #reading
+! Even so: önceki düşüşe karşın sürme.
+@@reading|G|Eating insects|2
+Around two billion people already eat insects, mostly in Asia, Africa and Latin America. In Europe, the idea still causes disgust, yet the arguments in its favour are strong. Crickets contain as much protein as beef but need only a small fraction of the feed and water. They can be raised in tall buildings, close to the cities where they are to be eaten, and they produce hardly any greenhouse gases. Those who dislike the thought may be reminded that lobster was once considered fit only for prisoners. Taste, in other words, follows habit. Companies have learned that customers are far more willing to try insects if they cannot see them, so most products contain cricket flour rather than whole animals. Whether this will be enough to change European kitchens remains to be seen.
+= Yaklaşık iki milyar insan, çoğu Asya, Afrika ve Latin Amerika'da olmak üzere, zaten böcek yiyor. Avrupa'da bu fikir hâlâ tiksinti uyandırıyor, ama lehindeki kanıtlar güçlü. Cırcır böcekleri sığır eti kadar protein içerir, ama yem ve suyun yalnızca küçük bir bölümünü ister. Yenecekleri şehirlere yakın yüksek binalarda yetiştirilebilirler ve neredeyse hiç sera gazı üretmezler. Bu düşünceden hoşlanmayanlara ıstakozun bir zamanlar yalnız mahkûmlara uygun görüldüğü hatırlatılabilir. Başka deyişle damak tadı alışkanlığı izler. Şirketler, müşterilerin böcekleri görmediklerinde denemeye çok daha istekli olduğunu öğrendi; bu yüzden ürünlerin çoğu bütün hayvan yerine cırcır unu içeriyor. Bunun Avrupa mutfaklarını değiştirmeye yetip yetmeyeceği henüz belli değil.
+? Compared with beef, crickets ______.
+= Sığır etiyle karşılaştırıldığında cırcır böcekleri ______.
++ give similar protein at a lower cost to nature | doğaya daha az yükle benzer miktarda protein sağlar | as much protein; small fraction of the feed and water.
+- contain far more protein | çok daha fazla protein içerir | as much as = eşit. #trap
+- need more water but less feed | daha çok su, daha az yem ister | İkisi de az. #trap
+- are more difficult to raise in cities | şehirde yetiştirilmesi daha zordur | Tersi. #trap
+- produce the same amount of gas | aynı miktarda gaz üretir | hardly any. #trap
+! as much … as = eşitlik.
+? The example of lobster is used to show that ______.
+= Istakoz örneği ______ göstermek için kullanılıyor.
++ attitudes to food can change over time | yiyeceğe bakışın zamanla değişebildiğini | Taste follows habit.
+- prisoners used to be fed well | mahkûmların iyi beslendiğini | Tersi ima ediliyor. #trap
+- insects and lobsters taste the same | böcek ile ıstakozun tadının aynı olduğunu | Söylenmiyor. #trap
+- seafood is healthier than meat | deniz ürününün etten sağlıklı olduğunu | Parçada yok. #reading
+- Europeans refuse to eat lobster | Avrupalıların ıstakoz yemediğini | Tersi. #trap
+! in other words örneğin anlamını özetler.
+? Why do most products contain cricket flour?
+= Ürünlerin çoğu neden cırcır unu içeriyor?
++ Customers prefer not to see the insects. | Müşteriler böcekleri görmemeyi yeğliyor. | if they cannot see them.
+- It is cheaper to transport than whole insects. | Taşıması daha ucuz. | Parçada yok. #reading
+- It has more protein than whole insects. | Daha çok protein içerir. | Parçada yok. #reading
+- European law forbids whole insects. | Avrupa yasası bütün böceği yasaklıyor. | Parçada yok. #reading
+- It can be kept for a longer time. | Daha uzun saklanır. | Parçada yok. #reading
+! so + sonuç: neden so'dan önce.
+? What is the writer's view of the future of insects as food in Europe?
+= Yazarın Avrupa'da böceğin yiyecek olarak geleceğine bakışı nedir?
++ Uncertain | Belirsiz | remains to be seen.
+- Completely hopeless | Bütünüyle umutsuz | Kanıtlar güçlü diyor. #trap
+- Absolutely certain | Kesinlikle emin | remains to be seen. #trap
+- Amused | Eğleniyor | Tutum bu değil. #reading
+- Angry | Öfkeli | Tutum bu değil. #reading
+! remains to be seen = henüz belli değil.
+@@reading|P|Why we remember unfinished tasks|2
+In the 1920s, the psychologist Bluma Zeigarnik was sitting in a café in Berlin when she noticed something odd. The waiter could remember a long and complicated order without writing it down, but as soon as the bill had been paid, he forgot it completely. In a later experiment, she gave people a number of small tasks and interrupted them during half of them. Afterwards, they recalled the interrupted tasks far better than the completed ones. An unfinished task, she concluded, creates a tension that keeps it alive in the mind. Writers of television series make use of this when they end an episode at the most exciting moment. The effect can also be a burden, as anyone who lies awake thinking about work knows. Studies suggest that simply writing down a plan is enough to quieten the mind.
+= 1920'lerde psikolog Bluma Zeigarnik Berlin'de bir kafede otururken tuhaf bir şey fark etti. Garson uzun ve karmaşık bir siparişi yazmadan aklında tutabiliyor, ama hesap ödenir ödenmez bütünüyle unutuyordu. Sonraki bir deneyde insanlara birkaç küçük görev verdi ve bunların yarısını yarıda kesti. Sonrasında yarım kalan görevleri tamamlananlardan çok daha iyi hatırladılar. Bitmemiş görevin onu zihinde canlı tutan bir gerilim yarattığı sonucuna vardı. Televizyon dizisi yazarları bir bölümü en heyecanlı yerde bitirirken bundan yararlanır. Etki, işi düşünerek uyanık yatan herkesin bildiği gibi bir yük de olabilir. Araştırmalar, yalnızca bir plan yazmanın zihni yatıştırmaya yettiğini düşündürüyor.
+? What did Zeigarnik notice about the waiter?
+= Zeigarnik garson hakkında ne fark etti?
++ He remembered orders only until they were paid for. | Siparişleri yalnız ödenene kadar hatırlıyordu. | as soon as the bill had been paid, he forgot.
+- He wrote down only the longest orders. | Yalnız uzun siparişleri yazıyordu. | without writing it down. #trap
+- He often confused one order with another. | Siparişleri karıştırıyordu. | Parçada yok. #reading
+- He remembered customers who did not pay. | Ödemeyenleri hatırlıyordu. | Söylenmiyor. #trap
+- He forgot orders which were too long. | Uzun siparişleri unutuyordu. | Tersi. #trap
+! as soon as + olay = unutma anı.
+? In the experiment, people remembered best the tasks that ______.
+= Deneyde insanlar en iyi ______ görevleri hatırladı.
++ they had not been allowed to finish | bitirmelerine izin verilmeyen | interrupted tasks.
+- they had found most enjoyable | en eğlenceli buldukları | Parçada yok. #reading
+- they had completed first | ilk tamamladıkları | completed ones daha az. #trap
+- were the most difficult | en zor olan | Parçada yok. #reading
+- they had written down | yazdıkları | Yazma son cümlede. #trap
+! interrupted = yarıda kesilen.
+? Television series are mentioned as an example of ______.
+= Televizyon dizileri ______ örneği olarak anılıyor.
++ a deliberate use of the effect | etkinin bilinçli kullanımının | make use of this.
+- a cause of sleeping problems | uyku sorunu nedeninin | Uyku örneği iş için. #trap
+- a way of relaxing after work | işten sonra dinlenme yolunun | Parçada yok. #reading
+- a task that is easily forgotten | kolay unutulan görevin | Tersi. #trap
+- a subject studied by Zeigarnik | Zeigarnik'in incelediği konunun | Parçada yok. #reading
+! make use of = yararlanmak.
+? What does the passage recommend to someone who cannot stop thinking about work?
+= Parça işi düşünmekten kendini alamayan birine ne öneriyor?
++ Making a written plan | Yazılı bir plan yapmak | writing down a plan is enough.
+- Finishing every task before bed | Yatmadan her işi bitirmek | Söylenmiyor. #trap
+- Watching a television series | Dizi izlemek | Başka örnek. #trap
+- Working in a café | Kafede çalışmak | Başka ayrıntı. #reading
+- Learning to remember longer lists | Uzun listeleri ezberlemek | Parçada yok. #reading
+! burden → çözüm: son cümle.
+@@reading|H|The wreck of the Vasa|2
+On 10 August 1628, the Swedish warship Vasa sailed from Stockholm in front of thousands of spectators. She had travelled little more than a kilometre when a gust of wind pushed her onto her side. Water poured in through the open gun ports, and the ship sank within minutes. The king had insisted on adding a second deck of heavy guns, which made the vessel too tall and unstable. A test shortly before had shown the danger: thirty sailors running from side to side made the ship roll so violently that it had to be stopped. Nobody dared to tell the king. Because the Baltic Sea contains too little salt for shipworms, the hull survived almost intact and was raised in 1961. It is now the most visited museum exhibit in Scandinavia, and a favourite example in courses on management.
+= 10 Ağustos 1628'de İsveç savaş gemisi Vasa, binlerce izleyicinin önünde Stockholm'den denize açıldı. Bir kilometreden biraz fazla yol almıştı ki bir rüzgâr onu yan yatırdı. Açık top deliklerinden su doldu ve gemi dakikalar içinde battı. Kral ikinci bir ağır top katı eklenmesinde ısrar etmişti; bu da gemiyi fazla yüksek ve dengesiz yapmıştı. Kısa süre önceki bir deneme tehlikeyi göstermişti: bir yandan öbür yana koşan otuz denizci gemiyi öyle şiddetli sallamıştı ki deneme durdurulmuştu. Kimse krala söylemeye cesaret edemedi. Baltık Denizi gemi kurtları için çok az tuz içerdiğinden gövde neredeyse bozulmadan kaldı ve 1961'de çıkarıldı. Bugün İskandinavya'nın en çok ziyaret edilen müze eseri ve yönetim derslerinin gözde örneğidir.
+? Why did the Vasa sink?
+= Vasa neden battı?
++ She was badly balanced because of the extra guns. | Fazla toplar yüzünden dengesizdi. | second deck … too tall and unstable.
+- She was attacked by an enemy ship. | Düşman gemisi saldırdı. | Parçada yok. #reading
+- Her hull had been damaged by shipworms. | Gövdesini gemi kurtları yemişti. | Kurt yoktu. #trap
+- She was carrying too many spectators. | Çok izleyici taşıyordu. | İzleyiciler kıyıdaydı. #trap
+- A storm lasted for several days. | Fırtına günlerce sürdü. | Yalnız bir rüzgâr. #trap
+! Görünen neden (rüzgâr) ile asıl nedeni (denge) ayır.
+? What did the test before the voyage show?
+= Yolculuktan önceki deneme neyi gösterdi?
++ That the ship was dangerously unstable | Geminin tehlikeli ölçüde dengesiz olduğunu | roll so violently.
+- That the sailors were not well trained | Denizcilerin eğitimsiz olduğunu | Parçada yok. #trap
+- That the guns could not be fired | Topların ateşlenemediğini | Parçada yok. #reading
+- That the king had been right | Kralın haklı olduğunu | Tersi. #trap
+- That the ship was too slow | Geminin yavaş olduğunu | Parçada yok. #reading
+! İki noktadan sonrası tehlikenin kanıtı.
+? The ship was well preserved because ______.
+= Gemi iyi korundu, çünkü ______.
++ the water was not salty enough for creatures that eat wood | su, ağaç yiyen canlılar için yeterince tuzlu değildi | too little salt for shipworms.
+- it had been covered with metal | metalle kaplanmıştı | Parçada yok. #reading
+- it was raised soon after it sank | battıktan kısa süre sonra çıkarıldı | 1961. #trap
+- the sea there is frozen all year | deniz yıl boyu donuk | Parçada yok. #reading
+- it had been built of a rare kind of wood | nadir ağaçtan yapılmıştı | Parçada yok. #reading
+! too little X for Y = Y için yetersiz.
+? Why is the Vasa probably used in management courses?
+= Vasa muhtemelen neden yönetim derslerinde kullanılıyor?
++ It shows what happens when people are afraid to report problems. | İnsanlar sorunu bildirmekten korkunca ne olduğunu gösterir. | Nobody dared to tell the king.
+- It proves that large projects always make money. | Büyük projelerin hep kazandırdığını kanıtlar. | Tersi. #trap
+- It explains how to run a popular museum. | Müze yönetmeyi anlatır. | Ayrıntı. #trap
+- It teaches students about naval history. | Denizcilik tarihi öğretir. | Yönetim dersi. #trap
+- It shows the importance of good weather. | İyi havanın önemini gösterir. | Asıl neden değil. #trap
+! Çıkarım: hikâyedeki insan hatasını bul.
+@@reading|B|Teaching machines to see|3
+A computer program that recognises pictures is not told what a dog looks like. It is shown thousands of photographs labelled "dog" and gradually discovers which patterns they share. This works remarkably well, but the program may learn something quite different from what its makers intended. In one well-known case, a system seemed able to tell wolves from huskies with great accuracy. When researchers examined its decisions, they found that it was looking at the background: nearly all the photographs of wolves had been taken in snow. In a hospital, a mistake of this kind could be dangerous. A program that appears to detect a disease may in fact be recognising the type of machine used in the clinic where sick patients are treated. For this reason, experts insist that such systems must be able to explain their answers.
+= Resim tanıyan bir bilgisayar programına köpeğin neye benzediği söylenmez. Ona "köpek" etiketli binlerce fotoğraf gösterilir ve program ortak örüntüleri yavaş yavaş keşfeder. Bu dikkat çekici ölçüde iyi çalışır, ama program yapımcılarının amaçladığından çok farklı bir şey öğrenebilir. Ünlü bir örnekte bir sistem kurtları Sibirya kurdu köpeklerinden büyük bir isabetle ayırabiliyor görünüyordu. Araştırmacılar kararlarını inceleyince sistemin arka plana baktığını gördü: kurt fotoğraflarının neredeyse tümü karda çekilmişti. Hastanede bu tür bir hata tehlikeli olabilir. Bir hastalığı saptıyor görünen program aslında hasta kişilerin tedavi edildiği klinikte kullanılan aygıtın türünü tanıyor olabilir. Bu nedenle uzmanlar bu sistemlerin yanıtlarını açıklayabilmesi gerektiğinde ısrar ediyor.
+? How does the program learn to recognise a dog?
+= Program köpeği tanımayı nasıl öğrenir?
++ By finding common features in many examples | Birçok örnekte ortak özellikleri bularak | discovers which patterns they share.
+- By following a description written by experts | Uzmanların yazdığı tanımı izleyerek | is not told. #trap
+- By comparing dogs with other animals in nature | Doğadaki hayvanlarla karşılaştırarak | Parçada yok. #reading
+- By asking its users for help | Kullanıcılardan yardım isteyerek | Parçada yok. #reading
+- By studying a single perfect photograph | Tek kusursuz fotoğrafı inceleyerek | thousands. #trap
+! not told … shown … karşıtlığı.
+? In the case of wolves and huskies, the system was in fact recognising ______.
+= Kurt örneğinde sistem aslında ______ tanıyordu.
++ snow | karı | background … taken in snow.
+- the shape of the ears | kulak biçimini | Parçada yok. #reading
+- the size of the animals | hayvanların boyunu | Parçada yok. #reading
+- the labels on the photographs | fotoğraflardaki etiketleri | Etiket eğitimde. #trap
+- the type of camera | kamera türünü | Aygıt örneği hastane için. #trap
+! İki örneği (kar / aygıt) karıştırma.
+? The hospital example is given to show that ______.
+= Hastane örneği ______ göstermek için veriliyor.
++ a correct answer may be based on the wrong evidence | isabetli bir yanıtın yanlış kanıta dayanabileceğini | appears to detect … may in fact be recognising the machine.
+- computers are already better than doctors | bilgisayarların doktorlardan iyi olduğunu | Parçada yok. #trap
+- medical machines are often out of order | tıbbi aygıtların sık bozulduğunu | Parçada yok. #reading
+- patients refuse to be examined by programs | hastaların programı reddettiğini | Parçada yok. #reading
+- diseases look the same in every clinic | hastalıkların her klinikte aynı göründüğünü | Parçada yok. #reading
+! a mistake of this kind → önceki hatanın aynısı.
+? Experts demand that such systems should ______.
+= Uzmanlar bu sistemlerin ______ istiyor.
++ make clear how they reach their decisions | kararlarına nasıl vardığını açıkça göstermesini | explain their answers.
+- be used only for recognising animals | yalnız hayvan tanımada kullanılmasını | Parçada yok. #trap
+- be shown fewer photographs | daha az fotoğraf görmesini | Parçada yok. #reading
+- work without any human makers | insansız çalışmasını | Parçada yok. #reading
+- be banned from all hospitals | hastanelerde yasaklanmasını | Söylenmiyor. #trap
+! insist that … must = talep.

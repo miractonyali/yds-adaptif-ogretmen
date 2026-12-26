@@ -1,0 +1,333 @@
+@irrelevant||S|2
+? (I) Regular exercise strengthens the heart and improves the flow of blood. (II) It also reduces stress and helps people to sleep better. (III) The first modern Olympic Games were held in Athens in 1896. (IV) Even a brisk walk of thirty minutes a day can lower the risk of heart disease. (V) For this reason, doctors increasingly recommend activity before they prescribe medicine.
+= Parça düzenli egzersizin sağlığa yararlarını anlatır.
+- I | Konuyu tanıtır: egzersiz ve kalp.
+- II | also ile yararlara ekleme yapar.
++ III | Olimpiyatların tarihi, egzersizin sağlık yararlarıyla ilgili değildir.
+- IV | Yürüyüş örneğiyle yararı somutlaştırır.
+- V | For this reason önceki yararları sonuca bağlar.
+! Aynı alandan (spor) ama başka konudan (tarih) gelen cümleyi ara.
+@irrelevant||C|2
+? (I) Bees perform a complicated dance when they return to the hive. (II) The angle of the dance shows other bees the direction of the flowers. (III) Its length indicates how far away the food is. (IV) By following these signals, hundreds of bees can find the same field. (V) Honey was used as medicine by many ancient peoples.
+= Parça arıların dansla yön bildirmesini anlatır.
+- I | Konuyu tanıtır: arı dansı.
+- II | Dansın açısını açıklar.
+- III | Its dansa gönderir.
+- IV | these signals önceki iki cümleyi toplar.
++ V | Balın ilaç olarak kullanımı dansla iletişimle ilgisizdir.
+! these/its gibi göndermeler zinciri kurar; zincire girmeyen fazladır.
+@irrelevant||K|2
+? (I) Paper money first appeared in China over a thousand years ago. (II) Coins are usually made from a mixture of several metals. (III) Merchants were tired of carrying heavy strings of coins over long distances. (IV) They began to leave their coins with trusted shops and used the receipts to pay for goods. (V) The government later took over the system and printed official notes.
+= Parça kâğıt paranın Çin'de doğuşunu anlatır.
+- I | Konuyu tanıtır.
++ II | Madeni paraların bileşimi kâğıt paranın doğuşuna katkı yapmaz.
+- III | Kâğıt paranın nedenini verir.
+- IV | They tüccarlara gönderir; makbuz aşaması.
+- V | the system IV'teki düzeni anlatır.
+! Zamirleri izle: IV'teki They, III'teki merchants'tır; II araya girer.
+@irrelevant||E|2
+? (I) Children who are read to every day enter school with a larger vocabulary. (II) They hear words in books that rarely occur in everyday conversation. (III) They also learn to follow a story and to predict what comes next. (IV) Many publishers have recently raised the price of children's books. (V) Reading aloud is therefore one of the simplest ways to prepare a child for school.
+= Parça çocuklara kitap okumanın yararlarını anlatır.
+- I | Konu: her gün okunan çocukların söz varlığı.
+- II | Söz varlığının nedenini açıklar.
+- III | also ile ikinci yararı ekler.
++ IV | Kitap fiyatları okumanın yararıyla ilgili değildir.
+- V | therefore ile sonuç çıkarır.
+! therefore'un dayandığı cümleler zincirdedir; fiyat bilgisi değildir.
+@irrelevant||P|2
+? (I) The town of Longyearbyen, in the far north of Norway, sees no sunlight for almost four months. (II) Residents say that the darkness is easier to bear than visitors expect. (III) They organise concerts, sports and shared meals throughout the winter. (IV) Studies show that people who look forward to such events suffer less from depression. (V) Norway has one of the largest oil funds in the world.
+= Parça uzun karanlıkla başa çıkmayı anlatır.
+- I | Durumu tanıtır.
+- II | Sakinlerin tutumunu verir.
+- III | They sakinlere gönderir.
+- IV | such events III'teki etkinliklerdir.
++ V | Petrol fonu karanlıkla başa çıkmakla ilgisizdir.
+! Ortak ad (Norway) konu birliği demek değildir.
+@irrelevant||B|2
+? (I) Concrete is the most widely used building material in the world. (II) The Eiffel Tower was built of iron at the end of the nineteenth century. (III) Producing cement, its main ingredient, releases huge quantities of carbon dioxide. (IV) Researchers are therefore testing mixtures that contain less cement. (V) Some of these new types even absorb carbon as they harden.
+= Parça betonun iklim etkisini ve çözüm arayışını anlatır.
+- I | Konu: beton.
++ II | Demirden yapılan Eyfel Kulesi beton konusunun dışındadır.
+- III | its betona gönderir.
+- IV | therefore III'ün sonucudur.
+- V | these new types IV'teki karışımlardır.
+! its main ingredient ancak I'e bağlanır; aradaki cümle fazladır.
+@irrelevant||D|2
+? (I) Migration to cities has emptied thousands of villages in southern Europe. (II) Some mayors now offer houses for one euro to anyone willing to restore them. (III) The buyers must begin the work within a fixed period, usually three years. (IV) Large cities often have serious problems with noise. (V) In a few places, the scheme has brought schools and shops back to life.
+= Parça boşalan köylere yönelik bir euroluk ev uygulamasını anlatır.
+- I | Sorunu tanıtır.
+- II | Çözüm girişimini verir.
+- III | The buyers II'deki alıcılardır.
++ IV | Büyük şehirlerdeki gürültü köyleri canlandırmayla ilgisizdir.
+- V | the scheme II'deki uygulamadır.
+! the scheme, the buyers: belirli isimler önceki cümleyi gösterir.
+@irrelevant||P|2
+? (I) Memory is not a recording but a reconstruction. (II) Each time we recall an event, we rebuild it from fragments. (III) During this process, new information can slip in without our noticing. (IV) This is why two honest witnesses may describe the same accident differently. (V) The number of road accidents has fallen in most countries.
+= Parça belleğin yeniden kurma özelliğini anlatır.
+- I | Ana sav.
+- II | Savı açıklar.
+- III | this process II'deki yeniden kurmadır.
+- IV | This is why sonucu verir.
++ V | Trafik kazası sayısı bellekle ilgili değildir; yalnızca accident sözcüğü ortaktır.
+! Yinelenen tek sözcük (accident) tuzak olabilir.
+@irrelevant||N|2
+? (I) Wind turbines work best when the wind is strong and steady. (II) Such conditions are more common at sea than on land. (III) Building at sea is expensive, however, because the towers must be fixed to the seabed. (IV) Windmills were once used to grind grain into flour. (V) Floating turbines, which need no fixed base, may solve this problem.
+= Parça denizdeki rüzgâr türbinlerini anlatır.
+- I | Türbinler için uygun koşul.
+- II | Such conditions I'e gönderir.
+- III | however ile güçlüğü ekler.
++ IV | Yel değirmenlerinin tarihi deniz türbinlerinin maliyetiyle ilgisizdir.
+- V | this problem III'teki sabitleme sorunudur.
+! this problem hangi soruna gönderiyor? Araya giren cümle fazladır.
+@irrelevant||G|2
+? (I) Rice feeds more than half of the world's population. (II) Yet growing it requires enormous amounts of water. (III) In some Asian dishes, rice is coloured with saffron. (IV) Farmers in Vietnam have shown that fields can be allowed to dry out for short periods. (V) This method cuts water use by nearly a third without reducing the harvest.
+= Parça pirinç üretiminde su tasarrufunu anlatır.
+- I | Pirincin önemini tanıtır.
+- II | Yet ile su sorununu getirir.
++ III | Safranla renklendirme su kullanımıyla ilgisizdir.
+- IV | Çözümü verir.
+- V | This method IV'teki yöntemdir.
+! Sorun → çözüm → sonuç zincirini kur.
+@irrelevant||H|2
+? (I) The ancient library of Alexandria was one of the greatest in the world. (II) Alexandria is today the second largest city in Egypt. (III) Ships entering the harbour had to hand over any books on board. (IV) Scribes copied them, and the library often kept the originals. (V) In this way, it is said to have collected hundreds of thousands of scrolls.
+= Parça İskenderiye Kütüphanesi'nin koleksiyonunu nasıl oluşturduğunu anlatır.
+- I | Konuyu tanıtır.
++ II | Şehrin bugünkü büyüklüğü kütüphanenin kitap toplamasıyla ilgisizdir.
+- III | Kitapların nasıl geldiğini anlatır.
+- IV | them III'teki kitaplardır.
+- V | In this way yöntemi özetler.
+! Aynı yer adı geçse de zaman (today) ve konu değişiyorsa kuşkulan.
+@irrelevant||P|2
+? (I) When people work in groups, some of them tend to make less effort than they would alone. (II) Psychologists call this tendency social loafing. (III) It becomes stronger as the group grows, because individual contributions are harder to see. (IV) Giving each member a clear task is an effective remedy. (V) Psychology became a separate science in the late nineteenth century.
+= Parça grup içinde çaba azalmasını anlatır.
+- I | Olguyu tanıtır.
+- II | this tendency I'e gönderir.
+- III | It social loafing'dir.
+- IV | Çözüm önerir.
++ V | Psikolojinin tarihi grup çabasıyla ilgili değildir.
+! Alan adının tarihi çoğu zaman fazladan cümledir.
+@irrelevant||A|2
+? (I) The first photograph of a person was taken by accident. (II) In 1838, Louis Daguerre photographed a busy street in Paris from his window. (III) Paris is visited by millions of tourists every year. (IV) Because the picture took several minutes to expose, the moving crowd left no trace. (V) Only a man who had stopped to have his boots polished stood still long enough to appear.
+= Parça ilk insan fotoğrafının öyküsünü anlatır.
+- I | Konuyu tanıtır.
+- II | Olayı başlatır.
++ III | Paris'in turist sayısı fotoğraf öyküsüyle ilgisizdir.
+- IV | the picture II'deki fotoğraftır.
+- V | IV'ün istisnasını verir.
+! Öyküde zaman sırasını izle; geniş zamanlı genel bilgi araya girmiştir.
+@irrelevant||C|2
+? (I) Plastic waste in the ocean slowly breaks into tiny pieces. (II) These particles are swallowed by small fish and shellfish. (III) Larger animals eat them, so the plastic moves up the food chain. (IV) Fish is an excellent source of protein and healthy fats. (V) Traces of it have now been found in human blood.
+= Parça mikroplastiğin besin zincirinde yükselmesini anlatır.
+- I | Süreci başlatır.
+- II | These particles I'deki parçalardır.
+- III | them II'deki canlılardır.
++ IV | Balığın besin değeri plastiğin yolculuğuyla ilgisizdir.
+- V | it plastiktir; zincir insanda biter.
+! V'teki it = plastic; IV'ten sonra gelirse fish sanılır, bu da IV'ün fazlalığını gösterir.
+@irrelevant||S|2
+? (I) Football is the most popular sport in many countries. (II) Some hospitals now use virtual reality to relieve pain. (III) Patients wear a headset and explore a snowy landscape while their wounds are treated. (IV) Because their attention is fully occupied, they report much less discomfort. (V) The technique also reduces the need for strong painkillers.
+= Parça sanal gerçekliğin ağrı gidermede kullanımını anlatır.
++ I | Futbolun yaygınlığı ağrı tedavisiyle ilgisizdir; konu II'de başlar.
+- II | Asıl konuyu tanıtır.
+- III | Uygulamayı anlatır.
+- IV | their attention hastalara gönderir.
+- V | The technique II ve III'teki yöntemdir.
+! Fazla cümle ilk cümle de olabilir: II tek başına giriş olabiliyor mu diye bak.
+@irrelevant||K|2
+? (I) A tax on sugary drinks was introduced in Mexico in 2014. (II) Within two years, sales of these drinks had dropped noticeably. (III) At the same time, people bought more bottled water. (IV) The largest fall was seen among low-income families. (V) Mexico City was built on the site of an ancient lake.
+= Parça Meksika'daki şekerli içecek vergisinin etkisini anlatır.
+- I | Konuyu tanıtır.
+- II | these drinks I'e gönderir.
+- III | Eş zamanlı etkiyi ekler.
+- IV | The largest fall II'deki düşüştür.
++ V | Şehrin kurulduğu yer vergiyle ilgisizdir.
+! Son cümle sonucu bağlamıyorsa fazladır.
+@irrelevant||B|2
+? (I) Octopuses are among the most intelligent animals without a backbone. (II) They can open jars, find their way through mazes and recognise individual people. (III) Two thirds of their nerve cells are located in their arms. (IV) Each arm can therefore act to some extent on its own. (V) Many visitors come to aquariums at weekends.
+= Parça ahtapotların zekâsını ve sinir yapısını anlatır.
+- I | Konuyu tanıtır.
+- II | Zekâ örnekleri.
+- III | Sinir yapısını ekler.
+- IV | therefore III'ün sonucudur.
++ V | Akvaryum ziyaretleri ahtapotun zekâsıyla ilgisizdir.
+! Bilimsel tanım zincirinde günlük yaşam cümlesi sırıtır.
+@irrelevant||D|2
+? (I) The Dutch began to reclaim land from the sea in the Middle Ages. (II) They built walls of earth and pumped out the water with windmills. (III) Dutch belongs to the same language family as English and German. (IV) Today about a quarter of the country lies below sea level. (V) Keeping it dry requires constant work and enormous sums of money.
+= Parça Hollanda'nın denizden toprak kazanmasını anlatır.
+- I | Konuyu tanıtır.
+- II | Yöntemi anlatır.
++ III | Dil ailesi toprak kazanmayla ilgisizdir.
+- IV | Bugünkü durumu verir.
+- V | it IV'teki alana gönderir.
+! Aynı sözcük (Dutch) iki anlamda: halk ve dil.
+@irrelevant||S|2
+? (I) Most people know that too much salt is bad for them. (II) Salt was once so valuable that wars were fought over it. (III) What they do not realise is that very little of it comes from the salt they add themselves. (IV) About three quarters is hidden in bread, cheese and ready-made meals. (V) Reading labels is thus more useful than removing the salt from the table.
+= Parça gizli tuzu anlatır.
+- I | Genel bilgi.
++ II | Tuzun tarihteki değeri sağlık konusunu bozar.
+- III | they I'deki insanlardır.
+- IV | Gizli tuzun kaynağı.
+- V | thus ile sonuç.
+! What they do not realise doğrudan I'e bağlanır (know ↔ not realise).
+@irrelevant||D|2
+? (I) Electric scooters have become a common sight in many cities. (II) Supporters argue that they reduce traffic and pollution. (III) Critics point out that most users would otherwise have walked or taken the bus. (IV) The scooters are also often left on pavements, where they block the way. (V) The bicycle was invented in Germany in 1817.
+= Parça elektrikli scooter tartışmasını anlatır.
+- I | Konuyu tanıtır.
+- II | Destekleyen görüş.
+- III | Karşı görüş.
+- IV | also ile ikinci eleştiri.
++ V | Bisikletin icadı tartışmaya katkı yapmaz.
+! Supporters … Critics … yapısında tarih bilgisi yer almaz.
+@irrelevant||E|2
+? (I) Teenagers naturally fall asleep later than adults. (II) Their bodies release the sleep hormone about two hours later in the evening. (III) Early school hours therefore leave many of them permanently tired. (IV) School uniforms are compulsory in several countries. (V) Schools that have moved their first lesson to nine o'clock report better results and fewer accidents.
+= Parça ergenlerin uyku düzeni ve okul saatlerini anlatır.
+- I | Olgu.
+- II | Biyolojik açıklama.
+- III | therefore ile sonuç.
++ IV | Üniforma uyku ve okul saatiyle ilgisizdir.
+- V | Çözümün sonucunu verir.
+! Konu "okul" değil, "okul saatleri ve uyku".
+@irrelevant||G|2
+? (I) The kitchen garden has made an unexpected return in many large cities. (II) Residents grow vegetables on roofs, balconies and empty plots. (III) Most say that fresh food is only part of the attraction. (IV) They also value the chance to meet neighbours whom they had never spoken to before. (V) The world's tallest roof is in Dubai.
+= Parça kentlerde sebze yetiştirmeyi anlatır.
+- I | Konuyu tanıtır.
+- II | Nerede yetiştirildiğini söyler.
+- III | Yararın yalnız besin olmadığını söyler.
+- IV | also III'ü tamamlar.
++ V | En yüksek çatı bilgisi kent bahçeciliğiyle ilgisizdir.
+! roof sözcüğü ortak ama konu değil.
+@irrelevant||H|2
+? (I) Horses were first domesticated on the grasslands of Central Asia. (II) They completely changed the way people travelled, traded and fought. (III) Riders could cover in a day distances that had previously taken a week. (IV) As a result, languages and ideas spread much more rapidly than before. (V) A horse sleeps for only about three hours a day.
+= Parça atın evcilleştirilmesinin tarihsel etkisini anlatır.
+- I | Konuyu tanıtır.
+- II | Etkiyi genel olarak verir.
+- III | Etkiyi örnekler.
+- IV | As a result ile sonucu genişletir.
++ V | Atın uyku süresi tarihsel etkiyle ilgisizdir.
+! Aynı hayvan, ama biyoloji cümlesi tarih zincirine girmez.
+@irrelevant||S|2
+? (I) Vaccines train the body to recognise a dangerous germ. (II) Hospitals need to be cleaned several times a day. (III) They contain a harmless part of the germ or instructions for making it. (IV) The immune system responds by producing antibodies. (V) If the real germ appears later, the body can react at once.
+= Parça aşının nasıl çalıştığını anlatır.
+- I | Konuyu tanıtır.
++ II | Hastane temizliği aşının çalışma düzeniyle ilgisizdir.
+- III | They aşılara gönderir.
+- IV | Süreci sürdürür.
+- V | Sonucu verir.
+! III'teki They "hospitals" olamaz: II çıkarılınca zincir düzelir.
+@irrelevant||K|2
+? (I) A growing number of companies let their staff work from home. (II) Employees save the hours that they used to spend travelling. (III) Employers, for their part, need less office space. (IV) Working alone, however, makes it harder to exchange ideas and train new colleagues. (V) The price of office furniture depends on the quality of the wood.
+= Parça evden çalışmanın artı ve eksilerini anlatır.
+- I | Konuyu tanıtır.
+- II | Çalışana yararı.
+- III | İşverene yararı.
+- IV | however ile sakınca.
++ V | Mobilya fiyatı evden çalışmayla ilgisizdir.
+! Yarar–yarar–sakınca yapısının dışında kalanı seç.
+@irrelevant||B|2
+? (I) Amber is the hardened resin of trees that died millions of years ago. (II) Insects sometimes became trapped in it before it dried. (III) Gold is mined in more than fifty countries. (IV) Because they were sealed from the air, their bodies are perfectly preserved. (V) Scientists can thus study species that would otherwise be unknown to us.
+= Parça kehribarda korunan böcekleri anlatır.
+- I | Kehribarı tanıtır.
+- II | Böceklerin hapsoluşu.
++ III | Altın madenciliği kehribarla ilgisizdir.
+- IV | they II'deki böceklerdir.
+- V | thus ile sonuç.
+! they … their bodies → insects; araya giren cümle bağı koparır.
+@irrelevant||E|2
+? (I) Language teachers used to forbid students to use their mother tongue in class. (II) Recent studies suggest that this rule was too strict. (III) A quick comparison with the first language can make a difficult structure clear. (IV) Beginners in particular learn faster when a few key points are explained in it. (V) Most language schools are closed in August.
+= Parça sınıfta ana dil kullanımını anlatır.
+- I | Eski görüş.
+- II | this rule I'e gönderir.
+- III | Yararı açıklar.
+- IV | it ana dile gönderir.
++ V | Okulların ağustosta kapalı olması konuyla ilgisizdir.
+! Eski görüş → yeni bulgu → gerekçe; tatil bilgisi dışarıda.
+@irrelevant||C|2
+? (I) Glaciers are often described as frozen archives. (II) Bubbles of ancient air are trapped in their deepest layers. (III) By analysing them, researchers can measure how much carbon dioxide the atmosphere once contained. (IV) Skiing on glaciers is popular in the Alps. (V) The oldest samples take us back about 800,000 years.
+= Parça buzulların iklim arşivi olarak kullanımını anlatır.
+- I | Benzetmeyle konu.
+- II | their buzullara gönderir.
+- III | them hava kabarcıklarıdır.
++ IV | Kayak buzul arşiviyle ilgisizdir.
+- V | samples III'teki incelemeye bağlanır.
+! Bilimsel kullanım zinciri: arşiv → kabarcık → ölçüm → yaş.
+@irrelevant||K|2
+? (I) Tea arrived in England in the seventeenth century as an expensive luxury. (II) High taxes made it so costly that much of it was brought in illegally. (III) When the tax was cut in 1784, smuggling came to an end almost overnight. (IV) Coffee plants grow best at high altitudes. (V) Tea soon became the everyday drink of rich and poor alike.
+= Parça çayın İngiltere'de yaygınlaşmasını anlatır.
+- I | Konuyu tanıtır.
+- II | it çaydır; vergi sorunu.
+- III | the tax II'ye gönderir.
++ IV | Kahve bitkisi çayın öyküsüyle ilgisizdir.
+- V | Vergi indiriminin sonucunu verir.
+! Benzer ürün (coffee) sık kullanılan bir tuzaktır.
+@irrelevant||P|2
+? (I) Loneliness is now regarded as a serious risk to health. (II) Its effect on life expectancy has been compared to that of smoking. (III) The United Kingdom even appointed a minister for loneliness in 2018. (IV) Doctors there can send patients to clubs and walking groups instead of giving them pills. (V) Walking shoes should be replaced every year.
+= Parça yalnızlığın sağlık sorunu olarak ele alınmasını anlatır.
+- I | Konuyu tanıtır.
+- II | Its yalnızlığa gönderir.
+- III | even ile önlemi verir.
+- IV | there İngiltere'dir.
++ V | Yürüyüş ayakkabısı yalnızlıkla ilgisizdir.
+! Son cümle bir ayrıntının (walking) ayrıntısına sapar.
+@irrelevant||C|2
+? (I) Mount Everest was first climbed in 1953. (II) Salt marshes lie between the land and the sea. (III) Their dense plants slow the waves and protect the coast from storms. (IV) They also store far more carbon per hectare than most forests. (V) Despite these benefits, nearly half of them have been destroyed.
+= Parça tuzlu bataklıkların yararlarını anlatır.
++ I | Everest'e tırmanış konu dışıdır; konu II'de başlar.
+- II | Konuyu tanıtır.
+- III | Their II'deki bataklıklardır.
+- IV | also ile ikinci yarar.
+- V | these benefits III ve IV'e gönderir.
+! II'nin tek başına giriş cümlesi olup olamayacağını dene.
+@irrelevant||A|2
+? (I) In Japan, many cracked cups are repaired with gold instead of being thrown away. (II) The technique, known as kintsugi, makes the damage visible rather than hiding it. (III) It reflects the idea that an object becomes more beautiful through its history. (IV) Trains in Japan are famous for being on time. (V) Today the method inspires artists and even psychologists around the world.
+= Parça kintsugi sanatını anlatır.
+- I | Konuyu tanıtır.
+- II | The technique I'e gönderir.
+- III | It kintsugi'dir.
++ IV | Trenlerin dakikliği onarım sanatıyla ilgisizdir.
+- V | the method kintsugi'ye gönderir.
+! Ülke ortak, konu farklı.
+@irrelevant||K|2
+? (I) Choice is usually considered a good thing. (II) Supermarkets are generally open until late in the evening. (III) When there are too many options, however, people often find it hard to decide. (IV) In one study, shoppers offered twenty-four kinds of jam bought far less than those offered six. (V) Later research suggests that the effect depends on how well people know what they want.
+= Parça fazla seçeneğin etkisini anlatır.
+- I | Yaygın görüş.
++ II | Süpermarketin açık olduğu saat seçimle ilgisizdir.
+- III | however I ile karşıtlık kurar.
+- IV | III'ü örnekler.
+- V | the effect III ve IV'teki etkidir.
+! however hangi cümleyle karşıtlık kuruyor? I ile; aradaki fazladır.
+@irrelevant||N|2
+? (I) Geothermal power uses heat from inside the Earth. (II) Unlike wind or sunlight, this source is available day and night. (III) Iceland covers most of its heating needs in this way. (IV) The country's population is smaller than that of many European cities. (V) Elsewhere, drilling deep enough to reach the heat is still too expensive.
+= Parça jeotermal enerjiyi anlatır.
+- I | Konuyu tanıtır.
+- II | this source ısıya gönderir.
+- III | in this way jeotermali anlatır.
++ IV | Nüfusun küçüklüğü enerji kaynağıyla ilgili değildir.
+- V | Elsewhere İzlanda ile karşıtlık kurar.
+! Bağlı görünen (The country's) ama konuyu ilerletmeyen cümle en zor tuzaktır.
+@irrelevant||H|2
+? (I) Archaeologists learn a great deal from ancient rubbish. (II) Broken pots and animal bones show what people ate and how they cooked. (III) Many museums do not allow visitors to take photographs. (IV) Even the size of a rubbish heap can reveal how many families lived in a place. (V) What was thrown away is often more honest than what was written down.
+= Parça arkeolojide eski çöplerin değerini anlatır.
+- I | Ana sav.
+- II | Savı örnekler.
++ III | Müzede fotoğraf yasağı çöplerin değeriyle ilgisizdir.
+- IV | Even ile ikinci örnek.
+- V | Genel sonuç.
+! Even, önceki örneğe (II) ekleme yapar.
+@irrelevant||G|2
+? (I) Cotton is the most widely grown fibre crop in the world. (II) It needs a long, warm season and plenty of water. (III) In Central Asia, rivers were diverted to supply the cotton fields. (IV) Wool, on the other hand, keeps the body warm in winter. (V) The Aral Sea, which those rivers fed, has almost disappeared as a result.
+= Parça pamuk üretiminin çevresel bedelini anlatır.
+- I | Konuyu tanıtır.
+- II | It pamuktur; su gereksinimi.
+- III | Suyun nereden geldiği.
++ IV | Yün, pamuğun su tüketimiyle ilgisizdir; on the other hand sahte bağ kurar.
+- V | those rivers III'teki nehirlerdir.
+! Bağlaç (on the other hand) cümleyi zincire sokmaya yetmez; anlamı denetle.
+@irrelevant||P|2
+? (I) Laughing with others makes people feel closer to one another. (II) It triggers the release of chemicals that reduce pain and stress. (III) We are thirty times more likely to laugh in company than when we are alone. (IV) Comedy films usually cost less to make than action films. (V) This suggests that laughter is above all a social signal, not a reaction to jokes.
+= Parça gülmenin toplumsal işlevini anlatır.
+- I | Konuyu tanıtır.
+- II | It gülmeye gönderir.
+- III | Kanıt verir.
++ IV | Film maliyeti gülmenin işleviyle ilgisizdir.
+- V | This III'teki bulguya gönderir.
+! This suggests … önündeki kanıta bağlanır: III.

@@ -1,0 +1,173 @@
+// katman|konu|kelime|tür|anlam; diğer anlam|aile|yakın|zıt|karıştırılan|zorluk
+health|S|onset|n|başlangıç (hastalık, belirti)|onset|beginning, start|end|outset|3
+> the {onset} of symptoms | belirtilerin başlangıcı
+> early {onset} | erken başlangıç
+> Treatment is most effective when it begins soon after the {onset} of the disease. | Tedavi, hastalığın başlangıcından kısa süre sonra başlarsa en etkilidir.
+health|S|prevalence|n|yaygınlık, görülme sıklığı|prevalent, prevail|frequency||prevention|3
+> a high {prevalence} | yüksek bir görülme sıklığı
+> the {prevalence} of asthma | astımın yaygınlığı
+> The {prevalence} of diabetes has doubled in many countries since 1990. | Diyabetin görülme sıklığı 1990'dan bu yana birçok ülkede iki katına çıktı.
+health|S|dosage|n|doz miktarı|dose|dose||usage|2
+> the recommended {dosage} | önerilen doz
+> adjust the {dosage} | dozu ayarlamak
+> The {dosage} must be reduced in patients with kidney disease. | Böbrek hastalarında doz azaltılmalıdır.
+health|S|contagious|adj|bulaşıcı|contagion|infectious||continuous|2
+> a highly {contagious} virus | çok bulaşıcı bir virüs
+> a {contagious} disease | bulaşıcı bir hastalık
+> Patients remain {contagious} for about five days after the fever appears. | Hastalar, ateş çıktıktan sonra yaklaşık beş gün bulaştırıcı kalır.
+health|S|benign|adj|iyi huylu, zararsız||harmless|malignant||3
+> a {benign} tumour | iyi huylu bir tümör
+> a {benign} growth | iyi huylu bir oluşum
+> The biopsy showed that the lump was {benign}, so no surgery was needed. | Biyopsi kitlenin iyi huylu olduğunu gösterdi, bu yüzden ameliyat gerekmedi.
+health|S|malignant|adj|kötü huylu|malignancy|cancerous|benign||3
+> a {malignant} tumour | kötü huylu bir tümör
+> {malignant} cells | kötü huylu hücreler
+> {Malignant} cells can spread to distant organs through the blood. | Kötü huylu hücreler kan yoluyla uzak organlara yayılabilir.
+health|S|inflammation|n|iltihaplanma, yangı|inflammatory, inflamed|||inflation|3
+> reduce {inflammation} | iltihabı azaltmak
+> chronic {inflammation} | süregen iltihap
+> Chronic {inflammation} of the arteries increases the risk of a heart attack. | Atardamarlardaki süregen iltihap, kalp krizi riskini artırır.
+health|S|vessel|n|damar; gemi||||vassal|2
+> a blood {vessel} | kan damarı
+> narrow {vessels} | dar damarlar
+> The drug widens the blood {vessels} and lowers blood pressure. | İlaç kan damarlarını genişletir ve tansiyonu düşürür.
+health|S|artery|n|atardamar|arterial|||vein|2
+> a blocked {artery} | tıkalı bir atardamar
+> the main {artery} | ana atardamar
+> Fat gradually builds up on the walls of the {arteries}. | Yağ, atardamarların duvarlarında yavaş yavaş birikir.
+health|S|immune|adj|bağışık|immunity, immunise|resistant|vulnerable|immense|2
+> the {immune} system | bağışıklık sistemi
+> an {immune} response | bağışıklık yanıtı
+> The {immune} system usually recognises the virus and destroys it. | Bağışıklık sistemi genellikle virüsü tanır ve yok eder.
+health|S|surgeon|n|cerrah|surgery, surgical|||sergeant|1
+> a heart {surgeon} | kalp cerrahı
+> an experienced {surgeon} | deneyimli bir cerrah
+> The {surgeon} removed the damaged tissue in less than an hour. | Cerrah hasarlı dokuyu bir saatten kısa sürede çıkardı.
+health|S|prognosis|n|hastalığın gidişatına ilişkin öngörü|prognostic|outlook||diagnosis|3
+> a poor {prognosis} | kötü bir gidişat öngörüsü
+> improve the {prognosis} | gidişatı iyileştirmek
+> The {prognosis} is excellent if the disease is treated early. | Hastalık erken tedavi edilirse gidişat çok iyidir.
+health|S|mortality|n|ölüm oranı, ölümlülük|mortal|death rate||morality|2
+> infant {mortality} | bebek ölümleri oranı
+> reduce {mortality} | ölüm oranını azaltmak
+> Clean water reduced infant {mortality} more than any medicine. | Temiz su, bebek ölümlerini herhangi bir ilaçtan daha çok azalttı.
+health|S|morbidity|n|hastalık oranı, hastalanma|morbid|||mortality|3
+> long-term {morbidity} | uzun dönemli hastalanma
+> {morbidity} rates | hastalanma oranları
+> Smoking remains a leading cause of {morbidity} among adults. | Sigara, yetişkinlerde hastalanmanın başlıca nedenlerinden biri olmayı sürdürüyor.
+health|S|screening|n|tarama (sağlık)|screen|||scream|2
+> cancer {screening} | kanser taraması
+> a {screening} programme | tarama programı
+> Regular {screening} makes it possible to detect the disease early. | Düzenli tarama, hastalığın erken saptanmasını mümkün kılar.
+health|S|placebo|n|plasebo, etkisiz ilaç|||||2
+> a {placebo} group | plasebo grubu
+> receive a {placebo} | plasebo almak
+> Half of the volunteers received a {placebo} instead of the real drug. | Gönüllülerin yarısı gerçek ilaç yerine plasebo aldı.
+health|S|clot|n|pıhtı|clotting|||cloth|3
+> a blood {clot} | kan pıhtısı
+> dissolve a {clot} | pıhtıyı eritmek
+> A blood {clot} in the brain can cause a stroke within minutes. | Beyindeki bir kan pıhtısı dakikalar içinde inmeye yol açabilir.
+health|S|secrete|v|salgılamak|secretion|release||secret|3
+> {secrete} a hormone | hormon salgılamak
+> {secrete} insulin | insülin salgılamak
+> The pancreas {secretes} insulin when the level of sugar in the blood rises. | Kandaki şeker düzeyi yükselince pankreas insülin salgılar.
+health|S|remission|n|hastalığın gerilemesi, yatışma dönemi|||relapse|emission|3
+> go into {remission} | yatışma dönemine girmek
+> complete {remission} | tam gerileme
+> More than half of the patients were in {remission} after one year. | Hastaların yarısından çoğu bir yıl sonra yatışma dönemindeydi.
+health|S|comorbidity|n|eşlik eden hastalık|comorbid||||3
+> a common {comorbidity} | sık görülen eşlik eden hastalık
+> patients with {comorbidities} | eşlik eden hastalıkları olan hastalar
+> High blood pressure is the most frequent {comorbidity} in this group. | Yüksek tansiyon bu grupta en sık eşlik eden hastalıktır.
+health|S|dietary|adj|beslenmeyle ilgili|diet|nutritional|||2
+> {dietary} habits | beslenme alışkanlıkları
+> {dietary} fibre | besinsel lif
+> Small {dietary} changes can lower cholesterol within weeks. | Beslenmedeki küçük değişiklikler kolesterolü haftalar içinde düşürebilir.
+health|S|rehabilitation|n|iyileştirme, rehabilitasyon|rehabilitate|recovery|||2
+> a {rehabilitation} programme | rehabilitasyon programı
+> cardiac {rehabilitation} | kalp rehabilitasyonu
+> {Rehabilitation} should begin as soon as the patient can walk. | Rehabilitasyon, hasta yürüyebildiği anda başlamalıdır.
+science|B|velocity|n|hız (yönlü)||speed||viscosity|3
+> wind {velocity} | rüzgâr hızı
+> measure the {velocity} | hızı ölçmek
+> The {velocity} of the river increases where the channel becomes narrow. | Nehrin hızı, yatağın daraldığı yerde artar.
+science|B|calibrate|v|ayarlamak, kalibre etmek|calibration|adjust||celebrate|3
+> {calibrate} an instrument | bir aleti kalibre etmek
+> {calibrate} the scale | tartıyı ayarlamak
+> Engineers {calibrate} the sensors before every flight. | Mühendisler algılayıcıları her uçuştan önce kalibre eder.
+science|B|dissolve|v|çözünmek, çözmek||melt|||2
+> {dissolve} in water | suda çözünmek
+> {dissolve} the salt | tuzu çözmek
+> Oxygen {dissolves} more easily in cold water than in warm water. | Oksijen soğuk suda ılık sudakinden daha kolay çözünür.
+science|C|sediment|n|tortu, çökelti|sedimentation, sedimentary|deposit||sentiment|3
+> a layer of {sediment} | bir tortu katmanı
+> river {sediments} | nehir çökeltileri
+> Pollen trapped in the {sediment} reveals what the climate was once like. | Tortuda hapsolmuş polenler, iklimin bir zamanlar nasıl olduğunu gösterir.
+science|N|turbine|n|türbin|||||1
+> a wind {turbine} | rüzgâr türbini
+> install {turbines} | türbin kurmak
+> Each {turbine} produces enough electricity for a thousand homes. | Her türbin bin eve yetecek elektrik üretir.
+science|B|friction|n|sürtünme||||fraction|2
+> reduce {friction} | sürtünmeyi azaltmak
+> {friction} between surfaces | yüzeyler arasındaki sürtünme
+> Oil reduces the {friction} between the moving parts of an engine. | Yağ, motorun hareketli parçaları arasındaki sürtünmeyi azaltır.
+science|C|evaporate|v|buharlaşmak|evaporation||condense|elaborate|2
+> {evaporate} quickly | hızla buharlaşmak
+> water {evaporates} | su buharlaşır
+> Much of the rain {evaporates} before it reaches the ground. | Yağmurun büyük bölümü yere ulaşmadan buharlaşır.
+social|T|migrate|v|göç etmek|migration, migrant|move||mitigate|1
+> {migrate} to cities | şehirlere göç etmek
+> {migrate} from rural areas | kırsaldan göç etmek
+> Thousands of families {migrated} to the coast in search of work. | Binlerce aile iş arayarak kıyıya göç etti.
+social|K|monopoly|n|tekel|monopolise|||monotony|3
+> hold a {monopoly} | tekeli elinde tutmak
+> break up a {monopoly} | bir tekeli dağıtmak
+> For decades, a single company held a {monopoly} on telephone services. | Onlarca yıl boyunca tek bir şirket telefon hizmetlerinde tekeli elinde tuttu.
+social|H|dynasty|n|hanedan|dynastic|||density|3
+> found a {dynasty} | hanedan kurmak
+> the ruling {dynasty} | yönetimdeki hanedan
+> The {dynasty} ruled the region for almost three centuries. | Hanedan, bölgeyi yaklaşık üç yüzyıl yönetti.
+social|P|empathy|n|duygudaşlık, empati|empathise, empathic|understanding|indifference|sympathy|2
+> feel {empathy} | empati duymak
+> a lack of {empathy} | empati eksikliği
+> Reading novels appears to strengthen {empathy} in teenagers. | Roman okumak, ergenlerde empatiyi güçlendiriyor gibi görünüyor.
+social|E|pedagogy|n|öğretim bilimi, pedagoji|pedagogical|teaching||demagogy|3
+> modern {pedagogy} | çağdaş pedagoji
+> {pedagogy} and practice | pedagoji ve uygulama
+> New technology does not automatically lead to better {pedagogy}. | Yeni teknoloji kendiliğinden daha iyi bir öğretim yaratmaz.
+social|A|folklore|n|halk bilimi, halk kültürü|folkloric||||2
+> local {folklore} | yerel halk kültürü
+> the {folklore} of the region | bölgenin halk kültürü
+> Many of these tales survive only in local {folklore}. | Bu masalların çoğu yalnızca yerel halk kültüründe yaşıyor.
+extended|T|hitherto|adv|şimdiye dek, o zamana kadar||until now|||3
+> a {hitherto} unknown species | şimdiye dek bilinmeyen bir tür
+> {hitherto} ignored | o zamana kadar göz ardı edilmiş
+> The excavation revealed a {hitherto} unknown writing system. | Kazı, o zamana kadar bilinmeyen bir yazı sistemini ortaya çıkardı.
+extended|B|ubiquitous|adj|her yerde bulunan|ubiquity|widespread|rare||3
+> a {ubiquitous} technology | her yerde bulunan bir teknoloji
+> {ubiquitous} plastic waste | her yerde karşılaşılan plastik atık
+> Smartphones have become {ubiquitous} in less than twenty years. | Akıllı telefonlar yirmi yıldan kısa sürede her yerde bulunur hâle geldi.
+extended|T|scrutinise|v|ayrıntılı incelemek, mercek altına almak|scrutiny|examine|overlook||3
+> {scrutinise} the data | verileri ayrıntılı incelemek
+> {scrutinise} a proposal | bir öneriyi mercek altına almak
+> Independent experts {scrutinised} the results before they were published. | Bağımsız uzmanlar sonuçları yayımlanmadan önce ayrıntılı inceledi.
+extended|K|exacerbate|v|daha da kötüleştirmek|exacerbation|worsen|ease||3
+> {exacerbate} the problem | sorunu daha da kötüleştirmek
+> {exacerbate} the crisis | krizi derinleştirmek
+> The drought {exacerbated} the shortage of food in the region. | Kuraklık, bölgedeki gıda kıtlığını daha da kötüleştirdi.
+extended|H|precursor|n|öncü, öncül||forerunner|successor|pressure|3
+> a {precursor} of modern science | çağdaş bilimin öncüsü
+> an important {precursor} | önemli bir öncül
+> Alchemy is often seen as the {precursor} of modern chemistry. | Simya çoğu zaman çağdaş kimyanın öncüsü olarak görülür.
+extended|B|corroborate|v|(kanıtla) doğrulamak, desteklemek|corroboration|confirm|contradict|collaborate|3
+> {corroborate} a theory | bir kuramı doğrulamak
+> {corroborate} the findings | bulguları desteklemek
+> Later experiments {corroborated} the original findings. | Sonraki deneyler özgün bulguları doğruladı.
+extended|T|dichotomy|n|ikilik, karşıtlık|dichotomous||||3
+> a false {dichotomy} | yanlış bir ikilik
+> the {dichotomy} between nature and culture | doğa ile kültür arasındaki ikilik
+> The author rejects the simple {dichotomy} between reason and emotion. | Yazar, akıl ile duygu arasındaki basit ikiliği reddeder.
+extended|E|cursory|adj|üstünkörü, gelişigüzel||superficial|thorough||3
+> a {cursory} glance | üstünkörü bir bakış
+> a {cursory} examination | üstünkörü bir inceleme
+> Even a {cursory} reading of the report reveals several errors. | Raporun üstünkörü bir okunuşu bile birkaç hatayı ortaya çıkarır.

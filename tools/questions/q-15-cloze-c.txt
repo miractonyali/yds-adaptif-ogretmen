@@ -1,0 +1,380 @@
+@@cloze|S|The first operations without pain|2
+Before 1846, surgery was a terrifying experience. Patients had to (1)____ down while the surgeon worked as quickly as possible. That year, a dentist in Boston (2)____ that breathing in a gas called ether could make a patient unconscious. The news spread rapidly, and within months the method (3)____ in London and Paris. Surgeons no longer needed to hurry, (4)____ allowed them to attempt far more complex operations. Many patients, however, still died of infection, a problem that was not solved (5)____ doctors began to clean their hands and instruments.
+= 1846'dan önce ameliyat korkunç bir deneyimdi. Cerrah olabildiğince hızlı çalışırken hastaların tutulması gerekirdi. O yıl Boston'da bir diş hekimi, eter denen gazı solumanın hastayı bilinçsiz yapabildiğini gösterdi. Haber hızla yayıldı ve yöntem birkaç ay içinde Londra ve Paris'te kullanılıyordu. Cerrahların artık acele etmesi gerekmiyordu; bu da çok daha karmaşık ameliyatları denemelerine olanak verdi. Ancak birçok hasta hâlâ enfeksiyondan ölüyordu; bu sorun doktorlar ellerini ve aletlerini temizlemeye başlayana kadar çözülmedi.
+? 1|passive|Cerrah çalışırken hastaların tutulması gerekirdi.
++ be held | tutulmak | Hastalar tutulur: had to be V3.
+- hold | tutmak | Hasta tutan değil tutulandır. #grammar
+- be holding | tutuyor olmak | Etken. #grammar
+- have held | tutmuş olmak | Etken. #grammar
+- holding | tutma | had to'dan sonra V1 gerekir. #grammar
+! had to + be V3: edilgen.
+? 2|-|Bir diş hekimi eterin hastayı bilinçsiz yapabildiğini gösterdi.
++ demonstrated | gösterdi, kanıtladı | Ardından yöntem yayılıyor.
+- doubted | kuşku duydu | Yayılmayla uyuşmaz. #vocab
+- denied | yadsıdı | Yayılmayla uyuşmaz. #vocab
+- forgot | unuttu | Bağlama uymaz. #vocab
+- regretted | pişman oldu | Bağlama uymaz. #vocab
+! demonstrate that = göstermek, kanıtlamak.
+? 3|passive|Yöntem birkaç ay içinde Londra ve Paris'te kullanılıyordu.
++ was being used | kullanılıyordu | Geçmişte süren edilgen.
+- was using | kullanıyordu | Etken. #grammar
+- is being used | kullanılıyor | Zaman uyumsuz. #tense
+- has been used | kullanıldı | Geçmiş anlatı. #tense
+- will be used | kullanılacak | Zaman uyumsuz. #tense
+! within months + geçmiş anlatı: was being V3.
+? 4|relative|Acele gerekmiyordu; bu da karmaşık ameliyatlara olanak verdi.
++ which | bu da | Bütün cümleye gönderir.
+- that | ki | Virgülden sonra olmaz. #grammar
+- who | -en | Kişi değil, durum. #grammar
+- what | -en şey | Bağlamaz. #grammar
+- where | -dığı yer | Özne gerekir. #grammar
+! Cümle, + which + fiil = "bu da …".
+? 5|adverbial-clauses|Doktorlar temizlemeye başlayana kadar çözülmedi.
++ until | -ene kadar | not … until.
+- since | -den beri | Zaman uyumsuz. #connector
+- while | -irken | not … until kalıbı. #connector
+- unless | -medikçe | Koşul değil. #connector
+- after | -dikten sonra | Anlam ters: temizledikten sonra çözüldü. #trap
+! was not solved until … = ancak …-ince çözüldü.
+@@cloze|C|Listening to the forest|3
+Ecologists are finding new ways to monitor wildlife. In several rainforests, small microphones (1)____ to the trees and left there for months. The recordings are then analysed by software (2)____ can recognise the calls of hundreds of species. This method is much cheaper (3)____ sending teams of experts into the forest, and it causes less disturbance. It also has another use: the sound of a chainsaw can be detected immediately, (4)____ rangers to stop illegal cutting. The researchers admit, though, that many animals make no sound at all and must still be counted (5)____ the traditional way.
+= Çevrebilimciler yaban hayatını izlemenin yeni yollarını buluyor. Birkaç yağmur ormanında küçük mikrofonlar ağaçlara bağlanıp aylarca orada bırakılıyor. Kayıtlar sonra yüzlerce türün sesini tanıyabilen bir yazılımla çözümleniyor. Bu yöntem ormana uzman ekipleri göndermekten çok daha ucuz ve daha az rahatsızlık veriyor. Başka bir yararı da var: motorlu testere sesi hemen algılanabiliyor ve böylece korucular yasa dışı kesimi durdurabiliyor. Ancak araştırmacılar birçok hayvanın hiç ses çıkarmadığını ve hâlâ geleneksel yolla sayılması gerektiğini kabul ediyor.
+? 1|passive|Küçük mikrofonlar ağaçlara bağlanıp bırakılıyor.
++ are attached | bağlanır | (are) left ile paralel edilgen.
+- attach | bağlar | Mikrofon bağlamaz. #grammar
+- have attached | bağladı | Etken. #grammar
+- were attaching | bağlıyordu | Etken ve zaman uyumsuz. #grammar
+- to be attached | bağlanmak üzere | Çekimli fiil gerekir. #grammar
+! and left → edilgen paralelliği.
+? 2|relative|Yüzlerce türün sesini tanıyabilen yazılım.
++ which | -en | software + özne görevli zamir.
+- who | -en (kişi) | Yazılım kişi değil. #grammar
+- whose | -in | Ardından isim ister. #grammar
+- what | -en şey | Önünde isim var. #grammar
+- whom | ki onu | Kişi ve nesne. #grammar
+! cansız isim + which/that + fiil.
+? 3|comparison|Uzman ekipleri göndermekten çok daha ucuz.
++ than | -den | cheaper than.
+- as | kadar | as … as gerekir. #grammar
+- from | -den | Karşılaştırmada than. #trap
+- to | -e | Karşılaştırmada than. #grammar
+- by | -e göre | Karşılaştırmada than. #grammar
+! -er … than.
+? 4|participle|Testere sesi algılanıyor, böylece korucular durdurabiliyor.
++ enabling | olanak vererek | Sonuç bildiren V-ing; enable X to V.
+- enabled | olanak verilen | Edilgen anlam. #grammar
+- enables | olanak verir | Bağlaçsız ikinci fiil. #grammar
+- to be enabled | olanak verilmek | Anlam bozuk. #grammar
+- having been enabled | olanak verilmiş olarak | Edilgen. #grammar
+! Cümle, + V-ing = "böylece …-ır".
+? 5|prepositions|Hâlâ geleneksel yolla sayılmalı.
++ in | -de/-le | in the traditional way.
+- on | üzerinde | on the way = yolda. #trap
+- with | ile | way ile in kullanılır. #trap
+- at | -de | way ile in kullanılır. #grammar
+- for | için | way ile in kullanılır. #grammar
+! in a … way = … biçimde.
+@@cloze|B|Why bridges need gaps|2
+Anyone who has driven over a large bridge will have noticed narrow metal gaps in the road. These are not mistakes; they are there because materials (1)____ when they become warm. A steel bridge one kilometre long may be half a metre longer in summer than (2)____ winter. (3)____ there were no gaps, the road surface would bend or crack. The Eiffel Tower, too, grows by about fifteen centimetres on hot days. Engineers must (4)____ take temperature into account from the very beginning. In the past, failing to (5)____ so led to several serious railway accidents.
+= Büyük bir köprüden arabayla geçen herkes yoldaki dar metal boşlukları fark etmiştir. Bunlar hata değildir; malzemeler ısınınca genleştiği için oradadırlar. Bir kilometrelik çelik köprü yazın kışınkinden yarım metre uzun olabilir. Boşluklar olmasa yol yüzeyi bükülür ya da çatlardı. Eyfel Kulesi de sıcak günlerde yaklaşık on beş santimetre uzar. Bu yüzden mühendisler sıcaklığı en baştan hesaba katmalıdır. Geçmişte bunu yapmamak birkaç ciddi tren kazasına yol açtı.
+? 1|-|Malzemeler ısınınca genleşir.
++ expand | genleşir | Yazın köprü uzuyor.
+- shrink | büzülür | Anlam ters. #vocab
+- melt | erir | Boşluğu açıklamaz. #trap
+- vanish | kaybolur | Bağlama uymaz. #vocab
+- float | yüzer | Bağlama uymaz. #vocab
+! longer in summer → expand.
+? 2|prepositions|Yazın kışınkinden daha uzun.
++ in | -de | in summer / in winter.
+- on | -de | Mevsimle in kullanılır. #grammar
+- at | -de | Mevsimle in kullanılır. #grammar
+- of | -nin | Mevsimle in kullanılır. #grammar
+- by | -e kadar | Mevsimle in kullanılır. #grammar
+! longer in summer than in winter: paralel edat.
+? 3|conditionals|Boşluklar olmasa yol çatlardı.
++ If | eğer | there were … would bend: 2. tip koşul.
+- Unless | -medikçe | no gaps ile çift olumsuz, anlam bozulur. #trap
+- Although | -e rağmen | Koşul gerekir. #connector
+- Since | -dığı için | would ile koşul gerekir. #connector
+- Until | -e kadar | Koşul gerekir. #connector
+! were … would V1 → If.
+? 4|conj-cause-result|Bu yüzden mühendisler sıcaklığı hesaba katmalı.
++ therefore | bu yüzden | Önceki olgulardan sonuç.
+- nevertheless | yine de | Zıtlık yok. #connector
+- otherwise | yoksa | Koşul sonucu değil. #connector
+- instead | bunun yerine | Seçenek yok. #connector
+- similarly | benzer biçimde | Benzerlik değil sonuç. #connector
+! Olgu → must … therefore.
+? 5|gerund-infinitive|Bunu yapmamak kazalara yol açtı.
++ do | yapmak | fail to do so; so = hesaba katmak.
+- make | yapmak | make so kalıbı yok. #trap
+- doing | yapma | fail to V1. #grammar
+- have | sahip olmak | have so olmaz. #vocab
+- be done | yapılmak | Etken gerekir. #grammar
+! do so = az önce söylenen eylemi yapmak.
+@@cloze|E|Learning from mistakes|2
+Many students are afraid of making mistakes, yet errors can be a powerful tool for learning. In one experiment, a group of students (1)____ to guess the answers before they were taught the material. (2)____ almost all their guesses were wrong, they later remembered the correct answers better than those who had simply studied them. The brain seems to pay (3)____ attention when it discovers that it has been wrong. The effect works only if the correct answer is given soon afterwards; (4)____, the mistake itself may be learned. Teachers should therefore create a classroom in which pupils do not (5)____ giving a wrong answer.
+= Birçok öğrenci hata yapmaktan korkar, ama hatalar güçlü bir öğrenme aracı olabilir. Bir deneyde bir grup öğrenciden konu öğretilmeden önce yanıtları tahmin etmeleri istendi. Tahminlerinin neredeyse tümü yanlış olsa da sonradan doğru yanıtları, onları yalnızca çalışanlardan daha iyi hatırladılar. Beyin yanıldığını fark edince daha çok dikkat ediyor gibi görünüyor. Etki yalnızca doğru yanıt kısa süre sonra verilirse işe yarar; yoksa yanlışın kendisi öğrenilebilir. Bu yüzden öğretmenler, öğrencilerin yanlış yanıt vermeye aldırmadığı bir sınıf yaratmalıdır.
+? 1|passive|Bir grup öğrenciden tahmin etmeleri istendi.
++ was asked | istendi | group öznesi; geçmiş edilgen.
+- asked | istedi | Etken. #grammar
+- has asked | istedi | Etken. #grammar
+- is asked | istenir | Geçmiş deney. #tense
+- was asking | istiyordu | Etken. #grammar
+! be asked to V = -mesi istenmek.
+? 2|conj-contrast|Tahminler yanlış olsa da daha iyi hatırladılar.
++ Although | -e rağmen | wrong ↔ remembered better.
+- Because | çünkü | Beklenmedik sonuç var. #connector
+- If | eğer | Gerçek olay. #connector
+- Despite | -e rağmen | İsim ister. #connector
+- Whereas | oysa | İki özne karşılaştırılmıyor. #connector
+! Beklenmedik sonuç + tam cümle → although.
+? 3|-|Beyin yanıldığını fark edince daha çok dikkat eder.
++ more | daha çok | pay more attention; yanılma etkisi.
+- less | daha az | Öğrenmeyle çelişir. #trap
+- few | az | attention sayılamaz. #grammar
+- many | çok | attention sayılamaz. #grammar
+- no | hiç | Öğrenmeyle çelişir. #trap
+! attention sayılamaz: much/more/less.
+? 4|conj-contrast|Yoksa yanlışın kendisi öğrenilebilir.
++ otherwise | yoksa | only if … ; otherwise.
+- moreover | ayrıca | Ekleme değil. #connector
+- likewise | aynı şekilde | Benzerlik yok. #connector
+- as a result | sonuç olarak | Koşulun gerçekleşmediği durum. #trap
+- for example | örneğin | Örnek değil. #connector
+! only if A; otherwise B = A olmazsa B.
+? 5|gerund-infinitive|Öğrenciler yanlış yanıt vermeye aldırmaz.
++ mind | aldırmak | mind + V-ing.
+- hesitate | duraksamak | hesitate to V. #grammar
+- want | istemek | want to V; anlam ters. #grammar
+- decide | karar vermek | decide to V. #grammar
+- agree | razı olmak | agree to V. #grammar
+! not mind V-ing = -mekten çekinmemek.
+@@cloze|K|The gig economy|3
+Millions of people now earn their living through apps that connect them with customers. Supporters say that such work gives people the freedom to choose (1)____ hours they work. Critics reply that this freedom is limited, (2)____ drivers and couriers have to accept almost every order to earn enough. Because they are officially self-employed, they are not entitled (3)____ sick pay or holidays. In 2021, Britain's highest court (4)____ that the drivers of one company were in fact workers. Since then, several countries (5)____ laws to protect people in similar jobs.
+= Milyonlarca insan artık geçimini onları müşterilerle buluşturan uygulamalardan sağlıyor. Destekleyenler bu tür işin insanlara hangi saatlerde çalışacaklarını seçme özgürlüğü verdiğini söylüyor. Eleştirenler, sürücü ve kuryeler yeterince kazanmak için neredeyse her siparişi kabul etmek zorunda olduğundan bu özgürlüğün sınırlı olduğunu söylüyor. Resmen kendi hesabına çalıştıkları için hastalık ücreti ya da izin hakları yok. 2021'de İngiltere'nin en yüksek mahkemesi bir şirketin sürücülerinin aslında işçi olduğuna karar verdi. O zamandan beri birkaç ülke benzer işlerdeki insanları korumak için yasalar çıkardı.
+? 1|noun-clauses|Hangi saatlerde çalışacaklarını seçme özgürlüğü.
++ which | hangi | choose which hours they work.
+- that | ki | Seçim soru sözcüğü ister. #grammar
+- how | nasıl | hours isminin önünde olmaz. #grammar
+- whom | kimi | Kişi değil. #grammar
+- when | ne zaman | hours isminin önünde olmaz. #trap
+! choose which + isim + özne + fiil.
+? 2|conj-cause-result|Çünkü sürücüler neredeyse her siparişi kabul etmek zorunda.
++ as | -dığı için | Sınırlılığın nedeni.
+- so that | -sin diye | Amaç değil. #connector
+- unless | -medikçe | Koşul değil. #connector
+- despite | -e rağmen | İsim ister. #connector
+- though | -e rağmen | Neden var, zıtlık yok. #connector
+! limited, as … = çünkü.
+? 3|dependent-prepositions|Hastalık ücreti hakları yok.
++ to | -e | be entitled to.
+- for | için | Kalıp to ile. #grammar
+- of | -nin | Kalıp to ile. #grammar
+- with | ile | Kalıp to ile. #grammar
+- on | -de | Kalıp to ile. #grammar
+! be entitled to + isim = -e hakkı olmak.
+? 4|-|Mahkeme sürücülerin işçi olduğuna karar verdi.
++ ruled | hükmetti | court + rule that.
+- hoped | umdu | Mahkeme kararı değil. #vocab
+- pretended | -mış gibi yaptı | Bağlama uymaz. #vocab
+- wondered | merak etti | whether ister. #vocab
+- wished | diledi | Bağlama uymaz. #vocab
+! a court rules that … = hükmetmek.
+? 5|tense-present-perfect|O zamandan beri birkaç ülke yasa çıkardı.
++ have passed | çıkardı | Since then + çoğul özne.
+- passed | çıkardı | Since then perfect ister. #tense
+- had passed | çıkarmıştı | Bugüne uzanıyor. #tense
+- pass | çıkarır | Since then perfect ister. #tense
+- has passed | çıkardı (tekil) | Özne çoğul. #grammar
+! Since then → have/has V3; pass a law = yasa çıkarmak.
+@@cloze|H|Letters from a Roman fort|2
+In 1973, archaeologists working near Hadrian's Wall in northern England (1)____ some thin pieces of wood covered with writing. They turned out to be letters and lists written by Roman soldiers (2)____ 1,900 years ago. The wood had survived (3)____ the ground was wet and contained no oxygen. One letter thanks a friend for a gift of socks and underwear; (4)____ is an invitation to a birthday party, sent by one officer's wife to another. No other source gives us (5)____ a direct view of everyday life on the edge of the empire.
+= 1973'te kuzey İngiltere'de Hadrianus Duvarı yakınında çalışan arkeologlar, üzeri yazıyla kaplı ince tahta parçalarına rastladı. Bunların yaklaşık 1.900 yıl önce Romalı askerlerce yazılmış mektuplar ve listeler olduğu anlaşıldı. Toprak ıslak ve oksijensiz olduğu için tahta korunmuştu. Bir mektup bir arkadaşa armağan ettiği çorap ve iç çamaşırı için teşekkür eder; bir başkası bir subayın eşinin diğerine yolladığı doğum günü davetidir. Başka hiçbir kaynak bize imparatorluğun sınırındaki günlük yaşama böyle doğrudan bir bakış sunmaz.
+? 1|-|Arkeologlar ince tahta parçalarına rastladı.
++ came across | rastladı | Kazıda beklenmedik buluş.
+- gave up | vazgeçti | Bağlama uymaz. #vocab
+- put off | erteledi | Bağlama uymaz. #vocab
+- looked after | baktı, ilgilendi | Bağlama uymaz. #vocab
+- ran out of | tüketti | Bağlama uymaz. #vocab
+! come across = rastlantıyla bulmak.
+? 2|quantifiers|Yaklaşık 1.900 yıl önce yazılmış.
++ about | yaklaşık | sayı önünde yaklaşık.
+- since | -den beri | ago ile kullanılmaz. #grammar
+- during | sırasında | ago ile kullanılmaz. #grammar
+- until | -e kadar | Bağlama uymaz. #grammar
+- for | boyunca | ago ile kullanılmaz. #trap
+! about/nearly/over + sayı + years ago.
+? 3|conj-cause-result|Toprak ıslak ve oksijensiz olduğu için korunmuştu.
++ because | -dığı için | Korunmanın nedeni; ardından cümle.
+- because of | nedeniyle | İsim ister. #trap
+- so | bu yüzden | Neden–sonuç ters. #connector
+- although | -e rağmen | Oksijensizlik korunmayı açıklar. #connector
+- in case | -me ihtimaline karşı | Önlem değil. #connector
+! because + cümle; because of + isim.
+? 4|determiners|Bir başkası doğum günü davetidir.
++ another | bir başkası | One …; another … (ikiden çok mektup).
+- other | diğer | Tek başına özne olmaz. #grammar
+- others | başkaları | is tekil. #grammar
+- the others | diğerleri | is tekil. #grammar
+- every | her | Tek başına özne olmaz. #grammar
+! one … another …: çok sayıdakinden ikisi.
+? 5|determiners|Böyle doğrudan bir bakış.
++ such | böyle | such + a + sıfat + isim.
+- so | o kadar | so direct a view sırası gerekir. #trap
+- very | çok | a'dan önce gelmez. #grammar
+- too | fazla | a'dan önce gelmez. #grammar
+- quite | oldukça | No other source … karşılaştırmasına uymaz. #context
+! such a + sıfat + isim.
+@@cloze|G|The banana we almost lost|3
+The banana that our grandparents ate was not the one (1)____ in shops today. Until the 1950s, almost all exported bananas belonged to a type called Gros Michel, (2)____ was said to be sweeter. Then a fungus spread through the plantations of Central America, and growers had no choice but (3)____ to a different variety, the Cavendish. Since all Cavendish plants are genetically identical, a disease that kills one can kill them (4)____. A new form of the fungus is now spreading, and scientists fear that history (5)____ repeat itself.
+= Büyükanne ve büyükbabalarımızın yediği muz bugün dükkânlarda satılan muz değildi. 1950'lere kadar dışsatımı yapılan muzların neredeyse tümü, daha tatlı olduğu söylenen Gros Michel adlı türdendi. Sonra bir mantar Orta Amerika plantasyonlarına yayıldı ve üreticilerin farklı bir çeşide, Cavendish'e geçmekten başka seçeneği kalmadı. Bütün Cavendish bitkileri genetik olarak özdeş olduğundan birini öldüren hastalık hepsini öldürebilir. Mantarın yeni bir biçimi şimdi yayılıyor ve bilim insanları tarihin tekrarlanabileceğinden korkuyor.
+? 1|reduced-relative|Bugün dükkânlarda satılan muz.
++ sold | satılan | which is sold → sold.
+- selling | satan | Muz satmaz. #grammar
+- sells | satar | İkinci çekimli fiil. #grammar
+- to sell | satmak için | Anlam uymaz. #grammar
+- is sold | satılır | Bağlaç yok. #grammar
+! the one + V3 = -ılan.
+? 2|relative|Daha tatlı olduğu söylenen tür.
++ which | ki o | Virgüllü, özne.
+- that | ki | Virgülden sonra olmaz. #grammar
+- who | -en (kişi) | Kişi değil. #grammar
+- where | -dığı yer | Özne eksik. #grammar
+- whose | -in | Ardından isim ister. #grammar
+! , which + fiil.
+? 3|gerund-infinitive|Farklı bir çeşide geçmekten başka seçenekleri yoktu.
++ to switch | geçmek | have no choice but to V.
+- switching | geçme | Kalıp to V ile. #grammar
+- switched | geçti | Kalıp to V ile. #grammar
+- switch | geçmek | to gerekir. #grammar
+- be switched | geçirilmek | Etken ve to gerekir. #grammar
+! have no choice/option but to V.
+? 4|pronouns|Birini öldüren hastalık hepsini öldürebilir.
++ all | hepsini | them all = hepsi.
+- both | ikisini | İki değil çok bitki. #trap
+- each | her birini | them each burada kullanılmaz; bütünlük all ile. #grammar
+- every | her | Zamirden sonra gelmez. #grammar
+- none | hiçbirini | Anlam ters. #trap
+! one ↔ them all.
+? 5|modals|Tarih tekrarlanabilir diye korkuyorlar.
++ may | -ebilir | fear that … may: olasılık.
+- must | -meli | Zorunluluk değil. #grammar
+- should | -meli | Öneri değil. #grammar
+- needs to | gerek | Gereklilik değil. #grammar
+- used to | eskiden | Gelecek kaygısı. #tense
+! fear/worry that + may/might/will.
+@@cloze|P|The spotlight effect|2
+Have you ever walked into a room feeling that everyone was looking at you? Psychologists call this the spotlight effect. In one study, students had to wear an embarrassing T-shirt and were then asked (1)____ people in the room had noticed it. They believed that about half (2)____; in fact, fewer than a quarter could remember it. We are at the centre of our own world, (3)____ we easily forget that others are at the centre of theirs. (4)____ this can be a great relief. The next time you say something foolish, remember that most people are too busy worrying about (5)____ to notice.
+= Hiç herkesin size baktığını hissederek bir odaya girdiniz mi? Psikologlar buna sahne ışığı etkisi der. Bir çalışmada öğrenciler utanç verici bir tişört giymek zorundaydı ve sonra odadaki kaç kişinin bunu fark ettiği soruldu. Yaklaşık yarısının fark ettiğine inanıyorlardı; aslında dörtte birinden azı hatırlayabildi. Kendi dünyamızın merkezindeyiz, bu yüzden başkalarının da kendilerininkinin merkezinde olduğunu kolayca unuturuz. Bunu bilmek büyük bir rahatlama olabilir. Bir daha aptalca bir şey söylediğinizde, çoğu insanın fark edemeyecek kadar kendi derdine düştüğünü hatırlayın.
+? 1|noun-clauses|Odadaki kaç kişinin fark ettiği soruldu.
++ how many | kaç | people sayılabilir; dolaylı soru.
+- how much | ne kadar | people sayılabilir. #grammar
+- how often | ne sıklıkta | people ismiyle kullanılmaz. #grammar
+- how long | ne kadar süre | people ismiyle kullanılmaz. #grammar
+- how far | ne kadar uzak | people ismiyle kullanılmaz. #grammar
+! about half → miktar sorusu: how many.
+? 2|tense-past-perfect|Yaklaşık yarısının fark ettiğine inanıyorlardı.
++ had | (fark etmişti) | had noticed yerine had.
+- have | (etti) | believed ile geçmiş gerekir. #tense
+- were | idi | noticed'in yardımcısı had. #grammar
+- do | (eder) | Zaman uyumsuz. #tense
+- would | (ederdi) | Önceki olay; gelecek değil. #tense
+! had noticed → yineleme yerine yalnız had.
+? 3|conj-cause-result|Bu yüzden başkalarını kolayca unuturuz.
++ so | bu yüzden | Merkezde olma → unutma.
+- because | çünkü | Neden–sonuç ters. #connector
+- unless | -medikçe | Koşul değil. #connector
+- whereas | oysa | Karşıtlık değil sonuç. #trap
+- in case | ihtimaline karşı | Önlem değil. #connector
+! neden, so + sonuç.
+? 4|gerund-infinitive|Bunu bilmek büyük rahatlama olabilir.
++ Knowing | bilmek | V-ing özne.
+- Know | bil | Özne olamaz. #grammar
+- Known | bilinen | Özne olamaz. #grammar
+- Having known | bilmiş olmak | Öncelik anlamı gereksiz. #tense
+- To be known | bilinmek | Edilgen anlam bozuk. #grammar
+! Cümle başında özne: V-ing.
+? 5|pronouns|Çoğu insan kendi derdine düşmüştür.
++ themselves | kendileri | özne most people = nesne.
+- them | onlar | Aynı kişi: dönüşlü gerekir. #grammar
+- their | onların | İsim ister. #grammar
+- itself | kendisi | Çoğul kişi. #grammar
+- ourselves | kendimiz | Özne most people. #trap
+! Özne = nesne → -self/-selves.
+@@cloze|D|Living alone|3
+In Stockholm, nearly half of all homes are occupied by just one person. Living alone was once seen as a sign of failure, but attitudes (1)____ considerably. Many people now choose it, and studies show that those who live alone often go out and meet friends (2)____ than married couples do. It does have costs, however. One person needs almost as much heating (3)____ a family of three, and small flats have become expensive. Architects are responding with buildings (4)____ residents have their own rooms but share kitchens and gardens. The aim is to make it possible to live alone without (5)____ lonely.
+= Stockholm'de evlerin neredeyse yarısında yalnızca bir kişi oturuyor. Yalnız yaşamak bir zamanlar başarısızlık işareti sayılırdı, ama tutumlar epey değişti. Birçok kişi artık bunu seçiyor ve araştırmalar yalnız yaşayanların evli çiftlerden daha sık dışarı çıkıp arkadaşlarıyla buluştuğunu gösteriyor. Ancak bedelleri de var. Bir kişi neredeyse üç kişilik aile kadar ısınma ister ve küçük daireler pahalandı. Mimarlar, sakinlerin kendi odası olduğu ama mutfak ve bahçeyi paylaştığı binalarla karşılık veriyor. Amaç, yalnızlık çekmeden yalnız yaşamayı olanaklı kılmak.
+? 1|tense-present-perfect|Tutumlar epey değişti.
++ have changed | değişti | once … but … bugüne uzanan değişim.
+- had changed | değişmişti | Geçmiş nokta yok. #tense
+- has changed | değişti (tekil) | attitudes çoğul. #grammar
+- were changed | değiştirildi | Edilgen gereksiz, bugünle bağ yok. #tense
+- will have changed | değişmiş olacak | Gelecek değil. #tense
+! once (eskiden) … now → have V3.
+? 2|comparison|Evli çiftlerden daha sık buluşurlar.
++ more often | daha sık | than ile zarf karşılaştırması.
+- often | sık sık | than ile olmaz. #grammar
+- most often | en sık | than ile olmaz. #grammar
+- as often | kadar sık | as ister. #grammar
+- oftener than | -den sık | than iki kez olur. #grammar
+! … than → more + zarf.
+? 3|comparison|Neredeyse üç kişilik aile kadar ısınma ister.
++ as | kadar | as much heating as.
+- than | -den | as much ile as. #grammar
+- like | gibi | as much ile as. #trap
+- so | o kadar | as much ile as. #grammar
+- such | böyle | as much ile as. #grammar
+! as much + isim + as.
+? 4|relative|Sakinlerin kendi odası olduğu ama mutfağı paylaştığı binalar.
++ where | -dığı | buildings + tam cümle.
+- which | ki | in which gerekir. #grammar
+- who | -en (kişi) | Binalar kişi değil. #grammar
+- what | -en şey | Önünde isim var. #grammar
+- that | ki | Tam cümle geliyor; edat gerekir. #grammar
+! Yer + where + özne + fiil + nesne.
+? 5|gerund-infinitive|Yalnızlık çekmeden.
++ feeling | hissetme | without + V-ing.
+- feel | hissetmek | Edattan sonra V-ing. #grammar
+- to feel | hissetmek | Edattan sonra to V olmaz. #grammar
+- felt | hissedilen | V-ing gerekir. #grammar
+- be feeling | hissediyor olmak | V-ing gerekir. #grammar
+! without + V-ing = -meden.
+@@cloze|N|Heat pumps|3
+A heat pump works like a refrigerator in reverse: it takes heat from the air outside and moves it (1)____ the house. Surprisingly, this is possible even (2)____ the temperature is below zero, because cold air still contains some heat. For every unit of electricity it uses, the machine (3)____ three or four units of heat. In Norway, where winters are severe, more than half of all homes already have one. The main (4)____ is the cost of installation, which is far higher than that of a gas boiler. Many governments therefore offer grants in order to persuade owners (5)____ their old heating systems.
+= Isı pompası tersine çalışan bir buzdolabı gibidir: dışarıdaki havadan ısı alıp eve taşır. Şaşırtıcı biçimde bu, soğuk hava hâlâ biraz ısı içerdiği için sıcaklık sıfırın altındayken bile olanaklıdır. Aygıt kullandığı her elektrik birimi için üç dört birim ısı sağlar. Kışların sert geçtiği Norveç'te evlerin yarısından fazlasında zaten bir tane var. Başlıca engel, gaz kazanınınkinden çok daha yüksek olan kurulum maliyetidir. Bu yüzden birçok hükümet, ev sahiplerini eski ısıtma sistemlerini değiştirmeye ikna etmek için destek sunuyor.
+? 1|prepositions|Isıyı evin içine taşır.
++ into | içine | outside → into the house.
+- out of | dışına | Yön ters. #trap
+- above | üstünde | Bağlama uymaz. #grammar
+- among | arasında | Bağlama uymaz. #grammar
+- since | -den beri | Yer değil zaman. #grammar
+! move … into: içeri doğru hareket.
+? 2|adverbial-clauses|Sıcaklık sıfırın altındayken bile.
++ when | -dığında | even when = -ken bile.
+- because | çünkü | Şaşırtıcılık açıklanmaz. #connector
+- despite | -e rağmen | İsim ister. #grammar
+- so that | -sin diye | Amaç değil. #connector
+- whether | -ıp -madığı | even whether olmaz. #grammar
+! even when/if = -ken/-se bile.
+? 3|-|Üç dört birim ısı sağlar.
++ provides | sağlar | Kullanılan elektriğe karşı elde edilen ısı.
+- wastes | israf eder | Üstünlükle çelişir. #vocab
+- requires | gerektirir | Isı girdi değil çıktı. #trap
+- prevents | önler | Bağlama uymaz. #vocab
+- borrows | ödünç alır | Bağlama uymaz. #vocab
+! uses … ↔ provides ….
+? 4|-|Başlıca engel kurulum maliyetidir.
++ obstacle | engel | Yüksek maliyet → olumsuz isim.
+- advantage | üstünlük | Maliyet yüksek. #trap
+- purpose | amaç | Bağlama uymaz. #vocab
+- evidence | kanıt | Bağlama uymaz. #vocab
+- solution | çözüm | Maliyet çözüm değil. #vocab
+! far higher cost → obstacle/drawback.
+? 5|gerund-infinitive|Eski sistemlerini değiştirmeye ikna etmek için.
++ to replace | değiştirmeye | persuade somebody to V.
+- replacing | değiştirme | persuade + kişi + to V. #grammar
+- replace | değiştirmek | to gerekir. #grammar
+- replaced | değiştirilen | to V gerekir. #grammar
+- from replacing | değiştirmekten | Anlam ters, kalıp yok. #trap
+! persuade/encourage + kişi + to V.

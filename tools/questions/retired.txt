@@ -1,0 +1,32 @@
+# Gömülü 534 sorunun elle denetimi. key: cevap anahtarı yanlış ya da iki doğru cevap var (geçmiş cevaplar kanıt sayılmaz).
+# quality: anahtar doğru, ama cümle kusurlu ya da aynı şablonun kopyası (geçmişi geçerli kalır, yeniden sorulmaz).
+key|x006|"______ the researchers" boşluğuna "did" gelir; anahtar "did the researchers" özneyi iki kez yazıyor
+key|final6_009|"______ farmers achieve": anahtar "could farmers" özneyi iki kez yazıyor
+key|exp2_0060|"______ untreated waste be released": doğru cevap "should"; anahtar "should it"
+key|exp2_0061|"Hardly ______ the trial begun": doğru cevap "had"; anahtar "had the trial"
+key|exp2_0062|"Never before ______ evidence": doğru cevap "had"; anahtar "had such"
+key|exp2_0064|"Seldom ______ a single factor explain": doğru cevap "can"; anahtar "can a factor"
+key|exp2_0063|"do" ve "will" ikisi de doğru
+key|exp2_0054|"would have" ve "might have had" ikisi de doğru
+key|exp2_0085|"aimed at" en az "aiming at" kadar doğru
+key|exp2_0088|"growing" ve "grown" ikisi de doğru
+key|exp2_0032|"are grown" ve "are growing" ikisi de doğru
+key|exp2_0040|"where" ve "whose" ikisi de doğru
+key|exp2_0010|before ile hem "rose" hem "had risen" doğru
+key|exp2_0014|before ile hem "shifted" hem "had shifted" doğru
+key|exp2_0016|before ile hem "experienced" hem "had experienced" doğru
+key|exp2_0114|"before" ve "until" ikisi de olası
+key|exp2_0120|"before" ve "after" ikisi de olası
+key|final6_007|"might" ve "must" ikisi de olası
+key|exp2_0017,exp2_0018,exp2_0019,exp2_0020,exp2_0021,exp2_0022,exp2_0023,exp2_0024|"by + gelecek zaman" ile "will + V1" de doğru kabul edilebilir; şıklarda ikisi birlikte var
+key|u20261112_002|"nevertheless" ve "therefore" ikisi de olası: kanıt sınırlı olduğu için araştırmayı sürdürmek mantıklı
+key|b010|"assessed" ve "have assessed" ikisi de olası
+quality|g014,g044,g054,g064,g084|aynı cümlede iki çelişen zaman ifadesi
+quality|u20261112_001,u20261112_004,u20261112_007,u20261112_010,u20261112_013,u20261112_016,u20261112_019,u20261112_022,u20261112_025|İngilizce cümlede Türkçe şablon kalıntısı
+quality|exp2_0201,exp2_0202,exp2_0203,exp2_0204,exp2_0205,exp2_0206,exp2_0207,exp2_0208,exp2_0209,exp2_0210,exp2_0211,exp2_0212|çeldiriciler gerçek cümle değil, tarif metni
+quality|x019,x037,x046,x055,x064,x073|x001 şablonunun kopyası ya da anlamsız cümle
+quality|x002,x020,x038,x047,x056,x065|x011 şablonunun kopyası ya da anlamsız cümle
+quality|x030,x039,x048,x057,x066,x075|x003 şablonunun kopyası ya da anlamsız cümle
+quality|x022,x031,x040,x049,x058,x076|x004 şablonunun kopyası; x049'da özne-fiil uyumu da bozuk
+quality|x007,x025,x043,x052,x061,x070|x016 şablonunun kopyası
+quality|x018,x027,x036,x054,x063,x072|x009 şablonunun kopyası; x054'te özne-fiil uyumu da bozuk

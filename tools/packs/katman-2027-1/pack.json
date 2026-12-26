@@ -1,0 +1,9 @@
+{
+ "packId": "katman-2027-1",
+ "version": "2027.1.10",
+ "title": "Alan kelimeleri ve sağlık metinleri",
+ "minAppVersion": "2026.12.26.D",
+ "qa": "published",
+ "reviewedAt": "2026-12-26",
+ "method": "Soruları yazan aynı yapay zekâ modeli, anahtar gizlenerek yeniden çözdü. Bağımsız uzman denetimi yapılmadı."
+}

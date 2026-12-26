@@ -1,0 +1,138 @@
+[
+ {
+  "id": "dyn_jxq4of",
+  "topic": "Çevre-Doğa",
+  "type": "Cloze – Bağlaç",
+  "grammar": "although / despite",
+  "q": "______ renewable energy is becoming cheaper, storage remains necessary in systems with highly variable output.",
+  "tr": "Yenilenebilir enerji ucuzluyor olsa da, üretimin çok değişken olduğu sistemlerde depolama gerekli olmaya devam etmektedir.",
+  "opts": [
+   "Although",
+   "Despite",
+   "Because of",
+   "Therefore",
+   "Unless"
+  ],
+  "opts_tr": [
+   "her ne kadar/-se de",
+   "-e rağmen (+isim/V-ing)",
+   "nedeniyle",
+   "bu nedenle",
+   "-medikçe"
+  ],
+  "ans": 0,
+  "why": [
+   "Doğru: ardından tam cümle geliyor ve zıtlık var.",
+   "Despite sonrası isim/V-ing gerekir.",
+   "Neden bildirir.",
+   "Sonuç bildirir.",
+   "Koşul bildirir."
+  ],
+  "teach": "Although + tam cümle; despite/in spite of + isim veya V-ing.",
+  "old": [],
+  "new": [],
+  "tier": "dynamic"
+ },
+ {
+  "id": "dyn_jifega",
+  "topic": "Enerji",
+  "type": "Grammar – Future Forms",
+  "grammar": "future perfect",
+  "q": "By next June, students ______ every major grammar module twice.",
+  "tr": "Gelecek hazirana kadar öğrenciler her ana grammar modülünü iki kez tamamlamış olacak.",
+  "opts": [
+   "expand",
+   "expanded",
+   "will expand",
+   "will have expanded",
+   "have expanded"
+  ],
+  "opts_tr": [
+   "genişletir",
+   "genişletti",
+   "genişletecek",
+   "genişletmiş olacak",
+   "genişletmiştir"
+  ],
+  "ans": 3,
+  "why": [
+   "Simple present uygun değil.",
+   "Past simple uygun değil.",
+   "Future simple tamamlanmışlık vermez.",
+   "Doğru: by + future point → future perfect.",
+   "Present perfect gelecek noktasına uymaz."
+  ],
+  "teach": "Future perfect = will have + V3.",
+  "old": [],
+  "new": [],
+  "tier": "dynamic"
+ },
+ {
+  "id": "dyn_15kwkk6",
+  "topic": "Bilim-Teknoloji",
+  "type": "Cloze – Tense",
+  "grammar": "present perfect",
+  "q": "Over the last several years, researchers ______ increasingly rigorous methods for external validation.",
+  "tr": "Son birkaç yılda araştırmacılar dış doğrulama için giderek daha sıkı yöntemler geliştirmiştir.",
+  "opts": [
+   "developed",
+   "have developed",
+   "had developed",
+   "develop",
+   "are develop"
+  ],
+  "opts_tr": [
+   "geliştirdi",
+   "geliştirmiştir",
+   "geliştirmişti",
+   "geliştirir",
+   "yanlış yapı"
+  ],
+  "ans": 1,
+  "why": [
+   "Kapalı geçmişe daha uygun.",
+   "Doğru: geçmişten bugüne uzanan zaman.",
+   "Başka geçmiş referans ister.",
+   "Simple present uymaz.",
+   "Gramerce yanlış."
+  ],
+  "teach": "over the last/past..., since, so far → present perfect sinyali.",
+  "old": [],
+  "new": [],
+  "tier": "dynamic"
+ },
+ {
+  "id": "dyn_gu08sb",
+  "topic": "Ekonomi",
+  "type": "Cloze – Bağlaç",
+  "grammar": "because / because of",
+  "q": "Investment remained weak ______ persistent uncertainty about future demand.",
+  "tr": "Gelecekteki talebe ilişkin süregelen belirsizlik nedeniyle yatırım zayıf kaldı.",
+  "opts": [
+   "because",
+   "because of",
+   "although",
+   "therefore",
+   "whereas"
+  ],
+  "opts_tr": [
+   "çünkü (+cümle)",
+   "nedeniyle (+isim)",
+   "-e rağmen",
+   "bu nedenle",
+   "oysa"
+  ],
+  "ans": 1,
+  "why": [
+   "Because sonrası tam cümle gerekir.",
+   "Doğru: ardından isim grubu geliyor.",
+   "Zıtlık verir.",
+   "Sonuç bağlacı.",
+   "Karşılaştırma/zıtlık."
+  ],
+  "teach": "because + clause; because of/due to + noun phrase.",
+  "old": [],
+  "new": [],
+  "tier": "dynamic"
+ }
+]

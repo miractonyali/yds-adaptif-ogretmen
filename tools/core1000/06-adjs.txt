@@ -1,0 +1,187 @@
+abstract|adj|soyut|~ art=soyut sanat|an ~ idea=soyut bir fikir|Young children find {abstract} concepts difficult to understand.|Küçük çocuklar soyut kavramları anlamakta zorlanır.|E
+abundant|adj|bol, bereketli|~ rainfall=bol yağış|~ evidence=bol kanıt|Fish were once {abundant} in this lake.|Bir zamanlar bu gölde balık boldu.|C
+accurate|adj|doğru, hatasız|an ~ description=doğru bir tanım|~ measurement=hatasız ölçüm|Satellites give us {accurate} information about the weather.|Uydular bize hava hakkında doğru bilgi verir.|B
+acute|adj|(hastalık) akut; şiddetli, ciddi|~ pain=şiddetli ağrı|an ~ shortage=ciddi bir kıtlık|The hospital treats patients with {acute} infections.|Hastane akut enfeksiyonlu hastaları tedavi ediyor.|S
+adequate|adj|yeterli|~ sleep=yeterli uyku|~ funding=yeterli finansman|Many children do not receive {adequate} nutrition.|Birçok çocuk yeterli beslenmiyor.|S
+adjacent|adj|bitişik, komşu|~ to the river=nehre bitişik|an ~ room=bitişik oda|The hotel is {adjacent} to the old city walls.|Otel eski şehir surlarına bitişiktir.|H
+adverse|adj|olumsuz, elverişsiz|~ effects=olumsuz etkiler|~ weather conditions=elverişsiz hava koşulları|The drug had no {adverse} effect on the volunteers.|İlacın gönüllüler üzerinde olumsuz bir etkisi olmadı.|S
+ambiguous|adj|muğlak, iki anlamlı|an ~ statement=muğlak bir ifade|an ~ answer=muğlak bir yanıt|The wording of the law is {ambiguous} and causes disputes.|Yasanın ifadesi muğlaktır ve anlaşmazlıklara yol açar.|T
+ancient|adj|eski çağlara ait, antik|~ Greece=Antik Yunan|an ~ tradition=çok eski bir gelenek|The {ancient} city was buried under volcanic ash.|Antik şehir volkanik kül altında kaldı.|H
+annual|adj|yıllık|~ income=yıllık gelir|the ~ meeting=yıllık toplantı|The {annual} rainfall in the desert is below 50 millimetres.|Çölde yıllık yağış 50 milimetrenin altındadır.|C
+apparent|adj|görünürdeki; açıkça belli|for no ~ reason=belli bir neden olmadan|an ~ contradiction=görünürdeki bir çelişki|It soon became {apparent} that the plan had failed.|Planın başarısız olduğu kısa sürede belli oldu.|K
+appropriate|adj|uygun, yerinde|an ~ response=uygun bir yanıt|~ for children=çocuklar için uygun|Teachers should choose texts {appropriate} to the learners' level.|Öğretmenler öğrencilerin düzeyine uygun metinler seçmelidir.|E
+approximate|adj|yaklaşık|the ~ cost=yaklaşık maliyet|an ~ date=yaklaşık bir tarih|The {approximate} age of the skeleton is 9,000 years.|İskeletin yaklaşık yaşı 9.000 yıldır.|H
+arbitrary|adj|keyfî, rastgele|an ~ decision=keyfî bir karar|~ arrest=keyfî tutuklama|The choice of the date was completely {arbitrary}.|Tarih seçimi tamamen keyfîydi.|T
+arid|adj|kurak, çorak|an ~ climate=kurak bir iklim|~ regions=kurak bölgeler|Only a few plants survive in such an {arid} landscape.|Bu kadar kurak bir arazide yalnızca birkaç bitki hayatta kalır.|C
+artificial|adj|yapay, suni|~ intelligence=yapay zekâ|~ light=yapay ışık|The drink contains no {artificial} colours.|İçecek yapay renklendirici içermiyor.|G
+attributable to|adj|-e bağlanabilir, -den kaynaklanan|~ human activity=insan etkinliğine bağlanabilir|deaths ~ smoking=sigaraya bağlı ölümler|The delay was largely {attributable to} bad weather.|Gecikme büyük ölçüde kötü havaya bağlanabilirdi.|D
+available|adj|mevcut, erişilebilir|widely ~=yaygın olarak bulunan|~ evidence=mevcut kanıtlar|Fresh vegetables are not {available} in some districts.|Bazı semtlerde taze sebze bulunmuyor.|G
+aware of|adj|-in farkında olan|~ the danger=tehlikenin farkında|be fully ~ the risks=risklerin tamamen farkında olmak|Few tourists are {aware of} the local customs.|Yerel geleneklerin farkında olan turist azdır.|A
+capable of|adj|-ebilen, -e muktedir|~ learning=öğrenebilen|~ great cruelty=büyük zalimliğe muktedir|The new camera is {capable of} taking pictures in total darkness.|Yeni kamera zifirî karanlıkta fotoğraf çekebilir.|B
+chronic|adj|kronik, süreğen|~ disease=kronik hastalık|~ pain=kronik ağrı|{Chronic} stress may damage the heart.|Kronik stres kalbe zarar verebilir.|S
+coherent|adj|tutarlı, bağdaşık|a ~ argument=tutarlı bir sav|a ~ policy=tutarlı bir politika|The student wrote a clear and {coherent} essay.|Öğrenci açık ve tutarlı bir deneme yazdı.|E
+common|adj|yaygın, ortak|a ~ mistake=yaygın bir hata|in ~ with=ile ortak|Diabetes is becoming more {common} among young people.|Diyabet gençler arasında daha yaygın hâle geliyor.|S
+comparable|adj|kıyaslanabilir, benzer düzeyde|~ in size=boyutça benzer|a ~ study=benzer bir çalışma|The two drugs produced {comparable} results.|İki ilaç benzer düzeyde sonuçlar verdi.|S
+compatible with|adj|ile uyumlu|~ older devices=eski cihazlarla uyumlu|~ human rights=insan haklarıyla bağdaşan|Not every software program is {compatible with} this system.|Her yazılım programı bu sistemle uyumlu değildir.|B
+compelling|adj|çok ikna edici, sürükleyici|~ evidence=çok ikna edici kanıt|a ~ story=sürükleyici bir öykü|There is a {compelling} reason to act now.|Şimdi harekete geçmek için çok ikna edici bir neden var.|C
+competent|adj|yetkin, ehil|a ~ teacher=yetkin bir öğretmen|highly ~=son derece yetkin|The clinic employs {competent} and experienced staff.|Klinik yetkin ve deneyimli personel çalıştırıyor.|S
+complex|adj|karmaşık|a ~ problem=karmaşık bir sorun|~ systems=karmaşık sistemler|The human brain is the most {complex} organ in the body.|İnsan beyni vücuttaki en karmaşık organdır.|S
+comprehensive|adj|kapsamlı|a ~ review=kapsamlı bir inceleme|~ health care=kapsamlı sağlık hizmeti|The book offers a {comprehensive} history of the region.|Kitap bölgenin kapsamlı bir tarihini sunuyor.|H
+compulsory|adj|zorunlu (yasal)|~ education=zorunlu eğitim|~ military service=zorunlu askerlik|School attendance is {compulsory} until the age of sixteen.|Okula devam on altı yaşına kadar zorunludur.|E
+conclusive|adj|kesin, tartışmayı bitiren|~ evidence=kesin kanıt|~ results=kesin sonuçlar|The tests were not {conclusive}, so they were repeated.|Testler kesin sonuç vermedi, bu yüzden tekrarlandı.|S
+considerable|adj|kayda değer, hatırı sayılır|a ~ amount=kayda değer bir miktar|~ progress=kayda değer ilerleme|The repairs will take {considerable} time and money.|Onarımlar kayda değer zaman ve para gerektirecek.|K
+consistent with|adj|ile tutarlı|~ earlier findings=önceki bulgularla tutarlı|~ the theory=kuramla tutarlı|The injuries were {consistent with} a fall from a height.|Yaralar yüksekten düşmeyle tutarlıydı.|S
+constant|adj|sürekli, sabit|a ~ temperature=sabit bir sıcaklık|~ pressure=sürekli baskı|The museum keeps the humidity at a {constant} level.|Müze nemi sabit bir düzeyde tutuyor.|A
+contemporary|adj|çağdaş|~ art=çağdaş sanat|~ society=çağdaş toplum|The gallery exhibits works by {contemporary} painters.|Galeri çağdaş ressamların eserlerini sergiliyor.|A
+contrary to|adj|-in aksine|~ expectations=beklentilerin aksine|~ popular belief=yaygın kanının aksine|{Contrary to} what many believe, sugar does not make children hyperactive.|Birçok kişinin inandığının aksine şeker çocukları hiperaktif yapmaz.|S
+controversial|adj|tartışmalı|a ~ issue=tartışmalı bir konu|highly ~=son derece tartışmalı|The minister defended the {controversial} decision.|Bakan tartışmalı kararı savundu.|T
+conventional|adj|alışılagelmiş, geleneksel|~ methods=alışılagelmiş yöntemler|~ weapons=konvansiyonel silahlar|Electric buses are quieter than {conventional} ones.|Elektrikli otobüsler alışılagelmiş olanlardan daha sessizdir.|N
+credible|adj|inandırıcı, güvenilir|a ~ witness=güvenilir bir tanık|~ information=güvenilir bilgi|Journalists must check that their sources are {credible}.|Gazeteciler kaynaklarının güvenilir olduğunu kontrol etmelidir.|T
+critical|adj|kritik, çok önemli; eleştirel|~ thinking=eleştirel düşünme|a ~ stage=kritik bir aşama|The first hour after a stroke is {critical}.|Felçten sonraki ilk saat kritiktir.|S
+crucial|adj|çok önemli, hayati|a ~ role=çok önemli bir rol|~ to success=başarı için hayati|Trees play a {crucial} part in cooling cities.|Ağaçlar şehirleri serinletmede çok önemli bir rol oynar.|D
+cumulative|adj|birikimli, kümülatif|a ~ effect=birikimli bir etki|~ damage=birikimli hasar|The {cumulative} impact of small changes can be enormous.|Küçük değişikliklerin birikimli etkisi muazzam olabilir.|C
+detrimental to|adj|-e zararlı|~ health=sağlığa zararlı|~ the environment=çevreye zararlı|Too much screen time is {detrimental to} children's sleep.|Fazla ekran süresi çocukların uykusuna zararlıdır.|P
+devastating|adj|yıkıcı|a ~ earthquake=yıkıcı bir deprem|a ~ effect=yıkıcı bir etki|The disease had a {devastating} impact on banana farms.|Hastalığın muz çiftlikleri üzerinde yıkıcı bir etkisi oldu.|G
+distinct|adj|(birbirinden) farklı, belirgin|two ~ groups=iki farklı grup|a ~ advantage=belirgin bir avantaj|The region has four {distinct} seasons.|Bölgenin birbirinden farklı dört mevsimi var.|C
+diverse|adj|çeşit çeşit, çeşitli|a ~ population=çeşitlilik gösteren bir nüfus|~ interests=çeşitli ilgi alanları|The orchestra plays an extremely {diverse} range of music.|Orkestra son derece çeşitli müzikler çalıyor.|A
+domestic|adj|yurt içi, iç; ev içi|~ demand=iç talep|~ violence=aile içi şiddet|The {domestic} market is too small for the company.|İç pazar şirket için fazla küçük.|K
+drastic|adj|sert, köklü (önlem)|~ measures=sert önlemler|a ~ reduction=ciddi bir azalma|The company had to make {drastic} cuts in its budget.|Şirket bütçesinde sert kesintiler yapmak zorunda kaldı.|K
+due to|prep|nedeniyle|~ illness=hastalık nedeniyle|~ a lack of funds=fon eksikliği nedeniyle|The match was cancelled {due to} heavy snow.|Maç yoğun kar nedeniyle iptal edildi.|D
+eager|adj|istekli, hevesli|~ to learn=öğrenmeye istekli|an ~ audience=hevesli bir dinleyici|The students were {eager} to take part in the experiment.|Öğrenciler deneye katılmaya hevesliydi.|E
+economical|adj|tasarruflu, hesaplı|an ~ car=tasarruflu bir araba|~ to run=işletmesi hesaplı|LED lamps are more {economical} than old light bulbs.|LED lambalar eski ampullerden daha tasarrufludur.|N
+effective|adj|etkili|an ~ treatment=etkili bir tedavi|highly ~=son derece etkili|Hand washing is an {effective} way to prevent infection.|El yıkama enfeksiyonu önlemenin etkili bir yoludur.|S
+efficient|adj|verimli|energy-~=enerji verimli|an ~ system=verimli bir sistem|The new engines are quieter and more {efficient}.|Yeni motorlar daha sessiz ve daha verimli.|N
+eligible for|adj|-e hak kazanan, uygun|~ a scholarship=burs almaya uygun|~ early retirement=erken emekliliğe hak kazanan|Only residents are {eligible for} free health care.|Yalnızca ülkede oturanlar ücretsiz sağlık hizmetine hak kazanır.|S
+empirical|adj|deneye dayalı, ampirik|~ evidence=ampirik kanıt|~ research=ampirik araştırma|The claim is not supported by {empirical} data.|İddia deneye dayalı verilerle desteklenmiyor.|B
+enormous|adj|muazzam, devasa|an ~ amount=muazzam bir miktar|~ pressure=muazzam baskı|The statue was moved with {enormous} difficulty.|Heykel muazzam bir güçlükle taşındı.|A
+entrenched|adj|kökleşmiş, yerleşik|deeply ~ beliefs=derinden kökleşmiş inançlar|~ inequality=kökleşmiş eşitsizlik|It is difficult to change such {entrenched} attitudes.|Bu kadar kökleşmiş tutumları değiştirmek zordur.|T
+equivalent to|adj|-e eşdeğer|~ ten years' salary=on yıllık maaşa eşdeğer|be roughly ~=aşağı yukarı eşdeğer olmak|One glass of juice is {equivalent to} three oranges.|Bir bardak meyve suyu üç portakala eşdeğerdir.|G
+essential|adj|vazgeçilmez, temel|~ services=temel hizmetler|~ for life=yaşam için vazgeçilmez|Clean water is {essential} for good health.|Temiz su iyi sağlık için vazgeçilmezdir.|S
+evident|adj|aşikâr, açık|it is ~ that=açıktır ki|clearly ~=açıkça belli|His talent was {evident} from an early age.|Yeteneği erken yaştan itibaren aşikârdı.|A
+excessive|adj|aşırı|~ use=aşırı kullanım|~ noise=aşırı gürültü|{Excessive} consumption of salt raises blood pressure.|Aşırı tuz tüketimi tansiyonu yükseltir.|S
+exclusive|adj|özel, yalnız birine ait|~ rights=münhasır haklar|an ~ interview=özel bir röportaj|The palace was for the {exclusive} use of the royal family.|Saray yalnızca kraliyet ailesinin kullanımına ayrılmıştı.|H
+explicit|adj|açıkça ifade edilmiş|~ instructions=açık talimatlar|make it ~=açıkça belirtmek|The contract contains an {explicit} ban on overtime.|Sözleşme fazla mesaiye açıkça ifade edilmiş bir yasak içeriyor.|K
+extensive|adj|geniş çaplı, yaygın|~ damage=geniş çaplı hasar|~ research=geniş çaplı araştırma|The storm caused {extensive} damage to crops.|Fırtına ekinlerde geniş çaplı hasara yol açtı.|G
+external|adj|dış, harici|~ factors=dış etkenler|~ debt=dış borç|The {external} walls of the castle are three metres thick.|Kalenin dış duvarları üç metre kalınlığındadır.|H
+familiar with|adj|-e aşina|~ the subject=konuya aşina|be ~ the rules=kurallara aşina olmak|Most users are already {familiar with} the program.|Kullanıcıların çoğu programa zaten aşina.|B
+feasible|adj|uygulanabilir, yapılabilir|a ~ plan=uygulanabilir bir plan|economically ~=ekonomik olarak uygulanabilir|Building a tunnel here is not technically {feasible}.|Burada tünel yapmak teknik olarak uygulanabilir değil.|B
+finite|adj|sınırlı, sonlu|a ~ resource=sonlu bir kaynak|a ~ number=sonlu bir sayı|Coal and oil exist only in {finite} quantities.|Kömür ve petrol yalnızca sınırlı miktarda bulunur.|N
+flexible|adj|esnek|~ working hours=esnek çalışma saatleri|a ~ approach=esnek bir yaklaşım|Young trees have thin and {flexible} branches.|Genç ağaçların ince ve esnek dalları vardır.|C
+former|adj|eski, önceki|the ~ president=eski başkan|~ colonies=eski sömürgeler|The {former} factory is now an arts centre.|Eski fabrika artık bir sanat merkezi.|A
+fragile|adj|kırılgan|a ~ ecosystem=kırılgan bir ekosistem|a ~ peace=kırılgan bir barış|The scrolls are too {fragile} to be opened.|Parşömen ruloları açılamayacak kadar kırılgan.|H
+fundamental|adj|temel, esaslı|a ~ change=köklü bir değişim|~ rights=temel haklar|Freedom of speech is a {fundamental} human right.|İfade özgürlüğü temel bir insan hakkıdır.|T
+genuine|adj|gerçek, hakiki|a ~ interest=gerçek bir ilgi|a ~ work of art=hakiki bir sanat eseri|Experts say that the signature is {genuine}.|Uzmanlar imzanın gerçek olduğunu söylüyor.|A
+global|adj|küresel|~ warming=küresel ısınma|a ~ problem=küresel bir sorun|Food security is a {global} challenge.|Gıda güvencesi küresel bir sorundur.|G
+harsh|adj|sert, çetin|a ~ climate=sert bir iklim|~ criticism=sert eleştiri|Few crops grow in the {harsh} conditions of the north.|Kuzeyin çetin koşullarında çok az ürün yetişir.|G
+hostile|adj|düşmanca, elverişsiz|a ~ environment=elverişsiz bir ortam|~ to strangers=yabancılara düşmanca|The candidate faced a {hostile} crowd.|Aday düşmanca bir kalabalıkla karşılaştı.|T
+identical|adj|tıpatıp aynı, özdeş|~ twins=tek yumurta ikizleri|almost ~ results=neredeyse aynı sonuçlar|The two coins are {identical} in weight.|İki sikke ağırlıkça tıpatıp aynı.|H
+imminent|adj|eli kulağında, çok yakın|~ danger=çok yakın tehlike|an ~ attack=yakın bir saldırı|Scientists warned that an eruption was {imminent}.|Bilim insanları bir patlamanın çok yakın olduğu konusunda uyardı.|C
+immune to|adj|-e bağışık|~ the disease=hastalığa bağışık|~ criticism=eleştiriden etkilenmeyen|People who have had measles are {immune to} it for life.|Kızamık geçirmiş kişiler ömür boyu ona bağışıktır.|S
+impartial|adj|tarafsız (yargıda)|an ~ judge=tarafsız bir yargıç|~ advice=tarafsız tavsiye|The dispute was settled by an {impartial} committee.|Anlaşmazlık tarafsız bir komite tarafından çözüldü.|T
+implicit|adj|örtük, üstü kapalı|an ~ message=örtük bir mesaj|~ criticism=üstü kapalı eleştiri|There is an {implicit} threat in the letter.|Mektupta üstü kapalı bir tehdit var.|T
+inclined to|adj|-e meyilli|~ believe the story=öyküye inanmaya meyilli|feel ~ agree=katılma eğilimi hissetmek|People are {inclined to} trust those who resemble them.|İnsanlar kendilerine benzeyenlere güvenmeye meyillidir.|P
+incompatible|adj|bağdaşmaz, uyumsuz|~ goals=bağdaşmayan hedefler|mutually ~=birbiriyle bağdaşmaz|The two blood types are {incompatible}.|İki kan grubu birbiriyle uyumsuzdur.|S
+indigenous|adj|yerli, bölgeye özgü|~ peoples=yerli halklar|~ plants=bölgeye özgü bitkiler|The {indigenous} people of the forest know hundreds of medicinal plants.|Ormanın yerli halkı yüzlerce şifalı bitkiyi bilir.|C
+indispensable|adj|olmazsa olmaz|an ~ tool=olmazsa olmaz bir araç|~ to modern life=modern yaşam için olmazsa olmaz|Computers have become {indispensable} in scientific research.|Bilgisayarlar bilimsel araştırmada olmazsa olmaz hâle geldi.|B
+inevitable|adj|kaçınılmaz|an ~ result=kaçınılmaz bir sonuç|it is ~ that=kaçınılmazdır ki|Some loss of memory is {inevitable} with age.|Yaşla birlikte bir miktar hafıza kaybı kaçınılmazdır.|P
+inferior to|adj|-den aşağı, daha kötü|~ the original=aslından daha kötü|feel ~ others=kendini başkalarından aşağı hissetmek|The copy is clearly {inferior to} the original painting.|Kopya orijinal tablodan açıkça daha kötü.|A
+inherent|adj|özünde var olan, doğasında bulunan|~ risks=doğasında bulunan riskler|~ in human nature=insan doğasında var olan|Every surgical operation has {inherent} dangers.|Her cerrahi işlemin doğasında bulunan tehlikeleri vardır.|S
+initial|adj|ilk, başlangıçtaki|the ~ stage=ilk aşama|an ~ reaction=ilk tepki|The {initial} results were encouraging.|İlk sonuçlar cesaret vericiydi.|B
+innate|adj|doğuştan gelen|an ~ ability=doğuştan gelen bir yetenek|~ fear=doğuştan gelen korku|Birds have an {innate} sense of direction.|Kuşların doğuştan gelen bir yön duygusu vardır.|C
+intense|adj|yoğun, şiddetli|~ heat=şiddetli sıcak|~ competition=yoğun rekabet|The flowers need {intense} sunlight to grow.|Çiçeklerin büyümek için yoğun güneş ışığına ihtiyacı vardır.|G
+intermittent|adj|aralıklı, kesintili|~ rain=aralıklı yağmur|an ~ energy source=kesintili bir enerji kaynağı|Wind power is {intermittent}, so batteries are needed.|Rüzgâr enerjisi kesintilidir, bu yüzden pillere ihtiyaç vardır.|N
+internal|adj|iç, dahili|~ organs=iç organlar|an ~ market=iç pazar|The accident caused {internal} bleeding.|Kaza iç kanamaya yol açtı.|S
+invaluable|adj|paha biçilmez, çok değerli|~ experience=paha biçilmez deneyim|an ~ source=çok değerli bir kaynak|The diaries are an {invaluable} source for historians.|Günlükler tarihçiler için paha biçilmez bir kaynaktır.|H
+irreversible|adj|geri döndürülemez|~ damage=geri döndürülemez hasar|an ~ process=geri döndürülemez bir süreç|Doctors fear that the loss of sight is {irreversible}.|Doktorlar görme kaybının geri döndürülemez olmasından korkuyor.|S
+keen on|adj|-e meraklı, düşkün|~ sports=spora meraklı|~ classical music=klasik müziğe düşkün|The emperor was {keen on} hunting and poetry.|İmparator avcılığa ve şiire meraklıydı.|H
+latter|adj|(iki şeyden) ikincisi, sonraki|the ~ half=ikinci yarı|the ~ option=sonraki seçenek|The {latter} part of the century was more peaceful.|Yüzyılın sonraki bölümü daha barışçıldı.|H
+likely|adj|muhtemel, olası|~ to increase=artması muhtemel|the most ~ cause=en olası neden|Children of smokers are more {likely} to smoke.|Sigara içenlerin çocuklarının sigara içmesi daha muhtemeldir.|S
+major|adj|başlıca, büyük, önemli|a ~ problem=büyük bir sorun|a ~ role=önemli bir rol|Rice is a {major} source of food in Asia.|Pirinç Asya'da başlıca bir besin kaynağıdır.|G
+mandatory|adj|zorunlu, mecburi|~ testing=zorunlu test|~ for all drivers=tüm sürücüler için zorunlu|Seat belts have been {mandatory} since 1976.|Emniyet kemeri 1976'dan beri zorunludur.|T
+marginal|adj|çok küçük, önemsiz; marjinal|a ~ increase=çok küçük bir artış|~ groups=marjinal gruplar|The new method brought only a {marginal} improvement.|Yeni yöntem yalnızca çok küçük bir iyileşme sağladı.|B
+massive|adj|kocaman, çok büyük|a ~ earthquake=çok büyük bir deprem|~ investment=çok büyük yatırım|A {massive} stone blocks the entrance to the cave.|Kocaman bir taş mağaranın girişini kapatıyor.|H
+mature|adj|olgun|a ~ attitude=olgun bir tutum|~ trees=olgun ağaçlar|Elephants are not fully {mature} until the age of twenty.|Filler yirmi yaşına kadar tam olgun değildir.|C
+mental|adj|zihinsel, ruhsal|~ health=ruh sağlığı|~ illness=ruhsal hastalık|Chess is a form of {mental} exercise.|Satranç bir tür zihinsel egzersizdir.|P
+minor|adj|küçük, önemsiz|a ~ injury=küçük bir yaralanma|~ changes=küçük değişiklikler|The passengers escaped with only {minor} injuries.|Yolcular yalnızca küçük yaralanmalarla kurtuldu.|S
+moderate|adj|ılımlı, orta düzeyde|~ exercise=orta düzeyde egzersiz|a ~ increase=ılımlı bir artış|The area has a {moderate} climate all year round.|Bölge yıl boyunca ılımlı bir iklime sahip.|C
+modest|adj|mütevazı, ölçülü|a ~ income=mütevazı bir gelir|a ~ increase=ölçülü bir artış|The scientist remained {modest} despite his fame.|Bilim insanı ününe rağmen mütevazı kaldı.|B
+mutual|adj|karşılıklı|~ respect=karşılıklı saygı|~ benefit=karşılıklı yarar|The agreement is based on {mutual} trust.|Anlaşma karşılıklı güvene dayanıyor.|T
+negligible|adj|yok denecek kadar az|a ~ effect=yok denecek kadar az etki|~ costs=ihmal edilebilir maliyetler|The risk of side effects is {negligible}.|Yan etki riski yok denecek kadar azdır.|S
+nomadic|adj|göçebe|~ tribes=göçebe kabileler|a ~ way of life=göçebe bir yaşam biçimi|The {nomadic} people of the steppe lived in tents.|Bozkırın göçebe halkı çadırlarda yaşardı.|H
+notable|adj|dikkate değer, göze çarpan|a ~ exception=dikkate değer bir istisna|~ for its beauty=güzelliğiyle öne çıkan|The town is {notable} for its wooden houses.|Kasaba ahşap evleriyle göze çarpar.|A
+numerous|adj|çok sayıda, sayısız|~ studies=çok sayıda çalışma|on ~ occasions=pek çok kez|The author received {numerous} awards for her novels.|Yazar romanları için çok sayıda ödül aldı.|A
+obscure|adj|az bilinen, anlaşılması güç|an ~ poet=az bilinen bir şair|~ language=anlaşılması güç dil|The origins of the custom are {obscure}.|Geleneğin kökenleri pek bilinmiyor.|A
+obvious|adj|apaçık, belli|an ~ mistake=apaçık bir hata|for ~ reasons=belli nedenlerle|The {obvious} solution is not always the best one.|Apaçık çözüm her zaman en iyisi değildir.|B
+obsolete|adj|modası geçmiş, kullanım dışı|~ technology=modası geçmiş teknoloji|become ~=kullanımdan kalkmak|Typewriters are now largely {obsolete}.|Daktilolar artık büyük ölçüde kullanım dışı.|B
+ongoing|adj|süregiden, devam eden|an ~ debate=süregiden bir tartışma|~ research=devam eden araştırma|The {ongoing} war has destroyed the country's economy.|Süregiden savaş ülkenin ekonomisini yok etti.|K
+optional|adj|isteğe bağlı|an ~ course=seçmeli ders|~ extras=isteğe bağlı ekler|Attendance at the evening lectures is {optional}.|Akşam konferanslarına katılım isteğe bağlıdır.|E
+particular|adj|belirli, özel|in ~=özellikle|a ~ type of cell=belirli bir hücre türü|This {particular} bird is found only on one island.|Bu belirli kuş yalnızca bir adada bulunur.|C
+persistent|adj|inatçı, süregelen|a ~ cough=inatçı bir öksürük|~ poverty=süregelen yoksulluk|{Persistent} noise makes it hard to concentrate.|Süregelen gürültü yoğunlaşmayı zorlaştırır.|P
+physical|adj|fiziksel, bedensel|~ activity=fiziksel etkinlik|~ evidence=fiziksel kanıt|Dance improves both mental and {physical} health.|Dans hem ruhsal hem bedensel sağlığı geliştirir.|S
+plausible|adj|akla yatkın, makul|a ~ explanation=akla yatkın bir açıklama|sound ~=kulağa makul gelmek|The most {plausible} theory is that the ship hit a rock.|En akla yatkın kuram geminin bir kayaya çarptığıdır.|H
+potent|adj|güçlü, etkisi kuvvetli|a ~ drug=etkisi kuvvetli bir ilaç|a ~ symbol=güçlü bir simge|The snake's poison is extremely {potent}.|Yılanın zehri son derece etkilidir.|B
+precise|adj|kesin, tam|~ measurements=kesin ölçümler|to be ~=tam olarak söylemek gerekirse|The {precise} location of the tomb is a secret.|Mezarın tam yeri bir sırdır.|H
+preliminary|adj|ön, hazırlık niteliğinde|~ results=ön sonuçlar|a ~ study=ön çalışma|{Preliminary} tests show that the water is safe.|Ön testler suyun güvenli olduğunu gösteriyor.|S
+prevalent|adj|yaygın görülen|~ among teenagers=ergenler arasında yaygın|a ~ belief=yaygın bir inanç|Malaria is still {prevalent} in tropical countries.|Sıtma tropikal ülkelerde hâlâ yaygındır.|S
+primary|adj|birincil, asıl|the ~ aim=asıl amaç|~ school=ilkokul|The {primary} cause of the accident was human error.|Kazanın asıl nedeni insan hatasıydı.|T
+prior to|prep|-den önce|~ the operation=ameliyattan önce|~ the invention of writing=yazının icadından önce|Patients should not eat {prior to} surgery.|Hastalar ameliyattan önce yemek yememelidir.|S
+productive|adj|üretken, verimli|a ~ meeting=verimli bir toplantı|~ land=verimli toprak|People are more {productive} when they take short breaks.|İnsanlar kısa molalar verdiklerinde daha üretkendir.|P
+profound|adj|derin, köklü (etki)|a ~ effect=derin bir etki|~ sadness=derin üzüntü|The war had a {profound} influence on his writing.|Savaşın yazıları üzerinde derin bir etkisi oldu.|A
+prominent|adj|önde gelen, seçkin|a ~ scientist=önde gelen bir bilim insanı|play a ~ role=öne çıkan bir rol oynamak|Several {prominent} citizens signed the petition.|Önde gelen birkaç vatandaş dilekçeyi imzaladı.|T
+promising|adj|umut verici|~ results=umut verici sonuçlar|a ~ young pianist=umut vadeden genç bir piyanist|The drug looks {promising} in early trials.|İlaç ilk denemelerde umut verici görünüyor.|S
+prone to|adj|-e yatkın|~ illness=hastalığa yatkın|~ error=hataya yatkın|The coastal area is {prone to} flooding.|Kıyı bölgesi sele yatkındır.|C
+radical|adj|radikal, kökten|a ~ change=kökten bir değişim|~ reforms=radikal reformlar|His {radical} ideas shocked the academic world.|Radikal fikirleri akademik dünyayı sarstı.|T
+rational|adj|akılcı, mantıklı|a ~ decision=akılcı bir karar|~ thought=akılcı düşünce|Consumers do not always make {rational} choices.|Tüketiciler her zaman akılcı seçimler yapmaz.|K
+relevant to|adj|ile ilgili, konuyla bağlantılı|~ the topic=konuyla ilgili|directly ~ our lives=yaşamımızla doğrudan ilgili|The judge asked for all documents {relevant to} the case.|Yargıç davayla ilgili tüm belgeleri istedi.|T
+reliable|adj|güvenilir|~ data=güvenilir veri|a ~ method=güvenilir bir yöntem|The old map is not a {reliable} guide to the area.|Eski harita bölge için güvenilir bir kılavuz değildir.|H
+reluctant|adj|isteksiz, gönülsüz|~ to change=değişmeye isteksiz|a ~ hero=gönülsüz bir kahraman|Banks are {reluctant} to lend money to small firms.|Bankalar küçük firmalara borç vermeye isteksiz.|K
+remarkable|adj|dikkat çekici, olağanüstü|a ~ achievement=olağanüstü bir başarı|~ progress=dikkat çekici ilerleme|The horse has a {remarkable} memory for places.|Atın yerler konusunda olağanüstü bir hafızası vardır.|C
+remote|adj|ücra, uzak|a ~ area=ücra bir bölge|~ working=uzaktan çalışma|Teachers are needed in {remote} mountain villages.|Ücra dağ köylerinde öğretmenlere ihtiyaç var.|E
+renewable|adj|yenilenebilir|~ energy=yenilenebilir enerji|a ~ resource=yenilenebilir bir kaynak|Wood is a {renewable} material if forests are managed well.|Ormanlar iyi yönetilirse odun yenilenebilir bir malzemedir.|N
+resilient|adj|dayanıklı, çabuk toparlanan|a ~ economy=dayanıklı bir ekonomi|~ to shocks=şoklara dayanıklı|Children are often more {resilient} than adults expect.|Çocuklar çoğu zaman yetişkinlerin sandığından daha dayanıklıdır.|P
+responsible for|adj|-den sorumlu|~ the accident=kazadan sorumlu|~ public safety=kamu güvenliğinden sorumlu|A single gene is {responsible for} the colour of the flower.|Çiçeğin renginden tek bir gen sorumludur.|B
+rewarding|adj|tatmin edici, doyurucu|a ~ job=tatmin edici bir iş|a ~ experience=doyurucu bir deneyim|Many nurses find their work tiring but {rewarding}.|Birçok hemşire işini yorucu ama tatmin edici bulur.|S
+rigid|adj|katı, esnemez|~ rules=katı kurallar|a ~ structure=katı bir yapı|The {rigid} class system slowly began to change.|Katı sınıf sistemi yavaşça değişmeye başladı.|T
+rigorous|adj|titiz, sıkı|~ testing=sıkı test|a ~ analysis=titiz bir analiz|New drugs must pass {rigorous} safety checks.|Yeni ilaçlar sıkı güvenlik kontrollerinden geçmelidir.|S
+robust|adj|sağlam, gürbüz|a ~ economy=sağlam bir ekonomi|~ evidence=sağlam kanıt|The bridge has a simple but {robust} design.|Köprünün basit ama sağlam bir tasarımı var.|B
+rural|adj|kırsal|~ areas=kırsal alanlar|~ life=kırsal yaşam|Public transport is poor in most {rural} regions.|Çoğu kırsal bölgede toplu taşıma yetersizdir.|D
+scarce|adj|kıt, nadir bulunan|~ resources=kıt kaynaklar|food was ~=yiyecek kıttı|Water is becoming increasingly {scarce} in the region.|Bölgede su giderek kıt hâle geliyor.|C
+sedentary|adj|hareketsiz; yerleşik|a ~ lifestyle=hareketsiz bir yaşam tarzı|~ communities=yerleşik topluluklar|Office workers lead a mostly {sedentary} life.|Ofis çalışanları çoğunlukla hareketsiz bir yaşam sürer.|S
+sensitive to|adj|-e duyarlı, hassas|~ light=ışığa duyarlı|~ criticism=eleştiriye karşı hassas|Coral is extremely {sensitive to} changes in temperature.|Mercan sıcaklık değişimlerine son derece duyarlıdır.|C
+severe|adj|şiddetli, ağır|~ damage=ağır hasar|a ~ punishment=ağır bir ceza|The country is suffering from a {severe} economic crisis.|Ülke ağır bir ekonomik krizden muzdarip.|K
+significant|adj|önemli, anlamlı|a ~ increase=önemli bir artış|a ~ difference=anlamlı bir fark|There was a {significant} improvement in reading skills.|Okuma becerilerinde önemli bir gelişme oldu.|E
+similar to|adj|-e benzer|~ the original=aslına benzer|very ~ each other=birbirine çok benzer|The climate of the island is {similar to} that of Greece.|Adanın iklimi Yunanistan'ınkine benzer.|C
+skilled|adj|vasıflı, becerikli|~ workers=vasıflı işçiler|highly ~=yüksek vasıflı|The mosaic was made by {skilled} craftsmen.|Mozaik becerikli zanaatkârlar tarafından yapıldı.|A
+sophisticated|adj|gelişmiş, incelikli|~ technology=gelişmiş teknoloji|a ~ system=gelişmiş bir sistem|The Incas had a {sophisticated} system of roads.|İnkaların gelişmiş bir yol sistemi vardı.|H
+specific|adj|belirgin, özgül, spesifik|a ~ example=somut bir örnek|~ to one region=tek bir bölgeye özgü|The law applies only to {specific} groups of workers.|Yasa yalnızca belirli işçi gruplarına uygulanır.|K
+stable|adj|istikrarlı, sabit|a ~ job=istikrarlı bir iş|in a ~ condition=durumu stabil|Prices have remained {stable} for two years.|Fiyatlar iki yıldır istikrarlı kaldı.|K
+strict|adj|katı, sıkı (kural)|~ rules=sıkı kurallar|a ~ diet=sıkı bir diyet|The country has {strict} gun laws.|Ülkenin sıkı silah yasaları var.|T
+subject to|adj|-e tabi, maruz|~ approval=onaya tabi|~ change=değişebilir|All prices are {subject to} tax.|Tüm fiyatlar vergiye tabidir.|K
+substantial|adj|önemli miktarda, büyük|a ~ amount of money=önemli miktarda para|~ evidence=önemli miktarda kanıt|The flood caused {substantial} losses for farmers.|Sel çiftçiler için büyük kayıplara yol açtı.|G
+subtle|adj|ince, güç fark edilen|a ~ difference=ince bir fark|~ changes=güç fark edilen değişiklikler|The painter used {subtle} shades of grey.|Ressam grinin ince tonlarını kullandı.|A
+successive|adj|art arda gelen|three ~ years=art arda üç yıl|~ governments=art arda gelen hükümetler|The team won the cup for the fourth {successive} time.|Takım kupayı art arda dördüncü kez kazandı.|T
+sufficient|adj|yeterli (miktarda)|~ evidence=yeterli kanıt|~ time=yeterli zaman|Two litres of water a day are {sufficient} for most adults.|Günde iki litre su çoğu yetişkin için yeterlidir.|S
+suitable for|adj|-e uygun, elverişli|~ farming=tarıma elverişli|~ beginners=yeni başlayanlara uygun|The film is not {suitable for} young children.|Film küçük çocuklara uygun değildir.|A
+superior to|adj|-den üstün|~ other methods=diğer yöntemlerden üstün|~ the previous model=önceki modelden üstün|The new vaccine is {superior to} the old one.|Yeni aşı eskisinden üstündür.|S
+susceptible to|adj|-e karşı hassas, kolay etkilenen|~ disease=hastalığa karşı hassas|~ damage=kolay zarar gören|Infants are more {susceptible to} infection than adults.|Bebekler enfeksiyona yetişkinlerden daha hassastır.|S
+sustainable|adj|sürdürülebilir|~ development=sürdürülebilir kalkınma|~ farming=sürdürülebilir tarım|Fishing at this level is not {sustainable}.|Bu düzeyde balıkçılık sürdürülebilir değildir.|C
+tentative|adj|geçici, kesinleşmemiş|a ~ agreement=geçici bir anlaşma|a ~ conclusion=kesinleşmemiş bir sonuç|We have made {tentative} plans for the summer.|Yaz için kesinleşmemiş planlar yaptık.|T
+thorough|adj|ayrıntılı, eksiksiz|a ~ investigation=ayrıntılı bir soruşturma|a ~ examination=eksiksiz bir muayene|The police made a {thorough} search of the house.|Polis evde eksiksiz bir arama yaptı.|T
+toxic|adj|zehirli, toksik|~ waste=zehirli atık|highly ~=son derece zehirli|The mushroom is {toxic} to humans.|Mantar insanlar için zehirlidir.|G
+traditional|adj|geleneksel|~ medicine=geleneksel tıp|~ values=geleneksel değerler|The dancers wore {traditional} costumes.|Dansçılar geleneksel kostümler giydi.|A
+transient|adj|gelip geçici|a ~ effect=gelip geçici bir etki|~ happiness=gelip geçici mutluluk|The pain is usually {transient} and needs no treatment.|Ağrı genellikle gelip geçicidir ve tedavi gerektirmez.|S
+typical of|adj|-e özgü, tipik|~ the period=döneme özgü|~ his style=tarzının tipik örneği|The decoration is {typical of} Ottoman architecture.|Süsleme Osmanlı mimarisine özgüdür.|A
+ultimate|adj|nihai, en son|the ~ goal=nihai hedef|the ~ cause=nihai neden|The {ultimate} decision rests with the patient.|Nihai karar hastaya aittir.|S
+unprecedented|adj|eşi görülmemiş|an ~ crisis=eşi görülmemiş bir kriz|on an ~ scale=eşi görülmemiş ölçekte|The film enjoyed {unprecedented} success.|Film eşi görülmemiş bir başarı yakaladı.|A
+urban|adj|kentsel|~ planning=kent planlaması|~ areas=kentsel alanlar|Noise is a serious problem in {urban} life.|Gürültü kentsel yaşamda ciddi bir sorundur.|D
+urgent|adj|acil, ivedi|~ need=acil ihtiyaç|an ~ message=acil bir mesaj|The roof of the church needs {urgent} repairs.|Kilisenin çatısının acil onarıma ihtiyacı var.|A
+valid|adj|geçerli|a ~ argument=geçerli bir sav|a ~ passport=geçerli bir pasaport|The ticket is {valid} for three months.|Bilet üç ay geçerlidir.|D
+valuable|adj|değerli|~ information=değerli bilgi|a ~ lesson=değerli bir ders|The thieves took the most {valuable} painting.|Hırsızlar en değerli tabloyu aldı.|A
+vast|adj|uçsuz bucaksız, engin|a ~ desert=uçsuz bucaksız bir çöl|a ~ amount=çok büyük bir miktar|The empire controlled a {vast} territory.|İmparatorluk engin bir bölgeyi kontrol ediyordu.|H
+versatile|adj|çok yönlü|a ~ material=çok yönlü bir malzeme|a ~ actor=çok yönlü bir oyuncu|The potato is one of the most {versatile} vegetables.|Patates en çok yönlü sebzelerden biridir.|G
+viable|adj|yaşayabilir, tutunabilir (seçenek)|a ~ alternative=tutunabilir bir alternatif|economically ~=ekonomik olarak ayakta durabilir|The small airport is no longer commercially {viable}.|Küçük havalimanı artık ticari olarak ayakta duramıyor.|K
+visible|adj|görünür|~ to the naked eye=çıplak gözle görünür|clearly ~=açıkça görünür|The comet will be {visible} next month.|Kuyruklu yıldız gelecek ay görünür olacak.|B
+vital|adj|hayati, yaşamsal|~ organs=hayati organlar|a ~ role=hayati bir rol|It is {vital} that the medicine be kept cold.|İlacın soğuk tutulması hayatidir.|S
+voluntary|adj|gönüllü|~ work=gönüllü çalışma|on a ~ basis=gönüllülük esasına göre|Participation in the study is completely {voluntary}.|Çalışmaya katılım tamamen gönüllüdür.|P
+vulnerable to|adj|-e karşı savunmasız|~ attack=saldırıya karşı savunmasız|~ climate change=iklim değişikliğine karşı savunmasız|Old computers are {vulnerable to} viruses.|Eski bilgisayarlar virüslere karşı savunmasızdır.|B
+widespread|adj|yaygın, geniş kesime yayılmış|~ use=yaygın kullanım|~ support=yaygın destek|There is {widespread} belief in the healing power of the spring.|Kaynağın iyileştirici gücüne dair yaygın bir inanç var.|A

@@ -1,0 +1,162 @@
+// # parça başlığı / = ana fikir / - destek noktası / > incelenen cümle (parçadan aynen) | yapı açıklaması
+# The first fair test
+= Lind'in iskorbüt deneyi doğru sonucu göstermişti, ama bulgunun uygulanması on yıllar aldı.
+- On iki benzer hasta altı çifte ayrıldı; değişen tek şey tedaviydi.
+- Portakal ve limon alan çift hızla iyileşti.
+- Lind sonucuna tam güvenmedi; donanma limon suyunu kırk yıldan uzun süre sonra zorunlu kıldı.
+> The two men who were given oranges and lemons recovered so quickly that one of them was fit for work within six days. | Özne: The two men; "who were given …" özneyi niteleyen edilgen sıfat cümleciği. Ana fiil: recovered. "so quickly that …" sonuç bildirir: o kadar hızlı ki.
+> It was more than forty years before the navy ordered lemon juice for all its ships. | "It was + süre + before …" kalıbı: … yapana kadar şu kadar süre geçti.
+# When a scan finds too much
+= Sağlıklı insanlarda yapılan taramalar zararsız bulguları ortaya çıkarıp gereksiz tedaviye ve korkuya yol açabilir.
+- Birçok insanda hiç sorun çıkarmayacak düzensizlikler vardır.
+- Güney Kore'de tanılar on beş kat arttı, ölümler değişmedi.
+- Uzmanlar, tarama için erken tanının yararının bilinmesini şart koşuyor.
+> Once such a finding appears on a screen, however, it is hard to ignore. | "Once" burada bağlaç: bir kez … -ince. "it is hard to ignore" yapısında it, bulguya gönderir: onu görmezden gelmek zordur.
+> The patient may be sent for further tests, some of which carry risks of their own, and may spend months in fear. | "some of which" tests sözcüğüne gönderir: bunların bazıları. İki ana fiil: may be sent (edilgen) ve may spend.
+# The gut and the brain
+= Bağırsak ile beyin arasındaki iletişim iki yönlüdür, ancak bundan bir tedavi çıkarmak için kanıt henüz yetersizdir.
+- Bağırsaktaki bazı bakteriler sinir sistemini etkileyen kimyasallar üretir.
+- Farelerde bakteri aktarımı davranışı değiştirdi.
+- İnsan çalışmaları küçük ve karıştırıcı etkenlere açık.
+> More surprising is the discovery that messages also travel in the opposite direction. | Devrik cümle: olağan dizilişi "The discovery that … is more surprising." "that messages also travel …" discovery'nin içeriğini açıklar.
+> The connection is real, but turning it into a treatment will take many more years. | "turning it into a treatment" özne konumunda bir gerund öbeği; fiil will take. "it" the connection'a gönderir.
+# The Rosetta Stone
+= Rosetta Taşı, aynı metni üç yazıyla verdiği için Mısır hiyerogliflerinin çözülmesini sağladı.
+- Bilinen Yunanca metin, öteki iki yazı için anahtar oldu.
+- Hiyerogliflerin yalnız simge olduğu varsayımı ilerlemeyi yavaşlattı.
+- Champollion, işaretlerin çoğunun ses gösterdiğini 1822'de kanıtladı.
+> It was only in 1822 that Jean-François Champollion showed that many of the signs represented sounds. | "It was only in … that" vurgu yapısı: ancak 1822'de. İkinci that, showed fiilinin nesnesini başlatır.
+> His knowledge of Coptic, a late form of the Egyptian language, proved decisive. | Virgüller arasındaki öbek Coptic'i açıklar. Ana fiil proved burada "olduğu ortaya çıktı" demektir.
+# Hand washing in Vienna
+= Semmelweis el yıkamanın ölümleri azalttığını gösterdi, ama nedenini açıklayamadığı için dinlenmedi.
+- Doktorların çalıştığı koğuşta ölümler çok daha fazlaydı.
+- Klorla el yıkama ölümleri yaklaşık yüzde doksan azalttı.
+- Mikrop kuramı ancak ölümünden sonra kabul edildi.
+> Germ theory, which would have supported him, was accepted only after his death. | "which would have supported him" virgüllü ek bilgi; would have + V3 gerçekleşmemiş bir desteği anlatır. Ana fiil: was accepted.
+> Yet many colleagues were offended by the idea that doctors themselves could be spreading disease, and since Semmelweis could not explain exactly why washing worked, his advice was widely ignored. | Baştaki "Yet" karşıtlık kurar. "since" burada "-dığı için" anlamındadır. "why washing worked" dolaylı sorudur; düz cümle dizilişi kullanılır.
+# Light pollution
+= Yapay ışık hayvanlara zarar verir; öteki kirlilik türlerinden farklı olarak kolayca azaltılabilir.
+- Deniz kaplumbağaları, kuşlar ve böcekler ışıktan yanlış yönlenir.
+- Lambaları aşağı yöneltmek ve gereksiz ışığı kapatmak yeterlidir.
+- Önlemler para da kazandırdığı hâlde az sayıda kent uyguluyor.
+> Migrating birds are drawn to tall illuminated buildings, and insects circle street lamps until they drop, depriving other animals of food. | "depriving …" önceki eylemin sonucunu bildiren kısaltılmış yapı. "deprive X of Y": X'i Y'den yoksun bırakmak.
+> Such measures also save money, which makes it all the more surprising that so few cities have adopted them. | "which" önceki cümlenin tamamına gönderir. "makes it surprising that …" yapısında it boş nesnedir.
+# The marshmallow test
+= Marshmallow deneyinin başarıyı öz denetimle açıklayan yorumu, aile koşulları hesaba katılınca zayıflar.
+- İlk izleme çalışmaları bekleyen çocukların daha başarılı olduğunu bildirdi.
+- Daha geniş araştırmada gelir ve ev ortamı bağı zayıflattı.
+- Beklememek, güvenilmez bir dünyada mantıklı olabilir.
+> A child who has learned that promises are often broken, or that food may not be there later, may be quite sensible to eat at once. | Ana özne: A child; ana fiil: may be. Aradaki bölüm who ile başlayan sıfat cümleciğidir ve iki that cümleciği taşır.
+> What looks like a lack of willpower may in fact be a reasonable response to an unreliable world. | "What looks like …" özne olan bir isim cümleciği: irade eksikliği gibi görünen şey.
+# Learning from lotus leaves
+= Nilüfer yaprağının kendini temizleyen yüzeyi sanayiye örnek oldu, ama yapay kopyaları kendini onaramıyor.
+- Mumlu küçük kabartılar suyun yayılmasını önler; damlalar kiri toplar.
+- Bu ilke boya, cam ve kumaşlarda kullanıldı.
+- Yapay yüzeyler sürtünmeyle bozulur, canlı yaprak ise yenilenir.
+> However muddy the pond, the leaves of the lotus plant are always clean. | "However + sıfat" burada "ne kadar … olursa olsun" demektir; "ancak" anlamındaki however değildir. the pond'dan sonra "is/may be" düşmüştür.
+> The microscopic structures are delicate, and repeated rubbing destroys them, whereas a living leaf can simply grow new wax. | "whereas" iki durumu karşılaştırır: oysa, -iken. "them" structures'a gönderir.
+# Why queues feel longer than they are
+= Beklemenin ne kadar uzun geldiği, gerçek süreden çok nasıl yaşandığına bağlıdır.
+- Houston'da daha uzun yürüyüş şikâyetleri neredeyse bitirdi.
+- Dolu geçen zaman boş zamandan kısa gelir.
+- Sıranın adil olması da önemlidir.
+> Businesses have learned that customers' complaints about waiting depend less on the length of the wait than on how it feels. | "depend less on X than on Y": X'ten çok Y'ye bağlıdır. "how it feels" isim cümleciğidir.
+> Fairness matters as well: people will wait patiently in a single line, but become angry if someone who arrived later is served first. | "matters" burada fiildir: önemlidir. "who arrived later" someone'ı niteler; "is served" edilgendir.
+# The language of whistles
+= Silbo kaybolmak üzereyken okullarda zorunlu ders yapılarak korundu; beyin de onu konuşma gibi işliyor.
+- Islık dili vadiler arasında iletişim sağlar.
+- Yollar, göç ve küçümsenme kullanımını azalttı.
+- 1999'da zorunlu ders oldu.
+> Rather than let it die, the local government made it a compulsory school subject in 1999. | "Rather than + yalın fiil": -mek yerine. "make + nesne + isim": onu zorunlu ders yaptı.
+> They use Silbo, a whistled form of Spanish in which the words of the language are replaced by two vowels and four consonants. | "in which" a whistled form'a gönderir: içinde. "are replaced by" edilgen: yerini … alır.
+# Saving seeds in the Arctic
+= Svalbard deposu, ülkelerin tohum koleksiyonları için bir sigorta görevi görür.
+- Örnekler, gönderen ülkenin malı olarak kalır.
+- İlk geri alma 2015'te Suriye'deki savaş nedeniyle oldu.
+- Yer uzak, siyasi açıdan kararlı ve doğal olarak soğuktur.
+> Deep inside a mountain in the Norwegian archipelago of Svalbard lies a store containing more than a million packets of seeds. | Yer bildiren öbek başa gelince fiil özneden önce gelir: lies a store. "containing …" = which contains.
+> The site was chosen because it is remote, politically stable and naturally cold, so that even if the power failed, the seeds would stay frozen for a long time. | "so that" sonuç/amaç bağlar; içindeki koşul Type 2'dir: failed → would stay.
+# Who painted it?
+= Bilim bir tablonun sahte olduğunu gösterebilir, ama gerçekten ustanın eseri olduğunu kanıtlayamaz.
+- Eskiden bir uzmanın görüşü yeterliydi.
+- X ışınları ve kimyasal inceleme kanıt sağlar.
+- Rembrandt'ın sanılan birçok tablo öğrencilerine ait sayılıyor.
+> Science, however, can only prove that a work is false; it cannot prove that it is genuine, since a talented pupil working beside the master would have used the same materials. | "since" neden bildirir. "working beside the master" = who worked. "would have used" geçmişe ilişkin olası bir durumu anlatır.
+> Many pictures once attributed to Rembrandt are now thought to be by his students. | "once attributed to …" = which were once attributed. Ana fiil edilgen: are thought to be = olduğu düşünülüyor.
+# The problem with old solar panels
+= Ömrü dolan güneş panellerinin geri dönüşümü mümkün ama kârlı değil; çözüm tasarımda olabilir.
+- 2050'ye kadar yaklaşık seksen milyon ton atık bekleniyor.
+- Ayrıştırma, kazanılan malzemeden pahalıya geliyor.
+- Sökülebilir tasarım, geri dönüşümü desteksiz kârlı kılabilir.
+> If panels were designed from the start to be taken apart, they argue, recycling would soon become profitable without any help from governments. | Type 2 koşul: were designed → would become. "they argue" araya girmiştir; özne some engineers'tır.
+> In practice, most end up buried in the ground, because separating the thin layers costs more than the recovered materials are worth. | "end up buried": sonunda gömülür. "separating …" gerund öznedir; tekil fiil alır: costs.
+# The price of being on time
+= Geç kalmaya konan ceza, suçluluk duygusunun yerini alıp geç kalmayı artırdı.
+- Ceza geç kalan ebeveyn sayısını neredeyse ikiye katladı.
+- Geç kalma, satın alınabilen bir hizmete dönüştü.
+- Ceza kalkınca eski davranış geri gelmedi.
+> Before the fine, parents had felt guilty about keeping a teacher waiting. | "had felt" cezadan önceki durumu anlatır. "keep somebody waiting": birini bekletmek.
+> Once there was a price, lateness became a service that they could buy with a clear conscience. | "Once" bağlaç: bir kez … olunca. "that they could buy" service'i niteler.
+# How trees survive winter
+= Ağaçlar, günlerin kısalmasını işaret alıp hücrelerinin kimyasını değiştirerek kışa hazırlanır.
+- Su hücre aralarına taşınır; hücre içi şekerce yoğunlaşır.
+- Süreci sıcaklık değil gün uzunluğu başlatır.
+- Sokak lambaları bu işareti bozabilir.
+> It is the length of the day, not the temperature, that starts this process. | "It is X that …" vurgu yapısı: bu süreci başlatan şey X'tir.
+> Water is moved out into the spaces between cells, where ice can form without doing much harm, while the liquid left inside becomes thick with sugar and does not freeze easily. | "where" spaces'e gönderir. "while" karşıtlık: -iken. "left inside" = which is left inside.
+# The value of handwriting
+= Elle not almak, seçmeyi ve yeniden ifade etmeyi gerektirdiği için öğrenmeyi güçlendirir.
+- Hızlı yazanlar duyduklarını düşünmeden kaydeder.
+- Uyarılsalar da çoğu her şeyi yazmayı sürdürdü.
+- Önemli olan araç değil, bizi düşündürüp düşündürmediğidir.
+> People who write by hand are too slow for that; they have to select, shorten and rephrase, and this effort fixes the ideas in memory. | "too slow for that": bunun için fazla yavaş; that her sözcüğü kaydetmeye gönderir. "this effort" önceki üç eylemi toplar.
+> What counts is not the tool but whether it makes us think. | "What counts" özne: önemli olan şey. "not X but Y" karşıtlığı; "whether" = -ip -mediği. "make + nesne + yalın fiil".
+# When a placebo is not a secret
+= Plasebo, hasta içinde ilaç olmadığını bilse bile bazı belirtileri hafifletebilir.
+- Eskiden etkinin aldatmaya bağlı olduğu sanılıyordu.
+- Açık plasebo grubunda yüzde 59, tedavisiz grupta yüzde 35 rahatlama bildirdi.
+- Plasebo belirtileri hafifletir, hastalığı ortadan kaldırmaz.
+> He gave patients with a painful bowel condition tablets in a bottle clearly marked "placebo" and explained that they contained nothing but sugar. | "gave + kişi + nesne": hastalara haplar verdi. "marked" = which was marked. "nothing but": yalnızca.
+> The act of being cared for and following a routine may in itself be helpful. | Özne uzun: The act of … routine. "being cared for" edilgen gerund: ilgilenilmek. Ana fiil: may be.
+# A city without cars
+= Pontevedra merkezi arabalara kapatınca ticaret, hava ve güvenlik iyileşti.
+- Esnafın müşteri kaybetme korkusu gerçekleşmedi.
+- Salımlar yüzde altmıştan fazla azaldı.
+- Teslimata izin var; kenarda ücretsiz otoparklar yapıldı.
+> When Miguel Lores became mayor in 1999, he argued that owning a car does not give anyone the right to occupy public space. | "owning a car" that cümleciğinin gerund öznesidir. "the right to + fiil": -me hakkı.
+> Shopkeepers feared that they would lose customers, but the opposite occurred: people who walk past a shop window are more likely to go in than people who drive past it. | "would lose" geçmişten geleceğe bakış. "be more likely to … than": -me olasılığı daha yüksek.
+# The first novels in letters
+= Mektup biçimindeki romanlar okura karakterin zihnini doğrudan açtığı için sevildi, sonra yerini başka tekniklere bıraktı.
+- Araya anlatıcı girmiyordu ve mektup herkese tanıdıktı.
+- Olayların ortasında uzun mektup yazılması saçma bulundu.
+- Biçim e-posta ve kısa mesajlarla bugün de yaşıyor.
+> The form had an obvious attraction: readers felt that they were looking directly into another person's mind, without a narrator standing in the way. | İki nokta açıklama başlatır. "without + isim + -ing": anlatıcı araya girmeden.
+> Characters had to find time to write long letters in the middle of dramatic events, which critics found absurd. | "which" önceki cümlenin tamamına gönderir. "find something absurd": bir şeyi saçma bulmak.
+# Eating insects
+= Böcek yemenin çevresel ve besinsel yararları güçlü; asıl engel alışkanlıktır.
+- Cırcır böceği sığır kadar protein içerir, çok az yem ve su ister.
+- Istakoz örneği, beğeninin alışkanlığı izlediğini gösterir.
+- Şirketler böceği un hâlinde saklayarak satıyor.
+> They can be raised in tall buildings, close to the cities where they are to be eaten, and they produce hardly any greenhouse gases. | "are to be eaten": yenecekleri (planlanan). "hardly any" olumsuz anlam taşır: neredeyse hiç.
+> Whether this will be enough to change European kitchens remains to be seen. | "Whether …" cümlenin öznesidir. "remains to be seen": zaman gösterecek; yazar kesin yargı vermiyor.
+# Why we remember unfinished tasks
+= Yarım kalan işler zihinde gerilim yarattığı için bitmiş işlerden daha iyi hatırlanır.
+- Garson, hesap ödenince siparişi unutuyordu.
+- Deneyde bölünen görevler daha iyi hatırlandı.
+- Plan yazmak zihni rahatlatmaya yetebilir.
+> The waiter could remember a long and complicated order without writing it down, but as soon as the bill had been paid, he forgot it completely. | "as soon as + past perfect": ödenir ödenmez; ödeme unutmadan önce tamamlanmıştır. "without + -ing": yazmadan.
+> The effect can also be a burden, as anyone who lies awake thinking about work knows. | "as" burada "-dığı gibi". Bu cümlecikte özne anyone, fiil en sondaki knows'tur.
+# The wreck of the Vasa
+= Vasa, kralın isteğiyle dengesiz yapıldığı ve kimse uyarmaya cesaret edemediği için ilk seferinde battı.
+- İkinci top güvertesi gemiyi fazla yüksek yaptı.
+- Denge denemesi tehlikeyi göstermişti ama krala söylenmedi.
+- Baltık'ın az tuzlu suyu gövdeyi korudu.
+> She had travelled little more than a kilometre when a gust of wind pushed her onto her side. | "had travelled … when": henüz bir kilometreden biraz fazla gitmişti ki. "She/her" gemiye gönderir.
+> A test shortly before had shown the danger: thirty sailors running from side to side made the ship roll so violently that it had to be stopped. | "running …" sailors'ı niteler; ana fiil made. "make + nesne + yalın fiil" ve "so … that" birlikte kullanılmış.
+# Teaching machines to see
+= Görüntü tanıyan programlar yanlış ipuçlarını öğrenebilir; bu yüzden yanıtlarını açıklayabilmelidir.
+- Program örneklerden ortak örüntüleri çıkarır.
+- Kurt örneğinde hayvana değil kara bakıyordu.
+- Hastanede aynı hata tehlikeli olabilir.
+> A program that appears to detect a disease may in fact be recognising the type of machine used in the clinic where sick patients are treated. | Ana özne: A program; ana fiil: may be recognising. "used in the clinic" = which is used; "where …" clinic'i niteler.
+> When researchers examined its decisions, they found that it was looking at the background: nearly all the photographs of wolves had been taken in snow. | "had been taken" edilgen past perfect: fotoğraflar incelemeden önce çekilmişti. "its/it" sisteme gönderir.

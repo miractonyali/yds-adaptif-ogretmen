@@ -11,6 +11,9 @@ permissions:
   contents: read
 
 jobs:
+  content:
+    uses: ./.github/workflows/content.yml
+
   playwright:
     runs-on: ubuntu-latest
     timeout-minutes: 25
