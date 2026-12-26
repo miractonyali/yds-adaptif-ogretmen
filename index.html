@@ -1303,6 +1303,7 @@ function targetLexIdsOf(q){
 function openRemediations(){return state.remediation.filter(r=>r.status==="open")}
 function remediationMatch(r,q){
  if(keyOf(q)===r.fromStemKey)return false;
+ if(r.scope&&T2&&(r.scope.module?T2.moduleIdOf(q)===r.scope.module:T2.typeIdOf(q)===r.scope.type))return true;
  const c=conceptOf(q);
  if(!r.generic&&!c.generic&&c.key===r.conceptKey)return true;
  const lex=targetLexIdsOf(q);
@@ -1755,6 +1756,14 @@ function applyAnswer(s,q,origIndex,ms=null){
    createdAt:ts,after:s.answered+2,status:"open",needsContent:false};
   // Yalnızca doğrulanmış statik sorularla remediation. Uygun soru yoksa içerik eksikliği olarak işaretlenir.
   rem.needsContent=!selectableQuestions().some(x=>remediationMatch(rem,x));
+  // Aynı kavramdan başka soru yoksa telafi boşta kalmaz: kelime CORE-1000 tekrarına girer, diğerleri aynı modül ya da türden yeni soruyla kapanır.
+  if(T2&&rem.needsContent){
+   const lexId=LEX&&assessed.length===1?LEX.resolve(assessed[0]):null,module=T2.moduleIdOf(q);
+   if(lexId){
+    const h=s.lexHistory[lexId]||{stage:0,seen:0,ok:0,bad:0};
+    h.intro=h.intro||day;h.stage=0;h.tick=s.lexTick||0;s.lexHistory[lexId]=LX.planDue(h,false,2,day);rem.lexId=lexId
+   }else rem.scope=module?{module}:{type:T2.typeIdOf(q)}
+  }
   s.remediation=[...s.remediation,rem].slice(-200);
  }
  return ev
@@ -2105,6 +2114,7 @@ async function answerLex(input,attemptId){
   const ok=t.typed?check.ok:input===t.ans,h0=d.lexHistory[x.lexId],prevEv=(lexEvents().get(x.lexId)||[]).slice(-1)[0],prevDay=[h0&&h0.last,h0&&h0.intro,prevEv&&prevEv.day].filter(Boolean).sort().pop()||null;
   d.lexTick++;
   const h=LX.recordAttempt(h0,ok,day,{task:t.task,ctx:t.ctx,tick:d.lexTick});LX.planDue(h,ok,2,day,examDay()>=day?examDay():null);d.lexHistory[x.lexId]=h;
+  if(ok)d.remediation.forEach(m=>{if(m.status==="open"&&m.lexId===x.lexId){m.status="closed";m.closedBy=reviewIdOf(c.attemptId);m.closedAt=day}});
   x.phase="answered";x.selected=t.typed?String(input??""):input;x.ok=ok;x.typo=!!(check&&check.typo);x.reviewEventId=reviewIdOf(x.attemptId);
   const dd=d.daily[day]||(d.daily[day]={answered:0,correct:0,minutes:0});dd.lex=(dd.lex||0)+1;if(ok)dd.lexOk=(dd.lexOk||0)+1;addMinutes(d,day,ms);
   const key=normLex(u.w);

@@ -258,6 +258,20 @@ test.describe('Hata sınıfı ve telafi', () => {
     for (let i = 0; i < 60 && (await get(page)).s.remediation.some(r => r.status === 'open'); i++) await step(page);
     s = (await get(page)).s; const seen = (await get(page)).r.map(e => e.qId); expect(s.remediation.some(r => r.status === 'open')).toBe(false); expect(seen.filter(x => x === id)).toHaveLength(1);
   });
+  test('C-ERR-03: aynı kavramdan başka soru yoksa telafi yine kapanabilir: kelime tekrara girer, diğerleri modül/tür ile sorulur', async ({ page }) => {
+    await boot(page, null);
+    const r = await page.evaluate(async () => {
+      const T = YDS.__test, sel = T.selectableQuestions(), wrong = async (q) => { await T.commitState(d => { d.activity = 'question'; d.current = { qId: q.id, phase: 'question', order: [0, 1, 2, 3, 4], selected: null, mode: 'Yeni', confidence: null, attemptId: 'a_' + q.id }; }); await YDS.answer((q.ans + 1) % 5); return T.getState().remediation.slice(-1)[0]; };
+      const vq = sel.find(q => q.qt === 'vocabulary' && T.LEX.resolve(q.opts[q.ans])), v = await wrong(vq), vHist = { ...T.getState().lexHistory[v.lexId] };
+      let bad = 0, n = 0; const seen = {};
+      for (const q of sel) { const k = T.T2.typeIdOf(q); if (k === 'vocabulary' || seen[k] >= 4) continue; seen[k] = (seen[k] || 0) + 1; n++; const m = await wrong(q); if (m.needsContent && !m.scope && !m.lexId) bad++; }
+      return { v, vHist, id: T.LEX.resolve(vq.opts[vq.ans]), solid: T.lexStatus(v.lexId), bad, n };
+    });
+    expect(r.v.lexId).toBe(r.id); expect(r.vHist).toMatchObject({ stage: 0, due: '2026-12-26' }); expect(r.solid).not.toBe('Solid'); expect(r.bad).toBe(0); expect(r.n).toBeGreaterThan(30);
+    await page.evaluate(() => YDS.startLex('review'));
+    for (let i = 0; i < 12 && (await get(page)).s.remediation.find(m => m.lexId === r.id).status === 'open'; i++) await step(page);
+    expect((await get(page)).s.remediation.find(m => m.lexId === r.id).status).toBe('closed');
+  });
   test('C-ERR-02: yanlış kelime aynı oturumda, araya başka görev girerek döner', async ({ page }) => {
     await boot(page, null); const s0 = await lexAt(page, 'ask'); const id = s0.lexCurrent.lexId; await step(page, { ok: false }); await step(page);
     expect((await get(page)).s.lexHistory[id]).toMatchObject({ stage: 0, bad: 1, due: '2026-12-26' });
