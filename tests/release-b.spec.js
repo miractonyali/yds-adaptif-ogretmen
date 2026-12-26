@@ -236,12 +236,12 @@ test.describe('Atomik cevap ve review event [P0]', () => {
     const s = fixture().state; s.current = { qId: 'dyn_jifega', phase: 'question', order: [0, 1, 2, 3, 4], selected: null, mode: 'Tekrar', confidence: null };
     s.reviewLog = [{ id: 'r_old', ts: '2027-01-01T00:00:00.000Z', day: '2026-12-22', qId: 'dyn_jifega', stemKey: 'x', conceptKey: 'y', ok: true, selected: 3, conf: 3, words: [] }];
     await boot(page, s); await page.click('nav button[data-tab="teacher"]');
-    await expect(page.locator('#blockedText')).toContainText('Bu soru içerik denetiminde geçersiz bulunmuştur'); expect(await page.isVisible('#questionPane')).toBe(false);
+    await expect(page.locator('#blockedText')).toHaveText('Bu soru içerik güvenliği nedeniyle değerlendirme dışı bırakıldı. İlerlemen korunuyor.'); expect(await page.isVisible('#questionPane')).toBe(false);
     expect((await page.evaluate(() => YDS.answer(3))).ok).toBe(false);
     let db = await readDB(page); expect(db.state.answered).toBe(62); expect(db.reviews).toHaveLength(1); expect(db.reviews[0].qualityStatus).toBe('invalid_question');
     expect(await page.evaluate(() => [YDS.__test.isEvidence(YDS.__test.getReviews()[0]), YDS.__test.performanceSplit().verified.answered, YDS.__test.selectableQuestions().some(q => q.id === 'dyn_jifega')])).toEqual([false, 0, false]);
-    await page.click('#blockedPane button'); await expect(page.locator('#lessonPane')).toBeVisible();
-    db = await readDB(page); expect(db.state.quarantineLog[0].snapshot).toEqual(s.generatedQuestions.find(q => q.id === 'dyn_jifega'));
+    await page.click('#blockedSkip'); await expect(page.locator('#lessonPane')).toBeVisible();
+    db = await readDB(page); expect(db.state.skippedTasks[0].snapshot).toEqual(s.generatedQuestions.find(q => q.id === 'dyn_jifega'));
     expect(db.state.generatedQuestions).toEqual(s.generatedQuestions); expect(db.state.qHistory.dyn_jifega).toEqual(s.qHistory.dyn_jifega); expect(db.reviews).toHaveLength(1);
   });
 
@@ -571,5 +571,166 @@ test.describe('P1', () => {
     await b.evaluate(() => new Promise((r, j) => { const q = indexedDB.open('yds19-adaptive-db', 3); q.onsuccess = () => { q.result.close(); r(); }; q.onerror = j; }));
     expect(await page.evaluate(async () => [YDS.__test.mode(), (await YDS.showQuestion()).ok])).toEqual(['closed', false]);
     await reload(page); expect(await page.evaluate(() => YDS.__test.recovery().reason)).toBe('newer-version'); expect((await readDB(page)).state.answered).toBe(62);
+  });
+});
+
+test.describe('Bulunamayan açık soru [P0]', () => {
+  const MISSING = 'Bu sorunun içeriğine şu anda ulaşılamıyor. İlerlemen korunuyor.', QUARANTINED = 'Bu soru içerik güvenliği nedeniyle değerlendirme dışı bırakıldı. İlerlemen korunuyor.';
+  const task = (o = {}) => ({ qId: 'tp1', phase: 'question', order: [2, 0, 1, 3, 4], selected: null, mode: 'Yeni', confidence: null, attemptId: 'a_test', ...o });
+  const withTask = (o) => { const s = fixture().state; s.current = task(o); return s; };
+  const st = (page) => page.evaluate(() => { const t = YDS.__test.resolveTask(); return [t.state, t.reason]; });
+  const openTeacher = (page) => page.click('nav button[data-tab="teacher"]');
+  const snapshotDb = async (page) => { const d = await readDB(page); return { state: d.state, reviews: byId(d.reviews) }; };
+  // Engellenen görevde hiçbir yol yazmaz: ekrana gelme, yeniden deneme, cevap, güven, "yeni görev".
+  async function expectBlocked(page, state, text) {
+    await openTeacher(page); await expect(page.locator('#blockedText')).toHaveText(text);
+    expect((await st(page))[0]).toBe(state);
+    const before = await snapshotDb(page);
+    const r = await page.evaluate(async () => [(await YDS.answer(0)).ok, (await YDS.setConfidence(3)).ok, (await YDS.showQuestion()).ok, (await YDS.nextTask()).ok]);
+    expect(r).toEqual([false, false, false, false]);
+    await page.click('#blockedRetry'); await expect(page.locator('#blockedStatus')).not.toBeEmpty();
+    await reload(page); await openTeacher(page); await expect(page.locator('#blockedText')).toHaveText(text);
+    expect(await snapshotDb(page)).toEqual(before);
+    return before;
+  }
+
+  test('B-TASK-01: soru kimliği yoksa görev transaction ile seçilir; kayıt başarısızsa RAM değişmez', async ({ page }) => {
+    await boot(page, withTask({ qId: null, phase: 'lesson', order: null, attemptId: null }));
+    await page.evaluate(failWrites, { store: 'state', where: 'abort' }); await openTeacher(page);
+    await expect(page.locator('#sysBanner')).toContainText('Kayıt başarısız');
+    expect(await page.evaluate(() => [YDS.__test.getState().current.qId, YDS.__test.currentQuestion()])).toEqual([null, null]);
+    expect((await readDB(page)).state.current.qId).toBeNull(); expect(await page.isVisible('#lessonPane')).toBe(false);
+    await page.evaluate(restoreWrites); await page.click('#blockedRetry'); await expect(page.locator('#lessonPane')).toBeVisible();
+    const db = await readDB(page), m = await mem(page);
+    expect(db.state.current.qId).toBeTruthy(); expect(db.state.current).toEqual(m.state.current); expect(db.state.answered).toBe(62);
+  });
+
+  test('B-TASK-02: geçerli kimlik değişmeden devam eder', async ({ page }) => {
+    await boot(page, withTask({ qId: 'b002', phase: 'question' })); await openTeacher(page);
+    await expect(page.locator('#questionPane')).toBeVisible(); expect(await st(page)).toEqual(['RESOLVED', null]);
+    const c = (await readDB(page)).state.current; expect([c.qId, c.attemptId, c.order]).toEqual(['b002', 'a_test', [2, 0, 1, 3, 4]]);
+  });
+
+  test('B-TASK-03: kimlik var, soru ve kopya yok → engellenir, hiçbir şey yazılmaz', async ({ page }) => {
+    await boot(page, withTask());
+    const b = await expectBlocked(page, 'UNRESOLVED', MISSING);
+    expect(b.state.current).toEqual(task()); expect(b.state.skippedTasks).toBeUndefined();
+  });
+
+  test('B-TASK-04: kimlik yok, geçerli kopya var → kopyadan devam eder', async ({ page }) => {
+    await boot(page, withTask({ snapshot: PACK().questions[0] })); await openTeacher(page);
+    expect(await st(page)).toEqual(['RESOLVED', null]); await expect(page.locator('#questionText')).toContainText('stem number one');
+    expect((await page.evaluate(() => YDS.answer(0))).ok).toBe(true);
+  });
+
+  for (const [n, snapshot, reason] of [['başka soruya ait', Q('tp2', 'Another ______ stem.'), 'snapshot_mismatch'], ['bozuk', { id: 'tp1', q: 'Broken ______ stem.' }, 'snapshot_invalid'],
+    ['şık sayısı kayıtlı sırayla uyuşmayan', { ...PACK().questions[0], _order: [0, 1, 2, 3, 9] }, 'content_changed']]) {
+    test(`B-TASK-05: ${n} kopya kullanılmaz`, async ({ page }) => {
+      const { _order, ...snap } = snapshot, o = { snapshot: snap }; if (_order) o.order = _order;
+      await boot(page, withTask(o)); expect(await st(page)).toEqual(['UNRESOLVED', reason]);
+      expect((await expectBlocked(page, 'UNRESOLVED', MISSING)).state.current).toEqual(task(o));
+    });
+  }
+
+  test('B-TASK-06: bankadaki soru ile kopya çelişirse biri diğerinin yerine konmaz', async ({ page }) => {
+    await boot(page, withTask({ snapshot: { ...PACK().questions[0], ans: 1 } })); await install(page, PACK());
+    expect(await st(page)).toEqual(['UNRESOLVED', 'content_changed']); await expectBlocked(page, 'UNRESOLVED', MISSING);
+  });
+
+  test('B-TASK-07: karantina, geçerli kopyayla aşılmaz (geçersiz soru ve içerik çelişkisi)', async ({ page }) => {
+    const s = fixture().state, bad = s.generatedQuestions.find(q => q.id === 'dyn_jifega');
+    s.generatedQuestions = s.generatedQuestions.filter(q => q !== bad); s.current = task({ qId: bad.id, snapshot: bad });
+    await boot(page, s); await expectBlocked(page, 'QUARANTINED', QUARANTINED);
+  });
+
+  test('B-TASK-07b: sonradan karantinaya giren soru kanıt sayılmaz ve cevaplanamaz', async ({ page }) => {
+    await boot(page, fixture().state); await install(page, PACK());
+    await page.evaluate(async () => {
+      YDS.__test.getState().current = { qId: 'tp1', phase: 'lesson', order: null, selected: null, mode: 'Yeni', confidence: null };
+      await YDS.showQuestion(); await YDS.answer(0);
+    });
+    const ev = () => page.evaluate(() => { const T = YDS.__test; return [T.getReviews().at(-1).qualityStatus, T.isEvidence(T.getReviews().at(-1)), T.performanceSplit().verified.answered, T.isInvalidQuestion(T.findQuestion('tp1'))]; });
+    expect(await ev()).toEqual(['ok', true, 1, false]);
+    const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8'), stem = '______ the treatment may cause adverse effects in some patients, it can substantially improve long-term outcomes.';
+    await page.route('**/index.html', r => r.fulfill({ contentType: 'text/html', body: html.replace(stem, PACK().questions[0].q) })); await reload(page);
+    expect((await ev()).slice(1)).toEqual([false, 0, true]); expect(await st(page)).toEqual(['QUARANTINED', 'content_conflict']);
+    const b = await expectBlocked(page, 'QUARANTINED', QUARANTINED);
+    expect(b.state.answered).toBe(63); expect(b.reviews).toHaveLength(1); expect(b.reviews[0].qualityStatus).toBe('ok');
+  });
+
+  test('B-TASK-08: cevaplanmış soru bulunamazsa cevap ve event kalır; atlamak da silmez', async ({ page }) => {
+    await boot(page, fixture().state); await install(page, PACK());
+    await page.evaluate(async () => {
+      YDS.__test.getState().current = { qId: 'tp1', phase: 'lesson', order: null, selected: null, mode: 'Yeni', confidence: null };
+      await YDS.showQuestion(); await YDS.answer(1); await YDS.setConfidence(2);
+    });
+    await tamper(page, (tx) => {
+      const c = tx.objectStore('content'); c.clear(); const s = tx.objectStore('state');
+      s.openCursor().onsuccess = e => { const k = e.target.result; if (!k) return; const v = k.value, d = v.state || v; if (d.current) { delete d.current.snapshot; k.update(v); } k.continue(); };
+    });
+    await openApp(page); const b = await expectBlocked(page, 'UNRESOLVED', MISSING);
+    expect(b.state.current).toMatchObject({ qId: 'tp1', phase: 'answered', selected: 1, confidence: 2, reviewEventId: b.reviews[0].id });
+    await expect(page.locator('#blockedQuestion')).toContainText('verdiğin cevap kayıtlı');
+    await page.click('#blockedSkip'); await expect(page.locator('#lessonPane')).toBeVisible();
+    const a = await snapshotDb(page); expect(a.reviews).toEqual(b.reviews);
+    for (const k of ['answered', 'correct', 'qHistory', 'wordHistory', 'errors', 'recentIds', 'daily', 'totalMinutes', 'reviewCount']) expect(a.state[k], k).toEqual(b.state[k]);
+  });
+
+  test('B-TASK-09: açık atlama kayda geçer; cevap, sayaç ve kanıt üretmez', async ({ page }) => {
+    await boot(page, withTask()); await openTeacher(page); const b = await snapshotDb(page);
+    await page.click('#blockedSkip'); await expect(page.locator('#lessonPane')).toBeVisible();
+    const a = await snapshotDb(page);
+    expect(a.state.skippedTasks).toHaveLength(1); expect(a.state.skippedTasks[0]).toMatchObject({ qId: 'tp1', attemptId: 'a_test', reason: 'not_found', state: 'UNRESOLVED', task: task() });
+    expect(Date.parse(a.state.skippedTasks[0].at)).toBeGreaterThan(0);
+    expect(a.state.current.qId).not.toBe('tp1'); expect(a.state.current.attemptId).not.toBe('a_test'); expect(a.reviews).toEqual(b.reviews);
+    for (const k of ['answered', 'correct', 'qHistory', 'wordHistory', 'errors', 'recentIds', 'daily', 'totalMinutes', 'reviewCount']) expect(a.state[k], k).toEqual(b.state[k]);
+    await reload(page); expect((await mem(page)).state.current).toEqual(a.state.current);
+    expect((await page.evaluate(() => YDS.skipTask())).ok).toBe(false); // engellenmemiş görev atlanamaz
+    expect((await readDB(page)).state.skippedTasks).toHaveLength(1);
+  });
+
+  test('B-TASK-10: atlama kaydı başarısızsa engellenen görev kalır, yeniden denenebilir', async ({ page }) => {
+    await boot(page, withTask()); await openTeacher(page); const b = await snapshotDb(page);
+    await page.evaluate(failWrites, { store: 'state', where: 'abort' }); await page.click('#blockedSkip');
+    await expect(page.locator('#sysBanner')).toContainText('Kayıt başarısız'); expect(await snapshotDb(page)).toEqual(b);
+    expect((await mem(page)).state).toEqual(b.state); await expect(page.locator('#blockedText')).toHaveText(MISSING);
+    await page.evaluate(restoreWrites); await page.click('#blockedSkip'); await expect(page.locator('#lessonPane')).toBeVisible();
+    expect((await readDB(page)).state.skippedTasks).toHaveLength(1);
+  });
+
+  test('B-TASK-11: eşzamanlı atlama (aynı sekme ve iki sekme) yalnız bir kez uygulanır', async ({ page, context }) => {
+    await boot(page, withTask()); const p2 = await context.newPage(); await openApp(p2);
+    const r = await page.evaluate(() => Promise.all([YDS.skipTask('a_test'), YDS.skipTask('a_test')])); expect(r.map(x => x.ok).sort()).toEqual([false, true]);
+    expect((await p2.evaluate(() => YDS.skipTask('a_test'))).ok).toBe(false);
+    const db = await readDB(page); expect(db.state.skippedTasks).toHaveLength(1);
+    expect((await mem(p2)).state.current).toEqual(db.state.current);
+  });
+
+  test('B-TASK-12: kurtarma modunda inceleme, yeniden deneme ve export var; atlama ve seçim yok', async ({ page }) => {
+    const s = synthetic(), snap = { ...PACK().questions[0], id: 'başka' }; s.state.current = task({ snapshot: snap }); s.state.reviewCount = 120; s.state.storageSchema = 2;
+    const ls = JSON.stringify(s.state);
+    await boot(page, s.state, { ls, extra: s.extra, init: onIndex(() => { IDBFactory.prototype.open = () => { throw new DOMException('kapalı', 'UnknownError'); }; }) });
+    expect(await page.evaluate(() => YDS.__test.mode())).toBe('recovery'); expect(await st(page)).toEqual(['UNRESOLVED', 'snapshot_mismatch']);
+    await page.evaluate(() => YDS.retryTask()); await expect(page.locator('#blockedText')).toHaveText(MISSING);
+    expect(await page.evaluate(() => ['blockedRetry', 'blockedUpdate', 'blockedSkip'].map(i => document.getElementById(i).disabled))).toEqual([false, true, true]);
+    const r = await page.evaluate(async () => { const x = await YDS.skipTask('a_test'); await YDS.checkTaskContent(); return [x.ok, YDS.__test.getState().current, YDS.__test.buildExport ? 'export' : '', JSON.stringify(localStorage.getItem('yds19-state-backup-v1'))]; });
+    expect(r[0]).toBe(false); expect(r[1]).toEqual(task({ snapshot: snap })); expect(r[3]).toBe(JSON.stringify(ls));
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#recoveryExport')]);
+    expect(JSON.parse(fs.readFileSync(await dl.path(), 'utf8')).state.current).toEqual(task({ snapshot: snap }));
+  });
+
+  test('B-TASK-12b: kurtarma modunda boş görev seçilmez', async ({ page }) => {
+    const s = synthetic(); s.state.current = task({ qId: null, phase: 'lesson', order: null });
+    await boot(page, s.state, { ls: JSON.stringify(s.state), init: onIndex(() => { IDBFactory.prototype.open = () => { throw new DOMException('kapalı', 'UnknownError'); }; }) });
+    await page.evaluate(() => YDS.retryTask()); expect(await page.evaluate(() => YDS.__test.getState().current.qId)).toBeNull(); expect(await st(page)).toEqual(['UNINITIALIZED', null]);
+  });
+
+  test('B-TASK-13: doğrulanmış içerik güncellemesi soruyu getirince görev kaldığı yerden açılır', async ({ page }) => {
+    await boot(page, withTask()); await openTeacher(page); await expect(page.locator('#blockedText')).toHaveText(MISSING);
+    await page.route('**/content-feed.json*', r => r.fulfill({ json: PACK() }));
+    await page.click('#blockedUpdate'); await expect(page.locator('#questionPane')).toBeVisible();
+    await expect(page.locator('#questionText')).toContainText('stem number one');
+    const { snapshot, ...c } = (await readDB(page)).state.current; expect(c).toEqual(task());
+    expect((await page.evaluate(() => YDS.answer(0))).ok).toBe(true);
   });
 });

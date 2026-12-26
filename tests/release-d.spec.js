@@ -255,3 +255,37 @@ test.describe('Akademik okuma ve uzun dönem özeti', () => {
     const app = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').split('\n').filter(l => !l.startsWith('window.YDS_CONTENT=')).join('\n'); expect(app.match(/fetch\([`'"]https?:/g)).toBeNull();
   });
 });
+
+test.describe('Engellenen soru oturum akışında [P0]', () => {
+  const blocked = { qId: 'kayip_1', phase: 'question', order: [0, 1, 2, 3, 4], selected: null, mode: 'Yeni', confidence: null, attemptId: 'a_blk' };
+  const cur = (page) => page.evaluate(() => JSON.parse(JSON.stringify(YDS.__test.getState())));
+
+  test('D-TASK-01: oturum, alan çalışması ve kelime akışı engellenen sorunun yerine yenisini koymaz', async ({ page }) => {
+    const s = fixture().state; s.current = blocked; await boot(page, s);
+    await page.evaluate(() => YDS.practiceModule('conditionals')); expect((await cur(page)).current).toEqual(blocked);
+    await expect(page.locator('#blockedPane')).toBeVisible();
+    await page.evaluate(() => YDS.startSession(true)); expect((await cur(page)).current).toEqual(blocked);
+    for (let i = 0; i < 120 && !(await page.isVisible('#blockedPane')); i++) await page.evaluate(() => YDS.skipActivity());
+    await expect(page.locator('#blockedPane')).toBeVisible(); const b = await cur(page); expect(b.current).toEqual(blocked);
+    await page.click('#blockedSkip'); await expect(page.locator('#blockedPane')).toBeHidden(); const a = await cur(page);
+    expect(a.current.qId).not.toBe('kayip_1'); expect(a.current.qId).toBeTruthy(); expect(a.skippedTasks).toHaveLength(1);
+    expect([a.answered, a.correct]).toEqual([b.answered, b.correct]);
+    expect(a.session.blocks.map(x => x.done)).toEqual(b.session.blocks.map(x => x.done)); expect(a.session.pos).toBe(Math.max(b.session.pos, 0));
+  });
+
+  test('D-TASK-02: parçası olmayan okuma sorusu engellenir', async ({ page }) => {
+    await boot(page, null);
+    const r = await page.evaluate(() => { const T = YDS.__test, q = T.allQuestions().find(q => q.pid), s = JSON.parse(JSON.stringify(T.getState())); s.current = { qId: q.id, phase: 'lesson', order: null, attemptId: 'x' };
+      const a = T.resolveTask(s).state, p = T.getContent().passages, keep = p[q.pid]; delete p[q.pid]; const b = T.resolveTask(s); p[q.pid] = keep; return [a, b.state, b.reason]; });
+    expect(r).toEqual(['RESOLVED', 'UNRESOLVED', 'passage_missing']);
+  });
+
+  test('D-TASK-03: boş kayda eski V1 yedeği yüklenir; cevaplar geri gelir ve çalışma sürer', async ({ page }) => {
+    await boot(page, null); const src = fixture().state;
+    await page.setInputFiles('#restoreInput', { name: 'yedek.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ kind: 'YDS19_PROGRESS_V1', state: src })) });
+    await expect.poll(async () => (await readDB(page)).state.answered).toBe(src.answered);
+    await page.reload(); await page.waitForFunction(() => window.YDS && window.YDS.__test); await page.evaluate(() => YDS.__test.init());
+    const d = (await readDB(page)).state; expect([d.answered, d.correct, d.qHistory]).toEqual([src.answered, src.correct, src.qHistory]);
+    await page.click('nav button[data-tab="teacher"]'); expect(['RESOLVED', 'UNINITIALIZED']).toContain(await page.evaluate(() => YDS.__test.resolveTask().state));
+  });
+});
