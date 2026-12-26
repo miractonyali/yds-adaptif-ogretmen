@@ -1,0 +1,1511 @@
+{
+ "kind": "YDS19_PROGRESS_V1",
+ "state": {
+  "schema": 1,
+  "createdAt": "2026-11-10T08:00:00.000Z",
+  "updatedAt": "2026-12-18T15:00:00.000Z",
+  "targetScore": 80,
+  "examDate": "2026-12-19T13:45:00+03:00",
+  "resultDate": "2026-12-10",
+  "applicationStart": "2026-12-02",
+  "applicationEnd": "2026-12-10",
+  "defaultMinutes": 90,
+  "dayMode": "minimum",
+  "autoSync": true,
+  "scoreResult": null,
+  "answered": 62,
+  "correct": 54,
+  "totalMinutes": 0,
+  "qHistory": {
+   "exp2_0076": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-12",
+    "nextDue": "2026-11-15",
+    "confidenceAvg": 2,
+    "topic": "Ekonomi",
+    "type": "Grammar – Gerund/Infinitive",
+    "grammar": "verb patterns / reporting verbs",
+    "stage": 1
+   },
+   "x006": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-12",
+    "nextDue": "2026-11-15",
+    "confidenceAvg": 2,
+    "topic": "Sağlık-Tıp",
+    "type": "Grammar – Inversion",
+    "grammar": "only after + inversion",
+    "stage": 1
+   },
+   "exp2_0068": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-12",
+    "nextDue": "2026-11-15",
+    "confidenceAvg": 2,
+    "topic": "Ekonomi",
+    "type": "Grammar – Modal Perfect",
+    "grammar": "modal perfect",
+    "stage": 1
+   },
+   "final6_012": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-12",
+    "nextDue": "2026-11-15",
+    "confidenceAvg": 2,
+    "topic": "Çevre-Doğa",
+    "type": "Cloze – Kelime",
+    "grammar": "vocabulary / collocation",
+    "stage": 1
+   },
+   "mix40_030": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-12",
+    "nextDue": "2026-11-15",
+    "confidenceAvg": 2,
+    "topic": "Sosyal Bilimler",
+    "type": "Cümle Tamamlama",
+    "grammar": "mixed logic",
+    "stage": 1
+   },
+   "exp2_0149": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-12",
+    "nextDue": "2026-11-15",
+    "confidenceAvg": 2,
+    "topic": "Tarih-Arkeoloji",
+    "type": "Cloze – Kelime",
+    "grammar": "vocabulary / collocation",
+    "stage": 1
+   },
+   "exp2_0175": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-12",
+    "nextDue": "2026-11-15",
+    "confidenceAvg": 2,
+    "topic": "Ekonomi",
+    "type": "Cloze – Kelime",
+    "grammar": "vocabulary / collocation",
+    "stage": 1
+   },
+   "exp2_0161": {
+    "seen": 2,
+    "correct": 2,
+    "wrong": 0,
+    "last": "2026-12-18",
+    "nextDue": "2026-12-25",
+    "confidenceAvg": 2,
+    "topic": "Sosyal Bilimler",
+    "type": "Cloze – Kelime",
+    "grammar": "vocabulary / collocation",
+    "stage": 2
+   },
+   "exp2_0026": {
+    "seen": 1,
+    "correct": 0,
+    "wrong": 1,
+    "last": "2026-11-12",
+    "nextDue": "2026-11-13",
+    "confidenceAvg": 2,
+    "topic": "Çevre-Doğa",
+    "type": "Grammar – Passive",
+    "grammar": "passive voice",
+    "stage": 0
+   },
+   "exp2_0240": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-14",
+    "nextDue": "2026-11-17",
+    "confidenceAvg": 2,
+    "topic": "Çevre-Doğa",
+    "type": "Okuma",
+    "grammar": "reading comprehension",
+    "stage": 1
+   },
+   "exp2_0112": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-14",
+    "nextDue": "2026-11-17",
+    "confidenceAvg": 2,
+    "topic": "Enerji",
+    "type": "Cloze – Bağlaç",
+    "grammar": "cause / contrast / result / purpose",
+    "stage": 1
+   },
+   "b014": {
+    "seen": 2,
+    "correct": 2,
+    "wrong": 0,
+    "last": "2026-12-18",
+    "nextDue": "2026-12-25",
+    "confidenceAvg": 2,
+    "topic": "Ekonomi",
+    "type": "Cloze – Bağlaç",
+    "grammar": "nevertheless",
+    "stage": 2
+   },
+   "x042": {
+    "seen": 2,
+    "correct": 2,
+    "wrong": 0,
+    "last": "2026-12-18",
+    "nextDue": "2026-12-25",
+    "confidenceAvg": 2,
+    "topic": "Ekonomi",
+    "type": "Grammar – Inversion",
+    "grammar": "only after + inversion",
+    "stage": 2
+   },
+   "exp2_0063": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-14",
+    "nextDue": "2026-11-17",
+    "confidenceAvg": 2,
+    "topic": "Enerji",
+    "type": "Grammar – Inversion",
+    "grammar": "negative adverbial inversion",
+    "stage": 1
+   },
+   "g020": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-14",
+    "nextDue": "2026-11-17",
+    "confidenceAvg": 2,
+    "topic": "Çevre-Doğa",
+    "type": "Cloze – Kelime",
+    "grammar": "vocabulary / collocation",
+    "stage": 1
+   },
+   "exp2_0153": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-14",
+    "nextDue": "2026-11-17",
+    "confidenceAvg": 2,
+    "topic": "Tarım",
+    "type": "Cloze – Kelime",
+    "grammar": "vocabulary / collocation",
+    "stage": 1
+   },
+   "g049": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-14",
+    "nextDue": "2026-11-17",
+    "confidenceAvg": 2,
+    "topic": "Ekonomi",
+    "type": "Cloze – Kelime",
+    "grammar": "vocabulary / collocation",
+    "stage": 1
+   },
+   "final6_008": {
+    "seen": 1,
+    "correct": 0,
+    "wrong": 1,
+    "last": "2026-11-14",
+    "nextDue": "2026-11-15",
+    "confidenceAvg": 2,
+    "topic": "Çevre-Doğa",
+    "type": "Grammar – Preposition",
+    "grammar": "due to / because of",
+    "stage": 0
+   },
+   "x051": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-14",
+    "nextDue": "2026-11-17",
+    "confidenceAvg": 2,
+    "topic": "Sosyal Bilimler",
+    "type": "Grammar – Inversion",
+    "grammar": "only after + inversion",
+    "stage": 1
+   },
+   "exp2_0083": {
+    "seen": 1,
+    "correct": 0,
+    "wrong": 1,
+    "last": "2026-11-14",
+    "nextDue": "2026-11-15",
+    "confidenceAvg": 2,
+    "topic": "Bilim-Teknoloji",
+    "type": "Grammar – Participle Clause",
+    "grammar": "participle / reduced relative clause",
+    "stage": 0
+   },
+   "x024": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-14",
+    "nextDue": "2026-11-17",
+    "confidenceAvg": 2,
+    "topic": "Bilim-Teknoloji",
+    "type": "Grammar – Inversion",
+    "grammar": "only after + inversion",
+    "stage": 1
+   },
+   "mix40_034": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-14",
+    "nextDue": "2026-11-17",
+    "confidenceAvg": 2,
+    "topic": "Ekonomi",
+    "type": "Paragraf Tamamlama",
+    "grammar": "paragraph logic",
+    "stage": 1
+   },
+   "exp2_0111": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-14",
+    "nextDue": "2026-11-17",
+    "confidenceAvg": 2,
+    "topic": "Tarih-Arkeoloji",
+    "type": "Cloze – Bağlaç",
+    "grammar": "cause / contrast / result / purpose",
+    "stage": 1
+   },
+   "dyn_jifega": {
+    "seen": 2,
+    "correct": 2,
+    "wrong": 0,
+    "last": "2026-12-18",
+    "nextDue": "2026-12-25",
+    "confidenceAvg": 2,
+    "topic": "Enerji",
+    "type": "Grammar – Future Forms",
+    "grammar": "future perfect",
+    "stage": 2
+   },
+   "g030": {
+    "seen": 1,
+    "correct": 0,
+    "wrong": 1,
+    "last": "2026-11-17",
+    "nextDue": "2026-11-18",
+    "confidenceAvg": 2,
+    "topic": "Bilim-Teknoloji",
+    "type": "Cloze – Kelime",
+    "grammar": "vocabulary / collocation",
+    "stage": 0
+   },
+   "exp2_0031": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-17",
+    "nextDue": "2026-11-20",
+    "confidenceAvg": 2,
+    "topic": "Enerji",
+    "type": "Grammar – Passive",
+    "grammar": "passive voice",
+    "stage": 1
+   },
+   "g023": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-17",
+    "nextDue": "2026-11-20",
+    "confidenceAvg": 2,
+    "topic": "Bilim-Teknoloji",
+    "type": "Cloze – Bağlaç",
+    "grammar": "unless",
+    "stage": 1
+   },
+   "x080": {
+    "seen": 2,
+    "correct": 2,
+    "wrong": 0,
+    "last": "2026-12-18",
+    "nextDue": "2026-12-25",
+    "confidenceAvg": 2,
+    "topic": "Tarım",
+    "type": "Cümle Tamamlama",
+    "grammar": "although / nevertheless",
+    "stage": 2
+   },
+   "dyn_15kwkk6": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-17",
+    "nextDue": "2026-11-20",
+    "confidenceAvg": 2,
+    "topic": "Bilim-Teknoloji",
+    "type": "Cloze – Tense",
+    "grammar": "present perfect",
+    "stage": 1
+   },
+   "b009": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-17",
+    "nextDue": "2026-11-20",
+    "confidenceAvg": 2,
+    "topic": "Tarım",
+    "type": "Cloze – Kelime",
+    "grammar": "verb choice",
+    "stage": 1
+   },
+   "x015": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-17",
+    "nextDue": "2026-11-20",
+    "confidenceAvg": 2,
+    "topic": "Çevre-Doğa",
+    "type": "Grammar – Inversion",
+    "grammar": "only after + inversion",
+    "stage": 1
+   },
+   "x069": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-17",
+    "nextDue": "2026-11-20",
+    "confidenceAvg": 2,
+    "topic": "Enerji",
+    "type": "Grammar – Inversion",
+    "grammar": "only after + inversion",
+    "stage": 1
+   },
+   "exp2_0239": {
+    "seen": 1,
+    "correct": 0,
+    "wrong": 1,
+    "last": "2026-11-17",
+    "nextDue": "2026-11-18",
+    "confidenceAvg": 2,
+    "topic": "Sağlık-Tıp",
+    "type": "Okuma",
+    "grammar": "reading comprehension",
+    "stage": 0
+   },
+   "dyn_jxq4of": {
+    "seen": 2,
+    "correct": 2,
+    "wrong": 0,
+    "last": "2026-12-18",
+    "nextDue": "2026-12-25",
+    "confidenceAvg": 2,
+    "topic": "Çevre-Doğa",
+    "type": "Cloze – Bağlaç",
+    "grammar": "although / despite",
+    "stage": 2
+   },
+   "mix40_020": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-17",
+    "nextDue": "2026-11-20",
+    "confidenceAvg": 2,
+    "topic": "Eğitim",
+    "type": "Çeviri – EN→TR",
+    "grammar": "translation",
+    "stage": 1
+   },
+   "exp2_0087": {
+    "seen": 2,
+    "correct": 2,
+    "wrong": 0,
+    "last": "2026-12-18",
+    "nextDue": "2026-12-25",
+    "confidenceAvg": 2,
+    "topic": "Enerji",
+    "type": "Grammar – Participle Clause",
+    "grammar": "participle / reduced relative clause",
+    "stage": 2
+   },
+   "exp2_0038": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-17",
+    "nextDue": "2026-11-20",
+    "confidenceAvg": 2,
+    "topic": "Tarih-Arkeoloji",
+    "type": "Grammar – Relative Clause",
+    "grammar": "relative clauses",
+    "stage": 1
+   },
+   "mix40_006": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-17",
+    "nextDue": "2026-11-20",
+    "confidenceAvg": 2,
+    "topic": "Tarih-Arkeoloji",
+    "type": "Grammar – Modal Perfect",
+    "grammar": "may have V3",
+    "stage": 1
+   },
+   "dyn_gu08sb": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-17",
+    "nextDue": "2026-11-20",
+    "confidenceAvg": 2,
+    "topic": "Ekonomi",
+    "type": "Cloze – Bağlaç",
+    "grammar": "because / because of",
+    "stage": 1
+   },
+   "exp2_0228": {
+    "seen": 2,
+    "correct": 2,
+    "wrong": 0,
+    "last": "2026-12-18",
+    "nextDue": "2026-12-25",
+    "confidenceAvg": 2,
+    "topic": "Ekonomi",
+    "type": "Paragraf Tamamlama",
+    "grammar": "paragraph completion",
+    "stage": 2
+   },
+   "exp2_0210": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-21",
+    "nextDue": "2026-11-24",
+    "confidenceAvg": 2,
+    "topic": "Tarih-Arkeoloji",
+    "type": "Yakın Anlam – Cümle",
+    "grammar": "restatement",
+    "stage": 1
+   },
+   "x079": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-21",
+    "nextDue": "2026-11-24",
+    "confidenceAvg": 2,
+    "topic": "Tarım",
+    "type": "Grammar – Preposition",
+    "grammar": "attribute to",
+    "stage": 1
+   },
+   "g013": {
+    "seen": 2,
+    "correct": 2,
+    "wrong": 0,
+    "last": "2026-12-18",
+    "nextDue": "2026-12-25",
+    "confidenceAvg": 2,
+    "topic": "Çevre-Doğa",
+    "type": "Cloze – Bağlaç",
+    "grammar": "unless",
+    "stage": 2
+   },
+   "exp2_0126": {
+    "seen": 1,
+    "correct": 0,
+    "wrong": 1,
+    "last": "2026-11-21",
+    "nextDue": "2026-11-22",
+    "confidenceAvg": 2,
+    "topic": "Sosyal Bilimler",
+    "type": "Grammar – Preposition",
+    "grammar": "dependent prepositions / collocations",
+    "stage": 0
+   },
+   "mix40_002": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-21",
+    "nextDue": "2026-11-24",
+    "confidenceAvg": 2,
+    "topic": "Bilim-Teknoloji",
+    "type": "Grammar – Passive",
+    "grammar": "present passive",
+    "stage": 1
+   },
+   "x033": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-21",
+    "nextDue": "2026-11-24",
+    "confidenceAvg": 2,
+    "topic": "Eğitim",
+    "type": "Grammar – Inversion",
+    "grammar": "only after + inversion",
+    "stage": 1
+   },
+   "final6_026": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-21",
+    "nextDue": "2026-11-24",
+    "confidenceAvg": 2,
+    "topic": "Sosyal Bilimler",
+    "type": "Çeviri – TR→EN",
+    "grammar": "translation",
+    "stage": 1
+   },
+   "g040": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-21",
+    "nextDue": "2026-11-24",
+    "confidenceAvg": 2,
+    "topic": "Eğitim",
+    "type": "Cloze – Kelime",
+    "grammar": "vocabulary / collocation",
+    "stage": 1
+   },
+   "exp2_0078": {
+    "seen": 1,
+    "correct": 0,
+    "wrong": 1,
+    "last": "2026-11-21",
+    "nextDue": "2026-11-22",
+    "confidenceAvg": 2,
+    "topic": "Sosyal Bilimler",
+    "type": "Grammar – Gerund/Infinitive",
+    "grammar": "verb patterns / reporting verbs",
+    "stage": 0
+   },
+   "final6_005": {
+    "seen": 1,
+    "correct": 0,
+    "wrong": 1,
+    "last": "2026-11-21",
+    "nextDue": "2026-11-22",
+    "confidenceAvg": 2,
+    "topic": "Eğitim",
+    "type": "Grammar – Gerund/Infinitive",
+    "grammar": "avoid + V-ing",
+    "stage": 0
+   },
+   "x060": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-21",
+    "nextDue": "2026-11-24",
+    "confidenceAvg": 2,
+    "topic": "Tarih-Arkeoloji",
+    "type": "Grammar – Inversion",
+    "grammar": "only after + inversion",
+    "stage": 1
+   },
+   "final6_009": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-21",
+    "nextDue": "2026-11-24",
+    "confidenceAvg": 2,
+    "topic": "Tarım",
+    "type": "Grammar – Inversion",
+    "grammar": "only after + inversion",
+    "stage": 1
+   },
+   "g022": {
+    "seen": 1,
+    "correct": 1,
+    "wrong": 0,
+    "last": "2026-11-21",
+    "nextDue": "2026-11-24",
+    "confidenceAvg": 2,
+    "topic": "Bilim-Teknoloji",
+    "type": "Cloze – Bağlaç",
+    "grammar": "therefore / consequently",
+    "stage": 1
+   }
+  },
+  "wordHistory": {
+   "harvest": {
+    "stage": 1,
+    "exposures": 1,
+    "correct": 1,
+    "wrong": 0,
+    "nextDue": "2026-11-24",
+    "last": "2026-11-21"
+   },
+   "assess": {
+    "stage": 5,
+    "exposures": 5,
+    "correct": 5,
+    "wrong": 0,
+    "nextDue": "2027-01-17",
+    "last": "2026-12-18"
+   },
+   "evidence": {
+    "stage": 4,
+    "exposures": 4,
+    "correct": 4,
+    "wrong": 0,
+    "nextDue": "2027-01-08",
+    "last": "2026-12-18"
+   },
+   "validate": {
+    "stage": 4,
+    "exposures": 4,
+    "correct": 4,
+    "wrong": 0,
+    "nextDue": "2026-12-03",
+    "last": "2026-11-12"
+   },
+   "reduce": {
+    "stage": 3,
+    "exposures": 3,
+    "correct": 3,
+    "wrong": 0,
+    "nextDue": "2026-11-28",
+    "last": "2026-11-14"
+   },
+   "deteriorate": {
+    "stage": 1,
+    "exposures": 1,
+    "correct": 1,
+    "wrong": 0,
+    "nextDue": "2026-11-15",
+    "last": "2026-11-12"
+   },
+   "manual": {
+    "stage": 1,
+    "exposures": 1,
+    "correct": 1,
+    "wrong": 0,
+    "nextDue": "2026-11-24",
+    "last": "2026-11-21"
+   },
+   "curb inflation": {
+    "stage": 3,
+    "exposures": 3,
+    "correct": 3,
+    "wrong": 0,
+    "nextDue": "2026-12-05",
+    "last": "2026-11-21"
+   },
+   "detect a change": {
+    "stage": 4,
+    "exposures": 4,
+    "correct": 4,
+    "wrong": 0,
+    "nextDue": "2026-12-05",
+    "last": "2026-11-14"
+   },
+   "significant": {
+    "stage": 2,
+    "exposures": 4,
+    "correct": 3,
+    "wrong": 1,
+    "nextDue": "2026-11-19",
+    "last": "2026-11-12"
+   },
+   "subsidy": {
+    "stage": 4,
+    "exposures": 4,
+    "correct": 4,
+    "wrong": 0,
+    "nextDue": "2026-12-03",
+    "last": "2026-11-12"
+   },
+   "bring about": {
+    "stage": 1,
+    "exposures": 1,
+    "correct": 1,
+    "wrong": 0,
+    "nextDue": "2026-11-24",
+    "last": "2026-11-21"
+   },
+   "impractical": {
+    "stage": 5,
+    "exposures": 5,
+    "correct": 5,
+    "wrong": 0,
+    "nextDue": "2026-12-17",
+    "last": "2026-11-17"
+   },
+   "seek": {
+    "stage": 4,
+    "exposures": 4,
+    "correct": 4,
+    "wrong": 0,
+    "nextDue": "2026-12-08",
+    "last": "2026-11-17"
+   },
+   "evident": {
+    "stage": 0,
+    "exposures": 2,
+    "correct": 1,
+    "wrong": 1,
+    "nextDue": "2026-11-22",
+    "last": "2026-11-21"
+   },
+   "depletion": {
+    "stage": 2,
+    "exposures": 2,
+    "correct": 2,
+    "wrong": 0,
+    "nextDue": "2026-11-24",
+    "last": "2026-11-17"
+   },
+   "consent": {
+    "stage": 3,
+    "exposures": 3,
+    "correct": 3,
+    "wrong": 0,
+    "nextDue": "2027-01-01",
+    "last": "2026-12-18"
+   },
+   "parallel": {
+    "stage": 5,
+    "exposures": 5,
+    "correct": 5,
+    "wrong": 0,
+    "nextDue": "2026-12-21",
+    "last": "2026-11-21"
+   },
+   "external": {
+    "stage": 1,
+    "exposures": 1,
+    "correct": 1,
+    "wrong": 0,
+    "nextDue": "2026-11-24",
+    "last": "2026-11-21"
+   },
+   "access": {
+    "stage": 4,
+    "exposures": 4,
+    "correct": 4,
+    "wrong": 0,
+    "nextDue": "2027-01-08",
+    "last": "2026-12-18"
+   },
+   "policy": {
+    "stage": 1,
+    "exposures": 1,
+    "correct": 1,
+    "wrong": 0,
+    "nextDue": "2026-11-24",
+    "last": "2026-11-21"
+   },
+   "exclude a possibility": {
+    "stage": 5,
+    "exposures": 5,
+    "correct": 5,
+    "wrong": 0,
+    "nextDue": "2026-12-12",
+    "last": "2026-11-12"
+   },
+   "innovate": {
+    "stage": 3,
+    "exposures": 3,
+    "correct": 3,
+    "wrong": 0,
+    "nextDue": "2026-12-01",
+    "last": "2026-11-17"
+   },
+   "insisted": {
+    "stage": 3,
+    "exposures": 3,
+    "correct": 3,
+    "wrong": 0,
+    "nextDue": "2026-11-26",
+    "last": "2026-11-12"
+   },
+   "thesis": {
+    "stage": 4,
+    "exposures": 4,
+    "correct": 4,
+    "wrong": 0,
+    "nextDue": "2026-12-05",
+    "last": "2026-11-14"
+   },
+   "acquire": {
+    "stage": 1,
+    "exposures": 1,
+    "correct": 1,
+    "wrong": 0,
+    "nextDue": "2026-11-17",
+    "last": "2026-11-14"
+   },
+   "sphere": {
+    "stage": 4,
+    "exposures": 4,
+    "correct": 4,
+    "wrong": 0,
+    "nextDue": "2026-12-12",
+    "last": "2026-11-21"
+   },
+   "infer a relationship": {
+    "stage": 2,
+    "exposures": 2,
+    "correct": 2,
+    "wrong": 0,
+    "nextDue": "2026-12-25",
+    "last": "2026-12-18"
+   },
+   "implicate": {
+    "stage": 4,
+    "exposures": 4,
+    "correct": 4,
+    "wrong": 0,
+    "nextDue": "2026-12-12",
+    "last": "2026-11-21"
+   },
+   "channel": {
+    "stage": 1,
+    "exposures": 1,
+    "correct": 1,
+    "wrong": 0,
+    "nextDue": "2026-11-17",
+    "last": "2026-11-14"
+   },
+   "concern": {
+    "stage": 3,
+    "exposures": 3,
+    "correct": 3,
+    "wrong": 0,
+    "nextDue": "2026-11-28",
+    "last": "2026-11-14"
+   },
+   "guarantee": {
+    "stage": 3,
+    "exposures": 3,
+    "correct": 3,
+    "wrong": 0,
+    "nextDue": "2026-11-26",
+    "last": "2026-11-12"
+   },
+   "structure": {
+    "stage": 2,
+    "exposures": 2,
+    "correct": 2,
+    "wrong": 0,
+    "nextDue": "2026-11-28",
+    "last": "2026-11-21"
+   },
+   "vulnerable": {
+    "stage": 2,
+    "exposures": 2,
+    "correct": 2,
+    "wrong": 0,
+    "nextDue": "2026-11-19",
+    "last": "2026-11-12"
+   },
+   "fund": {
+    "stage": 4,
+    "exposures": 4,
+    "correct": 4,
+    "wrong": 0,
+    "nextDue": "2026-12-08",
+    "last": "2026-11-17"
+   },
+   "rely on": {
+    "stage": 4,
+    "exposures": 4,
+    "correct": 4,
+    "wrong": 0,
+    "nextDue": "2026-12-05",
+    "last": "2026-11-14"
+   },
+   "phenomenon": {
+    "stage": 3,
+    "exposures": 3,
+    "correct": 3,
+    "wrong": 0,
+    "nextDue": "2026-11-26",
+    "last": "2026-11-12"
+   },
+   "transform": {
+    "stage": 3,
+    "exposures": 3,
+    "correct": 3,
+    "wrong": 0,
+    "nextDue": "2026-12-01",
+    "last": "2026-11-17"
+   },
+   "attributable to": {
+    "stage": 2,
+    "exposures": 2,
+    "correct": 2,
+    "wrong": 0,
+    "nextDue": "2026-11-19",
+    "last": "2026-11-12"
+   },
+   "obeying": {
+    "stage": 5,
+    "exposures": 5,
+    "correct": 5,
+    "wrong": 0,
+    "nextDue": "2027-01-17",
+    "last": "2026-12-18"
+   },
+   "compelling": {
+    "stage": 1,
+    "exposures": 1,
+    "correct": 1,
+    "wrong": 0,
+    "nextDue": "2026-11-20",
+    "last": "2026-11-17"
+   },
+   "force someone to do": {
+    "stage": 2,
+    "exposures": 2,
+    "correct": 2,
+    "wrong": 0,
+    "nextDue": "2026-12-25",
+    "last": "2026-12-18"
+   },
+   "address": {
+    "stage": 2,
+    "exposures": 2,
+    "correct": 2,
+    "wrong": 0,
+    "nextDue": "2026-11-24",
+    "last": "2026-11-17"
+   },
+   "encouraged": {
+    "stage": 4,
+    "exposures": 4,
+    "correct": 4,
+    "wrong": 0,
+    "nextDue": "2026-12-12",
+    "last": "2026-11-21"
+   },
+   "credible": {
+    "stage": 5,
+    "exposures": 5,
+    "correct": 5,
+    "wrong": 0,
+    "nextDue": "2027-01-17",
+    "last": "2026-12-18"
+   },
+   "remains": {
+    "stage": 5,
+    "exposures": 5,
+    "correct": 5,
+    "wrong": 0,
+    "nextDue": "2026-12-21",
+    "last": "2026-11-21"
+   },
+   "reflect": {
+    "stage": 1,
+    "exposures": 1,
+    "correct": 1,
+    "wrong": 0,
+    "nextDue": "2026-12-21",
+    "last": "2026-12-18"
+   },
+   "appreciate": {
+    "stage": 4,
+    "exposures": 4,
+    "correct": 4,
+    "wrong": 0,
+    "nextDue": "2026-12-12",
+    "last": "2026-11-21"
+   },
+   "straightforward": {
+    "stage": 2,
+    "exposures": 2,
+    "correct": 2,
+    "wrong": 0,
+    "nextDue": "2026-11-21",
+    "last": "2026-11-14"
+   },
+   "invaded": {
+    "stage": 3,
+    "exposures": 3,
+    "correct": 3,
+    "wrong": 0,
+    "nextDue": "2026-12-05",
+    "last": "2026-11-21"
+   },
+   "coincide": {
+    "stage": 2,
+    "exposures": 2,
+    "correct": 2,
+    "wrong": 0,
+    "nextDue": "2026-11-24",
+    "last": "2026-11-17"
+   },
+   "mode": {
+    "stage": 5,
+    "exposures": 5,
+    "correct": 5,
+    "wrong": 0,
+    "nextDue": "2026-12-21",
+    "last": "2026-11-21"
+   },
+   "instinctive": {
+    "stage": 3,
+    "exposures": 3,
+    "correct": 3,
+    "wrong": 0,
+    "nextDue": "2026-11-26",
+    "last": "2026-11-12"
+   },
+   "factor": {
+    "stage": 4,
+    "exposures": 4,
+    "correct": 4,
+    "wrong": 0,
+    "nextDue": "2026-12-05",
+    "last": "2026-11-14"
+   },
+   "priority": {
+    "stage": 4,
+    "exposures": 4,
+    "correct": 4,
+    "wrong": 0,
+    "nextDue": "2026-12-05",
+    "last": "2026-11-14"
+   },
+   "capacity": {
+    "stage": 1,
+    "exposures": 3,
+    "correct": 2,
+    "wrong": 1,
+    "nextDue": "2026-11-17",
+    "last": "2026-11-14"
+   },
+   "draft": {
+    "stage": 1,
+    "exposures": 1,
+    "correct": 1,
+    "wrong": 0,
+    "nextDue": "2026-11-15",
+    "last": "2026-11-12"
+   },
+   "labour": {
+    "stage": 4,
+    "exposures": 6,
+    "correct": 5,
+    "wrong": 1,
+    "nextDue": "2026-12-03",
+    "last": "2026-11-12"
+   },
+   "ignorance": {
+    "stage": 4,
+    "exposures": 4,
+    "correct": 4,
+    "wrong": 0,
+    "nextDue": "2026-12-12",
+    "last": "2026-11-21"
+   },
+   "challenge": {
+    "stage": 3,
+    "exposures": 3,
+    "correct": 3,
+    "wrong": 0,
+    "nextDue": "2027-01-01",
+    "last": "2026-12-18"
+   },
+   "comprise": {
+    "stage": 2,
+    "exposures": 2,
+    "correct": 2,
+    "wrong": 0,
+    "nextDue": "2026-11-21",
+    "last": "2026-11-14"
+   },
+   "substantial increase": {
+    "stage": 2,
+    "exposures": 2,
+    "correct": 2,
+    "wrong": 0,
+    "nextDue": "2026-11-19",
+    "last": "2026-11-12"
+   },
+   "criteria": {
+    "stage": 5,
+    "exposures": 5,
+    "correct": 5,
+    "wrong": 0,
+    "nextDue": "2026-12-14",
+    "last": "2026-11-14"
+   }
+  },
+  "errors": [
+   {
+    "date": "2026-11-21",
+    "qId": "final6_005",
+    "topic": "Eğitim",
+    "type": "Grammar – Gerund/Infinitive",
+    "grammar": "avoid + V-ing",
+    "question": "Teachers should avoid ______ students with too much information at once.",
+    "selected": "overloaded",
+    "correct": "overloading"
+   },
+   {
+    "date": "2026-11-21",
+    "qId": "exp2_0078",
+    "topic": "Sosyal Bilimler",
+    "type": "Grammar – Gerund/Infinitive",
+    "grammar": "verb patterns / reporting verbs",
+    "question": "Researchers avoided ______ causal conclusions from cross-sectional data.",
+    "selected": "to draw",
+    "correct": "drawing"
+   },
+   {
+    "date": "2026-11-21",
+    "qId": "exp2_0126",
+    "topic": "Sosyal Bilimler",
+    "type": "Grammar – Preposition",
+    "grammar": "dependent prepositions / collocations",
+    "question": "The findings are consistent ______ previous research.",
+    "selected": "for",
+    "correct": "with"
+   },
+   {
+    "date": "2026-11-17",
+    "qId": "exp2_0239",
+    "topic": "Sağlık-Tıp",
+    "type": "Okuma",
+    "grammar": "reading comprehension",
+    "question": "Screening is often assumed to be beneficial because it can detect disease earlier. However, earlier detection alone does not guarantee better outcomes. Benefit depends on whether effective treatment exists and whether starting it earlier changes the course of disease.\n\nWhat is the main point of the passage?",
+    "selected": "Every disease detected early has a better prognosis.",
+    "correct": "Early detection is valuable only when it can lead to meaningful improvement in outcomes."
+   },
+   {
+    "date": "2026-11-17",
+    "qId": "g030",
+    "topic": "Bilim-Teknoloji",
+    "type": "Cloze – Kelime",
+    "grammar": "vocabulary / collocation",
+    "question": "A transparent analytical ______ makes it easier to reproduce a study.",
+    "selected": "drought-resistant",
+    "correct": "framework"
+   },
+   {
+    "date": "2026-11-14",
+    "qId": "exp2_0083",
+    "topic": "Bilim-Teknoloji",
+    "type": "Grammar – Participle Clause",
+    "grammar": "participle / reduced relative clause",
+    "question": "Models ______ on narrow datasets may perform poorly elsewhere.",
+    "selected": "are training",
+    "correct": "trained"
+   },
+   {
+    "date": "2026-11-14",
+    "qId": "final6_008",
+    "topic": "Çevre-Doğa",
+    "type": "Grammar – Preposition",
+    "grammar": "due to / because of",
+    "question": "Air quality deteriorated rapidly ______ prolonged industrial emissions.",
+    "selected": "therefore",
+    "correct": "due to"
+   },
+   {
+    "date": "2026-11-12",
+    "qId": "exp2_0026",
+    "topic": "Çevre-Doğa",
+    "type": "Grammar – Passive",
+    "grammar": "passive voice",
+    "question": "Air-quality data ______ continuously by automated sensors.",
+    "selected": "monitored",
+    "correct": "are monitored"
+   }
+  ],
+  "recentIds": [
+   "exp2_0076",
+   "x006",
+   "exp2_0068",
+   "final6_012",
+   "mix40_030",
+   "exp2_0149",
+   "exp2_0175",
+   "exp2_0161",
+   "exp2_0026",
+   "exp2_0240",
+   "exp2_0112",
+   "b014",
+   "x042",
+   "exp2_0063",
+   "g020",
+   "exp2_0153",
+   "g049",
+   "final6_008",
+   "x051",
+   "exp2_0083",
+   "x024",
+   "mix40_034",
+   "exp2_0111",
+   "dyn_jifega",
+   "g030",
+   "exp2_0031",
+   "g023",
+   "x080",
+   "dyn_15kwkk6",
+   "b009",
+   "x015",
+   "x069",
+   "exp2_0239",
+   "dyn_jxq4of",
+   "mix40_020",
+   "exp2_0087",
+   "exp2_0038",
+   "mix40_006",
+   "dyn_gu08sb",
+   "exp2_0228",
+   "exp2_0210",
+   "x079",
+   "g013",
+   "exp2_0126",
+   "mix40_002",
+   "x033",
+   "final6_026",
+   "g040",
+   "exp2_0078",
+   "final6_005",
+   "x060",
+   "final6_009",
+   "g022",
+   "b014",
+   "exp2_0228",
+   "exp2_0087",
+   "g013",
+   "x042",
+   "x080",
+   "dyn_jifega",
+   "exp2_0161",
+   "dyn_jxq4of"
+  ],
+  "recentTypes": [
+   "Grammar – Inversion",
+   "Grammar – Inversion",
+   "Cloze – Bağlaç",
+   "Cloze – Bağlaç",
+   "Paragraf Tamamlama",
+   "Grammar – Participle Clause",
+   "Cloze – Bağlaç",
+   "Grammar – Inversion",
+   "Cümle Tamamlama",
+   "Grammar – Future Forms",
+   "Cloze – Kelime",
+   "Cloze – Bağlaç"
+  ],
+  "daily": {
+   "2026-11-12": {
+    "answered": 9,
+    "correct": 8,
+    "minutes": 0
+   },
+   "2026-11-14": {
+    "answered": 14,
+    "correct": 12,
+    "minutes": 0
+   },
+   "2026-11-17": {
+    "answered": 16,
+    "correct": 14,
+    "minutes": 0
+   },
+   "2026-11-21": {
+    "answered": 14,
+    "correct": 11,
+    "minutes": 0
+   },
+   "2026-12-18": {
+    "answered": 9,
+    "correct": 9,
+    "minutes": 0
+   }
+  },
+  "current": {
+   "qId": "exp2_0126",
+   "phase": "lesson",
+   "order": null,
+   "selected": null,
+   "mode": "Tekrar",
+   "confidence": null
+  },
+  "generatedFingerprints": [
+   "jxq4of",
+   "jifega",
+   "15kwkk6",
+   "gu08sb"
+  ],
+  "generatedQuestions": [
+   {
+    "id": "dyn_jxq4of",
+    "topic": "Çevre-Doğa",
+    "type": "Cloze – Bağlaç",
+    "grammar": "although / despite",
+    "q": "______ renewable energy is becoming cheaper, storage remains necessary in systems with highly variable output.",
+    "tr": "Yenilenebilir enerji ucuzluyor olsa da, üretimin çok değişken olduğu sistemlerde depolama gerekli olmaya devam etmektedir.",
+    "opts": [
+     "Although",
+     "Despite",
+     "Because of",
+     "Therefore",
+     "Unless"
+    ],
+    "opts_tr": [
+     "her ne kadar/-se de",
+     "-e rağmen (+isim/V-ing)",
+     "nedeniyle",
+     "bu nedenle",
+     "-medikçe"
+    ],
+    "ans": 0,
+    "why": [
+     "Doğru: ardından tam cümle geliyor ve zıtlık var.",
+     "Despite sonrası isim/V-ing gerekir.",
+     "Neden bildirir.",
+     "Sonuç bildirir.",
+     "Koşul bildirir."
+    ],
+    "teach": "Although + tam cümle; despite/in spite of + isim veya V-ing.",
+    "old": [],
+    "new": [],
+    "tier": "dynamic"
+   },
+   {
+    "id": "dyn_jifega",
+    "topic": "Enerji",
+    "type": "Grammar – Future Forms",
+    "grammar": "future perfect",
+    "q": "By next June, students ______ every major grammar module twice.",
+    "tr": "Gelecek hazirana kadar öğrenciler her ana grammar modülünü iki kez tamamlamış olacak.",
+    "opts": [
+     "expand",
+     "expanded",
+     "will expand",
+     "will have expanded",
+     "have expanded"
+    ],
+    "opts_tr": [
+     "genişletir",
+     "genişletti",
+     "genişletecek",
+     "genişletmiş olacak",
+     "genişletmiştir"
+    ],
+    "ans": 3,
+    "why": [
+     "Simple present uygun değil.",
+     "Past simple uygun değil.",
+     "Future simple tamamlanmışlık vermez.",
+     "Doğru: by + future point → future perfect.",
+     "Present perfect gelecek noktasına uymaz."
+    ],
+    "teach": "Future perfect = will have + V3.",
+    "old": [],
+    "new": [],
+    "tier": "dynamic"
+   },
+   {
+    "id": "dyn_15kwkk6",
+    "topic": "Bilim-Teknoloji",
+    "type": "Cloze – Tense",
+    "grammar": "present perfect",
+    "q": "Over the last several years, researchers ______ increasingly rigorous methods for external validation.",
+    "tr": "Son birkaç yılda araştırmacılar dış doğrulama için giderek daha sıkı yöntemler geliştirmiştir.",
+    "opts": [
+     "developed",
+     "have developed",
+     "had developed",
+     "develop",
+     "are develop"
+    ],
+    "opts_tr": [
+     "geliştirdi",
+     "geliştirmiştir",
+     "geliştirmişti",
+     "geliştirir",
+     "yanlış yapı"
+    ],
+    "ans": 1,
+    "why": [
+     "Kapalı geçmişe daha uygun.",
+     "Doğru: geçmişten bugüne uzanan zaman.",
+     "Başka geçmiş referans ister.",
+     "Simple present uymaz.",
+     "Gramerce yanlış."
+    ],
+    "teach": "over the last/past..., since, so far → present perfect sinyali.",
+    "old": [],
+    "new": [],
+    "tier": "dynamic"
+   },
+   {
+    "id": "dyn_gu08sb",
+    "topic": "Ekonomi",
+    "type": "Cloze – Bağlaç",
+    "grammar": "because / because of",
+    "q": "Investment remained weak ______ persistent uncertainty about future demand.",
+    "tr": "Gelecekteki talebe ilişkin süregelen belirsizlik nedeniyle yatırım zayıf kaldı.",
+    "opts": [
+     "because",
+     "because of",
+     "although",
+     "therefore",
+     "whereas"
+    ],
+    "opts_tr": [
+     "çünkü (+cümle)",
+     "nedeniyle (+isim)",
+     "-e rağmen",
+     "bu nedenle",
+     "oysa"
+    ],
+    "ans": 1,
+    "why": [
+     "Because sonrası tam cümle gerekir.",
+     "Doğru: ardından isim grubu geliyor.",
+     "Zıtlık verir.",
+     "Sonuç bağlacı.",
+     "Karşılaştırma/zıtlık."
+    ],
+    "teach": "because + clause; because of/due to + noun phrase.",
+    "old": [],
+    "new": [],
+    "tier": "dynamic"
+   }
+  ],
+  "contentVersion": "2026.11.22.1",
+  "baseline": {
+   "note": "sentetik"
+  },
+  "historicalCheckpoint": {
+   "answered": 10,
+   "correct": 7
+  }
+ }
+}

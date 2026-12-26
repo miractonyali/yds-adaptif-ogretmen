@@ -503,10 +503,10 @@
 - on | üzerinde | of ile kurulur. #grammar
 ! aware of, capable of, fond of.
 @grammar|dependent-prepositions|K|2
-? The sharp fall in exports resulted ______ a sudden rise in the value of the currency.
-= İhracattaki sert düşüş, para biriminin değerindeki ani artıştan kaynaklandı.
+? Most of last year's road accidents resulted ______ careless driving.
+= Geçen yılki trafik kazalarının çoğu dikkatsiz araç kullanmaktan kaynaklandı.
 + from | -den | result from + neden.
-- in | -e (yol açmak) | result in + sonuç; burada para artışı nedendir. #trap
+- in | -e (yol açmak) | result in + sonuç; dikkatsiz sürüş kazanın sonucu değil nedenidir. #trap
 - to | -e | Kalıpta yok. #grammar
 - of | -in | Kalıpta yok. #grammar
 - by | ile | Kalıpta yok. #grammar

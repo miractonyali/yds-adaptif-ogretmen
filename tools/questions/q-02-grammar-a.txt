@@ -179,10 +179,10 @@
 - have taken | aldı | he tekildir ve zaman uyuşmaz. #grammar
 ! Aktarımda önceki olay → had V3.
 @grammar|tense-agreement|K|3
-? Analysts ______ that the currency will recover once the elections are over.
-= Analistler seçimler bitince para biriminin toparlanacağını öngörüyor.
-+ predict | öngörüyor | will recover ve are over ile Present uyumludur.
-- predicted | öngördü | Geçmiş olsaydı would recover ve were over gerekirdi. #tense
+? At present, analysts ______ that the currency will recover once the elections are over.
+= Analistler şu anda seçimler bitince para biriminin toparlanacağını öngörüyor.
++ predict | öngörüyor | at present, will recover ve are over ile Present uyumludur.
+- predicted | öngördü | at present geçmiş zamanla kullanılmaz. #tense
 - had predicted | öngörmüştü | will ile uyuşmaz. #tense
 - were predicting | öngörüyordu | will ile uyuşmaz. #tense
 - would have predicted | öngörürdü | Koşul yok. #tense

@@ -293,7 +293,7 @@
 - the patient was given strong tablets | hastaya güçlü haplar verildi | Özne ve anlam uymaz. #trap
 - the doctor wrote a prescription immediately | doktor hemen reçete yazdı | Aynı eylem, çelişki. #context
 - because the illness was not serious | hastalık ciddi olmadığı için | Ana cümle değil. #grammar
-- it would have been better to wait | beklemek daha iyi olurdu | Özne kopuk, yazan kişi yok. #grammar
+- the doctor to recommend a change of diet | doktorun beslenme değişikliği önermesi | Çekimli fiil yok; ana cümle kurulmaz. #grammar
 ! Instead of V-ing, + aynı özne + başka eylem.
 @completion|noun-clauses|D|2
 ? Whether the city will be able to host the games depends on ______.

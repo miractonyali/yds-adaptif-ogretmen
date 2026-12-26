@@ -43,11 +43,11 @@ Birimleri ve çevirileri Claude yazdı ve gözden geçirdi; **bağımsız bir di
 
 ## 6 ve 8. Gerçek soru sayısı ve dağılım
 
-**1.227 kullanılabilir soru:** 817 yeni, 410 gömülü. Gömülü bankadaki 491 benzersiz sorudan 81'i ayrıldı: bir bölümünde cevap anahtarı yanlıştı ya da iki doğru şık vardı, kalanı şablon kopyasıydı. Liste ve nedenler: `docs/QUESTION_BANK.md`.
+**1.221 kullanılabilir soru:** 820 yeni, 401 gömülü. Gömülü bankadaki 491 benzersiz sorudan 90'ı ayrıldı: bir bölümünde cevap anahtarı yanlıştı ya da iki doğru şık vardı, kalanı şablon kopyasıydı. Liste ve nedenler: `docs/QUESTION_BANK.md`.
 
 | Tür | Soru | Tam denemede |
 |---|---:|---:|
-| Dilbilgisi | 368 | 10 |
+| Dilbilgisi | 362 | 10 |
 | Kelime | 242 | 6 |
 | Cloze (30 parça) | 150 | 10 |
 | Okuma (20 yeni parça + 10 tek soru) | 90 | 20 |
@@ -60,6 +60,8 @@ Birimleri ve çevirileri Claude yazdı ve gözden geçirdi; **bağımsız bir di
 | Anlamı bozan cümle | 43 | 5 |
 
 Soru sayısı (80), süre (180 dk) ve yanlışın doğruyu götürmemesi [ÖSYM 2026 e-YDS kılavuzundan](https://dokuman.osym.gov.tr/pdfdokuman/2026/e-YDS/bkilavuz14042026.pdf) alındı. Tür dağılımı ÖSYM belgesinden değil, iki hazırlık sitesinden: [bilgenc.com](https://www.bilgenc.com/yds-konulari/), [sinavtime.com](https://sinavtime.com/yds-konulari-ve-soru-dagilimi).
+
+**Anahtarsız çözüm (26 Aralık).** 1.226 soru, cevap anahtarı ve açıklamalar gizli, şıklar karışık olarak yeniden okunup çözüldü: 1.224'ü anahtarla aynı çıktı. İki farktan biri gerçekten iki cevaplı bir soruydu ve düzeltildi, diğeri çözerken yapılan harf hatasıydı. Okurken ikinci bir şıkkı da savunulabilir görülen 9 gömülü soru ayrıldı, 6 yeni soru yeniden yazıldı, 3 yeni soru eklendi (bu 9 metin ayrıca anahtarsız çözülmedi). Çözen, soruları yazan modelle aynıdır; bu yüzden bu adım **bağımsız denetim yerine geçmez**.
 
 Yanlış anahtarlı gömülü sorulara verilmiş eski cevaplar silinmez, sayaçları korunur, ama ustalık kanıtı sayılmaz.
 
@@ -135,7 +137,7 @@ Kod sürümü `f01f59a`. GitHub Actions: aynı kodda iki çalıştırmanın ikis
 4. Tahmini puan yalnız bu bankadaki doğru oranıdır; gerçek YDS puanıyla karşılaştırılmadı.
 5. Okuma sorusu 90: tekrarsız yaklaşık 4 tam deneme çıkar. Sonrasında parçalar yinelenir.
 6. Hata nedeni kuralla tahmin edilir; ekranda elle düzeltilebilir.
-7. Repodaki gerçek ilerleme örneği (`golden_progress`) Release A'dan beri herkese açık. Yeni gerçek kayıt eklenmedi; kaldırmak Miraç'ın kararı.
+7. Gerçek ilerleme kaydı (`golden_progress`) ve uygulamaya gömülü tanı sınavı sonuçları bu dalda kaldırıldı; testler uydurma kayıt kullanır. Eski commit'lerde herkese açık kalmaya devam ederler. Oradan da silmek için geçmişi yeniden yazmak gerekir; bu Miraç'ın onayına bağlı.
 
 ### Kabul soruları (§22)
 

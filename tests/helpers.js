@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const FIXTURE_PATH = path.join(__dirname, 'fixtures', 'golden_progress_2026-12-20.json');
+const FIXTURE_PATH = path.join(__dirname, 'fixtures', 'synthetic_progress_v1.json');
 const fixture = () => JSON.parse(fs.readFileSync(FIXTURE_PATH, 'utf8'));
 
 // Aynı origin üzerinde boş bir sayfa açıp IndexedDB'yi (v1, store "kv") ve localStorage'ı doğrudan tohumlar.

@@ -230,3 +230,30 @@
 - having | sahip oluyor | "have used to" kalıbı yoktur. #grammar
 - making | yapıyor | "make used to" kalıbı yoktur. #grammar
 ! be used to = alışkın (durum); get used to = alışmak (süreç).
+@grammar|tense-future|G|2
+? By the time the last coal plant closes in 2035, wind farms ______ more than half of the country's electricity for several years.
+= Son kömür santrali 2035'te kapandığında rüzgâr santralleri birkaç yıldır ülke elektriğinin yarısından fazlasını sağlıyor olacak.
++ will have been supplying | birkaç yıldır sağlıyor olacak | By the time + Present ve "for several years": gelecekteki noktaya kadar süren eylem.
+- have been supplying | sağlamaktadır | Bugüne kadar olan süreyi anlatır; cümle 2035'e bakıyor. #tense
+- had been supplying | sağlamaktaydı | Geçmişteki bir noktadan önceki süreyi anlatır. #tense
+- were supplying | sağlıyordu | Geçmiş; closes gelecek anlatıyor. #tense
+- supplied | sağladı | Geçmiş; "by the time … closes" ile uyuşmaz. #tense
+! By the time + Present, for + süre → will have been V-ing / will have V3.
+@grammar|tense-future|H|2
+? If the patient keeps to the plan, she ______ the whole course of injections before she leaves hospital next Friday.
+= Hasta plana uyarsa gelecek cuma hastaneden çıkmadan önce iğne kürünün tamamını bitirmiş olacak.
++ will have completed | bitirmiş olacak | before + Present: çıkıştan önce tamamlanmış olacak iş.
+- has completed | bitirmiştir | Bugüne kadar bitmiş işi anlatır; koşul henüz gerçekleşmedi. #tense
+- had completed | bitirmişti | Geçmişteki bir noktadan öncesini anlatır. #tense
+- completed | bitirdi | Geçmiş; "next Friday" ile uyuşmaz. #tense
+- would have completed | bitirmiş olurdu | If + Present ile kullanılmaz; gerçekleşmemiş geçmiş ister. #tense
+! Gelecekte bir andan önce bitecek iş: will have + V3.
+@grammar|tense-future|E|1
+? Please do not call Dr Aydın at ten tomorrow morning, because she ______ an important lecture then.
+= Lütfen yarın sabah onda Dr. Aydın'ı aramayın, çünkü o sırada önemli bir ders veriyor olacak.
++ will be giving | veriyor olacak | at ten tomorrow … then: gelecekte belirli bir anda sürmekte olan eylem.
+- gave | verdi | Geçmiş; tomorrow ile uyuşmaz. #tense
+- has given | vermiştir | Bugüne kadar bitmiş işi anlatır. #tense
+- was giving | veriyordu | Geçmişte süren eylem; zaman yarın. #tense
+- had given | vermişti | Geçmişteki bir noktadan öncesini anlatır. #tense
+! Gelecekte belli bir anda sürüyor olacak iş: will be V-ing.

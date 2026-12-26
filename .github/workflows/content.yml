@@ -25,3 +25,5 @@ jobs:
         run: node tools/questions/build.js --check
       - name: Content feed
         run: node tools/validate-content.js
+      - name: Synthetic progress fixture
+        run: node tests/tools/make-synthetic-progress.js --check

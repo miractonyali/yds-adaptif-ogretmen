@@ -82,8 +82,8 @@
 ? The police have no ______ evidence that the fire was started deliberately.
 = Polisin elinde yangının kasten çıkarıldığına dair kesin kanıt yok.
 ~ conclusive | misleading; false:yanlış; imaginary:hayali; doubtful:kuşkulu
-? The new law ______ discrimination on the basis of age.
-= Yeni yasa yaşa dayalı ayrımcılığı yasaklıyor.
+? The new law ______ discrimination on the basis of age, so employers who reject older applicants can be fined.
+= Yeni yasa yaşa dayalı ayrımcılığı yasaklıyor; bu yüzden yaşlı adayları geri çeviren işverenlere ceza verilebilir.
 ~ forbids:yasaklamak | encourages; rewards:ödüllendirmek; overlooks; requires
 ? The court's decision was ______ by a large part of the public, who organised protests.
 = Mahkemenin kararı, protestolar düzenleyen halkın büyük bölümünce eleştirildi.
@@ -113,7 +113,7 @@
 @vocabulary||N|2
 ? The wind farm generates enough electricity to ______ the needs of forty thousand homes.
 = Rüzgâr santrali kırk bin evin ihtiyacını karşılayacak kadar elektrik üretiyor.
-~ meet | avoid; exceed:aşmak; deny; postpone:ertelemek
+~ meet | avoid; recall:hatırlamak; deny; postpone:ertelemek
 ? Better insulation would reduce the amount of heat that ______ through the roof.
 = Daha iyi yalıtım çatıdan kaçan ısının miktarını azaltırdı.
 ~ escapes | freezes:donmak; arrives:varmak; expands; improves

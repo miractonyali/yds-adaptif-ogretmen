@@ -41,7 +41,7 @@ npx playwright install chromium firefox webkit
 npx playwright test
 ```
 
-- `tests/fixtures/golden_progress_2026-12-20.json`: migration ve invariant testleri için gerçek ilerleme örneği.
+- `tests/fixtures/synthetic_progress_v1.json`: migration ve değişmezlik testleri için uydurma ilerleme kaydı (`node tests/tools/make-synthetic-progress.js` üretir). Repoya gerçek ilerleme kaydı konmaz.
 - `.github/workflows/test.yml` push ve PR'da çalışır; `pages.yml` deploy'dan önce aynı testleri çağırır, test geçmezse deploy olmaz.
 - `tests/fixtures/synthetic_release_a.json`: gerçek Release A koduyla üretilmiş sentetik kayıt (`tests/tools/make-release-a-fixture.js`).
 - `release-a`, `release-b`, `release-c`: aşama testleri. `smoke.spec.js` Firefox ve WebKit'te de çalışır.

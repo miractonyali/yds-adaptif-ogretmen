@@ -4,14 +4,14 @@ Bu dosya `node tools/questions/build.js` tarafından üretilir.
 
 | | Soru |
 |---|---:|
-| Gömülü bankadan kullanılan (benzersiz kök) | 410 |
-| Denetimde ayrılan gömülü soru (benzersiz kök) | 81 |
-| Yeni özgün soru | 817 |
-| **Toplam kullanılabilir** | **1227** |
+| Gömülü bankadan kullanılan (benzersiz kök) | 401 |
+| Denetimde ayrılan gömülü soru (benzersiz kök) | 90 |
+| Yeni özgün soru | 820 |
+| **Toplam kullanılabilir** | **1221** |
 
 ## Türlere göre
 
-- Dilbilgisi: 368
+- Dilbilgisi: 362
 - Kelime: 242
 - Cloze Test: 150
 - Okuma: 90
@@ -29,7 +29,7 @@ Bu dosya `node tools/questions/build.js` tarafından üretilir.
 - Geçmiş zaman: Past Simple ve Past Continuous: 8
 - Present Perfect: 27
 - Past Perfect: 20
-- Gelecek zaman yapıları: 13
+- Gelecek zaman yapıları: 8
 - Zaman uyumu: 8
 - Edilgen yapı: 25
 - Modallar: 8
@@ -40,7 +40,7 @@ Bu dosya `node tools/questions/build.js` tarafından üretilir.
 - Kısaltılmış sıfat cümleciği ve ortaçlar: 15
 - İsim cümlecikleri: 27
 - Zarf cümlecikleri ve zaman bağlaçları: 39
-- Zıtlık ve ödün bağlaçları: 46
+- Zıtlık ve ödün bağlaçları: 45
 - Neden ve sonuç bağlaçları: 31
 - Amaç bağlaçları: 26
 - Ekleme, örnekleme ve diğer geçişler: 9
@@ -60,19 +60,19 @@ Bu dosya `node tools/questions/build.js` tarafından üretilir.
 
 ## Konuya göre
 
-- Sağlık-Tıp: 154
-- Çevre-Doğa: 134
-- Bilim-Teknoloji: 131
-- Ekonomi: 129
+- Sağlık-Tıp: 152
+- Çevre-Doğa: 133
+- Bilim-Teknoloji: 130
 - Eğitim: 128
-- Tarih-Arkeoloji: 105
-- Sosyal Bilimler: 92
-- Enerji: 84
+- Ekonomi: 128
+- Tarih-Arkeoloji: 106
+- Sosyal Bilimler: 91
+- Enerji: 83
 - Demografi-Şehirleşme: 66
 - Psikoloji: 62
 - Kültür-Sanat: 59
-- Tarım-Gıda: 51
-- Tarım: 32
+- Tarım-Gıda: 52
+- Tarım: 31
 
 ## Ayrılan gömülü sorular
 
@@ -94,6 +94,8 @@ Bu dosya `node tools/questions/build.js` tarafından üretilir.
 - Anahtar hatası: exp2_0114: "before" ve "until" ikisi de olası
 - Anahtar hatası: exp2_0120: "before" ve "after" ikisi de olası
 - Anahtar hatası: final6_007: "might" ve "must" ikisi de olası
+- Anahtar hatası: exp2_0017, exp2_0018, exp2_0019, exp2_0020, exp2_0021, exp2_0022, exp2_0023, exp2_0024: "by + gelecek zaman" ile "will + V1" de doğru kabul edilebilir; şıklarda ikisi birlikte var
+- Anahtar hatası: u20261112_002: "nevertheless" ve "therefore" ikisi de olası: kanıt sınırlı olduğu için araştırmayı sürdürmek mantıklı
 - Anahtar hatası: b010: "assessed" ve "have assessed" ikisi de olası
 - Kalite: g014, g044, g054, g064, g084: aynı cümlede iki çelişen zaman ifadesi
 - Kalite: u20261112_001, u20261112_004, u20261112_007, u20261112_010, u20261112_013, u20261112_016, u20261112_019, u20261112_022, u20261112_025: İngilizce cümlede Türkçe şablon kalıntısı

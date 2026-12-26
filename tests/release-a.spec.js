@@ -4,7 +4,7 @@ const { fixture, seed, seededRandom, openApp, readDB, failWrites } = require('./
 
 const NOW = '2026-12-21T12:00:00+03:00';
 
-// Fixture'daki golden alanlar: migration öncesi ve sonrası birebir aynı kalmalı.
+// Fixture'daki değişmez alanlar: migration öncesi ve sonrası birebir aynı kalmalı.
 const INVARIANT_FIELDS = ['schema', 'createdAt', 'answered', 'correct', 'totalMinutes', 'qHistory', 'wordHistory', 'errors',
   'recentIds', 'recentTypes', 'daily', 'current', 'generatedQuestions', 'generatedFingerprints', 'baseline',
   'historicalCheckpoint', 'targetScore', 'dayMode', 'defaultMinutes', 'autoSync'];
@@ -317,7 +317,7 @@ test.describe('A4–A5 — stem kimliği, anti-repeat, remediation', () => {
       const staticIds = new Set(all.map(q => q.id));
       return { n: base.length, added: all.length - base.length, addedUniq: allIdx.groups.size - idx.groups.size, uniq: idx.groups.size, multi: multi.length, dupRecords: multi.reduce((a, g) => a + g.ids.length, 0),
         ns: T.getNonSelectable().filter(id => staticIds.has(id)).length }; });
-    expect(r).toEqual({ n: 534, added: 817, addedUniq: 817, uniq: 491, multi: 8, dupRecords: 51, ns: 43 });
+    expect(r).toEqual({ n: 534, added: 820, addedUniq: 820, uniq: 491, multi: 8, dupRecords: 51, ns: 43 });
   });
 
   test('20: current seçilemez bir kardeş olsa bile açılır ve cevaplanır', async ({ page }) => {
@@ -473,7 +473,7 @@ test.describe('A6–A7 — backlog freni ve sürümler', () => {
 });
 
 test.describe('Genel [P0]', () => {
-  test('26: golden fixture → aç → export eşdeğeri: invariant alanlar birebir', async ({ page }) => {
+  test('26: sentetik kayıt → aç → export eşdeğeri: invariant alanlar birebir', async ({ page }) => {
     await boot(page, fixture().state);
     const fx = fixture().state, db = await readDB(page);
     expect(db.version).toBe(2); expect(db.stores).toEqual(['backups', 'content', 'kv', 'reviews', 'state']);

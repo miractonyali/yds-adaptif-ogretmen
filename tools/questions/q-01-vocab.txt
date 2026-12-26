@@ -94,8 +94,8 @@
 = Küçük işletmeler büyük uluslararası zincirlerle rekabet etmekte çoğu zaman zorlanır.
 ~ compete | complain:şikâyet etmek; comply; coincide; conform
 @vocabulary||T|2
-? The law ______ discrimination on the grounds of age or gender.
-= Yasa, yaş veya cinsiyet temelinde ayrımcılığı yasaklar.
+? The constitution ______ any form of torture, and officers who break this rule go to prison.
+= Anayasa her türlü işkenceyi yasaklar ve bu kuralı çiğneyen görevliler hapse girer.
 ~ prohibits | promotes; tolerates; encourages; imitates:taklit etmek
 ? Voters expressed their ______ with the government by staying at home.
 = Seçmenler hükümetten duydukları memnuniyetsizliği evde kalarak gösterdi.
@@ -299,9 +299,9 @@
 = Deney, insanların grup baskısına ne kadar kolay boyun eğdiğini gösterdi.
 ~ yield:boyun eğmek | object; contribute; refer; appeal
 @vocabulary||A|3
-? The architect's design ______ traditional materials with modern technology.
-= Mimarın tasarımı geleneksel malzemeleri modern teknolojiyle birleştiriyor.
-~ combines | confuses:karıştırmak; compares; replaces; contrasts
+? The architect's design ______ traditional materials with modern technology, so both can be seen side by side in every room.
+= Mimarın tasarımı geleneksel malzemeleri modern teknolojiyle birleştiriyor; böylece ikisi her odada yan yana görülebiliyor.
+~ combines | accuses:suçlamak; replaces; imitates:taklit etmek; excludes
 ? Restoring the fresco was a ______ task that took five years to complete.
 = Freskin onarımı, tamamlanması beş yıl süren zahmetli bir işti.
 ~ painstaking:zahmetli, titizlik isteyen | effortless:zahmetsiz; trivial; hasty:aceleyle yapılan; straightforward
