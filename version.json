@@ -1,7 +1,7 @@
 {
  "kind": "YDS_APP_VERSION_V1",
- "appVersion": "2026.12.26.D",
- "buildId": "d7a6c58faa85e1b3",
+ "appVersion": "2026.12.26.E",
+ "buildId": "575e052b3b65ff2a",
  "files": {
   "lex-forms.js?v=c59d5347f3bd": "c59d5347f3bdc337cc2ca8843fcca5d1c24ae0ce2756821f604c754e970d4342",
   "core1000.js?v=43344811febb": "43344811febb6e940d8319a8434af0b5edfc3ec1263541c2788dca74f3b1487a",
@@ -10,9 +10,11 @@
   "exam-profiles.js?v=78a2f9f4317f": "78a2f9f4317f63504c93ce98a36b7a8fcdaca98d905cab5ba8b9b0c085be9ab1",
   "grammar-modules.js?v=7b7462ce9ab2": "7b7462ce9ab206b358da5cf2445b14aab74eb9c764f5237934ac63722b21e03e",
   "bank-2027.js?v=6c32f6f7f838": "6c32f6f7f83898ebb109c661bb7b9db01502ce266402ef5795beaa31240c44ac",
+  "drive-backup.js?v=7d00744bd236": "7d00744bd2364f076ab97a7a391883a154985e9a974bbeb2aa8cdb56d004b9d3",
   "local-generator.js?v=1b7782f9ba34": "1b7782f9ba34d15bf9107e04af8e4e15bf7069af05a841dedd6ed0bac08dc460",
-  "./": "6389da603b7b126ed6114bfe4755c9086558dc09859b0d2e590b524266072b5a",
+  "./": "f8db01cf034b6e38acd35666afe88276f342f830122c7fd6b1ebd06c2260fa0b",
   "manifest.webmanifest": "03952b3b1ac66cab71db4529aa00677f34c630121a43bbd5b6af45afdc905fda",
-  "recovery.html": "555e5bc8d64297341d3b642e6e46b7e95ff6d0ec77cedd4707268613da624a52"
+  "recovery.html": "555e5bc8d64297341d3b642e6e46b7e95ff6d0ec77cedd4707268613da624a52",
+  "gizlilik.html": "5d839ece199e90cd7c87c101d7024b7a637e1b69925809307f83a97d5ffe475f"
  }
 }

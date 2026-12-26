@@ -87,3 +87,10 @@ Sürüm `YYYY.M.D[.n]` olarak ayrıştırılır. Tek hatalı veya çelişen soru
 - `current.snapshot` artık soru her açıldığında yazılır. Kopyası olmayan eski kayıtta içerik değişikliği yalnız şık sırası ve kayıtlı cevaptan anlaşılabilir.
 - `skippedTasks[]` (en fazla 200): kullanıcının açıkça atladığı engelli görev; `qId`, `attemptId`, `at`, `reason`, `state`, `task`, `snapshot`. Cevap, event, sayaç veya kanıt üretmez. Eski `quarantineLog` olduğu gibi kalır.
 - Kanıt kuralı: event kaydı `ok` olsa da sorusu şu anda geçersiz veya karantinadaysa kanıt sayılmaz (`isEvidence`). Event değiştirilmez; çelişki çözülürse yeniden sayılır.
+
+## Google Drive yedeği
+
+- `drive-backup.js`, yalnız `drive.file` izniyle çalışır ve Drive'dan dosya silmez. Erişim anahtarı bellekte kalır; `localStorage["yds19-drive-v1"]` yalnız bağlantı durumunu ve son yedeğin zamanını tutar.
+- Yüklenen dosya "Tam yedek" ile aynı biçimdedir (`YDS19_PROGRESS_V2`). Günde bir dosya; kayıt gerilemişse veya başka bir kayda aitse yeni dosya açılır. Boş kayıt, dolu yedek varken yüklenmez.
+- Geri yükleme, elle içe aktarmayla aynı denetimden, onaydan ve ön yedekten geçer.
+- Google izni yaklaşık bir saat geçerlidir. Otomatik yedek yalnız izin açıkken çalışır; uygulama kendiliğinden pencere açmaz.

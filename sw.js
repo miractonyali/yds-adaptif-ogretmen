@@ -65,6 +65,6 @@ self.addEventListener("fetch",e=>{
  const path=r.url.slice(ROOT.length).split(/[?#]/)[0];
  if(r.mode==="navigate"&&(path===""||path==="index.html"))return e.respondWith(openApp(e));
  if(/^[a-z0-9-]+\.js$/.test(path)&&url.searchParams.get("v"))return e.respondWith(fromCache(r.url).then(h=>h||fetch(r)));
- if(path==="recovery.html"||path==="manifest.webmanifest")return e.respondWith(fetch(r).then(x=>x.ok?x:Promise.reject(new Error(x.status))).catch(async()=>await fromCache(abs(path))||Response.error()));
+ if(path==="recovery.html"||path==="gizlilik.html"||path==="manifest.webmanifest")return e.respondWith(fetch(r).then(x=>x.ok?x:Promise.reject(new Error(x.status))).catch(async()=>await fromCache(abs(path))||Response.error()));
  // version.json, içerik bildirimi ve paketler her zaman ağdan okunur; çevrimdışıyken uygulama kurulu içerikle sürer.
 });

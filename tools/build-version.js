@@ -4,7 +4,7 @@
 "use strict";
 const fs=require("fs"),path=require("path"),crypto=require("crypto"),ROOT=path.join(__dirname,"..");
 const read=f=>fs.readFileSync(path.join(ROOT,f)),sha=(b,enc)=>crypto.createHash("sha256").update(b).digest(enc);
-const STATIC=["manifest.webmanifest","recovery.html"];
+const STATIC=["manifest.webmanifest","recovery.html","gizlilik.html"];
 function build(){
  const files={};
  const html=read("index.html").toString().replace(/<script src="([a-z0-9-]+\.js)[^>]*><\/script>/g,(_,f)=>{
