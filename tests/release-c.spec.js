@@ -366,7 +366,7 @@ test.describe('Kayıt güvenliği [P0]', () => {
     await page.goto('/recovery.html'); expect(await page.title()).toBe('GUNCEL'); await ctx.close();
   });
   test('C-RB-01: kurtarma sayfası Release C alanlarını da eksiksiz yedekler', async ({ page, browser }) => {
-    await boot(page, fixture().state); await lexAt(page, 'ask'); await step(page); await step(page); const d0 = await readDB(page); expect(Object.keys(d0.state.lexHistory).length).toBeGreaterThan(0);
+    await boot(page, fixture().state); await lexAt(page, 'ask'); await step(page); await step(page); await page.evaluate(() => YDS.__test.autoSettled()); const d0 = await readDB(page); expect(Object.keys(d0.state.lexHistory).length).toBeGreaterThan(0);
     await page.goto('/recovery.html'); const file = await page.evaluate(async () => (await window.YDS_RECOVERY).build()); expect(await readDB(page)).toEqual(d0);
     const p2 = await (await browser.newContext({ baseURL: 'http://127.0.0.1:4173', serviceWorkers: 'block' })).newPage(); await openApp(p2);
     expect(await p2.evaluate(f => YDS.__test.applyImportedProgress(f, { confirmFn: () => true }), file)).toMatchObject({ ok: true });

@@ -44,6 +44,19 @@ Veritabanı sürümü değişmedi (v2). Aşağıdakiler `state` içinde eklenen 
 | `exam`, `exams` | Süren deneme ve biten denemelerin özeti |
 | `lessonLog` | Dilbilgisi modülünün en son ne zaman gösterildiği |
 
+### Uzun vadeli sürümün alanları
+
+Yine yalnız `state` içinde eklenen alanlardır; veritabanı sürümü değişmedi.
+
+| Alan | Anlam |
+|---|---|
+| `goals`, `activeGoalId`, `examProfile`, `studyMode` | Sınav hedefleri, seçili profil ve çalışma modu. Değişmeleri öğrenme kayıtlarına dokunmaz. |
+| `personalVocab`, `readingNotes` | Kişisel kelimeler ve okuma özetleri |
+| `reports` | Soruda hata bildirimleri. Açık bildirimdeki sorunun cevapları kanıt sayılmaz; event silinmez. |
+| `localQuestions` | Türetilmiş alıştırmaların kimliği ve günü. Sorunun kendisi kimlikten yeniden kurulur; bu yüzden yayımlanmış bir `lg_…` kimliğinin içeriği değiştirilmemelidir. |
+
+Otomatik yedekler `backups` içinde `daily` (7), `weekly` (4) ve `preupdate` türleridir; yer azsa atlanır ve Kayıt sağlığı bölümünde yazar.
+
 "Sağlam" kuralı (`lex-engine.js`, `solidChecks`): en az 3 bağımsız doğru, 2 bağlam, 2 gün, en az 7 gün aradan sonra doğru, 1 yazarak hatırlama, son 3 ölçümün hepsinde güven işareti ve ortalaması en az 2, son iki ölçüm doğru. Kalibrasyon ve soruda geçme kanıt sayılmaz.
 
 ## `rebuildQuestionStatsFromReviews(events, {baseline})` (tasarım; uygulanmadı)
