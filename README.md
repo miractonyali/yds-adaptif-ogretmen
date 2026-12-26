@@ -14,7 +14,6 @@ Bu paket Replit kullanmaz. Statik HTML/CSS/JS + IndexedDB ile çalışır.
 Bu sabit URL'de:
 - ilerleme IndexedDB'de kalır,
 - aynı cihaz/tarayıcıda kapatıp açınca kaldığınız ders/soru/açıklama aşamasından devam eder,
-- çevrimdışı çalışabilir,
 - `content-feed.json` güncellendiğinde açılışta yeni içeriği birleştirebilir.
 
 ## Neden önceki ChatGPT HTML önizlemesinden daha sağlam?
@@ -23,7 +22,9 @@ ChatGPT sandbox önizleme URL'leri izole/geçici origin kullanabilir. GitHub Pag
 
 ## Yedek
 
-Uygulamada **Yedek al** ile JSON ilerleme dosyası indirin. Tarayıcı verisi silinirse **Ayarlar > İlerleme yedeği** ile geri yüklenebilir.
+Uygulamada **Yedek al** ile tam yedek (ilerleme, cevap geçmişi, kurulu içerik paketleri) indirin. Başka cihazda veya tarayıcı verisi silindiğinde **Ayarlar > İlerleme yedeği** ile geri yüklenir. Uygulama açılmıyorsa `/recovery.html` kayıtları salt okunur gösterir ve indirir.
+
+Depolama mimarisi: `docs/STORAGE.md`. Sürüm geri alma: `docs/ROLLBACK.md` (**düz `git revert` kullanmayın**).
 
 ## Çalışma planı
 
@@ -47,10 +48,12 @@ Uygulama derleme gerektirmez; testler gerçek Chromium IndexedDB'si üzerinde Pl
 
 ```bash
 npm ci
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 npx playwright test
 ```
 
 - `tests/fixtures/golden_progress_2026-12-20.json`: migration ve invariant testleri için gerçek ilerleme örneği.
 - `.github/workflows/test.yml` push ve PR'da çalışır; `pages.yml` deploy'dan önce aynı testleri çağırır, test geçmezse deploy olmaz.
-- IndexedDB adı `yds19-adaptive-db` ve `kv/state` kaydı hiçbir sürümde değiştirilmez.
+- `tests/fixtures/synthetic_release_a.json`: gerçek Release A koduyla üretilmiş sentetik kayıt (`tests/tools/make-release-a-fixture.js`).
+- `smoke.spec.js` Firefox ve WebKit'te de çalışır.
+- IndexedDB adı `yds19-adaptive-db` hiçbir sürümde değiştirilmez; `kv` store'u Release A'nın donmuş kopyasıdır.

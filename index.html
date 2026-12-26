@@ -79,7 +79,8 @@ th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;font-size:
       <span class="badge green">Hedef 80</span>
       <span class="badge" id="countdownBadge"></span>
       <span class="badge warn" id="resultBadge"></span>
-      <span class="badge green" id="persistBadge">Kayıt hazırlanıyor…</span>
+      <span class="badge" id="persistBadge">Kayıt hazırlanıyor…</span>
+      <span id="healthNotes"></span>
     </div>
   </div>
   <div class="row">
@@ -89,7 +90,18 @@ th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;font-size:
 </header>
 <div id="sysBanner" class="note hidden" role="status" style="margin-bottom:14px;border-color:#7d6815"></div>
 
-<nav class="nav sticky">
+<div id="recoveryPanel" class="card hidden" style="margin-bottom:14px;border-color:#7d3040">
+  <h2>Kurtarma modundasın</h2>
+  <p id="recoveryText"></p>
+  <p id="recoveryDetail" class="small muted"></p>
+  <div class="row">
+    <button class="primary" onclick="location.reload()">Tekrar dene</button>
+    <button class="ghost" id="recoveryExport" onclick="YDS.exportProgress('full')">Kaydı JSON olarak indir</button>
+    <button class="ghost" id="recoveryAdopt" onclick="YDS.adoptRecovery()">Bu kayıtla devam et</button>
+  </div>
+</div>
+
+<nav class="nav sticky" id="mainNav">
   <button data-tab="dashboard" class="active">Bugün</button>
   <button data-tab="teacher">Öğretmen</button>
   <button data-tab="progress">İlerleme</button>
@@ -102,7 +114,7 @@ th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;font-size:
 <section id="dashboard" class="section active">
   <div class="grid three">
     <div class="card"><div class="muted small">Bugünkü hedef</div><div class="kpi" id="dailyTarget"></div><div class="small muted" id="modeText"></div></div>
-    <div class="card"><div class="muted small">Toplam ilerleme</div><div class="kpi" id="overallScore"></div><div class="small muted" id="overallDetail"></div></div>
+    <div class="card"><div class="muted small">Doğrulanmış performans</div><div class="kpi" id="overallScore"></div><div class="small muted" id="overallDetail"></div></div>
     <div class="card"><div class="muted small">Tekrar kuyruğu</div><div class="kpi" id="dueCount"></div><div class="small muted">zamanı gelen kelime + soru</div></div>
     <div class="card"><div class="muted small">İçerik kütüphanesi</div><div class="kpi" id="contentStats"></div><div class="small muted" id="contentDetail"></div></div>
   </div>
@@ -169,7 +181,7 @@ th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;font-size:
       <div class="note small"><b>Tuzak:</b> <span id="lessonTrap"></span></div>
       <div class="note small" style="margin-top:8px"><b>Strateji:</b> <span id="lessonStrategy"></span></div>
       <div id="wordDose" style="margin-top:10px"></div>
-      <button class="primary" style="margin-top:12px" onclick="YDS.showQuestion()">Soruyu göster</button>
+      <button class="primary" style="margin-top:12px" onclick="YDS.showQuestion(YDS.ui.attemptId)">Soruyu göster</button>
     </div>
     <div id="questionPane" class="hidden">
       <h2 id="questionText" style="line-height:1.45"></h2>
@@ -180,19 +192,30 @@ th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;font-size:
       <div id="confidenceBox" class="hidden" style="margin-top:12px">
         <div class="small muted">Bu sorudaki güvenin?</div>
         <div class="row" style="margin-top:6px">
-          <button class="ghost" onclick="YDS.setConfidence(1)">1 – Emin değildim</button>
-          <button class="ghost" onclick="YDS.setConfidence(2)">2 – Orta</button>
-          <button class="ghost" onclick="YDS.setConfidence(3)">3 – Emindim</button>
+          <button class="ghost" onclick="YDS.setConfidence(1,YDS.ui.reviewEventId)">1 – Emin değildim</button>
+          <button class="ghost" onclick="YDS.setConfidence(2,YDS.ui.reviewEventId)">2 – Orta</button>
+          <button class="ghost" onclick="YDS.setConfidence(3,YDS.ui.reviewEventId)">3 – Emindim</button>
         </div>
+        <div id="confidenceStatus" style="margin-top:6px"></div>
       </div>
-      <button id="nextBtn" class="primary hidden" style="margin-top:12px" onclick="YDS.nextTask()">Sonraki tek görev</button>
+      <button id="nextBtn" class="primary hidden" style="margin-top:12px" onclick="YDS.nextTask(YDS.ui.attemptId)">Sonraki tek görev</button>
+    </div>
+    <div id="blockedPane" class="hidden">
+      <div class="note" id="blockedText"></div>
+      <p class="muted" id="blockedQuestion"></p>
+      <div class="row">
+        <button class="primary" id="blockedRetry" onclick="YDS.retryTask()">Yeniden dene</button>
+        <button class="ghost" id="blockedUpdate" onclick="YDS.checkTaskContent()">İçerik güncellemesini denetle</button>
+        <button class="ghost" id="blockedSkip" onclick="YDS.skipTask(YDS.ui.attemptId)">Bu soruyu atla ve devam et</button>
+      </div>
+      <p class="small muted" id="blockedStatus" role="status"></p>
     </div>
   </div>
 </section>
 
 <section id="progress" class="section">
   <div class="grid two">
-    <div class="card"><h2>Soru türleri</h2><div id="typeProgress"></div></div>
+    <div class="card"><h2>Soru türleri</h2><div class="small muted">Tarihsel kayıt ve yeni cevaplar birlikte gösterilir.</div><div id="typeProgress"></div></div>
     <div class="card"><h2>Grammar mastery</h2><div id="grammarProgress"></div></div>
   </div>
   <div class="card" style="margin-top:14px"><h2>Son 14 gün</h2><div id="dailyTrend"></div></div>
@@ -223,6 +246,7 @@ th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;font-size:
       <div class="row" style="margin-top:10px">
         <button class="ghost" onclick="YDS.syncFeed(true)">Şimdi kontrol et</button>
         <input type="file" id="packInput" accept=".json,application/json" onchange="YDS.importPack(event)">
+        <button class="ghost hidden" id="packRollbackBtn" onclick="YDS.rollbackContentPack()">Son içerik paketini geri al</button>
       </div>
     </div>
   </div>
@@ -241,17 +265,23 @@ th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;font-size:
     <div class="card">
       <h2>İlerleme yedeği</h2>
       <div class="row">
-        <button class="ghost" onclick="YDS.exportProgress()">JSON dışa aktar</button>
+        <button class="ghost" onclick="YDS.exportProgress('full')">Tam yedek indir</button>
+        <button class="ghost" onclick="YDS.exportProgress('progress')">Yalnızca ilerleme</button>
         <input type="file" id="restoreInput" accept=".json,application/json" onchange="YDS.importProgress(event)">
       </div>
-      <div class="small muted" style="margin-top:8px">IndexedDB ana kayıt kaynağıdır. Aynı site URL’sinde tarayıcıyı kapatıp açsan da kaldığın yer korunur. Tarayıcı verisini silersen JSON yedeğini geri yükleyebilirsin.</div>
+      <div class="small muted" style="margin-top:8px">Tam yedek, başka bir cihazda kaldığın yerden devam etmek için gereken her şeyi içerir. Tarayıcı verisi silinirse buradaki kayıtlar da silinir; haftada bir tam yedek indir. Dosya seçerek yedeği geri yükleyebilirsin.</div>
       <div class="row" style="margin-top:12px">
         <button class="ghost" id="restorePreimportBtn" onclick="YDS.restoreLatestBackup('preimport')">Son içe aktarma öncesi yedeği geri yükle</button>
         <button class="ghost" id="restorePremigrationBtn" onclick="YDS.restoreLatestBackup('premigration')">Güncelleme öncesi yedeği geri yükle</button>
       </div>
       <div id="backupStatus" class="small muted" style="margin-top:6px"></div>
+      <details style="margin-top:8px"><summary class="small">Bu cihazdaki tüm yedekler</summary><div id="backupList"></div></details>
       <div id="appVersionInfo" class="small muted" style="margin-top:6px"></div>
       <button class="danger" style="margin-top:18px" onclick="YDS.resetAll()">Tüm ilerlemeyi sıfırla</button>
+    </div>
+    <div class="card">
+      <h2>Kayıt sağlığı</h2>
+      <div id="storageHealth"></div>
     </div>
   </div>
 </section>
@@ -265,29 +295,33 @@ window.YDS_CONTENT={"version":"2026.11.22.2","generatedAt":"2026-11-22","questio
 (()=>{
 const C=window.YDS_CONTENT;
 const DB_NAME="yds19-adaptive-db";
-const DB_VERSION=1;
-const STORE="kv";
+const DB_VERSION=2;
+const KV="kv",S_STATE="state",S_REVIEWS="reviews",S_CONTENT="content",S_BACKUPS="backups",STATE_KEY="current";
 const LS_BACKUP="yds19-state-backup-v1";
 const LS_PREIMPORT="yds19-preimport-backup";
-const APP_VERSION="2026.12.20.A";
-const PROGRESS_KIND="YDS19_PROGRESS_V1";
+const LS_PREV2="yds19-prev2-snapshot-v1";
+const OPEN_TIMEOUT_MS=10000;
+const APP_VERSION="2026.12.26.B";
+const PROGRESS_KIND="YDS19_PROGRESS_V1",PROGRESS_KIND_V2="YDS19_PROGRESS_V2",PACK_KIND="YDS_CONTENT_PACK_V2";
 const ACCEPTED_SCHEMAS=[1];
 // Aktif hedef sınav. ÖSYM takvimi: e-YDS 2027/1 İngilizce, 16.01.2027, başvuru 04–07.01.2027.
 // Saat resmî takvimde henüz yok; uydurulmaz (time:null).
 const ACTIVE_EXAM={id:"eyds-2027-1-en",name:"e-YDS 2027/1 İngilizce",shortName:"16 Ocak",examDate:"2027-01-16",time:null,
  applicationStart:"2027-01-04",applicationEnd:"2027-01-07",resultDate:"2027-01-16",targetScore:80};
-const MIGRATIONS_A=["A1-exam-2027-01-16","A2-legacy-counters","A3-app-version"];
+const MIGRATIONS_A=["A1-exam-2027-01-16","A2-legacy-counters","A3-app-version"],MIGRATION_B="B1-db-v2";
 // Günlük soru kapasitesi (soru/gün). İleride gerçek çözüm hızından öğrenilecek.
 const QUESTION_CAPACITY={minimum:12,standard:25,long:40};
 const MIN_STEM_GAP=10;      // aynı stem hiçbir koşulda bu kadar görev içinde tekrar etmez
 const DUE_STEM_GAP=20;      // vadesi gelmiş stem için asgari aralık
 const FRESH_STEM_GAP=80;    // vadesi gelmemiş stem için aralık
-const BACKUP_KEEP=5;
+const BACKUP_KEEP=5;         // tür başına, sabitlenmemiş yedekler
+const BACKUP_STALE_DAYS=7;
+const REVIEW_CACHE_MAX=100;  // state.reviewLog yalnızca uyumluluk aynasıdır; asıl kaynak reviews store'udur
 // Dinamik varyant motoru: aile düzeyindeki ortak opts/ans birçok stem için yanlış cevap anahtarı üretiyor
 // (bkz. docs/DYNAMIC_VARIANT_AUDIT.md). Denetimde tek bir FAIL kaldıkça yeni dinamik üretim KAPALI.
 // Mevcut generatedQuestions silinmez; açık bir dinamik soru (current) görüntülenip tamamlanabilir ama seçime girmez.
 const DYNAMIC_GENERATION_ENABLED=false;
-let db=null, state=null, content=null, currentQ=null, currentOrder=[], installPrompt=null;
+let db=null, state=null, content=null, currentOrder=[], installPrompt=null;
 
 const now=()=>new Date();
 const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul"}).format(new Date());
@@ -297,39 +331,103 @@ const safe=(x)=>String(x??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">"
 const shuffle=(a)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const hash=(s)=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)};
 
-function openDB(){
+function banner(msg){const el=document.getElementById("sysBanner");if(!el)return;if(!msg){el.classList.add("hidden");el.textContent="";return}el.textContent=msg;el.classList.remove("hidden")}
+
+// ---------- Release B: depolama katmanı (DB v2) ----------
+// state   : güncel çalışma durumu (tek kayıt, "current"); qHistory/wordHistory türetilmiş scheduling cache'idir.
+// reviews : cevap geçmişinin tek doğruluk kaynağı (bir cevap = bir event).
+// content : kurulu içerik paketleri + "active" manifest. Gömülü içerik (YDS_CONTENT) buraya kopyalanmaz.
+// backups : tam checkpoint yedekleri (state + reviews).
+// kv      : Release A'nın donmuş kopyası; Release B okur, yazmaz, silmez.
+class StaleStateError extends Error{constructor(m="Kayıt başka bir sekmede ilerledi."){super(m);this.name="StaleStateError"}}
+class BlockedTaskError extends Error{constructor(m="Bu görevin sorusu şu anda kullanılamıyor."){super(m);this.name="BlockedTaskError"}}
+class StaleAttemptError extends Error{constructor(m="Bu ekran artık güncel göreve ait değil."){super(m);this.name="StaleAttemptError"}}
+class ReadOnlyError extends Error{constructor(m="Uygulama şu anda salt okunur; değişiklik kaydedilmedi."){super(m);this.name="ReadOnlyError"}}
+
+const clone=x=>JSON.parse(JSON.stringify(x));
+const isObj=x=>!!x&&typeof x==="object"&&!Array.isArray(x);
+const errText=e=>String(e&&e.message||e);
+const newId=()=>{try{return crypto.randomUUID()}catch(e){return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`}};
+const TAB_ID=newId().slice(0,8);
+function stableStringify(x){
+ if(Array.isArray(x))return "["+x.map(v=>stableStringify(v===undefined?null:v)).join(",")+"]";
+ if(x&&typeof x==="object")return "{"+Object.keys(x).filter(k=>x[k]!==undefined).sort().map(k=>JSON.stringify(k)+":"+stableStringify(x[k])).join(",")+"}";
+ return JSON.stringify(x)
+}
+async function checksumOf(x){
+ const s=stableStringify(x);
+ if(!(window.crypto&&crypto.subtle))throw new Error("Bu tarayıcı bütünlük denetimini (SHA-256) desteklemiyor.");
+ const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));
+ return "sha256:"+[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,"0")).join("")
+}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function parseJSON(raw){try{return JSON.parse(raw||"null")}catch(e){return null}}
+
+let appMode="booting";            // booting | normal | recovery | closed
+let reviews=[];                   // reviews store'unun RAM kopyası; yalnızca tx.oncomplete sonrası değişir
+let observedRevision=null;        // DB'de en son görülen stateRevision (kayıt yoksa null)
+let stateLoadSource=null, recovery=null, backupIndex=[];
+const health={saveFailed:false,foreign:false,contentUpdated:false,mirrorOk:true,persisted:null};
+
+// Tüm yazımlar tx.oncomplete ile onaylanır; request.onsuccess commit sınırı DEĞİLDİR.
+function runTx(stores,txMode,body){
  return new Promise((resolve,reject)=>{
-  const r=indexedDB.open(DB_NAME,DB_VERSION);
-  r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE)};
-  r.onsuccess=()=>{db=r.result;resolve(db)};r.onerror=()=>reject(r.error)
+  if(!db)return reject(new ReadOnlyError("Veritabanı bağlantısı yok."));
+  let tx,why=null,out;
+  try{tx=txMode==="readwrite"?db.transaction(stores,txMode,{durability:"strict"}):db.transaction(stores,txMode)}catch(e){return reject(e)}
+  const fail=e=>{if(!why)why=e;try{tx.abort()}catch(_){}};
+  tx.oncomplete=()=>resolve(out);
+  tx.onabort=()=>reject(why||tx.error||new Error("Kayıt işlemi iptal edildi."));
+  const guard=f=>ev=>{try{f(ev.target.result)}catch(e){fail(e)}};
+  try{body({store:n=>tx.objectStore(n),fail,guard,set:v=>{out=v}})}catch(e){fail(e)}
  })
 }
-function dbGet(k){return new Promise((res,rej)=>{const tx=db.transaction(STORE,"readonly"),r=tx.objectStore(STORE).get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
-function dbSet(k,v){return new Promise((res,rej)=>{const tx=db.transaction(STORE,"readwrite"),r=tx.objectStore(STORE).put(v,k);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
-function dbKeys(){return new Promise((res,rej)=>{const tx=db.transaction(STORE,"readonly"),r=tx.objectStore(STORE).getAllKeys();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error)})}
-function dbDel(k){return new Promise((res,rej)=>{const tx=db.transaction(STORE,"readwrite"),r=tx.objectStore(STORE).delete(k);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
-// Yedekler mevcut kv store'unda "backup:<tür>:<ISO>" anahtarlarıyla tutulur (DB_VERSION değişmez).
-async function writeBackup(kind,payload){
- const ts=new Date().toISOString(),key=`backup:${kind}:${ts}`;
- await dbSet(key,{kind:"YDS19_BACKUP",reason:kind,ts,appVersion:APP_VERSION,...payload});
- const check=await dbGet(key);if(!check)throw new Error("Yedek doğrulanamadı");
- const keys=(await dbKeys()).filter(k=>String(k).startsWith(`backup:${kind}:`)).sort();
- for(const k of keys.slice(0,Math.max(0,keys.length-BACKUP_KEEP)))await dbDel(k);
- return key
+let writeQueue=Promise.resolve();
+function enqueue(fn){const p=writeQueue.then(fn);writeQueue=p.catch(()=>{});return p}
+
+function openTimed(version,handlers={}){
+ return new Promise((resolve,reject)=>{
+  let r,done=false,timer=null;
+  const arm=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!done){done=true;reject(new Error("Veritabanı yanıt vermiyor."))}},OPEN_TIMEOUT_MS)};
+  try{r=version===undefined?indexedDB.open(DB_NAME):indexedDB.open(DB_NAME,version)}catch(e){return reject(e)}
+  arm();
+  r.onupgradeneeded=ev=>{clearTimeout(timer);if(done){try{r.transaction.abort()}catch(e){}return}if(handlers.upgrade)handlers.upgrade(r,ev)};
+  r.onblocked=()=>{clearTimeout(timer);if(handlers.blocked)handlers.blocked()};
+  r.onsuccess=()=>{clearTimeout(timer);if(done){r.result.close();return}done=true;resolve(r.result)};
+  r.onerror=ev=>{ev.preventDefault?.();clearTimeout(timer);if(!done){done=true;reject(r.error||new Error("Veritabanı açılamadı."))}};
+ })
 }
-async function latestBackup(kind){
- const keys=(await dbKeys()).filter(k=>String(k).startsWith(`backup:${kind}:`)).sort();
- return keys.length?{key:keys[keys.length-1],value:await dbGet(keys[keys.length-1])}:null
+// DB yoksa oluşturmadan 0 döndürür.
+async function probeDB(){
+ let missing=false;
+ try{return await openTimed(undefined,{upgrade:r=>{missing=true;r.transaction.abort()}})}
+ catch(e){if(missing)return null;throw e}
 }
-function banner(msg){const el=document.getElementById("sysBanner");if(!el)return;if(!msg){el.classList.add("hidden");el.textContent="";return}el.textContent=msg;el.classList.remove("hidden")}
+
+// ---------- Durum şeması ----------
+function validateStateShape(st){
+ const errs=[];
+ if(!isObj(st))return ["state alanı yok."];
+ if(!ACCEPTED_SCHEMAS.includes(st.schema))errs.push(`Desteklenmeyen schema: ${st.schema}.`);
+ [["qHistory",isObj],["wordHistory",isObj],["daily",isObj],["current",isObj],["errors",Array.isArray],["recentIds",Array.isArray],["recentTypes",Array.isArray]]
+  .forEach(([k,f])=>{if(!f(st[k]))errs.push(`${k} eksik veya hatalı tipte.`)});
+ if(!(Number.isInteger(st.answered)&&st.answered>=0))errs.push("answered geçersiz.");
+ if(!(Number.isInteger(st.correct)&&st.correct>=0))errs.push("correct geçersiz.");
+ if(Number.isInteger(st.answered)&&Number.isInteger(st.correct)&&st.correct>st.answered)errs.push("correct, answered'dan büyük olamaz.");
+ if(typeof st.createdAt!=="string")errs.push("createdAt eksik.");
+ if(isObj(st.qHistory))for(const [id,h] of Object.entries(st.qHistory)){if(!isObj(h)||!Number.isFinite(h.seen)){errs.push(`qHistory.${id} hatalı.`);break}}
+ if(isObj(st.wordHistory))for(const [w,h] of Object.entries(st.wordHistory)){if(!isObj(h)||!Number.isFinite(h.exposures)){errs.push(`wordHistory.${w} hatalı.`);break}}
+ return errs
+}
+const isValidState=st=>validateStateShape(st).length===0;
 
 function defaultState(){
  return {
   schema:1,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),
   targetScore:ACTIVE_EXAM.targetScore,examDate:ACTIVE_EXAM.examDate,resultDate:ACTIVE_EXAM.resultDate,
   applicationStart:ACTIVE_EXAM.applicationStart,applicationEnd:ACTIVE_EXAM.applicationEnd,
-  activeExamId:ACTIVE_EXAM.id,examHistory:[],appVersion:APP_VERSION,migrations:[...MIGRATIONS_A],legacyCutoff:null,
-  reviewLog:[],remediation:[],
+  activeExamId:ACTIVE_EXAM.id,examHistory:[],appVersion:APP_VERSION,migrations:[...MIGRATIONS_A,MIGRATION_B],legacyCutoff:null,
+  reviewLog:[],reviewCount:0,remediation:[],
   defaultMinutes:90,dayMode:"standard",autoSync:true,
   scoreResult:null,answered:0,correct:0,totalMinutes:0,
   qHistory:{},wordHistory:{},errors:[],recentIds:[],recentTypes:[],daily:{},
@@ -343,9 +441,10 @@ function defaultState(){
 function normalize(raw){
  const d=defaultState();let s={...d,...(raw||{})};
  // Migration işaretleri yalnızca kayıttan gelir; varsayılanlardan enjekte edilmez (aksi halde eski kayıt migrate edilmez).
- s.migrations=Array.isArray(raw&&raw.migrations)?[...raw.migrations]:(raw?[]:[...MIGRATIONS_A]);
+ s.migrations=Array.isArray(raw&&raw.migrations)?[...raw.migrations]:(raw?[]:[...d.migrations]);
  if(raw&&!("activeExamId" in raw))s.activeExamId=null; // eski kayıt: aktif sınav kimliği migration'da atanır
  if(raw&&!("appVersion" in raw))s.appVersion=null;
+ if(raw&&!("reviewCount" in raw))delete s.reviewCount; // bilinmiyor: 0 varsayılmaz
  s.examHistory=Array.isArray(s.examHistory)?s.examHistory:[];
  s.reviewLog=Array.isArray(s.reviewLog)?s.reviewLog:[];s.remediation=Array.isArray(s.remediation)?s.remediation:[];
  s.qHistory=s.qHistory||{};s.wordHistory=s.wordHistory||{};s.errors=s.errors||[];
@@ -354,35 +453,66 @@ function normalize(raw){
  s.generatedFingerprints=s.generatedFingerprints||[];s.generatedQuestions=s.generatedQuestions||[];
  return s
 }
-// Atomik overwrite: global state yalnızca IndexedDB yazımı BAŞARILI olduktan sonra değişir.
-// IDB yazımı başarısızsa hata fırlatılır ve state/DB/mirror eski hâlinde kalır.
-async function commitCandidateState(candidate){
- const next=JSON.parse(JSON.stringify(candidate));
- next.updatedAt=new Date().toISOString();
- await dbSet("state",next);
- state=next;
- let mirrorOk=true;
- try{localStorage.setItem(LS_BACKUP,JSON.stringify(next))}catch(e){mirrorOk=false;banner("Uyarı: yerel yedek (localStorage) güncellenemedi. Ana kayıt IndexedDB'de güvende.")}
- return {ok:true,mirrorOk}
-}
-async function save(){
- state.updatedAt=new Date().toISOString();
- await dbSet("state",state);
- try{localStorage.setItem(LS_BACKUP,JSON.stringify(state))}catch(e){}
-}
-let loadedRaw={idbState:null,lsMirror:null};
-async function load(){
- let primary=await dbGet("state"), backup=null, lsRaw=null;
- try{lsRaw=localStorage.getItem(LS_BACKUP);backup=JSON.parse(lsRaw||"null")}catch(e){}
- loadedRaw={idbState:primary?JSON.parse(JSON.stringify(primary)):null,lsMirror:lsRaw};
- let chosen=primary||backup;
- if(primary&&backup){
-   chosen=String(backup.updatedAt||"")>String(primary.updatedAt||"")?backup:primary;
- }
- state=normalize(chosen);
-}
 
-// ---------- Release A: migration ----------
+// ---------- Review event sözleşmesi ----------
+// Cevaptan sonra yalnızca confidence değişebilir. Aşağıdaki alanlar aynı ID altında farklıysa bu bir ÇAKIŞMADIR.
+const REVIEW_FROZEN=["qId","stemKey","conceptKey","selected","correctAnswer","ok","day","ts","words","targetLexIds"];
+const LEX_TYPE=/kelime/i;
+function normLex(w){return String(w??"").normalize("NFKC").toLowerCase().replace(/\s+/g," ").trim()}
+function assessmentKindOf(type){
+ const t=String(type||"").toLowerCase();
+ if(!t)return null;
+ if(/yakın anlam.*kelime/.test(t))return "meaning_recognition";
+ if(LEX_TYPE.test(t))return "contextual_cloze";
+ if(/okuma/.test(t))return "reading_recognition";
+ if(/^grammar|tense|bağlaç/.test(t))return "grammar";
+ return "other"
+}
+// Yalnızca sorunun gerçekten ölçtüğü kelime. Soruya iliştirilen old/new kelimeleri ölçüm sayılmaz.
+function assessedLexicalTargetsOf(q){
+ if(!LEX_TYPE.test(String(q&&q.type||"")))return [];
+ const a=normLex((q.opts||[])[q.ans]);return a?[a]:[]
+}
+function toCanonicalReview(e,lookup,cutoff){
+ const r=clone(e),enriched=new Set(r.enriched||[]);
+ if(!("confidence" in r))r.confidence=r.conf??null;
+ delete r.conf;
+ const q=lookup(r.qId),derive=(k,v)=>{if(r[k]===undefined){r[k]=v===undefined?null:v;if(v!=null)enriched.add(k)}};
+ if(r.selected===undefined)r.selected=null;
+ // İçerik, kayıtlı sonuçla çelişiyorsa doğru cevap tahmin edilmez.
+ derive("correctAnswer",q&&r.selected!=null&&(r.selected===q.ans)===r.ok?q.ans:null);
+ derive("topic",q?q.topic:null);
+ derive("targetLexIds",q?targetLexIdsOf(q):[]);if(!r.targetLexIds)r.targetLexIds=[];
+ derive("contentVersion",null);
+ r.words=Array.isArray(r.words)?r.words:[];
+ if(r.incidentalLexicalExposure===undefined)r.incidentalLexicalExposure=[...r.words];
+ if(r.assessedLexicalTargets===undefined)r.assessedLexicalTargets=[]; // geçmişe kelime ölçümü uydurulmaz
+ derive("assessmentKind",assessmentKindOf(r.type));
+ r.legacy=r.legacy===true||(!!cutoff&&String(r.ts||"")<cutoff);
+ const quality=qualityOf(r.qId);
+ if(!r.qualityStatus||(r.qualityStatus==="ok"&&quality!=="ok"))r.qualityStatus=quality;
+ r.enriched=[...enriched];
+ return r
+}
+function reviewDiff(a,b){return REVIEW_FROZEN.filter(k=>a[k]!==undefined&&b[k]!==undefined&&stableStringify(a[k])!==stableStringify(b[k]))}
+// Aynı ID + aynı içerik tekilleştirilir; aynı ID + farklı içerik sessizce birleştirilmez.
+function canonicalizeReviews(list,lookup,cutoff){
+ const byId=new Map(),conflicts=[];let missing=0;
+ for(const raw of list||[]){
+  if(!isObj(raw)||!raw.id){missing++;continue}
+  const prev=byId.get(raw.id);
+  if(!prev){byId.set(raw.id,{raw,ev:toCanonicalReview(raw,lookup,cutoff)});continue}
+  const fields=reviewDiff(prev.raw,raw);
+  if(fields.length){conflicts.push({id:raw.id,fields,variant:clone(raw)});prev.ev.qualityStatus="id_conflict"}
+  else if(prev.ev.confidence==null)prev.ev.confidence=raw.confidence??raw.conf??null;
+ }
+ return {events:sortReviews([...byId.values()].map(x=>x.ev)),conflicts,missing}
+}
+function sortReviews(a){return a.sort((x,y)=>String(x.ts)<String(y.ts)?-1:String(x.ts)>String(y.ts)?1:x.id<y.id?-1:x.id>y.id?1:0)}
+// Öğrenme kanıtı: geçersiz, çelişkili ve eski (cutoff öncesi) event'ler tarihsel aktivitedir, kanıt değildir.
+function isEvidence(e){return !e.legacy&&(e.qualityStatus||"ok")==="ok"&&qualityOf(e.qId)==="ok"}
+
+// ---------- Checkpoint: state + reviews her zaman aynı ana aittir ----------
 function needsMigrationA(s){const m=s.migrations||[];return MIGRATIONS_A.some(x=>!m.includes(x))}
 // Saf fonksiyon: girdiyi değiştirmez; deterministik (nowIso dışarıdan), idempotent (işaretler), non-destructive.
 function migrateA(input,nowIso){
@@ -416,91 +546,632 @@ function migrateA(input,nowIso){
  s.appVersion=APP_VERSION;
  return s
 }
-let migrationReport={ran:false,error:null,backupKey:null};
-async function runMigrations(){
- if(!needsMigrationA(state)){
-  if(state.appVersion!==APP_VERSION){state.appVersion=APP_VERSION;await save()}
-  return migrationReport
- }
- const iso=new Date().toISOString();
- try{
-  migrationReport.backupKey=await writeBackup("premigration",{idbState:loadedRaw.idbState,lsMirror:loadedRaw.lsMirror,stateBefore:JSON.parse(JSON.stringify(state))});
- }catch(e){
-  migrationReport.error="Güncelleme öncesi yedek alınamadı; güncelleme uygulanmadı. Eski kayıt aynen kullanılıyor.";
-  banner(migrationReport.error);return migrationReport
- }
- let next;
- try{next=migrateA(state,iso)}catch(e){
-  migrationReport.error="Güncelleme (migration) başarısız oldu; eski kayıt değişmedi. Ayarlar > Güncelleme öncesi yedeği geri yükle ile de dönebilirsin. ("+e.message+")";
-  banner(migrationReport.error);return migrationReport
- }
- try{await commitCandidateState(next)}catch(e){
-  migrationReport.error="Güncellenmiş kayıt yazılamadı; eski kayıt değişmedi ve kullanılmaya devam ediyor. ("+(e&&e.message||e)+")";
-  banner(migrationReport.error);return migrationReport
- }
- migrationReport.ran=true;
- return migrationReport
+function lookupIn(s,extra=[]){
+ const m=new Map();for(const q of [...extra,...(s.generatedQuestions||[]),...retiredQuestions,...content.questions])m.set(q.id,q);
+ if(s.current&&s.current.snapshot&&!m.has(s.current.snapshot.id))m.set(s.current.snapshot.id,s.current.snapshot);
+ return id=>m.get(id)||null
+}
+// Saf: ham bir kayıttan (V1, Release A veya B) tutarlı bir checkpoint üretir. rawReviews=null → event'ler state.reviewLog içindedir.
+function buildCheckpoint(raw,rawReviews,nowIso,{complete=true,reason=null}={}){
+ let s=normalize(clone(raw));
+ if(needsMigrationA(s))s=migrateA(s,nowIso);
+ const declared=s.reviewCount;
+ const {events,conflicts,missing}=canonicalizeReviews(rawReviews||s.reviewLog,lookupIn(s),s.legacyCutoff);
+ if(!s.migrations.includes(MIGRATION_B))s.migrations.push(MIGRATION_B);
+ s.storageSchema=2;s.appVersion=APP_VERSION;s.contentVersion=content.version;
+ if(s.current.qId&&!s.current.attemptId)s.current.attemptId=newId();
+ const short=declared!==undefined&&declared!==events.length;
+ if(!complete||short||missing||conflicts.length)
+  s.integrity={complete:complete&&!short&&!missing,recoveryStatus:complete&&!short&&!missing?"ok":"partial",
+   reason:reason||(short?"review-count-mismatch":missing?"review-without-id":conflicts.length?"review-id-conflict":null),
+   expectedReviews:declared??null,actualReviews:events.length,reviewConflicts:conflicts,at:nowIso};
+ s.reviewCount=events.length;s.reviewLog=clone(events.slice(-REVIEW_CACHE_MAX));
+ return {state:s,reviews:events,conflicts}
 }
 
-// ---------- Release A: güvenli import ----------
+// ---------- V1 → V2 migration ----------
+// Mirror yalnızca aynı kaydın (createdAt) daha yeni ve daha geride olmayan kopyasıysa IDB'nin önüne geçer.
+function chooseV1Source(idbState,lsRaw){
+ const ls=parseJSON(lsRaw),okI=isValidState(idbState),okL=isValidState(ls);
+ if(okI&&okL&&ls.createdAt===idbState.createdAt&&String(ls.updatedAt||"")>String(idbState.updatedAt||"")&&ls.answered>=idbState.answered)return {raw:ls,source:"ls-mirror"};
+ if(okI)return {raw:idbState,source:"idb-v1"};
+ return {raw:null,source:null}
+}
+let migrationReport={ran:false,error:null,backupKey:null,source:null,reviewCount:0,conflicts:0};
+let migrationSource=null; // upgrade başarısız olursa salt okunur gösterilecek kayıt
+function v1Read(d){
+ return new Promise((res,rej)=>{
+  if(!d.objectStoreNames.contains(KV))return res({state:undefined,keys:[]});
+  const tx=d.transaction(KV,"readonly"),st=tx.objectStore(KV),o={};
+  st.get("state").onsuccess=e=>{o.state=e.target.result};st.getAllKeys().onsuccess=e=>{o.keys=e.target.result};
+  tx.oncomplete=()=>res(o);tx.onabort=()=>rej(tx.error)
+ })
+}
+// Aşama 1: sürüm yükseltmeden ÖNCE, eski veritabanında ve localStorage'da doğrulanmış kopya. Kaynak kayıt değiştirilmez.
+async function snapshotV1(d){
+ const {state:idbState,keys}=await v1Read(d),lsMirror=lsGet(LS_BACKUP),src=chooseV1Source(idbState,lsMirror);
+ migrationSource=src.raw?{...src,raw:clone(src.raw)}:null;
+ if(idbState===undefined&&!lsMirror)return;
+ const key=`backup:premigration:prev2-${idbState&&idbState.updatedAt||"x"}`,ts=new Date().toISOString();
+ const rec={kind:"YDS19_BACKUP",reason:"premigration",ts,appVersion:APP_VERSION,idbState:idbState??null,lsMirror,stateBefore:src.raw?normalize(clone(src.raw)):null};
+ let ok=false;
+ if(keys.includes(key))ok=true;
+ else if(d.objectStoreNames.contains(KV))try{
+  await new Promise((res,rej)=>{const tx=d.transaction(KV,"readwrite");tx.objectStore(KV).put(rec,key);tx.oncomplete=res;tx.onabort=()=>rej(tx.error)});
+  ok=await new Promise((res,rej)=>{const g=d.transaction(KV,"readonly").objectStore(KV).get(key);g.onsuccess=()=>res(!!g.result&&stableStringify(g.result)===stableStringify(rec));g.onerror=()=>rej(g.error)});
+ }catch(e){console.warn("pre-v2 kv yedeği yazılamadı",e)}
+ try{const j=JSON.stringify(rec);localStorage.setItem(LS_PREV2,j);if(localStorage.getItem(LS_PREV2)===j)ok=true}catch(e){}
+ if(!ok)throw new Error("Güncelleme öncesi yedek alınamadı; güncelleme uygulanmadı.")
+}
+function createStores(d,tx){
+ const has=n=>d.objectStoreNames.contains(n);
+ if(!has(S_STATE))d.createObjectStore(S_STATE);
+ if(!has(S_REVIEWS)){const s=d.createObjectStore(S_REVIEWS,{keyPath:"id"});for(const f of ["day","qId","stemKey","conceptKey"])s.createIndex("by_"+f,f)}
+ if(!has(S_CONTENT))d.createObjectStore(S_CONTENT,{keyPath:"id"});
+ if(!has(S_BACKUPS))d.createObjectStore(S_BACKUPS,{keyPath:"id"}).createIndex("by_kind","kind");
+}
+function legacyBackupRecord(key,v){
+ const st=v&&(v.state||v.stateBefore||v.idbState)||null;
+ return {id:key,kind:String(key).split(":")[1]||"premigration",createdAt:v&&v.ts||null,appVersion:v&&v.appVersion||null,
+  contentVersion:st&&st.contentVersion||null,contentVersionAtBackup:st&&st.contentVersion||null,
+  answered:st?st.answered:null,reviewCount:st&&Array.isArray(st.reviewLog)?st.reviewLog.length:0,reviews:null,pinned:true,source:"kv",legacyPayload:v}
+}
+// Aşama 2: tek versionchange transaction'ı. Herhangi bir hata abort demektir; v1 veritabanı aynen kalır.
+function upgradeToV2(r,ev,out){
+ const d=r.result,tx=r.transaction;
+ const fail=(step,e)=>{if(!out.error)out.error={step,message:errText(e)};try{tx.abort()}catch(_){}};
+ const at=(step,f)=>e=>{try{f(e&&e.target?e.target.result:undefined)}catch(x){fail(x.step||step,x)}};
+ tx.onabort=()=>{if(!out.error)out.error={step:"commit",message:errText(tx.error||"iptal edildi")}};
+ at("schema",()=>createStores(d,tx))();
+ if(out.error)return;
+ const s=n=>tx.objectStore(n);
+ if(!d.objectStoreNames.contains(KV)||ev.oldVersion<1){at("write",()=>s(S_CONTENT).put(emptyManifest()))();return}
+ const kv=s(KV);
+ kv.getAllKeys().onsuccess=at("read",keys=>{kv.getAll().onsuccess=at("read",vals=>{
+  // Kaynak BURADA yeniden okunur: aşama 1'den sonra kapanan eski sekme yeni kayıt yazmış olabilir.
+  const map=new Map(keys.map((k,i)=>[k,vals[i]])),idbState=map.get("state"),lsMirror=lsGet(LS_BACKUP),src=chooseV1Source(idbState,lsMirror),iso=new Date().toISOString();
+  let copies=0;
+  for(const [k,v] of map)if(String(k).startsWith("backup:")){s(S_BACKUPS).put(legacyBackupRecord(k,v));copies++}
+  s(S_CONTENT).put(emptyManifest());
+  if(!src.raw)return; // geçerli kaynak yok: kv'ye dokunma, açılışta kurtarma ekranı karar verir
+  migrationSource={...src,raw:clone(src.raw)};
+  let cp;try{cp=buildCheckpoint(src.raw,null,iso)}catch(e){e.step="migrate";throw e}
+  cp.state.stateRevision=1;cp.state.checkpointEpoch=newId();cp.state.lastWriter=TAB_ID;cp.state.updatedAt=iso;
+  // Migrate edilen state ile aynı checkpoint'in birebir kaynağı.
+  const exact={id:`backup:premigration:source-${iso}`,kind:"premigration",createdAt:iso,appVersion:APP_VERSION,contentVersion:src.raw.contentVersion||null,
+   contentVersionAtBackup:src.raw.contentVersion||null,answered:src.raw.answered,source:src.source,exactSource:true,pinned:true,
+   state:clone(src.raw),idbState:idbState??null,lsMirror,stateBefore:normalize(clone(src.raw)),reviews:null,reviewCount:(src.raw.reviewLog||[]).length};
+  s(S_BACKUPS).put(exact);
+  for(const e of cp.reviews)s(S_REVIEWS).add(e);
+  s(S_STATE).put(cp.state,STATE_KEY);
+  // Doğrulama aynı transaction içinde: uyuşmazlık → abort.
+  const verify=at("verify",()=>{
+   s(S_REVIEWS).count().onsuccess=at("verify",n=>{if(n!==cp.reviews.length)throw new Error("review sayısı uyuşmuyor")});
+   s(S_BACKUPS).count().onsuccess=at("verify",n=>{if(n!==copies+1)throw new Error("yedek sayısı uyuşmuyor")});
+   s(S_BACKUPS).get(exact.id).onsuccess=at("verify",b=>{if(!b||stableStringify(b.state)!==stableStringify(src.raw))throw new Error("kaynak yedeği uyuşmuyor")});
+   s(S_STATE).get(STATE_KEY).onsuccess=at("verify",x=>{if(!x||stableStringify(x)!==stableStringify(cp.state))throw new Error("state uyuşmuyor");
+    out.result={ran:true,error:null,backupKey:exact.id,source:src.source,reviewCount:cp.reviews.length,conflicts:cp.conflicts.length}});
+  });
+  verify();
+ })})
+}
+
+// ---------- Commit ----------
+function writeMirror(s){
+ try{
+  const old=parseJSON(localStorage.getItem(LS_BACKUP));
+  if(old&&old.checkpointEpoch===s.checkpointEpoch&&(old.stateRevision||0)>s.stateRevision)return true;
+  localStorage.setItem(LS_BACKUP,JSON.stringify(s));health.mirrorOk=true;return true
+ }catch(e){health.mirrorOk=false;banner("Uyarı: yerel yedek (localStorage) güncellenemedi. Ana kayıt IndexedDB'de güvende.");return false}
+}
+let channel=null;
+function announce(){try{channel&&channel.postMessage({type:"committed",revision:observedRevision})}catch(e){}}
+function adoptState(next){
+ if(!state){state=next;return}
+ for(const k of Object.keys(state))if(!(k in next))delete state[k];
+ Object.assign(state,next)
+}
+const revisionOf=x=>x&&x.stateRevision!==undefined?x.stateRevision:null;
+// Tek yazma yolu. mutate(draft) global state'e dokunmaz; RAM yalnızca tx.oncomplete sonrası değişir.
+function commitState(mutate,{rebase=false,stores=[],within=null}={}){
+ const run=async()=>{
+  if(appMode!=="normal")throw new ReadOnlyError();
+  const base=observedRevision,draft=clone(state),op=mutate(draft)||{};
+  if(draft.current.qId&&!draft.current.attemptId)draft.current.attemptId=newId(); // her açık görevin bir deneme kimliği vardır
+  draft.stateRevision=base+1;draft.updatedAt=new Date().toISOString();draft.lastWriter=TAB_ID;draft.appVersion=APP_VERSION;
+  if(op.addReview){draft.reviewLog=[...draft.reviewLog,clone(op.addReview)].slice(-REVIEW_CACHE_MAX);draft.reviewCount=(draft.reviewCount||0)+1}
+  await runTx([...new Set([S_STATE,S_REVIEWS,...stores])],"readwrite",ctx=>{
+   const s=ctx.store(S_STATE),r=ctx.store(S_REVIEWS);
+   s.get(STATE_KEY).onsuccess=ctx.guard(cur=>{
+    if(revisionOf(cur)!==base)throw new StaleStateError();
+    if(op.addReview)r.add(op.addReview); // aynı ID ikinci kez yazılamaz (ConstraintError → abort)
+    if(op.confidence)r.get(op.confidence.id).onsuccess=ctx.guard(ev=>{
+     if(!ev||ev.qId!==op.confidence.qId)throw new StaleAttemptError();
+     r.put({...ev,confidence:op.confidence.value})});
+    if(within)within(ctx);
+    s.put(draft,STATE_KEY)
+   })
+  });
+  observedRevision=draft.stateRevision;adoptState(draft);
+  if(op.addReview)reviews.push(clone(op.addReview));
+  if(op.confidence){const e=reviews.find(x=>x.id===op.confidence.id);if(e)e.confidence=op.confidence.value}
+  health.saveFailed=false;health.foreign=false;
+  const mirrorOk=writeMirror(draft);announce();renderHealth();
+  return {ok:true,mirrorOk}
+ };
+ return enqueue(async()=>{
+  try{return await run()}
+  catch(e){
+   if(!(rebase&&e instanceof StaleStateError))throw e;
+   const epoch=state.checkpointEpoch;await readRuntime();
+   if(state.checkpointEpoch!==epoch)throw e; // başka sekmede geri yükleme/sıfırlama yapılmış
+   return run()
+  }
+ })
+}
+// State + reviews'i TEK transaction'da başka bir checkpoint'e taşır (import, geri yükleme, sıfırlama, kurtarma).
+function commitCheckpoint(cp,{expectedRevision=observedRevision,records=[],keepReviews=false}={}){
+ return enqueue(async()=>{
+  if(!db||(appMode!=="normal"&&appMode!=="recovery"&&appMode!=="booting"))throw new ReadOnlyError();
+  const next=clone(cp.state);
+  next.stateRevision=Math.max(expectedRevision||0,next.stateRevision||0)+1;next.checkpointEpoch=newId();next.lastWriter=TAB_ID;next.updatedAt=new Date().toISOString();
+  await runTx([S_STATE,S_REVIEWS,S_CONTENT],"readwrite",ctx=>{
+   const s=ctx.store(S_STATE),r=ctx.store(S_REVIEWS);
+   s.get(STATE_KEY).onsuccess=ctx.guard(cur=>{
+    if(revisionOf(cur)!==expectedRevision)throw new StaleStateError();
+    if(!keepReviews){r.clear();for(const e of cp.reviews)r.add(e)}
+    for(const rec of records)ctx.store(S_CONTENT).put(rec);
+    s.put(next,STATE_KEY)
+   })
+  });
+  observedRevision=next.stateRevision;adoptState(next);reviews=clone(cp.reviews);appMode="normal";recovery=null;health.saveFailed=false;health.foreign=false;
+  const mirrorOk=writeMirror(next);announce();
+  return {ok:true,mirrorOk}
+ })
+}
+const save=()=>commitState(()=>{});
+
+// ---------- Yedekler ----------
+function backupMeta(b){return {id:b.id,kind:b.kind,createdAt:b.createdAt,answered:b.answered,reviewCount:b.reviewCount,pinned:!!b.pinned,source:b.source}}
+async function refreshBackupIndex(){
+ const all=await runTx([S_BACKUPS],"readonly",({store,set})=>{store(S_BACKUPS).getAll().onsuccess=e=>set(e.target.result)});
+ backupIndex=all.map(backupMeta).sort((a,b)=>String(a.createdAt)<String(b.createdAt)?1:-1);renderHealth();renderBackups()
+}
+// Yedek, RAM'den değil veritabanındaki tek ve tutarlı bir okumadan alınır; yazıldıktan sonra geri okunup doğrulanır.
+async function writeBackup(kind,{pinned=false}={}){
+ const iso=new Date().toISOString(),id=`backup:${kind}:${iso}-${newId().slice(0,4)}`;
+ const rec=await runTx([S_STATE,S_REVIEWS,S_CONTENT,S_BACKUPS],"readwrite",({store,guard,set})=>{
+  store(S_STATE).get(STATE_KEY).onsuccess=guard(st=>{store(S_REVIEWS).getAll().onsuccess=guard(rv=>{store(S_CONTENT).get("active").onsuccess=guard(mf=>{
+   const b={id,kind,createdAt:iso,appVersion:APP_VERSION,contentVersion:content.version,contentVersionAtBackup:content.version,
+    installedPacks:mf?mf.installedPacks:[],state:st??null,reviews:sortReviews(rv),reviewCount:rv.length,answered:st&&st.answered!==undefined?st.answered:null,
+    stateRevision:revisionOf(st),pinned,source:"v2"};
+   store(S_BACKUPS).put(b);set(b)
+  })})})
+ });
+ const back=await getBackup(id);
+ if(!back||stableStringify(back)!==stableStringify(rec))throw new Error("Yedek doğrulanamadı.");
+ await runTx([S_BACKUPS],"readwrite",({store,guard})=>{const s=store(S_BACKUPS);s.index("by_kind").getAll(kind).onsuccess=guard(list=>{
+  const old=list.filter(b=>!b.pinned&&b.source==="v2").sort((a,b)=>a.createdAt<b.createdAt?1:-1).slice(BACKUP_KEEP);old.forEach(b=>s.delete(b.id))})}).catch(()=>{});
+ refreshBackupIndex().catch(()=>{});
+ return rec
+}
+function getBackup(id){return runTx([S_BACKUPS],"readonly",({store,set})=>{store(S_BACKUPS).get(id).onsuccess=e=>set(e.target.result)})}
+async function latestBackup(kind){
+ const list=await runTx([S_BACKUPS],"readonly",({store,set})=>{store(S_BACKUPS).index("by_kind").getAll(kind).onsuccess=e=>set(e.target.result)});
+ if(!list.length)return null;
+ const b=list.sort((x,y)=>String(x.createdAt)<String(y.createdAt)?1:-1)[0];
+ return {key:b.id,value:b.legacyPayload||b}
+}
+// Üzerine yazmadan önceki zorunlu yedek. Döndürdüğü revision, yazımda beklenen revision olur:
+// yedek alındıktan sonra araya başka bir kayıt girerse üzerine yazma reddedilir.
+async function backupBeforeOverwrite(kind){
+ const b=await writeBackup(kind,{pinned:true});
+ if(b.stateRevision!==observedRevision)throw new StaleStateError();
+ try{localStorage.setItem(LS_PREIMPORT,JSON.stringify({ts:b.createdAt,kind,state:b.state}))}catch(e){}
+ return b
+}
+function checkpointFromBackup(b){
+ const v=b.legacyPayload||b,raw=v.state||v.stateBefore||v.idbState||parseJSON(v.lsMirror);
+ return {raw,reviews:Array.isArray(b.reviews)?b.reviews:null,count:Array.isArray(b.reviews)?b.reviews.length:((raw&&raw.reviewLog)||[]).length}
+}
+const fmtTime=x=>{const d=new Date(x||"");return isNaN(d)?"bilinmiyor":new Intl.DateTimeFormat("tr-TR",{timeZone:"Europe/Istanbul",dateStyle:"short",timeStyle:"short"}).format(d)};
+function currentSummary(){return state?`Mevcut kayıt: ${fmtTime(state.updatedAt)}, ${state.answered} cevap, ${reviews.length} cevap kaydı.`:"Mevcut kayıt okunamıyor."}
+async function restoreBackup(id,{confirmFn=m=>confirm(m)}={}){
+ const st=document.getElementById("backupStatus"),say=m=>{if(st)st.textContent=m};
+ const b=await getBackup(id);
+ if(!b){say("Yedek bulunamadı.");return {ok:false}}
+ const c=checkpointFromBackup(b),errs=validateStateShape(c.raw);
+ if(errs.length){say("Bu yedekte geçerli bir kayıt yok: "+errs[0]);return {ok:false,errors:errs}}
+ const later=reviews.length-c.count;
+ if(!confirmFn(`Bu yedek ${c.count} cevap kaydı içeriyor; mevcut kayıt ${reviews.length} içeriyor.\n\nGeri yüklenecek: ${fmtTime(c.raw.updatedAt)}, ${c.raw.answered} cevap, ${c.count} cevap kaydı.\n${currentSummary()}`+
+  (later>0?`\n\nSonraki ${later} cevap kaydı silinmez: sabitlenmiş "geri yükleme öncesi" yedeğinde kalır.`:"")+"\n\nMevcut kayıt önce tam olarak yedeklenecek. Devam edilsin mi?"))return {ok:false};
+ let pre;
+ try{pre=await backupBeforeOverwrite("prerestore")}catch(e){say("Geri yükleme öncesi yedek alınamadı; geri yükleme iptal edildi.");return {ok:false,error:errText(e)}}
+ try{await commitCheckpoint(buildCheckpoint(c.raw,c.reviews,new Date().toISOString()),{expectedRevision:pre.stateRevision})}
+ catch(e){say("Geri yükleme yazılamadı; mevcut kayıt değişmedi.");return {ok:false,error:errText(e)}}
+ refreshAfterReplace();say(`Geri yüklendi: ${fmtTime(c.raw.updatedAt)} tarihli kayıt.`);
+ return {ok:true,key:b.id,prerestoreId:pre.id}
+}
+async function restoreLatestBackup(kind){
+ const b=await latestBackup(kind);
+ if(!b){const st=document.getElementById("backupStatus");if(st)st.textContent="Bu türde yedek bulunamadı.";return {ok:false}}
+ return restoreBackup(b.key)
+}
+function refreshAfterReplace(){rebuildStemIndex();renderRecovery();renderAll();restoreTeacher()}
+
+// ---------- Dışa / içe aktarma ----------
+async function readAll(){
+ return runTx([S_STATE,S_REVIEWS,S_CONTENT],"readonly",({store,set})=>{const o={};set(o);
+  store(S_STATE).get(STATE_KEY).onsuccess=e=>{o.state=e.target.result};store(S_REVIEWS).getAll().onsuccess=e=>{o.reviews=sortReviews(e.target.result)};
+  store(S_CONTENT).getAll().onsuccess=e=>{o.content=e.target.result}})
+}
+async function buildExport(level="full"){
+ let src=null;
+ if(db&&appMode==="normal")src=await readAll();
+ const st=src?src.state:state,rv=src?src.reviews:reviews;
+ if(!st)throw new Error("Dışa aktarılacak kayıt yok.");
+ const complete=appMode==="normal"?(st.integrity?st.integrity.complete!==false:true)&&rv.length===st.reviewCount:!!(recovery&&recovery.complete);
+ const packs=level==="full"?packRecords.filter(p=>p.status!=="staged").map(p=>({packId:p.packId,version:p.version,checksum:p.checksum,status:p.status,pack:p.pack})):undefined;
+ const out={kind:PROGRESS_KIND_V2,formatVersion:2,level,exportedAt:new Date().toISOString(),appVersion:APP_VERSION,contentVersion:content.version,baseVersion:C.version,
+  contentManifest:{baseVersion:C.version,contentVersion:content.version,installedPacks:manifest.installedPacks},
+  complete,recoveryStatus:complete?"ok":"partial",source:stateLoadSource,reviewCount:rv.length,state:st,reviews:rv,currentQuestion:findQuestion(st.current.qId),...(packs?{packs}:{})};
+ const plain=clone(out);plain.checksum=await checksumOf(plain);
+ return plain
+}
+async function exportProgress(level="full"){
+ let data;
+ try{await writeQueue;data=await buildExport(level)}catch(e){banner("Yedek oluşturulamadı: "+errText(e));return {ok:false}}
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download=`YDS19_${level==="full"?"tam_yedek":"ilerleme"}_${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+ if(appMode==="normal")try{await writeBackup("manual")}catch(e){}
+ return {ok:true,complete:data.complete}
+}
 function validateProgressFile(p){
  const errs=[];
- if(!p||typeof p!=="object"||Array.isArray(p))return ["Dosya bir JSON nesnesi değil."];
- if(Array.isArray(p.questions)||Array.isArray(p.vocab)||Array.isArray(p.lessons))return ["Bu bir içerik paketi, ilerleme yedeği değil. İçerik paketlerini Kaynaklar sekmesinden yükle."];
- if(p.kind!==PROGRESS_KIND)errs.push(`kind "${PROGRESS_KIND}" olmalı.`);
- const st=p.state;
- if(!st||typeof st!=="object"||Array.isArray(st)){errs.push("state alanı yok.");return errs}
- if(!ACCEPTED_SCHEMAS.includes(st.schema))errs.push(`Desteklenmeyen schema: ${st.schema}.`);
- const isObj=x=>x&&typeof x==="object"&&!Array.isArray(x);
- [["qHistory",isObj],["wordHistory",isObj],["daily",isObj],["current",isObj],["errors",Array.isArray],["recentIds",Array.isArray],["recentTypes",Array.isArray]]
-  .forEach(([k,f])=>{if(!f(st[k]))errs.push(`${k} eksik veya hatalı tipte.`)});
- if(!(Number.isInteger(st.answered)&&st.answered>=0))errs.push("answered geçersiz.");
- if(!(Number.isInteger(st.correct)&&st.correct>=0))errs.push("correct geçersiz.");
- if(Number.isInteger(st.answered)&&Number.isInteger(st.correct)&&st.correct>st.answered)errs.push("correct, answered'dan büyük olamaz.");
- if(typeof st.createdAt!=="string")errs.push("createdAt eksik.");
- if(isObj(st.qHistory))for(const [id,h] of Object.entries(st.qHistory)){if(!isObj(h)||!Number.isFinite(h.seen)){errs.push(`qHistory.${id} hatalı.`);break}}
- if(isObj(st.wordHistory))for(const [w,h] of Object.entries(st.wordHistory)){if(!isObj(h)||!Number.isFinite(h.exposures)){errs.push(`wordHistory.${w} hatalı.`);break}}
+ if(!isObj(p))return ["Dosya bir JSON nesnesi değil."];
+ if(p.kind===PACK_KIND||Array.isArray(p.questions)||Array.isArray(p.vocab)||Array.isArray(p.lessons))return ["Bu bir içerik paketi, ilerleme yedeği değil. İçerik paketlerini Kaynaklar sekmesinden yükle."];
+ if(p.kind!==PROGRESS_KIND&&p.kind!==PROGRESS_KIND_V2)errs.push(`kind "${PROGRESS_KIND}" veya "${PROGRESS_KIND_V2}" olmalı.`);
+ errs.push(...validateStateShape(p.state));
+ if(p.kind===PROGRESS_KIND_V2){
+  if(!Array.isArray(p.reviews))errs.push("reviews alanı yok.");
+  else{
+   if(p.reviewCount!==p.reviews.length)errs.push(`Cevap kaydı sayısı uyuşmuyor (${p.reviewCount} / ${p.reviews.length}).`);
+   const ids=new Set();
+   for(const e of p.reviews){
+    if(!isObj(e)||typeof e.id!=="string"||!e.id||typeof e.qId!=="string"||typeof e.ok!=="boolean"||typeof e.ts!=="string"||typeof e.day!=="string"){errs.push("Hatalı cevap kaydı var.");break}
+    if(ids.has(e.id)){errs.push(`Aynı kimlikli iki cevap kaydı var: ${e.id}.`);break}
+    ids.add(e.id)
+   }
+   if(p.complete!==false&&isObj(p.state)&&p.state.reviewCount!==p.reviews.length)errs.push("İlerleme ile cevap geçmişi aynı ana ait değil.");
+  }
+  if(typeof p.checksum!=="string")errs.push("Bütünlük kodu (checksum) yok.")
+ }
  return errs
 }
-async function backupBeforeOverwrite(kind){
- const snap=JSON.parse(JSON.stringify(state));
- const key=await writeBackup(kind,{state:snap});
- try{localStorage.setItem(LS_PREIMPORT,JSON.stringify({ts:new Date().toISOString(),kind,state:snap}))}catch(e){}
- return key
+// Dosyadaki paketleri mevcut içeriğe göre hazırlar; hiçbir şeyi değiştirmez.
+async function preparePacks(p){
+ const records=[],warnings=[],have=new Map(packRecords.map(x=>[x.id,x]));let active=content,installed=[...manifest.installedPacks];
+ for(const x of (Array.isArray(p.packs)?p.packs:[]).slice().sort((a,b)=>compareVersions(a.version,b.version)||0)){
+  const id=packRecordId(x),name=`${x.packId} ${x.version}`;
+  if(!isObj(x.pack)||await checksumOf(x.pack)!==x.checksum||x.pack.packId!==x.packId||x.pack.version!==x.version){warnings.push(`İçerik paketi bozuk, atlandı: ${name}.`);continue}
+  const old=have.get(id);
+  if(old&&old.checksum!==x.checksum){warnings.push(`Aynı sürüm numaralı farklı bir paket zaten kurulu: ${name}.`);continue}
+  if(installed.some(i=>i.recordId===id))continue;
+  const rec={id,packId:x.packId,version:x.version,checksum:x.checksum,status:"retired",pack:x.pack,installedAt:new Date().toISOString()};
+  if(x.status!=="retired"){
+   const v=validateContentPack(x.pack,active,{checkVersion:false});
+   if(v.ok||v.nothingNew){rec.status="active";active=mergeContentPack(active,x.pack).content;installed.push({packId:x.packId,version:x.version,recordId:id,counts:v.counts})}
+   else warnings.push(`İçerik paketi mevcut içerikle çelişiyor; soruları yalnızca geçmiş için saklandı: ${name}. ${v.errors[0]}`);
+  }
+  records.push(rec)
+ }
+ const ids=new Set([...have.keys(),...records.map(r=>r.id)]);
+ for(const i of (p.contentManifest&&p.contentManifest.installedPacks)||[])if(!ids.has(i.recordId))warnings.push(`Bu cihazda eksik içerik paketi: ${i.packId} ${i.version}.`);
+ if(records.length)records.push({...manifest,installedPacks:installed,contentVersion:highestVersion(installed),previous:{installedPacks:manifest.installedPacks},updatedAt:new Date().toISOString()});
+ return {records,warnings}
+}
+function unresolvedReferences(){
+ const ids=new Set([...Object.keys(state.qHistory),...reviews.map(e=>e.qId)]);if(state.current.qId)ids.add(state.current.qId);
+ const known=new Set(allQuestions().concat(retiredQuestions).map(q=>q.id)),vocab=new Set(content.vocab.map(v=>normLex(v.word)));
+ return {questions:[...ids].filter(id=>!known.has(id)),words:Object.keys(state.wordHistory).filter(w=>!vocab.has(normLex(w)))}
 }
 async function applyImportedProgress(p,{confirmFn=(m)=>confirm(m)}={}){
  const errs=validateProgressFile(p);
  if(errs.length)return {ok:false,errors:errs};
- const inc=p.state;
- const older=String(inc.updatedAt||"")<String(state.updatedAt||"");
- const msg=`İçe aktarılacak yedek: ${inc.answered} cevap, son güncelleme ${inc.updatedAt||"?"}.\nMevcut kayıt: ${state.answered} cevap, son güncelleme ${state.updatedAt}.`+
-  (older?"\n\nDİKKAT: Yedek, mevcut kayıttan daha ESKİ.":"")+"\n\nMevcut kayıt önce otomatik yedeklenecek. Devam edilsin mi?";
+ const v2=p.kind===PROGRESS_KIND_V2;
+ if(v2){const {checksum,...rest}=p;let sum;try{sum=await checksumOf(rest)}catch(e){return {ok:false,errors:[errText(e)]}}
+  if(sum!==checksum)return {ok:false,errors:["Dosyanın bütünlük kodu tutmuyor; dosya eksik veya değiştirilmiş."]}}
+ if(!db)return {ok:false,errors:["Veritabanı açılamadığı için yedek yüklenemiyor. Önce \"Tekrar dene\"."]};
+ const inc=p.state,n=v2?p.reviews.length:(inc.reviewLog||[]).length;
+ const older=!!state&&String(inc.updatedAt||"")<String(state.updatedAt||"");
+ const msg=`İçe aktarılacak yedek: ${fmtTime(inc.updatedAt)}, ${inc.answered} cevap, ${n} cevap kaydı.\n${currentSummary()}`+
+  (older?"\n\nDİKKAT: Yedek, mevcut kayıttan daha ESKİ.":"")+(v2&&p.complete===false?"\n\nDİKKAT: Bu yedek EKSİK bir kurtarma kaydıdır.":"")+
+  "\n\nMevcut kayıt önce otomatik yedeklenecek. Devam edilsin mi?";
  if(!confirmFn(msg))return {ok:false,errors:["Kullanıcı iptal etti."]};
- try{await backupBeforeOverwrite("preimport")}catch(e){return {ok:false,errors:["Import öncesi yedek alınamadı; import iptal edildi."]}}
- let next=normalize(JSON.parse(JSON.stringify(inc)));
- if(needsMigrationA(next)){try{next=migrateA(next,new Date().toISOString())}catch(e){return {ok:false,errors:["Yedek bu sürüme dönüştürülemedi: "+e.message]}}}
- try{await commitCandidateState(next)}catch(e){return {ok:false,errors:["İçe aktarılan kayıt yazılamadı; mevcut ilerleme değişmedi. ("+(e&&e.message||e)+")"]}}
- rebuildStemIndex();
- return {ok:true,errors:[]}
-}
-async function restoreLatestBackup(kind){
- const b=await latestBackup(kind);
- const st=document.getElementById("backupStatus");
- if(!b){if(st)st.textContent="Bu türde yedek bulunamadı.";return {ok:false}}
- const v=b.value||{};
- const candidate=v.state||v.stateBefore||v.idbState||(v.lsMirror?JSON.parse(v.lsMirror):null);
- if(!candidate){if(st)st.textContent="Yedek boş.";return {ok:false}}
- if(!confirm(`${b.key} yedeği geri yüklensin mi? Mevcut kayıt önce yedeklenecek.`))return {ok:false};
- await backupBeforeOverwrite("prerestore");
- try{await commitCandidateState(normalize(candidate))}catch(e){if(st)st.textContent="Geri yükleme yazılamadı; mevcut kayıt değişmedi.";return {ok:false,error:String(e&&e.message||e)}}
- rebuildStemIndex();renderAll();restoreTeacher();
- if(st)st.textContent=`Geri yüklendi: ${b.key}`;
- return {ok:true,key:b.key}
+ let pre;
+ try{pre=await backupBeforeOverwrite("preimport")}catch(e){return {ok:false,errors:["Import öncesi yedek alınamadı; import iptal edildi. ("+errText(e)+")"]}}
+ let cp,packs;
+ try{
+  packs=await preparePacks(p);
+  cp=buildCheckpoint(inc,v2?p.reviews:null,new Date().toISOString(),{complete:!v2||p.complete!==false,reason:v2&&p.complete===false?"partial-source":null});
+  if(v2&&p.currentQuestion&&p.currentQuestion.id===cp.state.current.qId&&!cp.state.current.snapshot)cp.state.current.snapshot=p.currentQuestion;
+  const m=packs.records.find(r=>r.id==="active");if(m)cp.state.contentVersion=m.contentVersion;
+ }catch(e){return {ok:false,errors:["Yedek bu sürüme dönüştürülemedi: "+errText(e)]}}
+ try{await commitCheckpoint(cp,{expectedRevision:pre.stateRevision,records:packs.records})}
+ catch(e){return {ok:false,errors:["İçe aktarılan kayıt yazılamadı; mevcut ilerleme değişmedi. ("+errText(e)+")"]}}
+ if(packs.records.length)await loadContent();
+ rebuildStemIndex();renderRecovery();
+ const unresolved=unresolvedReferences(),warnings=[...packs.warnings];
+ if(unresolved.questions.length)warnings.push(`${unresolved.questions.length} soru bu cihazdaki içerikte bulunamadı; geçmişleri korunuyor.`);
+ if(cp.conflicts.length)warnings.push(`${cp.conflicts.length} cevap kaydında kimlik çakışması var; öğrenme kanıtı sayılmayacak.`);
+ return {ok:true,errors:[],warnings,unresolved,preimportId:pre.id}
 }
 
-function allQuestions(){return [...content.questions,...state.generatedQuestions]}
+// ---------- İçerik paketleri ----------
+let manifest=null, packRecords=[], retiredQuestions=[], contentConflicts=[], quarantinedIds=new Set();
+const packRecordId=p=>`pack:${p.packId}@${p.version}`;
+// "2026.11.22.2" veya "2026.12.26.B". Metin karşılaştırması yapılmaz; tanınmayan biçim null döner.
+function parseVersion(v){
+ const m=/^(\d{4})\.(\d{1,2})\.(\d{1,2})(?:\.(?:(\d+)|([A-Z])))?$/.exec(String(v??""));
+ return m?[+m[1],+m[2],+m[3],m[4]!==undefined?+m[4]:m[5]?m[5].charCodeAt(0)-64:0]:null
+}
+function compareVersions(a,b){const x=parseVersion(a),y=parseVersion(b);if(!x||!y)return null;for(let i=0;i<4;i++)if(x[i]!==y[i])return x[i]<y[i]?-1:1;return 0}
+function highestVersion(installed){return installed.reduce((v,p)=>compareVersions(p.version,v)>0?p.version:v,C.version)}
+function emptyManifest(){return {id:"active",baseVersion:C.version,contentVersion:C.version,installedPacks:[],previous:null,blocked:[],updatedAt:new Date().toISOString()}}
+const answerText=q=>normLex((q.opts||[])[q.ans]);
+const questionFingerprint=q=>`${stemKeyOfText(q.q)}|${answerText(q)}`;
+const vocabEntry=v=>Array.isArray(v)?{word:v[0],meaning:v[1],note:""}:v;
+// Saf: yeni içerik nesnesi döndürür. Çelişen soru sessizce ezilmez; conflicts içinde raporlanır.
+function mergeContentPack(base,pack){
+ const out={...base,questions:[...base.questions],vocab:[...base.vocab],lessons:[...base.lessons]},skipped=[],conflicts=[],counts={questions:0,vocab:0,lessons:0};
+ const byId=new Map(out.questions.map(q=>[q.id,q])),byStem=new Map();
+ const addStem=q=>{const k=stemKeyOfText(q.q);if(!byStem.has(k))byStem.set(k,[]);byStem.get(k).push(q)};
+ out.questions.forEach(addStem);
+ for(const q of pack.questions||[]){
+  const same=byId.get(q.id),stem=byStem.get(stemKeyOfText(q.q))||[];
+  if(same){
+   if(stableStringify(same)===stableStringify(q))skipped.push({type:"question",id:q.id,reason:"aynı soru"});
+   else conflicts.push({type:"id",ids:[q.id],packId:pack.packId,reason:"aynı ID, farklı içerik"});
+   continue
+  }
+  if(stem.some(x=>questionFingerprint(x)===questionFingerprint(q))){skipped.push({type:"question",id:q.id,reason:"aynı soru kökü",sameAs:stem[0].id});byId.set(q.id,q);continue}
+  if(stem.length)conflicts.push({type:"answer",ids:[q.id,...stem.map(x=>x.id)],packId:pack.packId,reason:"aynı soru kökü, farklı doğru cevap"});
+  out.questions.push(q);byId.set(q.id,q);addStem(q);counts.questions++
+ }
+ const words=new Set(out.vocab.map(v=>normLex(v.word)));
+ for(const raw of pack.vocab||[]){const v=vocabEntry(raw),k=normLex(v.word);if(words.has(k)){skipped.push({type:"vocab",id:k,reason:"kelime zaten var"});continue}words.add(k);out.vocab.push(v);counts.vocab++}
+ const keys=new Set(out.lessons.map(l=>l.key));
+ for(const l of pack.lessons||[]){if(keys.has(l.key)){skipped.push({type:"lesson",id:l.key,reason:"ders zaten var"});continue}keys.add(l.key);out.lessons.push(l);counts.lessons++}
+ return {content:out,skipped,conflicts,counts}
+}
+function validateContentPack(pack,active=content,{checkVersion=true}={}){
+ const errors=[];
+ if(!isObj(pack))return {ok:false,errors:["Paket bir JSON nesnesi değil."],skipped:[],counts:null};
+ if(pack.kind!==PACK_KIND)errors.push(`kind "${PACK_KIND}" olmalı.`);
+ if(!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(String(pack.packId||"")))errors.push("packId geçersiz.");
+ if(!parseVersion(pack.version))errors.push(`Sürüm biçimi tanınmıyor: ${pack.version}.`);
+ else if(checkVersion&&compareVersions(pack.version,active.version)<=0)errors.push(`Paket sürümü (${pack.version}) mevcut içerikten (${active.version}) yeni değil.`);
+ for(const k of ["questions","vocab","lessons"])if(!Array.isArray(pack[k]))errors.push(`${k} dizisi yok.`);
+ const min=pack.requires&&pack.requires.minAppVersion;
+ if(min!==undefined){const c=compareVersions(APP_VERSION,min);if(c===null)errors.push("minAppVersion biçimi tanınmıyor.");else if(c<0)errors.push(`Bu paket daha yeni bir uygulama sürümü istiyor (${min}).`)}
+ if(errors.length)return {ok:false,errors,skipped:[],counts:null};
+ const ids=new Set();
+ for(const q of pack.questions){
+  const id=isObj(q)&&typeof q.id==="string"&&q.id?q.id:null;
+  if(!id){errors.push("ID'si olmayan soru var.");continue}
+  if(ids.has(id))errors.push(`Soru ID'si pakette iki kez var: ${id}.`);ids.add(id);
+  const e=validateQuestionStructure(q);if(!["topic","type","grammar"].every(k=>typeof q[k]==="string"))e.push("topic/type/grammar eksik");
+  if(e.length)errors.push(`${id}: ${e.join(", ")}.`)
+ }
+ for(const raw of pack.vocab){const v=vocabEntry(raw);if(!isObj(v)||!normLex(v.word)||typeof v.meaning!=="string"||!v.meaning.trim())errors.push("Kelimesi veya anlamı eksik vocab kaydı var.")}
+ for(const l of pack.lessons)if(!isObj(l)||typeof l.key!=="string"||!l.key||typeof l.title!=="string"||!Array.isArray(l.rules))errors.push("Hatalı ders kaydı var.");
+ if(errors.length)return {ok:false,errors,skipped:[],counts:null};
+ const m=mergeContentPack(active,pack);
+ m.conflicts.forEach(c=>errors.push(`${c.ids.join(", ")}: ${c.reason}.`));
+ const nothingNew=!errors.length&&!(m.counts.questions+m.counts.vocab+m.counts.lessons);
+ if(nothingNew)errors.push("Pakette yeni içerik yok.");
+ return {ok:!errors.length,errors,skipped:m.skipped,counts:m.counts,nothingNew}
+}
+// Etkin içerik = gömülü temel içerik + manifest'teki paketler. Çelişen soruların iki tarafı da seçimden çıkar, ama çözülebilir kalır.
+function getActiveContent(mf=manifest,recs=packRecords){
+ let active=clone(C);const conflicts=[],byId=new Map(recs.map(r=>[r.id,r])),missing=[];
+ for(const i of mf.installedPacks){const r=byId.get(i.recordId);if(!r){missing.push(i);continue}const m=mergeContentPack(active,r.pack);active=m.content;conflicts.push(...m.conflicts)}
+ active.version=highestVersion(mf.installedPacks.filter(i=>byId.has(i.recordId)));
+ return {content:active,conflicts,missing}
+}
+function setContentRuntime(mf,recs){
+ const a=getActiveContent(mf,recs);
+ manifest=mf;packRecords=recs;content=a.content;contentConflicts=a.conflicts.concat(a.missing.map(i=>({type:"missing",ids:[],packId:i.packId,reason:"paket kaydı bulunamadı"})));
+ quarantinedIds=new Set(a.conflicts.flatMap(c=>c.ids));
+ const known=new Set(content.questions.map(q=>q.id));retiredQuestions=recs.filter(r=>r.status!=="staged").flatMap(r=>r.pack.questions||[]).filter(q=>!known.has(q.id));
+}
+async function loadContent(){
+ const recs=await runTx([S_CONTENT],"readonly",({store,set})=>{store(S_CONTENT).getAll().onsuccess=e=>set(e.target.result)});
+ const packs=recs.filter(r=>r.id!=="active"&&r.pack);
+ setContentRuntime({...emptyManifest(),...(recs.find(r=>r.id==="active")||{}),baseVersion:C.version},packs);
+}
+async function installContentPack(pack){
+ if(appMode!=="normal")return {ok:false,errors:[new ReadOnlyError().message]};
+ const v=validateContentPack(pack);
+ if(!v.ok)return {ok:false,errors:v.errors,skipped:v.skipped};
+ try{
+  const id=packRecordId(pack),checksum=await checksumOf(pack),old=packRecords.find(r=>r.id===id);
+  if(old&&old.checksum!==checksum)return {ok:false,errors:["Aynı paket kimliği ve sürümü farklı içerikle zaten kayıtlı."]};
+  await writeBackup("precontent");
+  const rec={id,packId:pack.packId,version:pack.version,checksum,status:"staged",pack:clone(pack),installedAt:new Date().toISOString()};
+  if(!old){
+   await runTx([S_CONTENT],"readwrite",({store})=>{store(S_CONTENT).add(rec)});
+   const back=await runTx([S_CONTENT],"readonly",({store,set})=>{store(S_CONTENT).get(id).onsuccess=e=>set(e.target.result)});
+   if(!back||await checksumOf(back.pack)!==checksum)throw new Error("Paket geri okunurken doğrulanamadı.")
+  }
+  const installed=[...manifest.installedPacks,{packId:pack.packId,version:pack.version,recordId:id,counts:v.counts}];
+  const next={...manifest,installedPacks:installed,contentVersion:highestVersion(installed),previous:{installedPacks:manifest.installedPacks},blocked:(manifest.blocked||[]).filter(x=>x!==id),updatedAt:new Date().toISOString()};
+  await commitState(d=>{d.contentVersion=next.contentVersion},{stores:[S_CONTENT],within:({store})=>{store(S_CONTENT).put({...rec,status:"active"});store(S_CONTENT).put(next)}});
+  setContentRuntime(next,[...packRecords.filter(r=>r.id!==id),{...rec,status:"active"}]);
+  rebuildStemIndex();health.contentUpdated=true;renderAll();if(!document.getElementById("blockedPane").classList.contains("hidden"))restoreTeacher();
+  return {ok:true,errors:[],skipped:v.skipped,counts:v.counts,contentVersion:next.contentVersion}
+ }catch(e){return {ok:false,errors:["Paket kurulamadı; mevcut içerik kullanılmaya devam ediyor. ("+errText(e)+")"]}}
+}
+async function rollbackContentPack(){
+ if(!manifest.previous)return {ok:false,errors:["Geri alınacak paket yok."]};
+ const keep=manifest.previous.installedPacks,gone=manifest.installedPacks.filter(i=>!keep.some(k=>k.recordId===i.recordId)).map(i=>i.recordId);
+ const next={...manifest,installedPacks:keep,contentVersion:highestVersion(keep),previous:null,blocked:[...new Set([...(manifest.blocked||[]),...gone])],updatedAt:new Date().toISOString()};
+ const recs=packRecords.map(r=>gone.includes(r.id)?{...r,status:"retired"}:r);
+ try{await commitState(d=>{d.contentVersion=next.contentVersion},{stores:[S_CONTENT],within:({store})=>{recs.filter(r=>gone.includes(r.id)).forEach(r=>store(S_CONTENT).put(r));store(S_CONTENT).put(next)}})}
+ catch(e){return {ok:false,errors:[errText(e)]}}
+ setContentRuntime(next,recs);rebuildStemIndex();renderAll();restoreTeacher();
+ return {ok:true,errors:[],contentVersion:next.contentVersion}
+}
+
+// ---------- Açılış ve kurtarma ----------
+const READONLY_TEXT="Kurtarma modundasın: kayıtların gösteriliyor ama yeni cevap kaydedilmiyor.";
+function completenessOf(raw,stored){
+ const cached=(raw.reviewLog||[]).filter(isObj),expected=raw.reviewCount??cached.length,have=stored&&stored.length?stored:cached,ids=new Set(have.map(e=>e.id));
+ const complete=have.length===expected&&cached.every(e=>ids.has(e.id));
+ return {complete,expected,have:have.length,events:have}
+}
+function enterRecovery({reason,message,raw=null,source=null,stored=null,adoptable=false}){
+ appMode="recovery";stateLoadSource=source;
+ recovery={reason,message,source,adoptable:adoptable&&!!raw,raw,stored,complete:false,recoveryStatus:"partial",expected:null,have:0};
+ if(raw){
+  const c=completenessOf(raw,stored);
+  Object.assign(recovery,{complete:c.complete,recoveryStatus:c.complete?"ok":"partial",expected:c.expected,have:c.have});
+  state=normalize(clone(raw));reviews=canonicalizeReviews(c.events,lookupIn(state),state.legacyCutoff).events;
+ }else{state=null;reviews=[]}
+}
+async function adoptRecovery(){
+ if(!recovery||!recovery.adoptable||!db)return {ok:false};
+ const r=recovery,hasStored=!!(r.stored&&r.stored.length);
+ if(!r.complete&&!confirm(`Bu kayıt EKSİK olabilir: ${r.expected} cevap kaydından ${r.have} tanesi bulundu. Yine de bu kayıtla devam edilsin mi? Mevcut veriler önce yedeklenecek.`))return {ok:false};
+ try{
+  const pre=await writeBackup("prerestore",{pinned:true});
+  const cp=buildCheckpoint(r.raw,hasStored?r.stored:null,new Date().toISOString(),{complete:r.complete,reason:r.complete?null:"recovered-from-"+r.source});
+  await commitCheckpoint(cp,{expectedRevision:pre.stateRevision,keepReviews:hasStored&&!cp.conflicts.length});
+ }catch(e){banner("Kurtarma kaydı yazılamadı; hiçbir şey değişmedi. ("+errText(e)+")");return {ok:false,error:errText(e)}}
+ banner(state.integrity&&state.integrity.recoveryStatus==="partial"?"Kısmi kayıtla devam ediliyor; cevap geçmişinin bir kısmı eksik.":"Kayıt kurtarıldı.");
+ refreshAfterReplace();return {ok:true}
+}
+function attachDB(d){
+ db=d;
+ d.onversionchange=()=>{d.close();if(db===d){db=null;appMode="closed";banner("Uygulama başka bir sekmede güncellendi. Devam etmek için sayfayı yenile.");renderHealth()}};
+ d.onclose=()=>{if(db===d){db=null;appMode="closed";health.saveFailed=true;banner("Veritabanı bağlantısı kapandı. Devam etmek için sayfayı yenile.");renderHealth()}};
+}
+async function readRuntime(){
+ const all=await readAll();
+ if(!isValidState(all.state))throw new Error("Kayıt okunamadı.");
+ observedRevision=revisionOf(all.state);adoptState(normalize(all.state));reviews=all.reviews;
+ const mf=all.content.find(r=>r.id==="active");
+ if(mf&&mf.updatedAt!==manifest.updatedAt)await loadContent();
+ rebuildStemIndex()
+}
+async function reloadFromStore(msg){await enqueue(readRuntime);renderAll();restoreTeacher();if(msg)banner(msg)}
+async function boot(){
+ setContentRuntime(emptyManifest(),[]);
+ const lsRaw=lsGet(LS_BACKUP),ls=parseJSON(lsRaw),lsValid=isValidState(ls)?ls:null;
+ const failed=(reason,message)=>enterRecovery({reason,message,raw:migrationSource?migrationSource.raw:lsValid,source:migrationSource?migrationSource.source:lsValid?"ls-mirror":null});
+ let old;
+ try{old=await probeDB()}catch(e){return failed("idb-open","Veritabanı açılamadı: "+errText(e))}
+ if(old){
+  const v=old.version;
+  try{if(v<DB_VERSION)await snapshotV1(old)}
+  catch(e){old.close();migrationReport.error=errText(e);return failed("backup",migrationReport.error+" Eski kaydın olduğu gibi duruyor.")}
+  old.close();
+  if(v>DB_VERSION)return failed("newer-version","Bu veritabanı uygulamanın daha yeni bir sürümüne ait. Sayfayı yenile.");
+ }
+ const out={error:null,result:null};
+ try{
+  attachDB(await openTimed(DB_VERSION,{upgrade:(r,ev)=>upgradeToV2(r,ev,out),
+   blocked:()=>banner("Güncelleme bekliyor: uygulamanın açık olduğu diğer sekmeleri ve pencereleri kapat. Kapatınca güncelleme kendiliğinden devam eder.")}));
+  banner("")
+ }catch(e){
+  const m=out.error||{step:"open",message:errText(e)};
+  migrationReport.error=(m.step==="migrate"?"Güncelleme (migration) başarısız oldu; eski kayıt değişmedi.":"Güncellenmiş kayıt yazılamadı; eski kayıt değişmedi.")+` (${m.message})`;
+  return failed("upgrade",migrationReport.error)
+ }
+ if(out.result)migrationReport=out.result;
+ let all,extra;
+ try{
+  await loadContent();all=await readAll();
+  extra=await runTx([S_BACKUPS,...(db.objectStoreNames.contains(KV)?[KV]:[])],"readonly",({store,set})=>{const o={kv:null};set(o);store(S_BACKUPS).count().onsuccess=e=>{o.backups=e.target.result};
+   if(db.objectStoreNames.contains(KV))store(KV).get("state").onsuccess=e=>{o.kv=e.target.result??null}});
+ }catch(e){return failed("read","Kayıtlar okunamadı: "+errText(e))}
+ observedRevision=revisionOf(all.state);
+ if(isValidState(all.state)){
+  stateLoadSource="idb-v2";appMode="normal";state=normalize(all.state);reviews=all.reviews;
+  if(!(state.integrity&&state.integrity.recoveryStatus==="partial")&&!completenessOf(state,reviews).complete||state.reviewCount!==reviews.length)
+   state.integrity={complete:false,recoveryStatus:"partial",reason:"review-store-mismatch",expectedReviews:state.reviewCount,actualReviews:reviews.length,reviewConflicts:[],at:new Date().toISOString()};
+  if(out.result)writeMirror(state);
+  else if(state.appVersion!==APP_VERSION||state.contentVersion!==content.version)await commitState(d=>{d.contentVersion=content.version}).catch(()=>{});
+  const staged=packRecords.filter(r=>r.status==="staged");
+  if(staged.length)await runTx([S_CONTENT],"readwrite",({store})=>staged.forEach(r=>store(S_CONTENT).delete(r.id))).then(loadContent).catch(()=>{});
+  return
+ }
+ const trace=all.state!=null||all.reviews.length||extra.backups||extra.kv!=null||[LS_BACKUP,LS_PREIMPORT,LS_PREV2].some(k=>lsGet(k)!=null);
+ if(!trace){stateLoadSource="default";await commitCheckpoint({state:defaultState(),reviews:[]},{expectedRevision:null});return}
+ const cand=lsValid?{raw:lsValid,source:"ls-mirror"}:isValidState(extra.kv)?{raw:extra.kv,source:"idb-legacy"}:{raw:null,source:null};
+ enterRecovery({reason:"state-missing",message:all.state!=null?"Ana kayıt bozuk.":"Ana kayıt bulunamadı.",...cand,stored:all.reviews,adoptable:true})
+}
+function setupSync(){
+ try{channel=new BroadcastChannel("yds19-sync");channel.onmessage=ev=>{if(ev.data&&ev.data.type==="committed")checkForeign()}}catch(e){channel=null}
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkForeign()});
+ window.addEventListener("pageshow",ev=>{if(ev.persisted)checkForeign()})
+}
+// Başka sekme ilerlediyse güncel kaydı yükler. Koruma buna bağlı değildir; asıl kontrol commit içindeki revision'dır.
+async function checkForeign(){
+ if(appMode!=="normal")return;
+ try{
+  const moved=await enqueue(async()=>{
+   const cur=await runTx([S_STATE],"readonly",({store,set})=>{store(S_STATE).get(STATE_KEY).onsuccess=e=>set(e.target.result)});
+   if(revisionOf(cur)===observedRevision)return false;
+   await readRuntime();return true});
+  if(moved){health.foreign=true;renderAll();restoreTeacher()}
+ }catch(e){console.warn(e)}
+}
+// Kullanıcı işlemlerinin ortak hata yolu: başarısız işlem hiçbir şeyi değiştirmez.
+async function userCommit(fn){
+ try{const r=await fn();return {ok:true,...(r||{})}}
+ catch(e){
+  if(e instanceof StaleStateError||e instanceof StaleAttemptError){
+   try{await reloadFromStore("Başka sekmede ilerleme var. Güncel kayıt yüklendi; son işlemin uygulanmadı.")}catch(_){}
+   health.foreign=true
+  }else if(e instanceof BlockedTaskError)restoreTeacher(); // kayıt hatası değildir; hiçbir şey yazılmadı
+  else if(e instanceof ReadOnlyError)banner(appMode==="recovery"?READONLY_TEXT:e.message);
+  else{health.saveFailed=true;banner("Kayıt başarısız, tekrar dene. ("+errText(e)+")")}
+  renderHealth();return {ok:false,error:e.name||"Error",message:errText(e)}
+ }
+}
+
+function allQuestions(){return [...content.questions,...(state?state.generatedQuestions:[])]}
+// Seçimden çıkmış veya geri alınmış içerik de çözülebilir kalır; geçmiş ve açık görev kaybolmaz.
+function findQuestion(id){
+ if(!id)return null;
+ const snap=state&&state.current.snapshot;
+ return allQuestions().find(q=>q.id===id)||retiredQuestions.find(q=>q.id===id)||(snap&&snap.id===id?snap:null)
+}
+// ---------- Açık görevin durumu ----------
+// Dört durum: UNINITIALIZED (qId yok), RESOLVED, UNRESOLVED (soru bulunamıyor), QUARANTINED (soru geçersiz veya karantinada).
+// Bulunamayan soru bir içerik sorunudur: burada hiçbir şey yazılmaz, görev değiştirilmez, sayaçlara dokunulmaz.
+const TASK={NONE:"UNINITIALIZED",OK:"RESOLVED",MISSING:"UNRESOLVED",BAD:"QUARANTINED"};
+const sameContent=(a,b)=>JSON.stringify([a.q,a.opts,a.ans])===JSON.stringify([b.q,b.opts,b.ans]);
+function resolveTask(s=state){
+ const c=s.current,id=c.qId,out=(state,question=null,reason=null)=>({state,question,reason});
+ if(id==null)return out(TASK.NONE);
+ const snap=c.snapshot||null,bank=bankQuestion(id),q=bank||(snap&&snap.id===id?snap:null);
+ // Karantina kimliğe bağlıdır; kayıtlı kopya onu aşamaz.
+ if(qualityOf(id)!=="ok"||[bank,snap&&snap.id===id&&snap].some(x=>x&&isInvalidQuestion(x)))return out(TASK.BAD,q,qualityOf(id)==="content_conflict"?"content_conflict":"invalid_question");
+ if(!q)return out(TASK.MISSING,null,snap?"snapshot_mismatch":"not_found");
+ if(!bank&&validateQuestionStructure(q).length)return out(TASK.MISSING,null,"snapshot_invalid");
+ if(bank&&snap&&(snap.id!==id||!sameContent(bank,snap)))return out(TASK.MISSING,null,"content_changed");
+ // Kayıtlı şık sırası ve verilmiş cevap da aynı soruya ait olmalı.
+ if(Array.isArray(c.order)&&[...c.order].sort().join()!==q.opts.map((_,i)=>i).join())return out(TASK.MISSING,null,"content_changed");
+ const ev=c.reviewEventId&&reviews.find(e=>e.id===c.reviewEventId);
+ if(ev&&ev.qId===id&&Number.isInteger(ev.correctAnswer)&&ev.correctAnswer!==q.ans)return out(TASK.MISSING,null,"content_changed");
+ return out(TASK.OK,q)
+}
+const bankQuestion=id=>allQuestions().find(q=>q.id===id)||retiredQuestions.find(q=>q.id===id)||null;
+const isBlocked=t=>t.state===TASK.MISSING||t.state===TASK.BAD;
+const taskQuestion=s=>{const t=resolveTask(s);if(t.state!==TASK.OK)throw new BlockedTaskError();return t.question};
 function allVocab(){return content.vocab}
-function qh(id){return state.qHistory[id]||{seen:0,correct:0,wrong:0,last:null,nextDue:null,confidenceAvg:0}}
 
 // ---------- Release A: stem kimliği ----------
 // Gruplamanın tek doğruluk kaynağı normalize stemKey stringidir; hash yalnızca kompakt gösterim içindir.
@@ -515,7 +1186,7 @@ function rebuildStemIndex(){
  stemIdx=buildStemIndex(allQuestions());nonSelectable=new Set();
  for(const g of stemIdx.groups.values()){
   if(g.ids.length<2)continue;
-  const seenOf=id=>(state.qHistory[id]?.seen)||0;
+  const seenOf=id=>(state&&state.qHistory[id]?.seen)||0;
   const canon=[...g.ids].sort((a,b)=>seenOf(b)-seenOf(a)||(a<b?-1:a>b?1:0))[0];
   g.canonical=canon;g.ids.forEach(id=>{if(id!==canon)nonSelectable.add(id)});
  }
@@ -527,7 +1198,7 @@ function keyOf(q){
  return k
 }
 function isLegacyDynamic(q){return q&&(q.tier==="dynamic"||String(q.id).startsWith("dyn_"))}
-function selectableQuestions(){return allQuestions().filter(q=>!nonSelectable.has(q.id)&&(DYNAMIC_GENERATION_ENABLED||!isLegacyDynamic(q)))}
+function selectableQuestions(){return allQuestions().filter(q=>!nonSelectable.has(q.id)&&!quarantinedIds.has(q.id)&&!isInvalidQuestion(q)&&(DYNAMIC_GENERATION_ENABLED||!isLegacyDynamic(q)))}
 // selectionExposure: anti-repeat / yorgunluk / due seçimi içindir. Mastery kanıtı DEĞİLDİR.
 function selectionExposure(key){
  const g=stemIdx.groups.get(key);const ids=g?g.ids:[];
@@ -541,21 +1212,21 @@ function recentStemGap(key){
  for(let i=r.length-1;i>=0;i--){if(stemIdx.keyById.get(r[i])===key)return r.length-1-i}
  return 999
 }
-// masteryEvidence: yalnızca legacyCutoff sonrası reviewLog event'lerinden üretilir.
+// masteryEvidence: yalnızca reviews store'undaki geçerli kanıt event'lerinden üretilir (bkz. isEvidence).
 // Aynı stemKey altında kaç tekrar olursa olsun TEK bağlamdır; legacy sayaçlar kanıt sayılmaz.
 function masteryEvidence(filterFn){
- const cut=state.legacyCutoff||"";
- const evs=state.reviewLog.filter(e=>e.ts>=cut&&filterFn(e));
+ const evs=reviews.filter(e=>isEvidence(e)&&filterFn(e));
  const ok=evs.filter(e=>e.ok);
  const contexts=new Set(ok.map(e=>e.stemKey)),days=new Set(ok.map(e=>e.day));
  const lastTwo=evs.slice(-2).map(e=>e.ok);
- const confs=evs.filter(e=>e.conf!=null).map(e=>e.conf);
+ const confs=evs.filter(e=>e.confidence!=null).map(e=>e.confidence);
  let delayed=false;
  for(let i=1;i<evs.length;i++){if(evs[i].ok&&daysBetween(evs[i-1].day,evs[i].day)>=7)delayed=true}
  return {events:evs.length,successes:ok.length,distinctContexts:contexts.size,distinctDays:days.size,delayedSuccess:delayed,
   lastTwoOk:lastTwo.every(Boolean),confAvg:confs.length?confs.reduce((a,b)=>a+b,0)/confs.length:null}
 }
-function wordEvidence(word){const k=String(word).toLowerCase();return masteryEvidence(e=>(e.words||[]).includes(k))}
+// Kelime kanıtı yalnızca gerçekten ölçülen hedeften gelir; soruya iliştirilmiş kelimeler (incidental) sayılmaz.
+function wordEvidence(word){const k=normLex(word);return masteryEvidence(e=>(e.assessedLexicalTargets||[]).includes(k))}
 function stemEvidence(key){return masteryEvidence(e=>e.stemKey===key)}
 function isSolid(ev){return ev.successes>=4&&ev.distinctDays>=3&&ev.distinctContexts>=3&&ev.delayedSuccess&&ev.lastTwoOk&&(ev.confAvg==null||ev.confAvg>=2)}
 
@@ -695,7 +1366,7 @@ function recentGap(id){
  const idx=state.recentIds.lastIndexOf(id);
  return idx<0?999:state.recentIds.length-1-idx
 }
-function chooseQuestion(){
+function chooseQuestion(s0=state){
  const mode=chooseMode();
  const pool=selectableQuestions();
  const gapOf=q=>recentStemGap(keyOf(q));
@@ -724,7 +1395,7 @@ function chooseQuestion(){
   if(bestScore<s){bestScore=s;best=q}
  }
  if(!best)best=pool[Math.floor(Math.random()*pool.length)];
- state.current.mode=mode;
+ s0.current.mode=mode;
  return best
 }
 
@@ -913,7 +1584,8 @@ const variantFamilies=[
 // Yapısal doğrulayıcı (statik ve dinamik sorular için).
 function validateQuestionStructure(q){
  const e=[];
- if(!q||typeof q.q!=="string"||!q.q.trim())e.push("q boş");
+ if(!isObj(q))return ["soru bir nesne değil"];
+ if(typeof q.q!=="string"||!q.q.trim())e.push("q boş");
  if(!Array.isArray(q.opts)||q.opts.length!==5)e.push("tam 5 seçenek değil");
  else{if(new Set(q.opts.map(x=>String(x).trim().toLowerCase())).size!==5)e.push("seçenekler benzersiz değil");if(q.opts.some(x=>!String(x||"").trim()))e.push("boş seçenek")}
  if(!Number.isInteger(q.ans)||q.ans<0||q.ans>4)e.push("ans 0–4 değil");
@@ -926,6 +1598,13 @@ function expandVariantFamilies(){
  const out=[];variantFamilies.forEach((f,fi)=>f.stems.forEach((st,si)=>out.push({family:fi,stem:si,grammar:f.grammar,type:f.type,q:st[0],tr:st[1],opts:f.opts,opts_tr:f.opts_tr,ans:f.ans,why:f.why,teach:f.teach})));
  return out
 }
+// Geçersiz soru kaydı: geçmişten silinmez, seçilmez, puanlanmaz, öğrenme kanıtı sayılmaz.
+// Liste, docs/DYNAMIC_VARIANT_AUDIT.md içindeki FAIL satırlarıdır (aile/stem); ID'ler üreticinin kuralıyla hesaplanır.
+const AUDIT_FAILED_STEMS=["2/1","5/1","5/2","7/1","7/2","8/1","8/2","9/1","9/2","10/1","10/2","11/1","11/2","12/1","12/2","13/1","13/2","14/1","14/2"];
+const INVALID_QUESTION_IDS=Object.fromEntries(AUDIT_FAILED_STEMS.map(k=>{const [f,i]=k.split("/").map(Number),v=variantFamilies[f];
+ return ["dyn_"+hash(v.grammar+"|"+v.stems[i][0]),{stem:k,reason:"semantic answer-key error",invalidatedAt:"2026-12-21",source:"DYNAMIC_VARIANT_AUDIT"}]}));
+function isInvalidQuestion(q){return !!q&&(quarantinedIds.has(q.id)||!!INVALID_QUESTION_IDS[q.id]||q.qualityStatus==="invalid_question")}
+function qualityOf(id){return INVALID_QUESTION_IDS[id]?"invalid_question":quarantinedIds.has(id)?"content_conflict":"ok"}
 function generateVariant(filterFn=null){
  if(!DYNAMIC_GENERATION_ENABLED)return null;
  const tries=50;
@@ -949,20 +1628,6 @@ function generateVariant(filterFn=null){
   return q
  }
  return null
-}
-
-function currentQuestion(){
- if(state.current.qId){
-  const q=allQuestions().find(x=>x.id===state.current.qId);
-  if(q)return q
- }
- let q=null;
- // Roughly 1 in 5 fresh tasks may be procedural, but never when a due review should dominate.
- if(DYNAMIC_GENERATION_ENABLED && Math.random()<0.20 && !allQuestions().some(dueQuestion))q=generateVariant();
- if(!q)q=chooseQuestion();
- state.current.qId=q.id;state.current.phase="lesson";state.current.order=null;state.current.selected=null;currentQ=q;
- save();
- return q
 }
 
 function lessonFor(q){
@@ -990,106 +1655,186 @@ function wordDose(q){
  }
  return out
 }
-// Release A: sayaç/stage güncellemesi (record*) ile aralık planlaması (plan*) ayrıldı.
 // record* cevap başına YALNIZCA BİR KEZ çalışır; plan* güven seçildikçe yeniden çalışabilir ve hiçbir sayacı değiştirmez.
+// İlk parametre her zaman taslak (draft) state'tir; global state'e yalnızca commit dokunur.
 const WORD_INTERVALS=[1,3,7,14,21,30],Q_INTERVALS=[1,3,7,14,21];
 function intervalDays(intervals,stage,ok,confidence){
  let d=ok?intervals[Math.min(stage,intervals.length-1)]:1;
  if(confidence===1)d=Math.max(1,Math.floor(d*.6)); if(confidence===3&&ok)d=Math.ceil(d*1.25);
  return d
 }
-function recordWordAttempt(word,ok,day){
+function recordWordAttempt(s,word,ok,day){
  if(!word)return null;
- const k=String(word).toLowerCase(),h=state.wordHistory[k]||{stage:0,exposures:0,correct:0,wrong:0,nextDue:day};
+ const k=String(word).toLowerCase(),h=s.wordHistory[k]||{stage:0,exposures:0,correct:0,wrong:0,nextDue:day};
  h.exposures++;ok?h.correct++:h.wrong++;
  h.stage=ok?Math.min(WORD_INTERVALS.length-1,(h.stage||0)+1):0;
- h.last=day;state.wordHistory[k]=h;
+ h.last=day;s.wordHistory[k]=h;
  return k
 }
 function planWordInterval(h,ok,confidence,day){h.nextDue=addDays(day,intervalDays(WORD_INTERVALS,h.stage||0,ok,confidence))}
-function recordQuestionAttempt(q,ok,day){
- const h=qh(q.id);h.seen=(h.seen||0)+1;ok?h.correct=(h.correct||0)+1:h.wrong=(h.wrong||0)+1;h.last=day;h.topic=q.topic;h.type=q.type;h.grammar=q.grammar;
+function recordQuestionAttempt(s,q,ok,day){
+ const h=s.qHistory[q.id]||{seen:0,correct:0,wrong:0,last:null,nextDue:null,confidenceAvg:0};
+ h.seen=(h.seen||0)+1;ok?h.correct=(h.correct||0)+1:h.wrong=(h.wrong||0)+1;h.last=day;h.topic=q.topic;h.type=q.type;h.grammar=q.grammar;
  h.stage=ok?Math.min(Q_INTERVALS.length-1,(h.stage||0)+1):0;
- state.qHistory[q.id]=h;return h
+ s.qHistory[q.id]=h;return h
 }
 function planQuestionInterval(h,ok,confidence,day){h.nextDue=addDays(day,intervalDays(Q_INTERVALS,h.stage||0,ok,confidence))}
-function nextVariantForWrong(q,rem){
- // Statik alternatif seçimi chooseQuestion'daki remediation puanıyla yapılır; burada yalnızca aynı kavram için dinamik varyant üretilir.
- if(!rem||rem.generic)return null;
- const fromKey=keyOf(q);
- return generateVariant(c=>stemKeyOfText(c.q)!==fromKey&&!conceptOf(c).generic&&conceptOf(c).key===rem.conceptKey)
-}
 
-async function answer(origIndex){
- const q=currentQuestion(); if(state.current.phase==="answered")return;
- const ok=origIndex===q.ans,day=today();
- state.current.phase="answered";state.current.selected=origIndex;state.current.confidence=null;
- state.answered++;if(ok)state.correct++;
- state.recentIds.push(q.id);state.recentIds=state.recentIds.slice(-160);
- state.recentTypes.push(q.type);state.recentTypes=state.recentTypes.slice(-12);
- const d=state.daily[day]||{answered:0,correct:0,minutes:0};d.answered++;if(ok)d.correct++;state.daily[day]=d;
- // Tek review event: sayaçlar burada ve yalnızca bir kez artar.
- const h=recordQuestionAttempt(q,ok,day);planQuestionInterval(h,ok,2,day);
+const reviewIdOf=attemptId=>"r_"+attemptId; // aynı deneme her zaman aynı event kimliğini üretir (çift tık / tekrar deneme güvenli)
+// Taslağa tek cevabı uygular ve değişmez review event'ini döndürür.
+function applyAnswer(s,q,origIndex){
+ const ok=origIndex===q.ans,day=today(),ts=new Date().toISOString(),cur=s.current,evId=reviewIdOf(cur.attemptId);
+ cur.phase="answered";cur.selected=origIndex;cur.confidence=null;cur.reviewEventId=evId;
+ s.answered++;if(ok)s.correct++;
+ s.recentIds=[...s.recentIds,q.id].slice(-160);
+ s.recentTypes=[...s.recentTypes,q.type].slice(-12);
+ const d=s.daily[day]||{answered:0,correct:0,minutes:0};d.answered++;if(ok)d.correct++;s.daily[day]=d;
+ planQuestionInterval(recordQuestionAttempt(s,q,ok,day),ok,2,day);
  const words=[...(q.old||[]),...(q.new||[]).map(x=>Array.isArray(x)?x[0]:x)];
- const wordKeys=[...new Set(words.map(w=>recordWordAttempt(w,ok,day)).filter(Boolean))];
- wordKeys.forEach(k=>planWordInterval(state.wordHistory[k],ok,2,day));
- const c=conceptOf(q),key=keyOf(q);
- const evId=`r_${Date.now().toString(36)}_${state.answered}_${hash(q.id)}`;
- state.reviewLog.push({id:evId,ts:new Date().toISOString(),day,qId:q.id,stemKey:key,conceptKey:c.key,ok,selected:origIndex,conf:null,
-  words:wordKeys,type:q.type,grammarKey:grammarKeyOf(q.grammar),mode:state.current.mode||null,appVersion:APP_VERSION});
- state.current.reviewEventId=evId;
+ const wordKeys=[...new Set(words.map(w=>recordWordAttempt(s,w,ok,day)).filter(Boolean))];
+ wordKeys.forEach(k=>planWordInterval(s.wordHistory[k],ok,2,day));
+ const c=conceptOf(q),key=keyOf(q),assessed=assessedLexicalTargetsOf(q);
+ const ev={id:evId,ts,day,qId:q.id,stemKey:key,conceptKey:c.key,targetLexIds:targetLexIdsOf(q),
+  words:wordKeys,incidentalLexicalExposure:wordKeys.filter(w=>!assessed.includes(normLex(w))),assessedLexicalTargets:assessed,assessmentKind:assessmentKindOf(q.type),
+  type:q.type,grammarKey:grammarKeyOf(q.grammar),topic:q.topic,selected:origIndex,correctAnswer:q.ans,ok,confidence:null,mode:cur.mode||null,
+  appVersion:APP_VERSION,contentVersion:content.version,legacy:false,qualityStatus:qualityOf(q.id),enriched:[]};
  // Açık remediation: aynı kavram/lexical hedef FARKLI stem ile doğru çözülünce kapanır.
- if(ok)state.remediation.forEach(r=>{if(r.status==="open"&&remediationMatch(r,q)){r.status="closed";r.closedBy=evId;r.closedAt=day}});
+ if(ok)s.remediation.forEach(r=>{if(r.status==="open"&&remediationMatch(r,q)){r.status="closed";r.closedBy=evId;r.closedAt=day}});
  if(!ok){
-  state.errors.unshift({date:day,qId:q.id,topic:q.topic,type:q.type,grammar:q.grammar,question:q.q,selected:q.opts[origIndex],correct:q.opts[q.ans]});
-  state.errors=state.errors.slice(0,150);
+  s.errors=[{date:day,qId:q.id,topic:q.topic,type:q.type,grammar:q.grammar,question:q.q,selected:q.opts[origIndex],correct:q.opts[q.ans]},...s.errors].slice(0,150);
   const rem={id:"rem_"+evId,fromStemKey:key,fromQId:q.id,conceptKey:c.key,generic:c.generic,targetLexIds:targetLexIdsOf(q),
-   createdAt:new Date().toISOString(),after:state.answered+2,status:"open",needsContent:false};
-  // Release A: yalnızca doğrulanmış statik sorularla remediation. Uygun soru yoksa içerik eksikliği olarak işaretlenir.
+   createdAt:ts,after:s.answered+2,status:"open",needsContent:false};
+  // Yalnızca doğrulanmış statik sorularla remediation. Uygun soru yoksa içerik eksikliği olarak işaretlenir.
   rem.needsContent=!selectableQuestions().some(x=>remediationMatch(rem,x));
-  state.remediation.push(rem);state.remediation=state.remediation.slice(-200);
-  if(DYNAMIC_GENERATION_ENABLED)nextVariantForWrong(q,rem);
+  s.remediation=[...s.remediation,rem].slice(-200);
  }
- await save();renderAnswered()
+ return ev
 }
-async function setConfidence(n){
+// Ekrandaki görevin kimliği. Düğmeler bunu işlemle birlikte gönderir; kuyrukta beklerken görev değişirse işlem reddedilir.
+const ui={attemptId:null,reviewEventId:null};
+const sameAttempt=(d,attemptId)=>{if((d.current.attemptId??null)!==(attemptId??null))throw new StaleAttemptError()};
+let answering=false;
+async function answer(origIndex,attemptId=state&&state.current.attemptId){
+ if(!state||answering||state.current.phase==="answered"&&state.current.attemptId===attemptId)return {ok:false};
+ if(isBlocked(resolveTask()))return blockedResult();
+ answering=true;document.querySelectorAll("#choices button").forEach(b=>{b.disabled=true});
+ const r=await userCommit(()=>commitState(d=>{
+  sameAttempt(d,attemptId);
+  if(!attemptId||d.current.phase!=="question")throw new StaleAttemptError();
+  const q=taskQuestion(d);
+  if(!Number.isInteger(origIndex)||origIndex<0||origIndex>=q.opts.length)throw new Error("Geçersiz seçenek.");
+  return {addReview:applyAnswer(d,q,origIndex)}
+ }));
+ answering=false;
+ if(r.ok)renderAnswered();else restoreTeacher();
+ return r
+}
+async function setConfidence(n,reviewEventId=state&&state.current.reviewEventId){
  // Güven, mevcut review event'ini GÜNCELLER; yeni review yaratmaz, sayaç ve stage değiştirmez.
- state.current.confidence=n;
- const ev=state.current.reviewEventId?state.reviewLog.find(e=>e.id===state.current.reviewEventId):null;
- if(!ev||state.current.phase!=="answered"){await save();return}
- const prev=ev.conf;ev.conf=n;
- const h=state.qHistory[ev.qId];
- if(h){h.confSum=(h.confSum||0)-(prev||0)+n;h.confCount=(h.confCount||0)+(prev==null?1:0);planQuestionInterval(h,ev.ok,n,ev.day)}
- (ev.words||[]).forEach(k=>{const w=state.wordHistory[k];if(w)planWordInterval(w,ev.ok,n,ev.day)});
- await save();document.getElementById("confidenceBox").innerHTML=`<span class="pill green">Güven ${n}/3 kaydedildi.</span>`
+ if(!state||![1,2,3].includes(n))return {ok:false};
+ if(isBlocked(resolveTask()))return blockedResult();
+ const r=await userCommit(()=>commitState(d=>{
+  if((d.current.reviewEventId??null)!==(reviewEventId??null))throw new StaleAttemptError();
+  d.current.confidence=n;
+  const ev=reviewEventId?reviews.find(e=>e.id===reviewEventId):null;
+  if(!ev||d.current.phase!=="answered")return;
+  const prev=ev.confidence,h=d.qHistory[ev.qId];
+  if(h){h.confSum=(h.confSum||0)-(prev||0)+n;h.confCount=(h.confCount||0)+(prev==null?1:0);planQuestionInterval(h,ev.ok,n,ev.day)}
+  (ev.words||[]).forEach(k=>{const w=d.wordHistory[k];if(w)planWordInterval(w,ev.ok,n,ev.day)});
+  const c=d.reviewLog.find(e=>e.id===ev.id);if(c)c.confidence=n;
+  return {confidence:{id:ev.id,qId:ev.qId,value:n}}
+ }));
+ if(r.ok)document.getElementById("confidenceStatus").innerHTML=`<span class="pill green">Güven ${n}/3 kaydedildi.</span>`;
+ return r
+}
+function selectNext(s){
+ s.current={qId:null,phase:"lesson",order:null,selected:null,mode:null,confidence:null,attemptId:newId()};
+ const q=chooseQuestion(s);s.current.qId=q.id;return q
+}
+// Yalnız okur. Görev seçmek ayrı ve kalıcı bir işlemdir: ensureCurrentQuestion.
+function currentQuestion(){return resolveTask().question}
+let initJob=null;
+// Yalnız qId hiç yokken çalışır; seçim ancak kayıt tamamlanınca ekrana gelir.
+function ensureCurrentQuestion(){
+ return initJob=initJob||userCommit(()=>commitState(d=>{if(d.current.qId!=null)throw new StaleAttemptError();selectNext(d)})).finally(()=>{initJob=null})
+}
+function showPane(id){for(const x of ["lessonPane","questionPane","blockedPane"])document.getElementById(x).classList.toggle("hidden",x!==id)}
+function taskPills(q){
+ document.getElementById("modePill").textContent=state.current.mode||"Adaptif";
+ document.getElementById("topicPill").textContent=q?q.topic:"—";
+ document.getElementById("typePill").textContent=q?q.type:"—";
+ document.getElementById("taskPill").textContent=`Görev ${state.answered+1}`;
+}
+// Bulunamayan veya karantinadaki açık soru: puanlanmaz, silinmez; yalnız kullanıcı açıkça atlayabilir.
+const TASK_TEXT={UNRESOLVED:"Bu sorunun içeriğine şu anda ulaşılamıyor. İlerlemen korunuyor.",QUARANTINED:"Bu soru içerik güvenliği nedeniyle değerlendirme dışı bırakıldı. İlerlemen korunuyor.",UNINITIALIZED:"Yeni görev henüz seçilemedi. İlerlemen korunuyor."};
+function renderBlocked(t){
+ const el=id=>document.getElementById(id),ro=appMode!=="normal",none=t.state===TASK.NONE,c=state.current;
+ taskPills(t.question);showPane("blockedPane");ui.attemptId=c.attemptId;ui.reviewEventId=null;
+ el("blockedText").textContent=TASK_TEXT[t.state];
+ el("blockedQuestion").textContent=none?"":[t.question?t.question.q:`Soru kimliği: ${c.qId}`,t.reason==="content_changed"?"Kayıtlı soru ile yüklü içerik aynı değil; biri diğerinin yerine konmadı.":"",c.phase==="answered"?"Bu soruya verdiğin cevap kayıtlı.":""].filter(Boolean).join(" • ");
+ el("blockedStatus").textContent=ro?"Salt okunur mod: yalnız yeniden deneyebilir ve yedek indirebilirsin.":"";
+ el("blockedUpdate").disabled=ro;el("blockedSkip").disabled=ro;el("blockedSkip").classList.toggle("hidden",none)
+}
+const blockedResult=()=>({ok:false,error:"BlockedTaskError",message:TASK_TEXT[resolveTask().state]});
+// Yalnız okur: içerik kayıtlarını yeniden yükler ve soruyu tekrar arar.
+async function retryTask(){
+ if(!state)return;
+ if(db)try{await enqueue(loadContent)}catch(e){console.warn(e)}
+ rebuildStemIndex();const t=resolveTask();renderAll();restoreTeacher();
+ if(isBlocked(t))document.getElementById("blockedStatus").textContent=t.state===TASK.BAD?"Soru hâlâ değerlendirme dışı.":"Soru içeriği hâlâ bulunamadı.";
+ return t.state
+}
+async function checkTaskContent(){
+ if(!state||appMode!=="normal")return;
+ const r=await syncFeed(true),st=await retryTask();
+ if(st===TASK.MISSING||st===TASK.BAD)document.getElementById("blockedStatus").textContent=r&&r.status==="installed"?"Yeni içerik kuruldu, ama bu soruyu düzeltmedi.":r&&r.status==="failed"?"Güncelleme denetlenemedi. Bağlantını kontrol edip yeniden dene.":"Bu soru için yeni içerik yok.";
+ return st
+}
+// Açık atlama: tek transaction. Cevap, event, sayaç veya kanıt üretmez; başarısız olursa engellenen görev aynen kalır.
+async function skipTask(attemptId=state&&state.current.attemptId){
+ if(!state)return {ok:false};
+ const r=await userCommit(()=>commitState(d=>{
+  sameAttempt(d,attemptId);const t=resolveTask(d);
+  if(!attemptId||!isBlocked(t))throw new StaleAttemptError();
+  d.skippedTasks=[...(d.skippedTasks||[]),{qId:d.current.qId,attemptId,at:new Date().toISOString(),reason:t.reason,state:t.state,task:clone(d.current),snapshot:clone(t.question||d.current.snapshot||null)}].slice(-200);
+  selectNext(d)
+ }));
+ if(r.ok){renderAll();restoreTeacher()}
+ return r
 }
 function renderLesson(){
- const q=currentQuestion(),l=lessonFor(q),dose=wordDose(q);
- document.getElementById("modePill").textContent=state.current.mode||"Adaptif";
- document.getElementById("topicPill").textContent=q.topic;
- document.getElementById("typePill").textContent=q.type;
- document.getElementById("taskPill").textContent=`Görev ${state.answered+1}`;
+ const q=currentQuestion();if(!q)return renderBlocked(resolveTask());ui.attemptId=state.current.attemptId;ui.reviewEventId=null;
+ const l=lessonFor(q),dose=wordDose(q);taskPills(q);
  document.getElementById("lessonTitle").textContent=l.title||q.grammar;
  document.getElementById("lessonRules").innerHTML=(l.rules||[]).slice(0,4).map(x=>`<div class="teach">• ${safe(x)}</div>`).join("");
  document.getElementById("lessonTrap").textContent=l.trap||"";
  document.getElementById("lessonStrategy").textContent=l.strategy||"";
  document.getElementById("wordDose").innerHTML=dose.map(x=>`<span class="wordchip"><b>${safe(x.kind)}: ${safe(x.word)}</b> — ${safe(x.meaning)}${x.note?`<br><span class="muted small">${safe(x.note)}</span>`:""}</span>`).join("");
- document.getElementById("lessonPane").classList.remove("hidden");document.getElementById("questionPane").classList.add("hidden")
+ showPane("lessonPane")
 }
-async function showQuestion(){
- const q=currentQuestion();
- state.current.phase="question";
- if(!Array.isArray(state.current.order)||state.current.order.length!==q.opts.length)state.current.order=shuffle(q.opts.map((_,i)=>i));
- await save();renderQuestion()
+async function showQuestion(attemptId=state&&state.current.attemptId){
+ if(!state)return;
+ if(isBlocked(resolveTask())){restoreTeacher();return blockedResult()}
+ const r=await userCommit(()=>commitState(d=>{
+  sameAttempt(d,attemptId);
+  if(d.current.phase==="answered")return;
+  const q=taskQuestion(d);
+  d.current.phase="question";d.current.attemptId=d.current.attemptId||newId();
+  if(!Array.isArray(d.current.order)||d.current.order.length!==q.opts.length)d.current.order=shuffle(q.opts.map((_,i)=>i));
+  d.current.snapshot=clone(q); // paket kaldırılsa da açık soru tamamlanabilsin; içerik değişirse fark edilsin
+ }));
+ if(r.ok)restoreTeacher();
+ return r
 }
 function renderQuestion(){
- const q=currentQuestion();currentOrder=state.current.order||q.opts.map((_,i)=>i);
- document.getElementById("lessonPane").classList.add("hidden");document.getElementById("questionPane").classList.remove("hidden");
+ const q=currentQuestion();if(!q)return renderBlocked(resolveTask());ui.attemptId=state.current.attemptId;ui.reviewEventId=null;
+ taskPills(q);const attemptId=ui.attemptId;currentOrder=state.current.order||q.opts.map((_,i)=>i);
+ showPane("questionPane");
  document.getElementById("questionText").textContent=q.q;
  const box=document.getElementById("choices");box.innerHTML="";
  currentOrder.forEach((orig,d)=>{
   const b=document.createElement("button");b.className="choice";b.innerHTML=`<b>${String.fromCharCode(65+d)})</b> ${safe(q.opts[orig])}`;
-  b.onclick=()=>answer(orig);box.appendChild(b)
+  b.disabled=appMode!=="normal";b.onclick=()=>answer(orig,attemptId);box.appendChild(b)
  });
  document.getElementById("translation").classList.add("hidden");
  document.getElementById("feedback").classList.add("hidden");
@@ -1098,9 +1843,10 @@ function renderQuestion(){
  document.getElementById("nextBtn").classList.add("hidden")
 }
 function renderAnswered(){
- const q=currentQuestion(),selected=state.current.selected,ok=selected===q.ans;
+ const q=currentQuestion();if(!q)return renderBlocked(resolveTask());ui.attemptId=state.current.attemptId;ui.reviewEventId=state.current.reviewEventId||null;
+ const selected=state.current.selected,ok=selected===q.ans;taskPills(q);
  currentOrder=state.current.order||q.opts.map((_,i)=>i);
- document.getElementById("lessonPane").classList.add("hidden");document.getElementById("questionPane").classList.remove("hidden");
+ showPane("questionPane");
  document.getElementById("questionText").textContent=q.q;
  const box=document.getElementById("choices");box.innerHTML="";
  currentOrder.forEach((orig,d)=>{
@@ -1114,13 +1860,26 @@ function renderAnswered(){
  currentOrder.map((idx,d)=>`<div class="teach"><b>${String.fromCharCode(65+d)}) ${safe(q.opts[idx])}</b><br><span class="muted">Türkçesi:</span> ${safe((q.opts_tr||[])[idx]||"—")}<br>${safe((q.why||[])[idx]||"")}</div>`).join("");
  const note=document.getElementById("teacherNote");note.classList.remove("hidden");
  note.innerHTML=`<b>Öğretmen açıklaması:</b> ${safe(q.teach||lessonFor(q).strategy||q.grammar)}<br><br><b>Grammar/strateji:</b> ${safe(q.grammar)}<br><b>Tekrar mantığı:</b> ${ok?"Doğru cevap aralıklı tekrar kuyruğuna alındı.":"Aynı cümle değil, aynı kuralı ölçen farklı bağlamlı soru daha erken geri gelecek."}`;
+ const conf=state.current.confidence;document.getElementById("confidenceStatus").innerHTML=conf?`<span class="pill green">Güven ${conf}/3 kaydedildi.</span>`:"";
  document.getElementById("confidenceBox").classList.remove("hidden");
  document.getElementById("nextBtn").classList.remove("hidden")
 }
-async function nextTask(){
- state.current={qId:null,phase:"lesson",order:null,selected:null,mode:null,confidence:null};await save();renderLesson();renderAll()
+async function nextTask(attemptId=state&&state.current.attemptId){
+ if(!state)return;
+ if(isBlocked(resolveTask())){restoreTeacher();return blockedResult()}
+ const r=await userCommit(()=>commitState(d=>{
+  sameAttempt(d,attemptId);
+  if(isBlocked(resolveTask(d)))throw new BlockedTaskError(); // engellenen görev yalnız skipTask ile geçilir
+  selectNext(d)
+ }));
+ if(r.ok){renderLesson();renderAll()}
+ return r
 }
 function restoreTeacher(){
+ if(!state)return;
+ const t=resolveTask();
+ if(t.state===TASK.NONE){renderBlocked(t);if(appMode==="normal")ensureCurrentQuestion().then(r=>{if(r.ok)restoreTeacher()});return}
+ if(isBlocked(t))return renderBlocked(t);
  if(state.current.phase==="answered")renderAnswered();
  else if(state.current.phase==="question")renderQuestion();
  else renderLesson()
@@ -1138,6 +1897,11 @@ function blocks(){
   ["Yanlış + aktif hatırlama",Math.max(5,mins-Math.round((15+25+35)*ratio))]
  ]
 }
+// Tarihsel sayaçlar (event'i olmayan eski cevaplar) ile review kaydı olan doğrulanmış cevaplar ayrı gösterilir.
+function performanceSplit(){
+ const ev=reviews.filter(isEvidence),ok=a=>a.filter(e=>e.ok).length;
+ return {verified:{answered:ev.length,correct:ok(ev)},legacy:{answered:Math.max(0,state.answered-reviews.length),correct:Math.max(0,state.correct-ok(reviews))}}
+}
 function renderDashboard(){
  const d=Math.max(0,daysToExam()),fmt=x=>x?`${x.slice(8,10)}.${x.slice(5,7)}.${x.slice(0,4)}`:"—";
  document.getElementById("countdownBadge").textContent=`${ACTIVE_EXAM.name} (${fmt(examDay())}): ${d} gün`;
@@ -1145,8 +1909,9 @@ function renderDashboard(){
  document.getElementById("dailyTarget").textContent=dayMinutes()+" dk";
  const bl=backlogState();
  document.getElementById("modeText").textContent=phaseLabel()+" • "+state.dayMode+(bl.level==="recovery"?" • tekrar toparlama (birikmiş "+bl.due+" soru)":bl.level==="reduced"?" • yeni soru azaltıldı":"");
- document.getElementById("overallScore").textContent=state.answered?Math.round(state.correct*100/state.answered)+"%":"—";
- document.getElementById("overallDetail").textContent=`Yeni dönem: ${state.correct}/${state.answered} • Tarihsel checkpoint: ${state.historicalCheckpoint.correct}/${state.historicalCheckpoint.answered}`;
+ const perf=performanceSplit();
+ document.getElementById("overallScore").textContent=perf.verified.answered?Math.round(perf.verified.correct*100/perf.verified.answered)+"%":"—";
+ document.getElementById("overallDetail").textContent=`${perf.verified.answered?`Doğrulanmış: ${perf.verified.correct}/${perf.verified.answered}`:"Henüz doğrulanmış cevap yok"} • Tarihsel kayıt: ${perf.legacy.correct}/${perf.legacy.answered} • İlk checkpoint: ${state.historicalCheckpoint.correct}/${state.historicalCheckpoint.answered}`;
  const dueQ=allQuestions().filter(dueQuestion).length,dueW=allVocab().filter(v=>dueWord(v.word)).length;
  document.getElementById("dueCount").textContent=dueQ+dueW;
  const dynamicCount=(state.generatedQuestions||[]).length;
@@ -1199,76 +1964,135 @@ function renderErrors(){
 }
 function renderSources(){
  document.getElementById("sourceList").innerHTML=content.sources.map(s=>`<div class="teach"><b>${safe(s.name)}</b><br><a href="${safe(s.url)}" target="_blank" rel="noopener" style="color:#8dc5ff">${safe(s.url)}</a><br><span class="muted small">${safe(s.note)}</span></div>`).join("");
- document.getElementById("syncStatus").textContent=`İçerik sürümü: ${content.version} • ${content.questions.length} temel soru • ${content.vocab.length} kelime • ${content.lessons.length} modül. Dinamik motor exact soru fingerprintlerini kaydeder ve aynı soruyu yeniden üretmez.`
+ document.getElementById("syncStatus").textContent=`İçerik sürümü: ${content.version} • ${content.questions.length} temel soru • ${content.vocab.length} kelime • ${content.lessons.length} modül. ${manifest.installedPacks.length?`Kurulu paketler: ${manifest.installedPacks.map(p=>p.packId+" "+p.version).join(", ")}.`:"Ek paket kurulu değil."}`;
+ document.getElementById("packRollbackBtn").classList.toggle("hidden",!manifest.previous)
 }
 function renderSettings(){
  const av=document.getElementById("appVersionInfo");if(av)av.textContent=`Uygulama sürümü ${APP_VERSION} • içerik sürümü ${content.version} • kayıt şeması ${state.schema}`;
  document.getElementById("minutesSetting").value=state.defaultMinutes;document.getElementById("autoSyncSetting").checked=!!state.autoSync
 }
-function renderAll(){renderDashboard();renderProgress();renderVocab();renderErrors();renderSources();renderSettings()}
+function renderAll(){
+ renderHealth();renderBackups();if(!state)return;
+ renderDashboard();renderProgress();renderVocab();renderErrors();renderSources();renderSettings()}
 
-async function setDayMode(m){state.dayMode=m;await save();renderAll()}
-async function saveResult(){const x=Number(document.getElementById("resultScoreInput").value);if(!Number.isFinite(x)||x<0||x>100)return alert("0–100 arası puan gir.");state.scoreResult=x;await save();renderAll()}
-async function saveSettings(){state.defaultMinutes=Math.max(30,Math.min(180,Number(document.getElementById("minutesSetting").value)||90));state.autoSync=document.getElementById("autoSyncSetting").checked;await save();renderAll()}
+// Ayarlar: başka sekme ilerlediyse güncel kayıt üzerinde bir kez yeniden uygulanır.
+async function commitSetting(f){if(!state)return;await userCommit(()=>commitState(d=>{f(d)},{rebase:true}));renderAll()}
+async function setDayMode(m){await commitSetting(d=>{d.dayMode=m})}
+async function saveResult(){const x=Number(document.getElementById("resultScoreInput").value);if(!Number.isFinite(x)||x<0||x>100)return alert("0–100 arası puan gir.");await commitSetting(d=>{d.scoreResult=x})}
+async function saveSettings(){const minutes=Math.max(30,Math.min(180,Number(document.getElementById("minutesSetting").value)||90)),sync=document.getElementById("autoSyncSetting").checked;await commitSetting(d=>{d.defaultMinutes=minutes;d.autoSync=sync})}
 function switchTab(id){document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelector(`.nav button[data-tab="${id}"]`)?.classList.add("active");if(id==="teacher")restoreTeacher()}
 function startTeacher(){switchTab("teacher");restoreTeacher()}
 
-async function exportProgress(){await save();const blob=new Blob([JSON.stringify({kind:"YDS19_PROGRESS_V1",state},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`YDS19_progress_${today()}.json`;a.click();URL.revokeObjectURL(a.href)}
 function importProgress(ev){const f=ev.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=async()=>{
   let p;try{p=JSON.parse(r.result)}catch(e){alert("Yedek okunamadı: geçerli bir JSON değil. Mevcut ilerlemeye dokunulmadı.");ev.target.value="";return}
   const res=await applyImportedProgress(p);
-  if(res.ok){renderAll();restoreTeacher();alert("İlerleme geri yüklendi. Önceki kayıt yedeklendi.")}
+  if(res.ok){renderAll();restoreTeacher();alert("İlerleme geri yüklendi. Önceki kayıt yedeklendi."+(res.warnings.length?"\n\n"+res.warnings.join("\n"):""))}
   else alert("Yedek içe aktarılmadı. Mevcut ilerlemeye dokunulmadı.\n\n"+res.errors.join("\n"));
   ev.target.value=""
  };r.readAsText(f)}
-async function resetAll(){if(!confirm("Tüm ilerleme silinsin mi? (Önce otomatik yedek alınır.)"))return;try{await backupBeforeOverwrite("prereset")}catch(e){alert("Yedek alınamadı; sıfırlama iptal edildi.");return}try{await commitCandidateState(defaultState())}catch(e){alert("Sıfırlama yazılamadı; mevcut kayıt değişmedi.");return}location.reload()}
-async function importPack(ev){const f=ev.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=async()=>{try{const p=JSON.parse(r.result);mergePack(p);await save();renderAll();alert("İçerik paketi eklendi.")}catch(e){alert("İçerik paketi okunamadı: "+e.message)}};r.readAsText(f)}
-function mergePack(p){
- if(!p||typeof p!=="object")return;
- const qids=new Set(content.questions.map(x=>x.id));(p.questions||[]).forEach(q=>{if(q.id&&!qids.has(q.id)){content.questions.push(q);qids.add(q.id)}});
- const wids=new Set(content.vocab.map(x=>x.word.toLowerCase()));(p.vocab||[]).forEach(v=>{const vv=Array.isArray(v)?{word:v[0],meaning:v[1],note:""}:v;if(vv.word&&!wids.has(vv.word.toLowerCase())){content.vocab.push(vv);wids.add(vv.word.toLowerCase())}});
- (p.lessons||[]).forEach(l=>content.lessons.push(l));
- if(p.version)state.contentVersion=p.version
+async function resetAll(){
+ if(!db||!confirm("Tüm ilerleme silinsin mi? (Önce otomatik tam yedek alınır ve saklanır.)"))return;
+ let pre;try{pre=await backupBeforeOverwrite("prereset")}catch(e){alert("Yedek alınamadı; sıfırlama iptal edildi.");return}
+ try{const s=defaultState();s.contentVersion=content.version;await commitCheckpoint({state:s,reviews:[]},{expectedRevision:pre.stateRevision})}catch(e){alert("Sıfırlama yazılamadı; mevcut kayıt değişmedi.");return}
+ location.reload()
 }
+function importPack(ev){
+ const f=ev.target.files?.[0];if(!f)return;const r=new FileReader();
+ r.onload=async()=>{
+  ev.target.value="";let p;try{p=JSON.parse(r.result)}catch(e){alert("İçerik paketi okunamadı: geçerli bir JSON değil.");return}
+  const res=await installContentPack(p);
+  alert(res.ok?`İçerik paketi kuruldu: ${res.counts.questions} soru, ${res.counts.vocab} kelime, ${res.counts.lessons} ders.${res.skipped.length?` ${res.skipped.length} tekrar atlandı.`:""}`:"İçerik paketi kurulmadı. Mevcut içerik değişmedi.\n\n"+res.errors.slice(0,8).join("\n"))
+ };r.readAsText(f)
+}
+// Ağ veya paket hatası ilerlemeyi ve mevcut içeriği hiçbir zaman etkilemez.
 async function syncFeed(manual=false){
+ const say=m=>{document.getElementById("syncStatus").textContent=m};
  try{
   const r=await fetch(`content-feed.json?ts=${Date.now()}`,{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);
-  const p=await r.json();if(p.version&&p.version!==state.contentVersion){mergePack(p);await save();renderAll();document.getElementById("syncStatus").textContent=`Güncellendi: ${p.version}`}
-  else if(manual)document.getElementById("syncStatus").textContent="Yeni içerik paketi yok."
- }catch(e){if(manual)document.getElementById("syncStatus").textContent="Güncelleme kontrolü başarısız; çevrimdışı çalışmaya devam edebilirsin."}
+  const p=await r.json(),empty=isObj(p)&&!["questions","vocab","lessons"].some(k=>Array.isArray(p[k])&&p[k].length);
+  if(empty||compareVersions(p.version,content.version)<=0&&parseVersion(p.version)){if(manual)say("Yeni içerik paketi yok.");return {status:"noop"}}
+  if((manifest.blocked||[]).includes(packRecordId(p))){if(manual)say("Bu paket daha önce geri alındı; yeniden kurmak için dosyadan yükle.");return {status:"blocked"}}
+  const res=await installContentPack(p);
+  if(res.ok){say(`İçerik güncellemesi tamamlandı: ${p.version}`);return {status:"installed"}}
+  if(manual)say("Yeni paket kurulamadı; mevcut içerik kullanılıyor. "+res.errors[0]);
+  return {status:"rejected",errors:res.errors}
+ }catch(e){if(manual)say("Güncelleme kontrolü başarısız; mevcut içerikle çalışmaya devam edebilirsin.");return {status:"failed"}}
 }
 
-async function updatePersistenceBadge(){
- const el=document.getElementById("persistBadge");
- let persistent=false;
- try{
-   if(navigator.storage&&navigator.storage.persist) persistent=await navigator.storage.persist();
- }catch(e){}
- if(el) el.textContent=persistent?"Kayıt: kalıcı depolama aktif":"Kayıt: IndexedDB + yerel yedek";
+// ---------- Kayıt sağlığı ----------
+const lastManualBackup=()=>backupIndex.find(b=>b.kind==="manual");
+function backupIsStale(){const b=lastManualBackup();return !b||Date.now()-Date.parse(b.createdAt)>BACKUP_STALE_DAYS*86400000}
+function healthStatus(){
+ if(appMode==="booting")return ["Kayıt hazırlanıyor…",""];
+ if(appMode==="recovery")return ["Kurtarma modundasın","bad"];
+ if(appMode==="closed"&&!health.saveFailed)return ["Sayfayı yenile","warn"];
+ if(health.saveFailed)return ["Kayıt başarısız, tekrar dene","bad"];
+ if(health.foreign)return ["Başka sekmede ilerleme var","warn"];
+ return ["Kayıt güvenli","green"]
+}
+function renderHealth(){
+ const [text,cls]=healthStatus(),notes=[];
+ if(health.contentUpdated)notes.push(["İçerik güncellemesi tamamlandı","green"]);
+ if(state&&backupIsStale())notes.push(["Yedek güncel değil","warn"]);
+ const el=document.getElementById("persistBadge");el.className="badge "+cls;el.textContent=text;
+ document.getElementById("healthNotes").innerHTML=notes.map(([m,c])=>`<span class="badge ${c}">${safe(m)}</span>`).join("");
+ const box=document.getElementById("storageHealth");if(!box)return;
+ const src={"idb-v2":"Ana kayıt","idb-v1":"Eski ana kayıt","ls-mirror":"Tarayıcıdaki yedek kopya","idb-legacy":"Güncelleme öncesi kopya","default":"Yeni kayıt"}[stateLoadSource]||"—",i=state&&state.integrity,b=lastManualBackup();
+ const partial=appMode==="recovery"?recovery&&!recovery.complete:i&&i.recoveryStatus==="partial";
+ const rows=[["Durum",text],["Veritabanı",db?"Çalışıyor":"Sorun var"],["Kalıcı depolama izni",health.persisted===null?"Bilinmiyor":health.persisted?"Verildi":"Verilmedi"],
+  ["Son kayıt",state?fmtTime(state.updatedAt):"—"],["Kayıt kaynağı",src],["Cevap geçmişi",`${reviews.length} kayıt${partial?" (eksik olabilir)":""}`],
+  ["Yerel yedek kopya",health.mirrorOk?"Güncel":"Güncellenemedi"],["İçerik sürümü",content?content.version:"—"],["Uygulama sürümü",APP_VERSION],["Son indirilen yedek",b?fmtTime(b.createdAt):"Henüz yok"]];
+ if(i&&(i.reviewConflicts||[]).length)rows.push(["Çakışan cevap kaydı",`${i.reviewConflicts.length} (öğrenme kanıtı sayılmıyor)`]);
+ if(contentConflicts.length)rows.push(["Karantinadaki içerik",contentConflicts.map(c=>`${c.ids.join(", ")||c.packId}: ${c.reason}`).join("; ")]);
+ box.innerHTML=`<table><tbody>${rows.map(([k,v])=>`<tr><td class="muted">${safe(k)}</td><td>${safe(v)}</td></tr>`).join("")}</tbody></table>`
+}
+const BACKUP_LABEL={premigration:"Güncelleme öncesi",preimport:"İçe aktarma öncesi",prerestore:"Geri yükleme öncesi",prereset:"Sıfırlama öncesi",manual:"Elle alınan",precontent:"İçerik paketi öncesi"};
+function renderBackups(){
+ const el=document.getElementById("backupList");if(!el)return;el.innerHTML="";
+ for(const b of backupIndex){
+  const row=document.createElement("div");row.className="row small";row.style.margin="6px 0";
+  row.innerHTML=`<span>${safe(fmtTime(b.createdAt))} • ${safe(BACKUP_LABEL[b.kind]||b.kind)} • ${b.answered??"?"} cevap, ${b.reviewCount} cevap kaydı</span>`;
+  const btn=document.createElement("button");btn.className="ghost";btn.textContent="Geri yükle";btn.onclick=()=>restoreBackup(b.id);row.appendChild(btn);el.appendChild(row)
+ }
+ if(!backupIndex.length)el.textContent="Henüz yedek yok."
+}
+function renderRecovery(){
+ const on=appMode==="recovery",p=document.getElementById("recoveryPanel");p.classList.toggle("hidden",!on);
+ document.getElementById("mainNav").classList.toggle("hidden",on&&!state);document.querySelectorAll(".section").forEach(x=>x.classList.toggle("hidden",on&&!state));
+ if(!on)return;
+ const r=recovery,src={"ls-mirror":"tarayıcıdaki yedek kopya","idb-v1":"güncelleme öncesi ana kayıt","idb-legacy":"güncelleme gününden kalma eski kopya"}[r.source];
+ document.getElementById("recoveryText").textContent=state?READONLY_TEXT:"Kayıtlarına şu anda ulaşılamıyor. Yeni ilerleme BAŞLATILMADI; mevcut verilerin üzerine hiçbir şey yazılmadı.";
+ document.getElementById("recoveryDetail").textContent=r.message+(state?` Gösterilen kaynak: ${src} (${fmtTime(state.updatedAt)}, ${state.answered} cevap). Cevap geçmişi: ${r.complete?`tam (${r.have} kayıt)`:`EKSİK (${r.expected} kaydın ${r.have} tanesi)`}.`:"");
+ document.getElementById("recoveryExport").classList.toggle("hidden",!state);document.getElementById("recoveryAdopt").classList.toggle("hidden",!r.adoptable)
 }
 
+// Firefox izin penceresi gösterir ve kullanıcı yanıtlayana kadar sonuç dönmez; açılış bu yüzden beklemez.
+async function requestPersistence(){
+ try{if(navigator.storage&&navigator.storage.persist){health.persisted=await navigator.storage.persisted()||await navigator.storage.persist();renderHealth()}}catch(e){}
+}
 async function init(){
- content=JSON.parse(JSON.stringify(C));
- await openDB();await load();
- await runMigrations();
+ document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{if(state)switchTab(b.dataset.tab)});
+ await boot();
  rebuildStemIndex();
- await updatePersistenceBadge();
- if(state.autoSync)syncFeed(false);
- document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
- renderAll();
- if(state.current.qId) currentQ=allQuestions().find(x=>x.id===state.current.qId)||null;
- document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")save().catch(()=>{})});
- window.addEventListener("pagehide",()=>{save().catch(()=>{})});
+ if(appMode==="recovery")banner(recovery.message);
+ renderRecovery();renderAll();
+ if(db)refreshBackupIndex().catch(()=>{});
+ // Gizlenirken/kapanırken kayıt YAPILMAZ: her değişiklik zaten commit edildi; eski bir sekmenin yazması ilerlemeyi geri alabilirdi.
+ setupSync();
+ requestPersistence();
+ if(appMode==="normal"&&state.autoSync)syncFeed(false);
  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;const b=document.getElementById("installBtn");b.hidden=false;b.onclick=async()=>{await installPrompt.prompt();installPrompt=null;b.hidden=true}});
 }
-window.YDS={startTeacher,setDayMode,saveResult,saveSettings,showQuestion,answer,setConfidence,nextTask,exportProgress,importProgress,resetAll,importPack,syncFeed,restoreLatestBackup};
+window.YDS={startTeacher,setDayMode,saveResult,saveSettings,showQuestion,answer,setConfidence,nextTask,retryTask,checkTaskContent,skipTask,exportProgress,importProgress,resetAll,importPack,syncFeed,restoreLatestBackup,restoreBackup,rollbackContentPack,adoptRecovery,ui};
 // Test kancaları: yalnızca okuma/çağırma; uygulama davranışını değiştirmez.
-window.YDS.__test={getState:()=>state,setState:(x)=>{state=x;rebuildStemIndex()},save,load,migrateA,needsMigrationA,validateProgressFile,applyImportedProgress,
- stemKeyOfText,buildStemIndex,rebuildStemIndex,getStemIndex:()=>stemIdx,getNonSelectable:()=>[...nonSelectable],selectionExposure,stemEvidence,wordEvidence,isSolid,
- conceptOf,targetLexIdsOf,grammarKeyOf,generateVariant,dueQuestion,commitCandidateState,validateQuestionStructure,expandVariantFamilies,selectableQuestions,
- DYNAMIC_GENERATION_ENABLED,chooseQuestion,currentQuestion,phase,daysToExam,modeMix,backlogState,keyOf,recentStemGap,dueGroupCount,
- allQuestions,getContent:()=>content,writeBackup,latestBackup,dbKeys,dbGet,migrationReport:()=>migrationReport,APP_VERSION,ACTIVE_EXAM,init:()=>initDone};
-const initDone=init().catch(e=>{console.error(e);banner("Uygulama başlatılamadı: "+e.message)});
+window.YDS.__test={getState:()=>state,getReviews:()=>reviews,save,migrateA,needsMigrationA,validateProgressFile,applyImportedProgress,
+ stemKeyOfText,buildStemIndex,rebuildStemIndex,getStemIndex:()=>stemIdx,getNonSelectable:()=>[...nonSelectable],selectionExposure,stemEvidence,wordEvidence,isSolid,isEvidence,
+ conceptOf,targetLexIdsOf,assessedLexicalTargetsOf,assessmentKindOf,grammarKeyOf,generateVariant,dueQuestion,commitState,commitCheckpoint,validateQuestionStructure,expandVariantFamilies,selectableQuestions,
+ DYNAMIC_GENERATION_ENABLED,INVALID_QUESTION_IDS,AUDIT_FAILED_STEMS,chooseQuestion,currentQuestion,ensureCurrentQuestion,resolveTask,isInvalidQuestion,findQuestion,phase,daysToExam,modeMix,backlogState,keyOf,recentStemGap,dueGroupCount,performanceSplit,
+ allQuestions,getContent:()=>content,getManifest:()=>manifest,getContentConflicts:()=>contentConflicts,validateContentPack,mergeContentPack,installContentPack,parseVersion,compareVersions,checksumOf,
+ writeBackup,latestBackup,getBackup,buildExport,buildCheckpoint,canonicalizeReviews,migrationReport:()=>migrationReport,mode:()=>appMode,recovery:()=>recovery,loadSource:()=>stateLoadSource,health:()=>healthStatus()[0],
+ checkForeign,APP_VERSION,ACTIVE_EXAM,init:()=>initDone};
+const initDone=init().catch(e=>{console.error(e);banner("Uygulama başlatılamadı; kayıtlarına dokunulmadı: "+e.message)});
 })();
 
 </script>

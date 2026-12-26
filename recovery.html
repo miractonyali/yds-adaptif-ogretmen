@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YDS – Salt okunur kurtarma</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Arial;background:#07111f;color:#edf5ff;line-height:1.55}
+main{max-width:720px;margin:auto;padding:24px 16px}
+.card{background:#0e1a2b;border:1px solid #223752;border-radius:14px;padding:16px;margin:14px 0}
+button{font:inherit;background:#397ab4;color:#fff;border:0;border-radius:10px;padding:11px 15px;margin:4px 6px 4px 0;cursor:pointer}
+button.ghost{background:#0b1727;border:1px solid #223752}
+button:disabled{opacity:.5;cursor:default}
+td{padding:6px 12px 6px 0;border-bottom:1px solid #223752}
+.muted{color:#9fb1c7}
+</style>
+</head>
+<body>
+<main>
+<h1>Salt okunur kurtarma</h1>
+<p>Bu sayfa kayıtlarını gösterir ve indirir. <b>Hiçbir şeyi değiştirmez, silmez veya yazmaz.</b></p>
+<div class="card"><div id="status">Kayıtlar okunuyor…</div><table id="info"></table></div>
+<div class="card">
+  <button id="full" disabled>Tam yedek indir</button>
+  <button id="raw" class="ghost" disabled>Ham veri dökümü indir</button>
+  <p class="muted">Tam yedek uygulamada Ayarlar &gt; İlerleme yedeği bölümünden geri yüklenebilir. Ham döküm yalnızca elle inceleme içindir.</p>
+</div>
+</main>
+<script>
+// Release B geri dönüş (rollback) sayfası. index.html'den bağımsızdır; ortak kod kullanmaz.
+// Yalnızca "readonly" transaction açar, veritabanı oluşturmaz, sürüm yükseltmez, localStorage'a yazmaz.
+(()=>{
+const DB_NAME="yds19-adaptive-db",LS_KEYS=["yds19-state-backup-v1","yds19-preimport-backup","yds19-prev2-snapshot-v1"];
+const $=id=>document.getElementById(id);
+function open(){
+ return new Promise((res,rej)=>{
+  let missing=false,done=false;const finish=(f,v)=>{if(!done){done=true;clearTimeout(t);f(v)}};
+  const t=setTimeout(()=>finish(rej,new Error("Veritabanı yanıt vermiyor.")),10000);
+  let r;try{r=indexedDB.open(DB_NAME)}catch(e){return finish(rej,e)}
+  r.onupgradeneeded=()=>{missing=true;r.transaction.abort()};
+  r.onsuccess=()=>{if(done)return r.result.close();r.result.onversionchange=()=>r.result.close();finish(res,r.result)};
+  r.onerror=ev=>{ev.preventDefault();missing?finish(res,null):finish(rej,r.error)};
+ })
+}
+function readAll(db){
+ return new Promise((res,rej)=>{
+  const names=[...db.objectStoreNames],out={version:db.version,stores:{}};if(!names.length)return res(out);
+  const tx=db.transaction(names,"readonly");
+  for(const n of names){const s=tx.objectStore(n),o=out.stores[n]={};s.getAllKeys().onsuccess=e=>{o.keys=e.target.result};s.getAll().onsuccess=e=>{o.values=e.target.result}}
+  tx.oncomplete=()=>res(out);tx.onabort=()=>rej(tx.error)
+ })
+}
+const get=(d,store,key)=>{const s=d&&d.stores[store];if(!s)return undefined;const i=s.keys.indexOf(key);return i<0?undefined:s.values[i]};
+const parse=x=>{try{return JSON.parse(x)}catch(e){return null}};
+const looksValid=s=>!!s&&typeof s==="object"&&Number.isInteger(s.answered)&&!!s.qHistory&&!!s.wordHistory&&!!s.current;
+function stable(x){
+ if(Array.isArray(x))return "["+x.map(v=>stable(v===undefined?null:v)).join(",")+"]";
+ if(x&&typeof x==="object")return "{"+Object.keys(x).filter(k=>x[k]!==undefined).sort().map(k=>JSON.stringify(k)+":"+stable(x[k])).join(",")+"}";
+ return JSON.stringify(x)
+}
+async function checksum(x){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(stable(x)));return "sha256:"+[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,"0")).join("")}
+function download(name,data){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+async function buildFull(m){
+ if(m.format==="v1")return {kind:"YDS19_PROGRESS_V1",state:m.state};
+ const recs=m.data&&m.data.stores.content?m.data.stores.content.values:[],mf=recs.find(r=>r.id==="active")||{installedPacks:[]};
+ const out=JSON.parse(JSON.stringify({kind:"YDS19_PROGRESS_V2",formatVersion:2,level:"full",exportedAt:new Date().toISOString(),appVersion:m.state.appVersion,contentVersion:mf.contentVersion||m.state.contentVersion,baseVersion:mf.baseVersion,
+  contentManifest:{baseVersion:mf.baseVersion,contentVersion:mf.contentVersion,installedPacks:mf.installedPacks},complete:m.complete,recoveryStatus:m.complete?"ok":"partial",source:m.source,
+  reviewCount:m.reviews.length,state:m.state,reviews:m.reviews,currentQuestion:m.state.current.snapshot||null,
+  packs:recs.filter(r=>r.pack&&r.status!=="staged").map(r=>({packId:r.packId,version:r.version,checksum:r.checksum,status:r.status,pack:r.pack}))}));
+ out.checksum=await checksum(out);return out
+}
+async function main(){
+ let data=null,error=null;
+ try{const db=await open();if(db){data=await readAll(db);db.close()}}catch(e){error=e}
+ const ls={};for(const k of LS_KEYS)try{ls[k]=localStorage.getItem(k)}catch(e){ls[k]=null}
+ const m={data,state:null,reviews:[],source:null,format:"v2",complete:false};
+ const v2=get(data,"state","current"),v1=get(data,"kv","state"),mirror=parse(ls[LS_KEYS[0]]),stored=data&&data.stores.reviews?data.stores.reviews.values:[];
+ if(looksValid(v2)){m.state=v2;m.source="Ana kayıt";m.reviews=stored;m.complete=v2.reviewCount===stored.length&&!(v2.integrity&&v2.integrity.complete===false)}
+ else if(data&&data.version<2&&looksValid(v1)){m.state=v1;m.source="Ana kayıt (eski sürüm)";m.format="v1";m.reviews=v1.reviewLog||[];m.complete=true}
+ else if(looksValid(mirror)){m.state=mirror;m.source="Tarayıcıdaki yedek kopya";m.format=mirror.storageSchema===2?"v2":"v1";m.reviews=stored.length?stored:mirror.reviewLog||[];m.complete=(mirror.reviewCount??m.reviews.length)===m.reviews.length}
+ $("status").textContent=m.state?(m.complete?"Kayıtların okundu.":"Kayıt okundu ama cevap geçmişinin bir kısmı EKSİK."):(error?"Veritabanı açılamadı: "+(error.message||error):"Bu tarayıcıda okunabilir bir kayıt bulunamadı.");
+ const rows=m.state?[["Kaynak",m.source],["Son kayıt",new Date(m.state.updatedAt).toLocaleString("tr-TR",{timeZone:"Europe/Istanbul"})],["Cevap",`${m.state.correct}/${m.state.answered}`],["Cevap geçmişi",`${m.reviews.length} kayıt${m.complete?"":" (eksik)"}`],
+  ["Yedek sayısı",data&&data.stores.backups?data.stores.backups.keys.length:0],["Veritabanı sürümü",data?data.version:"—"]]:[];
+ for(const [k,v] of rows){const tr=$("info").insertRow();tr.insertCell().textContent=k;tr.insertCell().textContent=v}
+ const day=new Date().toISOString().slice(0,10);
+ $("full").disabled=!m.state;$("raw").disabled=!data&&!Object.values(ls).some(Boolean);
+ $("full").onclick=async()=>download(`YDS19_kurtarma_${day}.json`,await buildFull(m));
+ $("raw").onclick=()=>download(`YDS19_ham_dokum_${day}.json`,{kind:"YDS19_RAW_DUMP",at:new Date().toISOString(),database:data,localStorage:ls});
+ return {complete:m.complete,answered:m.state?m.state.answered:null,reviews:m.reviews.length,source:m.source,build:()=>buildFull(m)}
+}
+window.YDS_RECOVERY=main();
+})();
+</script>
+</body>
+</html>
