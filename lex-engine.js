@@ -7,8 +7,8 @@
 "use strict";
 const STATUS=["Unseen","Exposed","Learning","Fragile","Reviewing","Solid","Lapsed"];
 const STATUS_TR={Unseen:"Görülmedi",Exposed:"Karşılaşıldı",Learning:"Öğreniliyor",Fragile:"Kırılgan",Reviewing:"Tekrarda",Solid:"Sağlam",Lapsed:"Unutuldu"};
-// Aynı oturum (0), sonra 1, 3, 7, 14, 21, 30 gün.
-const INTERVALS=[0,1,3,7,14,21,30];
+// Aynı oturum (0), sonra 1, 3, 7, 14, 21, 30 gün; oturmuş kelimeler 60 ve 90 günde bir bakım tekrarına girer.
+const INTERVALS=[0,1,3,7,14,21,30,60,90];
 const SAME_SESSION_GAP=5;
 const DELAY_DAYS=7;
 const SOLID_RULE={correct:3,contexts:2,days:2,activeRecall:1,confidence:2,window:3};
@@ -20,7 +20,8 @@ const TASKS={
  cloze:{label:"Bağlam içinde boşluk",kind:"contextual_cloze"},
  syn:{label:"Yakın anlam ayırt etme",kind:"synonym_discrimination"},
  trans:{label:"Akademik cümle çevirisi",kind:"active_recall",typed:true},
- reading:{label:"Okuma bağlamı",kind:"reading_recognition"}};
+ reading:{label:"Okuma bağlamı",kind:"reading_recognition"},
+ family:{label:"Kelime ailesi",kind:"word_family"}};
 const CAL={known:"Biliyorum",partly:"Kısmen",unknown:"Bilmiyorum",confused:"Karıştırıyorum"};
 const DAY=86400000;
 const dayDiff=(a,b)=>Math.round((Date.parse(b+"T00:00:00Z")-Date.parse(a+"T00:00:00Z"))/DAY);
@@ -98,7 +99,7 @@ function planDue(h,ok,confidence,day,examDay){
  if(confidence===1)d=Math.max(1,Math.floor(d*.5));
  else if(confidence===3)d=Math.ceil(d*1.2);
  d=Math.max(1,d);
- if(examDay){const left=dayDiff(day,examDay);if(left>1&&d>=left)d=Math.max(1,left-1-(h.stage%2))}
+ if(examDay){const left=dayDiff(day,examDay);if(left>1&&d>=left){const spread=h.stage>=7?Math.min(14,Math.ceil(left/2)):2;d=Math.max(1,left-1-((h.stage*3+(h.seen||0))%spread))}} // uzun aralıklılar sınavdan önceki tek güne yığılmaz
  h.due=addDay(day,d);h.after=0;
  return h
 }
@@ -160,6 +161,10 @@ function create(core,rng=Math.random){
   if(task==="syn"){
    if(!(u.syn||[]).length)return null;const ds=distractors(u,4),o=ds&&mc(u,u.syn[0],ds,x=>x.w);
    return o&&{...base,ctx:"word",ask:"Anlamca en yakın seçenek hangisi?",prompt:u.w,...o}}
+  // Aile sorusu kökü göstermez: anlamı hatırlayıp türemiş biçimi tanımak gerekir.
+  if(task==="family"){
+   if(!(u.fam||[]).length)return null;const ds=distractors(u,4,{ok:x=>(x.fam||[]).length&&!x.fam[0].includes(" ")}),o=ds&&mc(u,u.fam[0],ds,x=>x.fam[0]);
+   return o&&{...base,ctx:"word",ask:"Bu anlamdaki kelimenin ailesinden olan hangisi?",prompt:gloss(u),...o}}
   if(task==="reading"){const ds=distractors(u,4),o=ds&&mc(u,gloss(u),ds,gloss),[t,f]=u.c[2];return o&&{...base,ctx:"s",ask:"Cümledeki koyu kelime ne anlama geliyor?",prompt:t.replace("___",`**${/^\s*___/.test(t)?cap(f,true):f}**`),...o}}
   if(task==="colloc"){const i=ctx==="p2"?1:0,o=gapOptions(u,i);return o&&{...base,ctx:ctxName(i),ask:"Kalıbı tamamlayan kelime hangisi?",prompt:u.c[i][0],cue:u.c[i][2],...o}}
   if(task==="cloze"){const o=gapOptions(u,2);return o&&{...base,ctx:"s",ask:"Boşluğa hangi kelime gelir?",prompt:u.c[2][0],cue:"Aranan anlam: "+gloss(u),...o}}
@@ -195,7 +200,7 @@ function create(core,rng=Math.random){
   if(first)list=h.cal==="known"?[["recall","p1"],["trans","s"]]:[["en_tr"],["reading","s"],["tr_en"]];
   else if(h.lastOkDay===undefined||h.stage===0)list=[["reading","s"],["tr_en"],["colloc","p1"],["en_tr"]];
   else{
-   list=[["colloc","p1"],["colloc","p2"],["cloze","s"],["syn"],["reading","s"]];
+   list=[["colloc","p1"],["colloc","p2"],["cloze","s"],["syn"],["family"],["reading","s"]];
    const rec=[["recall","p1"],["recall","p2"],["trans","s"]];
    list=v.active<1||h.stage>=3?[...rec,...(h.stage>=3?list:[])]:[...list,...rec]
   }

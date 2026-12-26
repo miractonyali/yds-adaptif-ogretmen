@@ -302,7 +302,7 @@ summary{cursor:pointer}
         <button class="ghost" onclick="YDS.exportProgress('progress')">Yalnızca ilerleme</button>
         <input type="file" id="restoreInput" accept=".json,application/json" onchange="YDS.importProgress(event)">
       </div>
-      <div class="small muted" style="margin-top:8px">Tam yedek, başka bir cihazda kaldığın yerden devam etmek için gereken her şeyi içerir. Tarayıcı verisi silinirse buradaki kayıtlar da silinir; haftada bir tam yedek indir. Dosya seçerek yedeği geri yükleyebilirsin.</div>
+      <div class="small muted" style="margin-top:8px">Bu cihazda otomatik yedek alınır (son 7 çalışma günü ve son 4 hafta); elle bir şey yapman gerekmez. Ancak tarayıcı verileri tamamen silinirse otomatik yedekler de silinir. Buna karşı ara sıra tam yedek indirebilirsin; tam yedek, başka bir cihazda kaldığın yerden devam etmek için gereken her şeyi içerir.</div>
       <div class="row" style="margin-top:12px">
         <button class="ghost" id="restorePreimportBtn" onclick="YDS.restoreLatestBackup('preimport')">Son içe aktarma öncesi yedeği geri yükle</button>
         <button class="ghost" id="restorePremigrationBtn" onclick="YDS.restoreLatestBackup('premigration')">Güncelleme öncesi yedeği geri yükle</button>
@@ -362,6 +362,8 @@ const MIN_STEM_GAP=10;      // aynı stem hiçbir koşulda bu kadar görev için
 const DUE_STEM_GAP=20;      // vadesi gelmiş stem için asgari aralık
 const FRESH_STEM_GAP=80;    // vadesi gelmemiş stem için aralık
 const BACKUP_KEEP=5;         // tür başına, sabitlenmemiş yedekler
+const AUTO_KEEP={daily:7,weekly:4}; // otomatik yerel yedekler: son 7 çalışma günü, son 4 hafta
+const QUOTA_RESERVE=20e6;    // otomatik yedek, asıl kayda en az bu kadar yer bırakır (bayt)
 const BACKUP_STALE_DAYS=7;
 const REVIEW_CACHE_MAX=100;  // state.reviewLog yalnızca uyumluluk aynasıdır; asıl kaynak reviews store'udur
 // Dinamik varyant motoru: aile düzeyindeki ortak opts/ans birçok stem için yanlış cevap anahtarı üretiyor
@@ -728,6 +730,7 @@ function adoptState(next){
  Object.assign(state,next)
 }
 const revisionOf=x=>x&&x.stateRevision!==undefined?x.stateRevision:null;
+let autoDay=null; // bu sekmede günlük yedeğin istendiği gün
 // Tek yazma yolu. mutate(draft) global state'e dokunmaz; RAM yalnızca tx.oncomplete sonrası değişir.
 function commitState(mutate,{rebase=false,stores=[],within=null}={}){
  const run=async()=>{
@@ -754,6 +757,7 @@ function commitState(mutate,{rebase=false,stores=[],within=null}={}){
   if(op.confidence){const e=reviews.find(x=>x.id===op.confidence.id);if(e)e.confidence=op.confidence.value}
   health.saveFailed=false;health.foreign=false;
   const mirrorOk=writeMirror(draft);announce();renderHealth();
+  if(added.length&&autoDay!==today()){autoDay=today();autoBackup("günün ilk kaydı")}
   return {ok:true,mirrorOk}
  };
  return enqueue(async()=>{
@@ -808,9 +812,39 @@ async function writeBackup(kind,{pinned=false}={}){
  const back=await getBackup(id);
  if(!back||stableStringify(back)!==stableStringify(rec))throw new Error("Yedek doğrulanamadı.");
  await runTx([S_BACKUPS],"readwrite",({store,guard})=>{const s=store(S_BACKUPS);s.index("by_kind").getAll(kind).onsuccess=guard(list=>{
-  const old=list.filter(b=>!b.pinned&&b.source==="v2").sort((a,b)=>a.createdAt<b.createdAt?1:-1).slice(BACKUP_KEEP);old.forEach(b=>s.delete(b.id))})}).catch(()=>{});
+  const old=list.filter(b=>!b.pinned&&b.source==="v2").sort((a,b)=>a.createdAt<b.createdAt?1:-1).slice(AUTO_KEEP[kind]||BACKUP_KEEP);old.forEach(b=>s.delete(b.id))})}).catch(()=>{});
  refreshBackupIndex().catch(()=>{});
  return rec
+}
+// ---------- Otomatik yerel yedek ----------
+// Günün ilk kaydından sonra, oturum ve deneme bitince ve hedef değişince alınır. Aynı günün yedeği yenilenir; her cevapta kopya çıkarılmaz.
+const auto={at:null,ok:null,reason:null};let autoJob=Promise.resolve();
+const localDay=iso=>{const t=new Date(iso||"");return isNaN(t)?null:DAY_FMT.format(t)};
+const weekOf=day=>Math.floor((Date.parse(day+"T00:00:00Z")/86400000+3)/7); // Pazartesi başlangıçlı hafta numarası
+const newestOf=kind=>backupIndex.find(b=>b.kind===kind);
+async function roomForBackup(){
+ try{
+  if(!(navigator.storage&&navigator.storage.estimate))return true;
+  const {quota,usage}=await navigator.storage.estimate();if(!quota)return true;
+  return quota-usage>QUOTA_RESERVE+(JSON.stringify(state).length+JSON.stringify(reviews).length)*2
+ }catch(e){return true}
+}
+async function trimAuto(kind,keep){
+ const old=backupIndex.filter(b=>b.kind===kind&&!b.pinned).slice(keep);
+ if(old.length){await runTx([S_BACKUPS],"readwrite",({store})=>old.forEach(b=>store(S_BACKUPS).delete(b.id)));await refreshBackupIndex()}
+}
+function autoBackup(reason,{refresh=false}={}){
+ return autoJob=autoJob.then(async()=>{
+  if(appMode!=="normal"||!db||!state)return;
+  await refreshBackupIndex();
+  const day=today(),same=backupIndex.filter(b=>b.kind==="daily"&&localDay(b.createdAt)===day),wk=newestOf("weekly");
+  if(same.length&&!refresh)return;
+  if(!await roomForBackup()){await trimAuto("daily",2);await trimAuto("weekly",1);if(!await roomForBackup()){Object.assign(auto,{ok:false,reason:"Cihazda yer az; otomatik yedek alınamadı. Kayıtların duruyor, bir tam yedek indir."});return}}
+  await writeBackup("daily");
+  if(same.length)await runTx([S_BACKUPS],"readwrite",({store})=>same.forEach(b=>store(S_BACKUPS).delete(b.id))); // önce yenisi yazılır ve doğrulanır, sonra aynı günün eskisi silinir
+  if(!wk||weekOf(localDay(wk.createdAt))!==weekOf(day))await writeBackup("weekly");
+  await refreshBackupIndex();Object.assign(auto,{ok:true,at:new Date().toISOString(),reason})
+ }).catch(e=>{Object.assign(auto,{ok:false,reason:"Otomatik yedek alınamadı: "+errText(e)})}).then(()=>renderHealth())
 }
 function getBackup(id){return runTx([S_BACKUPS],"readonly",({store,set})=>{store(S_BACKUPS).get(id).onsuccess=e=>set(e.target.result)})}
 async function latestBackup(kind){
@@ -1158,7 +1192,10 @@ async function boot(){
   if(!(state.integrity&&state.integrity.recoveryStatus==="partial")&&!completenessOf(state,reviews).complete||state.reviewCount!==reviews.length)
    state.integrity={complete:false,recoveryStatus:"partial",reason:"review-store-mismatch",expectedReviews:state.reviewCount,actualReviews:reviews.length,reviewConflicts:[],at:new Date().toISOString()};
   if(out.result)writeMirror(state);
-  else if(state.appVersion!==APP_VERSION||state.contentVersion!==content.version)await commitState(d=>{d.contentVersion=content.version}).catch(()=>{});
+  else if(state.appVersion!==APP_VERSION||state.contentVersion!==content.version){
+   if(state.appVersion!==APP_VERSION)await writeBackup("preupdate").catch(e=>console.warn("güncelleme öncesi yedek alınamadı",e)); // yeni sürüm ilk kez açılıyor
+   await commitState(d=>{d.contentVersion=content.version}).catch(()=>{})
+  }
   const staged=packRecords.filter(r=>r.status==="staged");
   if(staged.length)await runTx([S_CONTENT],"readwrite",({store})=>staged.forEach(r=>store(S_CONTENT).delete(r.id))).then(loadContent).catch(()=>{});
   return
@@ -1731,7 +1768,7 @@ function wordDose(q){
 }
 // record* cevap başına YALNIZCA BİR KEZ çalışır; plan* güven seçildikçe yeniden çalışabilir ve hiçbir sayacı değiştirmez.
 // İlk parametre her zaman taslak (draft) state'tir; global state'e yalnızca commit dokunur.
-const WORD_INTERVALS=[1,3,7,14,21,30],Q_INTERVALS=[1,3,7,14,21];
+const WORD_INTERVALS=[1,3,7,14,21,30,60,90],Q_INTERVALS=[1,3,7,14,21,30,60,90];
 function intervalDays(intervals,stage,ok,confidence){
  let d=ok?intervals[Math.min(stage,intervals.length-1)]:1;
  if(confidence===1)d=Math.max(1,Math.floor(d*.6)); if(confidence===3&&ok)d=Math.ceil(d*1.25);
@@ -2255,6 +2292,7 @@ async function saveGoal(g){
   else if(d.activeGoalId===id){const x=EX.rollover(d.goals,id,today());d.goals=x.goals;d.activeGoalId=x.activeGoalId} // sıradaki hedef etkinleşir
   syncGoal(d)
  },{rebase:true}));
+ if(r.ok)autoBackup("hedef değişti",{refresh:true});
  renderAll();return {...r,id}
 }
 const setGoalStatus=(id,status)=>{const g=goalById(id);return g?saveGoal({...g,status}):{ok:false}};
@@ -2334,6 +2372,9 @@ function advance(d){
  }
  s.finishedAt=new Date().toISOString();d.activity="done"
 }
+// Oturum bitti mi? Bitince günün yedeği yenilenir.
+let finishedSeen=null;
+function noteSessionEnd(){const s=state&&state.session;if(s&&s.finishedAt&&finishedSeen!==s.id){const first=finishedSeen===null&&Date.now()-Date.parse(s.finishedAt)>60000;finishedSeen=s.id;if(!first)autoBackup("çalışma oturumu tamamlandı",{refresh:true})}}
 async function startSession(restart=false){
  if(!state)return;
  if(!MODULES_OK)return startTeacher();
@@ -2409,6 +2450,7 @@ function errorSummaryHtml(){
  return (rows.length?`<div>${rows.map(([k,n])=>`<span class="pill">${safe(T2.ERRORS[k]||k)}: ${n}</span>`).join("")}</div>`:"")+state.errors.slice(0,8).map(e=>`<div class="teach">${safe(e.question)}<br><span class="muted">Doğru:</span> <b>${safe(e.correct)}</b></div>`).join("")
 }
 function renderDone(){
+ noteSessionEnd();
  const s=sessionToday(),d=state.daily[today()]||{};showPane("donePane");lexPills(null);byEl("typePill").textContent="Özet";
  setHtml("donePane",`<h2>${s&&s.finishedAt?"Bugünün planı tamamlandı":"Bu listede bekleyen görev kalmadı"}</h2><p>Bugün ${d.answered||0} soru (${d.correct||0} doğru), ${d.lex||0} kelime ölçümü (${d.lexOk||0} doğru), yaklaşık ${Math.round(d.minutes||0)} dakika.</p>
   <div class="row"><button class="primary" onclick="YDS.startSession(true)">Yeni bir plan daha</button><button class="ghost" onclick="YDS.startLex('review')">Kelime tekrarı</button><button class="ghost" onclick="YDS.backToQuestions()">Karma sorular</button></div>`);
@@ -2471,7 +2513,7 @@ async function finishExam(force=false){
   d.exams=[...d.exams,{id:x.id,mode:x.mode,arg:x.arg||null,profile:x.profile||null,seen:x.seen??null,inDomain:x.inDomain??null,goalId:d.activeGoalId||null,day,at:new Date().toISOString(),ms:x.elapsed,...s,wrongIds:s.wrongIds}].slice(-30);
   return {addReviews:evs}
  }));
- if(r.ok)renderAll();renderExam();return r
+ if(r.ok){renderAll();autoBackup("deneme tamamlandı",{refresh:true})}renderExam();return r
 }
 async function closeExam(){const r=await userCommit(()=>commitState(d=>{d.exam=null}));if(r.ok)renderExam();return r}
 const EXAM_MODE={mini:"Mini test",mixed:"Karma test",weak:"Zayıf alan testi",full:"Tam deneme",type:"Soru türü testi",domain:"Alan testi"};
@@ -2561,7 +2603,7 @@ function renderPlan(){
  setHtml("priorityRadar",all.map(a=>`<div style="margin:8px 0"><div class="row"><b>${safe(areaName(a))}</b><span class="muted small">${a.m.answered?`${a.m.correct}/${a.m.answered} • `:""}${T2.LEVEL_TR[a.m.level]}</span></div></div>`).join(""));
  const days=[...Array(7)].map((_,i)=>addDays(today(),i-6));
  setHtml("last7",`<table><thead><tr><th>Gün</th><th>Soru</th><th>Kelime</th><th>Dakika</th></tr></thead><tbody>${days.map(x=>{const v=state.daily[x]||{};return `<tr><td>${x.slice(8)}.${x.slice(5,7)}</td><td>${v.answered?`${v.correct}/${v.answered}`:"—"}</td><td>${v.lex?`${v.lexOk||0}/${v.lex}`:"—"}</td><td>${v.minutes?Math.round(v.minutes):"—"}</td></tr>`}).join("")}</tbody></table>`);
- const b=lastManualBackup();setHtml("saveInfo",`${safe(healthStatus()[0])} • Son indirilen yedek: ${b?safe(fmtTime(b.createdAt)):"henüz yok"}`)
+ setHtml("saveInfo",`${safe(healthStatus()[0])} • Son otomatik yedek: ${lastAutoBackup()?safe(fmtTime(lastAutoBackup().createdAt)):"ilk cevaptan sonra"}`)
 }
 function renderMastery(){
  if(!MODULES_OK)return;
@@ -2575,7 +2617,8 @@ async function practice(focus){const r=await userCommit(()=>commitState(d=>{d.se
 
 // ---------- Kayıt sağlığı ----------
 const lastManualBackup=()=>backupIndex.find(b=>b.kind==="manual");
-function backupIsStale(){const b=lastManualBackup();return !b||Date.now()-Date.parse(b.createdAt)>BACKUP_STALE_DAYS*86400000}
+const lastAutoBackup=()=>newestOf("daily");
+function backupIsStale(){const b=[lastManualBackup(),lastAutoBackup()].filter(Boolean).sort((x,y)=>x.createdAt<y.createdAt?1:-1)[0];return !b||Date.now()-Date.parse(b.createdAt)>BACKUP_STALE_DAYS*86400000}
 function healthStatus(){
  if(appMode==="booting")return ["Kayıt hazırlanıyor…",""];
  if(appMode==="recovery")return ["Kurtarma modundasın","bad"];
@@ -2595,12 +2638,13 @@ function renderHealth(){
  const partial=appMode==="recovery"?recovery&&!recovery.complete:i&&i.recoveryStatus==="partial";
  const rows=[["Durum",text],["Veritabanı",db?"Çalışıyor":"Sorun var"],["Kalıcı depolama izni",health.persisted===null?"Bilinmiyor":health.persisted?"Verildi":"Verilmedi"],
   ["Son kayıt",state?fmtTime(state.updatedAt):"—"],["Kayıt kaynağı",src],["Cevap geçmişi",`${reviews.length} kayıt${partial?" (eksik olabilir)":""}`],
-  ["Yerel yedek kopya",health.mirrorOk?"Güncel":"Güncellenemedi"],["İçerik sürümü",content?content.version:"—"],["Uygulama sürümü",APP_VERSION],["Son indirilen yedek",b?fmtTime(b.createdAt):"Henüz yok"]];
+  ["Yerel yedek kopya",health.mirrorOk?"Güncel":"Güncellenemedi"],["İçerik sürümü",content?content.version:"—"],["Uygulama sürümü",APP_VERSION],["Son otomatik yerel yedek",lastAutoBackup()?fmtTime(lastAutoBackup().createdAt):"İlk cevaptan sonra alınır"],["Son indirilen yedek",b?fmtTime(b.createdAt):"Henüz yok"]];
+ if(auto.ok===false)rows.push(["Otomatik yedek uyarısı",auto.reason]);
  if(i&&(i.reviewConflicts||[]).length)rows.push(["Çakışan cevap kaydı",`${i.reviewConflicts.length} (öğrenme kanıtı sayılmıyor)`]);
  if(contentConflicts.length)rows.push(["Karantinadaki içerik",contentConflicts.map(c=>`${c.ids.join(", ")||c.packId}: ${c.reason}`).join("; ")]);
  box.innerHTML=`<table><tbody>${rows.map(([k,v])=>`<tr><td class="muted">${safe(k)}</td><td>${safe(v)}</td></tr>`).join("")}</tbody></table>`
 }
-const BACKUP_LABEL={premigration:"Güncelleme öncesi",preimport:"İçe aktarma öncesi",prerestore:"Geri yükleme öncesi",prereset:"Sıfırlama öncesi",manual:"Elle alınan",precontent:"İçerik paketi öncesi"};
+const BACKUP_LABEL={premigration:"Güncelleme öncesi",preimport:"İçe aktarma öncesi",prerestore:"Geri yükleme öncesi",prereset:"Sıfırlama öncesi",manual:"Elle alınan",precontent:"İçerik paketi öncesi",daily:"Otomatik günlük",weekly:"Otomatik haftalık",preupdate:"Yeni sürüm öncesi"};
 function renderBackups(){
  const el=document.getElementById("backupList");if(!el)return;el.innerHTML="";
  for(const b of backupIndex){
@@ -2648,7 +2692,7 @@ window.YDS.__test={getState:()=>state,getReviews:()=>reviews,save,migrateA,needs
  DYNAMIC_GENERATION_ENABLED,INVALID_QUESTION_IDS,AUDIT_FAILED_STEMS,chooseQuestion,currentQuestion,findQuestion,phase,daysToExam,modeMix,backlogState,keyOf,recentStemGap,dueGroupCount,performanceSplit,
  allQuestions,getContent:()=>content,getManifest:()=>manifest,getContentConflicts:()=>contentConflicts,validateContentPack,mergeContentPack,installContentPack,parseVersion,compareVersions,checksumOf,
  writeBackup,latestBackup,getBackup,buildExport,buildCheckpoint,canonicalizeReviews,migrationReport:()=>migrationReport,mode:()=>appMode,recovery:()=>recovery,loadSource:()=>stateLoadSource,health:()=>healthStatus()[0],
- LEX,LX,T2,BANK,GRAM,MODULES_OK,lexStatus,lexEvents,coreStats,weakAreas,learningStats,planInput,newSession,activeGoal,activeProfile,studyMode,rolloverGoals,EX,lessonOf,examElapsed,errorCounts,
+ LEX,LX,T2,BANK,GRAM,MODULES_OK,lexStatus,lexEvents,coreStats,weakAreas,learningStats,planInput,newSession,autoBackup,autoSettled:()=>autoJob,autoState:()=>auto,backupIndex:()=>backupIndex,activeGoal,activeProfile,studyMode,rolloverGoals,EX,lessonOf,examElapsed,errorCounts,
  checkForeign,APP_VERSION,ACTIVE_EXAM,init:()=>initDone};
 const initDone=init().catch(e=>{console.error(e);banner("Uygulama başlatılamadı; kayıtlarına dokunulmadı: "+e.message)});
 })();
