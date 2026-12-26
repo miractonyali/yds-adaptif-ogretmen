@@ -136,8 +136,7 @@ summary{cursor:pointer}
     <div class="card">
       <h2>Bugün ne yapıyoruz?</h2>
       <div id="todayPhase" class="note"></div>
-      <div class="row" style="margin-top:10px"><label class="muted small" for="profileSelect">Sınav profili</label><select id="profileSelect" onchange="YDS.selectProfile(this.value)"></select>
-        <label class="muted small" for="studyModeSelect">Mod</label><select id="studyModeSelect" onchange="YDS.setStudyMode(this.value)"><option value="">Otomatik</option><option value="foundation">Temel</option><option value="development">Gelişim</option><option value="exam">Sınava hazırlık</option><option value="maintenance">Koruma</option></select></div>
+      <div id="curriculumBox" class="note" style="margin-top:10px"></div>
       <div class="row" style="margin-top:10px"><span class="muted small">Bugün ne kadar vaktin var?</span>
         <button class="ghost small" data-minutes="30" onclick="YDS.setPlanMinutes(30)">30 dk</button>
         <button class="ghost small" data-minutes="60" onclick="YDS.setPlanMinutes(60)">60 dk</button>
@@ -263,7 +262,7 @@ summary{cursor:pointer}
     <details class="small" style="margin-top:8px"><summary>Kendi kelimeni ekle</summary>
       <div class="goal-form" style="margin-top:8px"><label>Kelime<input type="text" id="pvWord" autocapitalize="off" autocomplete="off" lang="en"></label><label>Türkçe anlamı<input type="text" id="pvMeaning"></label><label>Türü<select id="pvPos"><option value="n">isim</option><option value="v">fiil</option><option value="adj">sıfat</option><option value="adv">zarf</option><option value="phr">kalıp</option></select></label><label>Geçtiği cümle (isteğe bağlı)<input type="text" id="pvSentence" lang="en"></label><label>Cümlenin Türkçesi<input type="text" id="pvTr"></label></div>
       <button class="ghost" style="margin-top:8px" onclick="YDS.addPersonalFromForm()">Ekle</button> <span class="muted" id="pvStatus"></span></details>
-    <div class="row" style="margin-top:12px"><input type="text" id="coreSearch" placeholder="Kelime veya anlam ara" oninput="YDS.renderCore()"><select id="coreLayer" aria-label="Kelime katmanı" onchange="YDS.renderCore()"><option value="core">CORE-1000</option><option value="extended">Genişletilmiş akademik</option><option value="health">Sağlık bilimleri</option><option value="science">Fen bilimleri</option><option value="social">Sosyal bilimler</option><option value="personal">Kişisel</option></select><select id="coreFilter" onchange="YDS.renderCore()"><option value="">Tüm durumlar</option><option value="Unseen">Görülmedi</option><option value="Exposed">Karşılaşıldı</option><option value="Learning">Öğreniliyor</option><option value="Fragile">Kırılgan</option><option value="Reviewing">Tekrarda</option><option value="Solid">Sağlam</option><option value="Lapsed">Unutuldu</option></select><span class="muted small" id="coreCount"></span></div>
+    <div class="row" style="margin-top:12px"><input type="text" id="coreSearch" placeholder="Kelime veya anlam ara" oninput="YDS.renderCore()"><select id="coreLayer" aria-label="Kelime katmanı" onchange="YDS.renderCore()"><option value="core">CORE-1000</option><option value="extended">Genişletilmiş akademik</option><option value="health">Sağlık bilimleri</option><option hidden value="science">Fen bilimleri</option><option hidden value="social">Sosyal bilimler</option><option value="personal">Kişisel</option></select><select id="coreFilter" onchange="YDS.renderCore()"><option value="">Tüm durumlar</option><option value="Unseen">Görülmedi</option><option value="Exposed">Karşılaşıldı</option><option value="Learning">Öğreniliyor</option><option value="Fragile">Kırılgan</option><option value="Reviewing">Tekrarda</option><option value="Solid">Sağlam</option><option value="Lapsed">Unutuldu</option></select><span class="muted small" id="coreCount"></span></div>
     <div id="coreTable" style="margin-top:10px;max-height:560px;overflow:auto"></div>
   </div>
   <div class="card">
@@ -303,6 +302,7 @@ summary{cursor:pointer}
       <label>Standart günlük dakika</label><br>
       <input id="minutesSetting" type="number" min="30" max="180" step="5">
       <button class="ghost" onclick="YDS.saveSettings()">Kaydet</button>
+      <div class="row" style="margin-top:10px"><label class="muted small" for="studyModeSelect">Çalışma modu</label><select id="studyModeSelect" onchange="YDS.setStudyMode(this.value)"><option value="">Otomatik</option><option value="foundation">Temel</option><option value="development">Gelişim</option><option value="exam">Sınava hazırlık</option><option value="maintenance">Koruma</option></select></div>
       <hr>
       <h3>Sınav hedefleri</h3>
       <div id="goalList"></div>
@@ -359,7 +359,7 @@ window.YDS_CONTENT={"version":"2026.11.22.2","generatedAt":"2026-11-22","questio
 <script src="core1000.js?v=43344811febb" integrity="sha256-QzRIEf67bpQNgxmoQ0rwte38PsEmNUHCeI3KdPOxSHo="></script>
 <script src="lex-engine.js?v=bec7634f6c95" integrity="sha256-vsdjT2yViVFL90DSfppMuY6AC7r1ja/ShXo3FpGDpqU="></script>
 <script src="teacher-engine.js?v=d3cf687dd4b7" integrity="sha256-089ofdS3vtRpls3upOzLU5LJTOIrXFXUn7D8rORFmSU="></script>
-<script src="exam-profiles.js?v=78a2f9f4317f" integrity="sha256-eKL59DF/Y1BMk86Yo2t6j82sqY2QXKtbqLmwwIW+mrE="></script>
+<script src="exam-profiles.js?v=d7a1ef0a6b6c" integrity="sha256-16HvCmts1+p0OP3NLXMQxEiWQvvABEPRsfHq9ni0ElU="></script>
 <script src="grammar-modules.js?v=7b7462ce9ab2" integrity="sha256-e3RizpqyBrNY2lzyRFsUqrdOucdk9SN5NKxjcish4D4="></script>
 <script src="bank-2027.js?v=6c32f6f7f838" integrity="sha256-bDL29/g4mOuxCcZhu3udsBUCziZkAu9Xlb6qMSQMRKw="></script>
 <script src="drive-backup.js?v=7d00744bd236" integrity="sha256-fQB0S9I2TwdquXp6ORiDoVSYXpqXS76yqozbVtAEudM="></script>
@@ -382,7 +382,7 @@ const LS_BACKUP="yds19-state-backup-v1";
 const LS_PREIMPORT="yds19-preimport-backup";
 const LS_PREV2="yds19-prev2-snapshot-v1";
 const OPEN_TIMEOUT_MS=10000;
-const APP_VERSION="2026.12.26.E";
+const APP_VERSION="2026.12.26.F";
 const PROGRESS_KIND="YDS19_PROGRESS_V1",PROGRESS_KIND_V2="YDS19_PROGRESS_V2",PACK_KIND="YDS_CONTENT_PACK_V2";
 const ACCEPTED_SCHEMAS=[1];
 // Aktif hedef sınav. ÖSYM takvimi: e-YDS 2027/1 İngilizce, 16.01.2027, başvuru 04–07.01.2027.
@@ -1629,7 +1629,7 @@ function chooseQuestion(s0=state,focus=null){
  const cont=groupNext(s0);
  if(cont&&(!(focus&&(focus.type||focus.module||focus.review))||focus.type===T2.typeIdOf(cont))){s0.current.mode=mode;return cont}
  let pool=selectableQuestions().filter(q=>!q.pid||q.n===1||(focus&&focus.review&&dueQuestion(q)));
- // Sınav profili yalnız yeni ve karma soruların seçimini etkiler; tekrarlar ve öğrenme kayıtları bütün profillerde ortaktır.
+ // Ortak müfredat yalnız yeni ve karma soruların seçimini etkiler; tekrarlar ve öğrenme kayıtları değişmez.
  const pf=EX?activeProfile():null;
  if(pf&&!(focus&&(focus.type||focus.module||focus.review))){const sub=pool.filter(q=>pf.questionTypes.includes(T2.typeIdOf(q))||dueQuestion(q));if(sub.length>=60)pool=sub}
  const ff=focusFilter(focus);
@@ -1659,7 +1659,7 @@ function chooseQuestion(s0=state,focus=null){
   if(mode==="Tekrar"&&due)s+=12;
   if(rems.some(r=>remediationMatch(r,q)))s+=20; // aynı kavram / aynı lexical hedef, FARKLI stem
   if(h.seen===0)s+=4;
-  if(pf&&pf.examDomain!=="general"&&EX.inDomain(q.topic,pf.examDomain))s+=5;
+  if(pf&&h.seen===0&&EX.inDomain(q.topic,pf.examDomain))s+=2.5; // yeni sorularda sağlık konuları öne çıkar, genel akademik konular da sürer
   if(h.seen>=2)s-=h.seen*2.2;
   s+=weak(q.grammar||"")*1.4;
   if(recentTypes.includes(q.type))s-=9;
@@ -2218,11 +2218,11 @@ function renderDashboard(){
  document.getElementById("todayBlocks").innerHTML=blocks().map(([n,m])=>`<div class="teach"><b>${safe(n)}</b> — ${m} dk</div>`).join("");
  const rng=(from,to)=>from===to?fmt(from):`${fmt(from)}–${fmt(to)}`,open=(state.goals||[]).filter(g=>EX&&EX.OPEN.includes(g.status)).sort(EX?EX.byPriority:undefined);
  document.getElementById("calendarInfo").innerHTML=open.map(g=>{const n=g.date?daysBetween(today(),g.date):null,app=g.applicationEnd&&today()<=g.applicationEnd;
-  return `<div class="teach"><b>${safe(g.name)}</b> <span class="pill ${g.status==="Active"?"green":""}">${EX.STATUS[g.status]}</span><br><span class="small">${g.date?`${fmt(g.date)} • ${n} gün`:"tarih yok"} • hedef ${g.targetScore}</span>${app?`<br><span class="small"><b>Başvuru:</b> ${rng(g.applicationStart||g.applicationEnd,g.applicationEnd)}</span>`:""}</div>`}).join("")||'<div class="muted">Tarihli hedef yok; program genel akademik İngilizceye göre çalışır.</div>';
+  return `<div class="teach"><b>${safe(g.name)}</b> <span class="pill ${g.status==="Active"?"green":""}">${EX.STATUS[g.status]}</span><br><span class="small">${g.date?`${fmt(g.date)} • ${n} gün`:"tarih yok"} • hedef ${g.targetScore}</span>${app?`<br><span class="small"><b>Başvuru:</b> ${rng(g.applicationStart||g.applicationEnd,g.applicationEnd)}</span>`:""}</div>`}).join("")||'<div class="muted">Tarihli hedef yok; ortak müfredat tarihsiz sürer.</div>';
  const past=(state.goals||[]).filter(g=>g.passed&&g.result==null&&g.status==="Archived").slice(-1)[0];
  byEl("postExam").classList.toggle("hidden",!(past||left!==null&&left<0));
  if(past)setHtml("postExam",`<b>${safe(past.name)} tarihi geçti.</b> Girdiysen puanını yaz; girmediysen hiçbir şey yapman gerekmez. Bütün kayıtların korunur ve çalışma devam eder. <div class="row" style="margin-top:8px"><input id="goalResultInput" type="number" min="0" max="100" aria-label="Sınav puanı"><button class="ghost" onclick="YDS.saveGoalResult('${safe(past.id)}')">Puanı kaydet</button></div>`);
- if(EX){const p=activeProfile(),sel=byEl("profileSelect");sel.innerHTML=Object.values(EX.PROFILES).map(x=>`<option value="${x.id}"${x.id===p.id?" selected":""}>${safe(x.label)}</option>`).join("");byEl("studyModeSelect").value=state.studyMode||""}
+ if(EX){renderCurriculum();byEl("studyModeSelect").value=state.studyMode||""}
  document.getElementById("resultScoreInput").value=state.scoreResult??"";
  document.getElementById("resultSaved").textContent=state.scoreResult!=null?`Kayıtlı puan: ${state.scoreResult}. Adaptif ağırlıklar sonuç sonrası fazda bunu dikkate alır.`:"Henüz sonuç girilmedi."
 }
@@ -2393,7 +2393,9 @@ function coreStats(){
  return {by,solid:by.Solid,layerNew:LEX.newLayer(h,activeLayers(LEX.newList(h).length)).list.length,due:LEX.dueList(h,today(),1e9).length,uncalibrated:LEX.units.filter(u=>!h[u.id]||(!h[u.id].cal&&!h[u.id].seen&&!h[u.id].intro)).length,newAvailable:LEX.newList(h).length}
 }
 // CORE-1000'e eşlik eden katmanlar: kişisel kelimeler her zaman, alan kelimeleri YÖKDİL profilinde, genişletilmiş liste çekirdek ilerledikçe.
-function activeLayers(coreLeft){const dom=EX?activeProfile().examDomain:"general";return ["personal",...(dom!=="general"?[dom]:[]),...(coreLeft<300?["extended",...["health","science","social"].filter(x=>x!==dom)]:[])]}
+function activeLayers(coreLeft){return ["personal","health",...(coreLeft<300?["extended"]:[])]}
+// Fen ve sosyal katmanı yeni kelime vermez; daha önce çalışılmış kelimesi varsa görünür ve tekrarı sürer.
+const shownLayers=()=>Object.keys(LAYERS).filter(k=>!["science","social"].includes(k)||LEX.more.some(u=>u.layer===k&&lexStatus(u.id)!=="Unseen"));
 function selectLex(d,mode){
  const day=today(),prev=d.lexCurrent&&d.lexCurrent.lexId,evs=lexEvents();
  const recent=reviews.filter(e=>e.lexId).slice(-4).map(e=>e.topic);
@@ -2550,7 +2552,20 @@ function lessonNeeded(d,q){
 
 // ---------- Sınav hedefleri ve profil ----------
 const activeGoal=(s=state)=>(s.goals||[]).find(g=>g.id===s.activeGoalId&&g.status==="Active")||null;
-const activeProfile=(s=state)=>{const g=activeGoal(s);return EX.profileOf(g?g.profile:s.examProfile||"academic")};
+// Çalışma planı tek ortak müfredattır; etkin hedef yalnız tarihi, hedef puanı ve tam denemenin biçimini belirler.
+const activeProfile=()=>EX.COMMON;
+const goalProfile=(s=state)=>{const g=activeGoal(s);return EX.SELECTABLE[g&&g.profile]||EX.SELECTABLE.eyds};
+function curriculum(){
+ const st=learningStats(),n={};for(const q of content.questions){const m=T2.moduleIdOf(q);if(m&&!content.retired[q.id])n[m]=(n[m]||0)+1}
+ return EX.curriculumStatus(id=>T2.measure(st.mod[id]||[]),id=>n[id]||0)
+}
+function renderCurriculum(){
+ if(!MODULES_OK)return;
+ const c=curriculum(),u=c.current;
+ setHtml("curriculumBox",`<b>Müfredat: ${safe(EX.COMMON.label)}</b><br>${u?`<span class="small">Ünite ${u.n}/${c.total}: <b>${safe(u.title)}</b>. ${u.parts.map(p=>`${safe(moduleTitle(p.id))} ${p.done?"✓":`${Math.min(p.answered,p.need)}/${p.need}`}`).join(", ")}</span>`:'<span class="small">Bütün üniteler tamamlandı. Plan zayıf alanlarına ve tekrara göre sürüyor.</span>'}
+ <div class="bar" style="margin-top:6px"><span style="width:${c.done*100/c.total}%"></span></div>
+ <details style="margin-top:6px"><summary class="small">Bütün üniteler (${c.done}/${c.total} tamamlandı)</summary>${c.units.map(x=>`<div class="small${x.done?" muted":""}" style="margin-top:4px">${x.done?"✓":x===u?"➜":"•"} ${x.n}. ${safe(x.title)}<span class="muted"> • ${x.types.map(t=>safe(T2.TYPES[t].label)).join(", ")}</span></div>`).join("")}<div class="small muted" style="margin-top:6px">CORE-1000 ve sağlık kelimeleri her gün bütün ünitelerle birlikte sürer.</div></details>`)
+}
 function studyMode(recentAcc){
  const w=GRAM.modules.filter(m=>{const x=T2.measure(learningStats().mod[m.id]||[]);return x.level==="weak"}).length;
  if(recentAcc===undefined){const r=reviews.filter(e=>isEvidence(e)&&e.day>=addDays(today(),-5)).slice(-60);recentAcc=r.length>=15?r.filter(e=>e.ok).length/r.length:null}
@@ -2587,20 +2602,11 @@ async function saveGoal(g){
 }
 const setGoalStatus=(id,status)=>{const g=goalById(id);return g?saveGoal({...g,status}):{ok:false}};
 async function setGoalResult(id,score){const g=goalById(id);if(!g)return {ok:false};const x=score===""||score==null?null:Number(score);if(x!=null&&!(x>=0&&x<=100)){alert("0–100 arası puan gir.");return {ok:false}}return saveGoal({...g,result:x,status:x!=null&&g.date&&g.date<=today()?"Completed":g.status})}
-// Profil değiştirmek hiçbir öğrenme kaydına dokunmaz: açık hedefi varsa o etkinleşir, yoksa tarihsiz çalışılır.
-async function selectProfile(id){
- if(!EX.PROFILES[id])return {ok:false};
- const r=await userCommit(()=>commitState(d=>{
-  const g=d.goals.filter(x=>x.profile===id&&EX.OPEN.includes(x.status)).sort(EX.byPriority)[0];
-  if(g){d.goals=EX.activate(d.goals,g.id);d.activeGoalId=g.id;d.examProfile=null}
-  else{d.goals=EX.activate(d.goals,null);d.activeGoalId=null;d.examProfile=id}
-  syncGoal(d);if(d.session&&!d.session.finishedAt)d.session=null
- },{rebase:true}));
- goalEditId=null;renderAll();return r
-}
 async function setStudyMode(m){await commitSetting(d=>{d.studyMode=EX.MODES[m]?m:null;if(d.session&&d.session.pos<=0)d.session=null})}
 function fillGoalForm(g){
- byEl("targetProfile").value=g.profile;byEl("targetName").value=g.name||"";byEl("targetDate").value=g.date||"";byEl("targetAppStart").value=g.applicationStart||"";byEl("targetAppEnd").value=g.applicationEnd||"";
+ const sel=byEl("targetProfile");sel.querySelector("[data-old]")?.remove();
+ if(EX.PROFILES[g.profile]&&!EX.SELECTABLE[g.profile])sel.insertAdjacentHTML("beforeend",`<option data-old value="${safe(g.profile)}">${safe(EX.profileOf(g.profile).label)} (eski hedef)</option>`); // eski hedefin türü sessizce değişmez
+ sel.value=g.profile;byEl("targetName").value=g.name||"";byEl("targetDate").value=g.date||"";byEl("targetAppStart").value=g.applicationStart||"";byEl("targetAppEnd").value=g.applicationEnd||"";
  byEl("targetScoreInput").value=g.targetScore??80;byEl("targetPriority").value=String(g.priority||2);byEl("targetStatus").value=g.status||"Planned"
 }
 function editGoal(id){goalEditId=id;fillGoalForm(goalById(id));renderGoals();byEl("targetName").focus()}
@@ -2612,13 +2618,13 @@ const dmy=x=>x?`${x.slice(8,10)}.${x.slice(5,7)}.${x.slice(0,4)}`:"tarih yok";
 function renderGoals(){
  if(!EX||!byEl("goalList"))return;
  const act=activeGoal(),opt=(o,v)=>Object.entries(o).map(([k,t])=>`<option value="${k}"${k===v?" selected":""}>${safe(t.label||t)}</option>`).join("");
- if(!byEl("targetProfile").options.length){byEl("targetProfile").innerHTML=opt(EX.PROFILES);byEl("targetStatus").innerHTML=opt(EX.STATUS)}
- setHtml("calendarPick",'<option value="">ÖSYM takviminden seç…</option>'+EX.CALENDAR.filter(c=>c.date>today()).flatMap(c=>c.profiles.map(p=>`<option value="${c.id}|${p}">${dmy(c.date)} • ${safe(c.name)}${c.profiles.length>1?" "+safe(EX.profileOf(p).label.replace("YÖKDİL ","")):""}</option>`)).join(""));
+ if(!byEl("targetProfile").options.length){byEl("targetProfile").innerHTML=opt(EX.SELECTABLE);byEl("targetStatus").innerHTML=opt(EX.STATUS)}
+ setHtml("calendarPick",'<option value="">ÖSYM takviminden seç…</option>'+EX.CALENDAR.filter(c=>c.date>today()).flatMap(c=>c.profiles.filter(p=>EX.SELECTABLE[p]).map(p=>`<option value="${c.id}|${p}">${dmy(c.date)} • ${safe(c.name)}${c.profiles.length>1?" "+safe(EX.profileOf(p).label.replace("YÖKDİL ","")):""}</option>`)).join(""));
  const goals=[...(state.goals||[])].sort((a,b)=>(EX.OPEN.includes(b.status)-EX.OPEN.includes(a.status))||EX.byPriority(a,b));
  setHtml("goalList",goals.map(g=>`<div class="teach${g.id===goalEditId?" on":""}"><b>${safe(g.name)}</b> <span class="pill ${g===act||g.status==="Active"?"green":""}">${EX.STATUS[g.status]}</span><br><span class="small muted">${safe(EX.profileOf(g.profile).label)} • ${dmy(g.date)} • hedef ${g.targetScore??"—"}${g.applicationStart?` • başvuru ${dmy(g.applicationStart)}–${dmy(g.applicationEnd)}`:""}${g.result!=null?` • sonuç ${g.result}`:""}</span>
   <div class="row" style="margin-top:6px"><button class="ghost small" data-goal="edit" data-id="${safe(g.id)}">Düzenle</button>${g.status!=="Active"&&EX.OPEN.includes(g.status)&&(!g.date||g.date>=today())?`<button class="ghost small" data-goal="Active" data-id="${safe(g.id)}">Etkinleştir</button>`:""}${EX.OPEN.includes(g.status)?`<button class="ghost small" data-goal="Archived" data-id="${safe(g.id)}">Arşivle</button>`:""}</div></div>`).join("")||'<div class="muted">Henüz hedef yok. Tarihsiz de çalışabilirsin.</div>');
  byEl("goalList").onclick=e=>{const b=e.target.closest("[data-goal]");if(b)b.dataset.goal==="edit"?editGoal(b.dataset.id):setGoalStatus(b.dataset.id,b.dataset.goal)};
- if(goalEditId===null){const g=act;if(g)fillGoalForm(g);else fillGoalForm({profile:state.examProfile||"eyds",targetScore:state.targetScore||80,priority:1,status:"Active"})}
+ if(goalEditId===null){const g=act;if(g)fillGoalForm(g);else fillGoalForm({profile:"eyds",targetScore:state.targetScore||80,priority:1,status:"Active"})}
  byEl("goalFormTitle").textContent=goalEditId==="new"?"Yeni hedef":goalEditId?"Hedefi düzenle":act?"Etkin hedef":"Yeni hedef"
 }
 
@@ -2626,15 +2632,23 @@ function renderGoals(){
 function planInput(){
  const core=coreStats(),w=weakAreas(),day=today(),hist=Object.entries(state.daily).filter(([d])=>d<day).sort().slice(-1)[0];
  const recent=reviews.filter(e=>isEvidence(e)&&e.day>=addDays(day,-5)).slice(-60),names=Object.fromEntries(GRAM.modules.map(m=>[m.id,m.title]));
- const recentAcc=recent.length>=15?recent.filter(e=>e.ok).length/recent.length:null,mode=studyMode(recentAcc),band=EX.bandOf(daysToExam()),pf=activeProfile();
- return {minutes:dayMinutes(),daysLeft:daysToExam(),core,mode:mode.id,modeWhy:`${EX.MODES[mode.id].label} modu (${mode.why})`,newShare:band?band.newShare:mode.id==="foundation"?.17:mode.id==="maintenance"?.10:null,bandLabel:band&&band.label,
-  mixedLabel:pf.examType?`Karma ${pf.examType==="YÖKDİL"?"YÖKDİL":"YDS"}`:"Karma sorular",dueQuestions:dueGroupCount(),weakModules:w.modules.map(x=>x.id),weakTypes:w.types.map(x=>x.id),names,
+ const recentAcc=recent.length>=15?recent.filter(e=>e.ok).length/recent.length:null,mode=studyMode(recentAcc),band=EX.bandOf(daysToExam()),days=daysToExam(),cur=days!=null&&days>=0&&days<=7?null:curriculum().current; // son hafta müfredat değil, tekrar ve zayıf alan
+ const first=(a,l)=>[...a,...l.filter(x=>!a.includes(x))],todo=cur?cur.parts.filter(p=>!p.done).map(p=>p.id):[];
+ return {minutes:dayMinutes(),daysLeft:daysToExam(),core,mode:mode.id,modeWhy:(cur?`müfredat ünitesi ${cur.n}/${EX.CURRICULUM.length}: ${cur.title}; `:"")+`${EX.MODES[mode.id].label} modu (${mode.why})`,newShare:band?band.newShare:mode.id==="foundation"?.17:mode.id==="maintenance"?.10:null,bandLabel:band&&band.label,
+  mixedLabel:"Karma sınav soruları",dueQuestions:dueGroupCount(),weakModules:first(todo,w.modules.map(x=>x.id)),weakTypes:first(cur?cur.types:[],w.types.map(x=>x.id)),names,
   recentAcc,recentMinutes:hist&&hist[0]===addDays(day,-1)?hist[1].minutes||0:null,openErrors:state.errors.length,
   supply:selectableQuestions().reduce((m,q)=>{const k=!q.pid&&T2.moduleIdOf(q);if(k&&recentStemGap(keyOf(q))>=FRESH_STEM_GAP)m[k]=(m[k]||0)+1;return m},{})} // yakında görülmemiş soru sayısı: blok, konunun sorusundan uzun olmaz
 }
 const sessionToday=(s=state)=>s.session&&s.session.day===today()?s.session:null;
 const pauseSession=d=>d.session?{...d.session,paused:true}:null;
-function newSession(){const p=T2.buildPlan(planInput());return {id:newId(),day:today(),minutes:dayMinutes(),blocks:p.blocks,total:p.total,reason:p.reason,queue:T2.sequence(p.blocks),pos:-1,paused:false,finishedAt:null}}
+// Gün şıklı soruyla değil konu anlatımıyla başlar: ünitenin ilk dilbilgisi grubu öne alınır.
+function lessonFirst(blocks,queue){
+ const g=blocks.findIndex(b=>b.id==="grammar"),i=queue.indexOf(g);if(g<0||i<0)return queue;
+ let n=0;while(queue[i+n]===g&&n<3)n++;
+ return [...queue.slice(i,i+n),...queue.slice(0,i),...queue.slice(i+n)]
+}
+const PLAN_KIND="common-1";
+function newSession(){const p=T2.buildPlan(planInput());return {id:newId(),kind:PLAN_KIND,day:today(),minutes:dayMinutes(),blocks:p.blocks,total:p.total,reason:p.reason,queue:lessonFirst(p.blocks,T2.sequence(p.blocks)),pos:-1,paused:false,finishedAt:null}}
 // Oturumdaki bir sonraki uygulanabilir adımı taslağa yerleştirir.
 function advance(d,{skip=false}={}){
  const s=d.session;
@@ -2671,7 +2685,7 @@ async function startSession(restart=false){
  await rolloverGoals().catch(()=>{});
  const r=await userCommit(()=>commitState(d=>{
   d.freeFocus=null;const s=sessionToday(d);
-  if(s&&!restart&&!s.finishedAt){s.paused=false;if(d.activity==="done"){advance(d)}return}
+  if(s&&!restart&&!s.finishedAt&&s.kind===PLAN_KIND){s.paused=false;if(d.activity==="done"){advance(d)}return}
   d.session=newSession();if(!(d.activity==="question"&&d.current.phase==="question"&&d.current.qId))advance(d);
   else{d.session.pos=-1} // yarım kalan soru önce tamamlanır
  }));
@@ -2777,7 +2791,7 @@ let examShown=null;
 const examMs=()=>examShown==null?0:Math.min(20*60000,Date.now()-examShown);
 function examElapsed(x=state.exam){return (x?x.elapsed:0)+(x&&x.phase==="running"?examMs():0)}
 async function startExam(mode,arg=null){
- const pf=EX&&activeProfile(),dom=mode==="domain"?arg:pf&&pf.examDomain!=="general"?pf.examDomain:null;
+ const pf=EX&&(mode==="full"?EX.SELECTABLE[arg]||goalProfile():activeProfile()),dom=mode==="domain"?arg:pf&&pf.examDomain!=="general"?pf.examDomain:null;
  if(!MODULES_OK||!state)return;
  if(state.exam&&state.exam.phase==="running"&&!confirm("Yarım bir deneme var. Silinip yenisi başlatılsın mı?"))return;
  const e=T2.buildExam(selectableQuestions().filter(q=>!isLocal(q)),{mode,seenOf:q=>selectionExposure(keyOf(q)).seen,weakTypes:weakAreas().types.map(x=>x.id),profile:pf,typeId:mode==="type"?arg:null,domainOf:dom?q=>EX.inDomain(q.topic,dom):null});
@@ -2835,11 +2849,12 @@ function renderExam(){
  const x=state.exam;
  if(!x){
   const pf=activeProfile();
-  box.innerHTML=`<h2>Deneme</h2><p class="small muted">Profil: <b>${safe(pf.label)}</b>. ${Object.entries(pf.questionDistribution).map(([t,n])=>`${safe(T2.TYPES[t].label)} ${n}`).join(", ")}.${pf.officialSource.length?` Kaynak: ${pf.officialSource.map(o=>`<a href="${safe(o.url)}" target="_blank" rel="noopener" style="color:#8dc5ff">${safe(o.title)}</a>`).join("; ")} (${dmy(pf.verifiedAt)}).`:""} ${safe(pf.note||"")}</p><div class="grid two">${[["mini","Yaklaşık 22 soru, 50 dakika. Sınavındaki bütün türlerden kısa bir ölçüm."],["mixed","Yaklaşık 40 soru, 90 dakika. Yarım sınav uzunluğunda karma test."],["weak","En zayıf üç soru türünden yoğun test."],["full",`${pf.totalQuestions} soru, ${pf.duration} dakika. ${pf.examType||"YDS"} ile aynı soru sayısı, süre ve tür dağılımı.`]].map(([m,t])=>`<div class="note"><b>${EXAM_MODE[m]}</b><p class="small muted">${t}</p><button class="${m==="full"?"primary":"ghost"}" data-exam="${m}">Başlat</button></div>`).join("")}
+  const fmtOf=(p,name)=>`<details class="small muted"><summary>${name} biçimi ve kaynağı</summary>${Object.entries(p.questionDistribution).map(([t,n])=>`${safe(T2.TYPES[t].label)} ${n}`).join(", ")}. Kaynak: ${p.officialSource.map(o=>`<a href="${safe(o.url)}" target="_blank" rel="noopener" style="color:#8dc5ff">${safe(o.title)}</a>`).join("; ")} (${dmy(p.verifiedAt)}). ${safe(p.note||"")}</details>`,yk=EX.PROFILES.yokdil_health,yd=EX.PROFILES.eyds;
+  box.innerHTML=`<h2>Deneme</h2><div class="grid two">${[["mini","Yaklaşık 22 soru, 50 dakika. Bütün soru türlerinden kısa bir ölçüm."],["mixed","Yaklaşık 40 soru, 90 dakika. Yarım sınav uzunluğunda karma test."],["weak","En zayıf üç soru türünden yoğun test."],["domain","Sağlık konularından yaklaşık 25 soru.","health"],["full",`${yd.totalQuestions} soru, ${yd.duration} dakika, sınavla aynı tür dağılımı.${fmtOf(yd,"YDS")}`,"eyds"],["full",`${yk.totalQuestions} soru, ${yk.duration} dakika, sınavla aynı tür dağılımı.${fmtOf(yk,"YÖKDİL")}`,"yokdil_health"]].map(([m,t,a])=>`<div class="note"><b>${m==="domain"?"Sağlık alanı testi":a==="eyds"?"Tam YDS / e-YDS denemesi":a?"Tam YÖKDİL Sağlık denemesi":EXAM_MODE[m]}</b><div class="small muted" style="margin:8px 0">${t}</div><button class="${m==="full"?"primary":"ghost"}" data-exam="${m}" data-arg="${a||""}">Başlat</button></div>`).join("")}
    <div class="note"><b>Soru türü testi</b><p class="small muted">Tek türden yaklaşık 12 soru.</p><div class="row"><select id="examType" aria-label="Soru türü">${pf.questionTypes.map(t=>`<option value="${t}">${safe(T2.TYPES[t].label)}</option>`).join("")}</select><button class="ghost" id="examTypeGo">Başlat</button></div></div>
-   <div class="note"><b>Alan testi</b><p class="small muted">Seçtiğin bilim alanının konularından yaklaşık 25 soru.</p><div class="row"><select id="examDomain" aria-label="Alan">${Object.entries(EX.DOMAINS).map(([k,d])=>`<option value="${k}"${k===pf.examDomain?" selected":""}>${safe(d.label)}</option>`).join("")}</select><button class="ghost" id="examDomainGo">Başlat</button></div></div></div>
+  </div>
   <h3 style="margin-top:16px">Önceki sonuçlar</h3>${state.exams.length?[...state.exams].reverse().map(r=>`<details class="teach"><summary>${safe(r.day)} • ${safe(examTitle(r))} • ${r.correct}/${r.total} • tahmini ${r.score}</summary>${examResultHtml(r,false)}</details>`).join(""):'<div class="muted">Henüz deneme yok.</div>'}`;
-  box.querySelectorAll("[data-exam]").forEach(b=>b.onclick=()=>startExam(b.dataset.exam));byEl("examTypeGo").onclick=()=>startExam("type",byEl("examType").value);byEl("examDomainGo").onclick=()=>startExam("domain",byEl("examDomain").value);return
+  box.querySelectorAll("[data-exam]").forEach(b=>b.onclick=()=>startExam(b.dataset.exam,b.dataset.arg||null));byEl("examTypeGo").onclick=()=>startExam("type",byEl("examType").value);return
  }
  if(x.phase==="done"){box.innerHTML=examResultHtml(x.result?{...x.result,ms:x.elapsed}:{},true)+'<button class="primary" style="margin-top:14px" onclick="YDS.closeExam()">Kapat</button>';return}
  if(examShown==null)examShown=Date.now();
@@ -2858,7 +2873,7 @@ function renderExam(){
 }
 
 // ---------- Hedef sınav ----------
-const examName=()=>state.examName||activeProfile().label;
+const examName=()=>{const g=activeGoal();return state.examName||g&&(g.name||EX.profileOf(g.profile).label)||"Ortak müfredat"};
 async function setTarget(){
  const v=id=>byEl(id).value.trim()||null,edit=goalEditId&&goalEditId!=="new"?goalById(goalEditId):goalEditId===null?activeGoal():null;
  const r=await saveGoal({...(edit?{id:edit.id}:{}),profile:v("targetProfile"),name:v("targetName"),date:v("targetDate"),applicationStart:v("targetAppStart"),applicationEnd:v("targetAppEnd"),targetScore:Number(v("targetScoreInput")),priority:Number(v("targetPriority"))||2,status:v("targetStatus")||"Planned"});
@@ -2875,7 +2890,8 @@ function renderCore(){
  <div class="row"><button class="primary" onclick="YDS.startLex('review')">Kelime tekrarı</button><button class="ghost" onclick="YDS.startLex('new')">Yeni kelime öğren</button><button class="ghost" onclick="YDS.startCalibration()">Hızlı kalibrasyon</button></div>`);
  const q=normLex(byEl("coreSearch").value),f=byEl("coreFilter").value;
  const layer=byEl("coreLayer").value,LN={core:"CORE-1000",...LAYERS},pool=layer==="core"?LEX.units:LEX.more.filter(u=>u.layer===layer);
- setHtml("layerSummary",Object.keys(LAYERS).map(k=>{const us=LEX.more.filter(u=>u.layer===k),st=us.map(u=>lexStatus(u.id));return `<span class="pill">${safe(LN[k])}: ${us.length} kelime, ${st.filter(x=>x==="Solid").length} sağlam, ${st.filter(x=>x!=="Unseen"&&x!=="Solid").length} çalışılıyor</span>`}).join(""));
+ const vis=shownLayers();for(const o of byEl("coreLayer").options)o.hidden=o.value in LAYERS&&!vis.includes(o.value);
+ setHtml("layerSummary",vis.map(k=>{const us=LEX.more.filter(u=>u.layer===k),st=us.map(u=>lexStatus(u.id));return `<span class="pill">${safe(LN[k])}: ${us.length} kelime, ${st.filter(x=>x==="Solid").length} sağlam, ${st.filter(x=>x!=="Unseen"&&x!=="Solid").length} çalışılıyor</span>`}).join(""));
  const rows=pool.map(u=>({u,s:lexStatus(u.id)})).filter(r=>(!f||r.s===f)&&(!q||r.u.w.includes(q)||r.u.m.toLocaleLowerCase("tr").includes(q)));
  setHtml("coreCount",`${rows.length} kelime`);
  setHtml("coreTable",`<table><thead><tr><th>Kelime</th><th>Anlam</th><th>Durum</th><th>Sonraki</th></tr></thead><tbody>${rows.slice(0,200).map(({u,s})=>{const h=state.lexHistory[u.id];return `<tr><td><details><summary><b>${safe(u.w)}</b></summary>${lexCardHtml(u)}${lexSolidHtml(u.id)}${u.layer==="personal"?`<button class="ghost small" onclick="YDS.removePersonalWord('${safe(u.id)}')">Listeden çıkar</button>`:""}</details></td><td>${safe(u.m)}</td><td>${LX.STATUS_TR[s]}${h&&h.cal?`<br><span class="muted small">beyan: ${LX.CAL[h.cal]}</span>`:""}</td><td>${h&&h.due||"—"}</td></tr>`}).join("")}</tbody></table>${rows.length>200?'<p class="muted small">İlk 200 satır gösteriliyor; arama veya filtre kullan.</p>':""}`)
@@ -3067,7 +3083,7 @@ async function init(){
  setupAppUpdate();
  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;const b=document.getElementById("installBtn");b.hidden=false;b.onclick=async()=>{await installPrompt.prompt();installPrompt=null;b.hidden=true}});
 }
-window.YDS={startSession,startLex,lexStart,answerLex,rateLex,startCalibration,saveCalibration,skipActivity,backToQuestions,setErrorType,startExam,examPick,examGo,finishExam,closeExam,setTarget,saveGoal,setGoalStatus,setGoalResult,selectProfile,setStudyMode,newGoal,editGoal,switchTab,reportQuestion,undoReport,downloadReports,addPersonalWord,removePersonalWord,addPersonalFromForm,openReading,saveSummary,solveReading,applyAppUpdate,checkAppUpdate,setPlanMinutes,renderCore,
+window.YDS={startSession,startLex,lexStart,answerLex,rateLex,startCalibration,saveCalibration,skipActivity,backToQuestions,setErrorType,startExam,examPick,examGo,finishExam,closeExam,setTarget,saveGoal,setGoalStatus,setGoalResult,setStudyMode,newGoal,editGoal,switchTab,reportQuestion,undoReport,downloadReports,addPersonalWord,removePersonalWord,addPersonalFromForm,openReading,saveSummary,solveReading,applyAppUpdate,checkAppUpdate,setPlanMinutes,renderCore,
  practiceModule:m=>practice({module:m}),practiceType:t=>practice({type:t}),startTeacher,setDayMode,saveResult,saveSettings,showQuestion,answer,setConfidence,nextTask,retryTask,checkTaskContent,skipTask,exportProgress,driveBackup,driveList,driveRestore,driveDisconnect,importProgress,resetAll,importPack,syncFeed,syncContent,restoreLatestBackup,restoreBackup,rollbackContentPack,adoptRecovery,saveGoalResult:saveGoalResultFromDashboard,ui};
 // Test kancaları: yalnızca okuma/çağırma; uygulama davranışını değiştirmez.
 window.YDS.__test={getState:()=>state,getReviews:()=>reviews,save,migrateA,needsMigrationA,validateProgressFile,applyImportedProgress,
@@ -3076,7 +3092,7 @@ window.YDS.__test={getState:()=>state,getReviews:()=>reviews,save,migrateA,needs
  DYNAMIC_GENERATION_ENABLED,INVALID_QUESTION_IDS,AUDIT_FAILED_STEMS,chooseQuestion,currentQuestion,ensureCurrentQuestion,resolveTask,isInvalidQuestion,findQuestion,phase,daysToExam,modeMix,backlogState,keyOf,recentStemGap,dueGroupCount,performanceSplit,
  allQuestions,getContent:()=>content,getManifest:()=>manifest,getContentConflicts:()=>contentConflicts,validateContentPack,mergeContentPack,installContentPack,parseVersion,compareVersions,checksumOf,
  writeBackup,latestBackup,getBackup,buildExport,buildCheckpoint,canonicalizeReviews,migrationReport:()=>migrationReport,mode:()=>appMode,recovery:()=>recovery,loadSource:()=>stateLoadSource,health:()=>healthStatus()[0],
- get LEX(){return LEX},LG,localQuestion,questionMeta,periodStats,passageQuestions,readingList,localToday,LX,T2,BANK,GRAM,MODULES_OK,lexStatus,lexEvents,coreStats,weakAreas,learningStats,planInput,newSession,isReported,reportList,validatePackQa,syncManifest,contentSync:()=>contentSync,LAYERS,autoBackup,autoSettled:()=>autoJob,autoState:()=>auto,backupIndex:()=>backupIndex,activeGoal,activeProfile,studyMode,rolloverGoals,EX,lessonOf,examElapsed,errorCounts,
+ get LEX(){return LEX},LG,localQuestion,questionMeta,periodStats,passageQuestions,readingList,localToday,LX,T2,BANK,GRAM,MODULES_OK,lexStatus,lexEvents,coreStats,weakAreas,learningStats,planInput,newSession,isReported,reportList,validatePackQa,syncManifest,contentSync:()=>contentSync,LAYERS,autoBackup,autoSettled:()=>autoJob,autoState:()=>auto,backupIndex:()=>backupIndex,activeGoal,activeProfile,curriculum,studyMode,rolloverGoals,EX,lessonOf,examElapsed,errorCounts,
  checkForeign,APP_VERSION,ACTIVE_EXAM,init:()=>initDone};
 const initDone=init().catch(e=>{console.error(e);banner("Uygulama başlatılamadı; kayıtlarına dokunulmadı: "+e.message)});
 })();

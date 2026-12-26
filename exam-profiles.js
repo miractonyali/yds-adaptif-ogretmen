@@ -25,6 +25,43 @@ const PROFILES={
  yokdil_social:yok("social","YÖKDİL Sosyal Bilimler","ÖSYM YÖKDİL 2026/1 İngilizce Sosyal Bilimler testi","https://dokuman.osym.gov.tr/pdfdokuman/2026/YOKDIL-1/ingsosbil08032026.pdf"),
  academic:{examType:null,examDomain:"general",label:"Genel akademik İngilizce",questionDistribution:YDS_DIST,readingGroup:4,duration:180,totalQuestions:80,scoringRules:SCORING,targetScore:80,officialSource:[],verifiedAt:null,note:"Bir sınava bağlı değildir. Uzun deneme YDS biçimini kullanır."}};
 for(const [id,p] of Object.entries(PROFILES)){p.id=id;p.questionTypes=Object.keys(p.questionDistribution)}
+// Eski kayıtlardaki hedefler okunabilsin diye tanımlı kalan, artık seçilemeyen profiller.
+const RETIRED=["yokdil_science","yokdil_social","academic"];
+const SELECTABLE=Object.fromEntries(Object.entries(PROFILES).filter(([id])=>!RETIRED.includes(id)));
+
+// ---------- Ortak müfredat: YÖKDİL Sağlık, e-YDS ve YDS ----------
+// Sınavların türleri büyük ölçüde aynıdır; dağılım iki biçimin ortalamasıdır ve yalnız çalışma ağırlığı için kullanılır (tam denemeler gerçek biçimi kullanır).
+const blend=(a,b)=>Object.fromEntries([...new Set([...Object.keys(a),...Object.keys(b)])].map(t=>[t,((a[t]||0)+(b[t]||0))/2]));
+const COMMON={id:"common",examType:null,examDomain:"health",label:"YÖKDİL Sağlık, e-YDS ve YDS",questionDistribution:blend(YDS_DIST,YOKDIL_DIST),readingGroup:4,duration:180,totalQuestions:80,scoringRules:SCORING,targetScore:80,officialSource:[],verifiedAt:"2026-12-26",note:""};
+COMMON.questionTypes=Object.keys(COMMON.questionDistribution);
+const U=(title,modules,types)=>({title,modules,types});
+const CURRICULUM=[
+ U("Temel zamanlar",["tense-present","tense-past"],["completion"]),
+ U("Perfect zamanlar",["tense-present-perfect","tense-past-perfect"],["cloze"]),
+ U("Gelecek zaman ve zaman uyumu",["tense-future","tense-agreement"],["en_tr"]),
+ U("Özne–fiil uyumu ve used to",["sv-agreement","used-to"],["tr_en"]),
+ U("Zıtlık, neden ve sonuç bağlaçları",["conj-contrast","conj-cause-result"],["paragraph"]),
+ U("Amaç ve ekleme bağlaçları",["conj-purpose","conj-addition"],["irrelevant"]),
+ U("Zarf ve isim cümlecikleri",["adverbial-clauses","noun-clauses"],["reading"]),
+ U("Edilgen ve ettirgen yapılar",["passive","causative"],["restatement"]),
+ U("Modallar",["modals","modal-perfect"],["dialogue"]),
+ U("Koşul cümleleri",["conditionals","mixed-conditionals"],["cloze"]),
+ U("Sıfat cümlecikleri",["relative","reduced-relative"],["completion"]),
+ U("Ortaçlar, gerund ve infinitive",["participle","gerund-infinitive"],["reading"]),
+ U("Nicelik sözcükleri ve belirteçler",["quantifiers","determiners"],["en_tr"]),
+ U("Karşılaştırma ve zamirler",["comparison","pronouns"],["tr_en"]),
+ U("Edatlar",["prepositions","dependent-prepositions"],["paragraph"]),
+ U("Devrik ve paralel yapılar",["inversion","parallel"],["irrelevant"])];
+const UNIT_NEED=5,UNIT_MAX=12;
+/* Konum ayrıca kaydedilmez; cevap geçmişinden hesaplanır. measureOf(kind,id) → {answered,recentAcc}; available(id) → konudaki soru sayısı.
+   Konu, yeterli farklı soru doğru oranla çözülünce biter. Zorlanılan konu müfredatı kilitlemez: 12 sorudan sonra geçilir, zayıf alan ve tekrar planı sürdürür. */
+function curriculumStatus(measureOf,available=()=>Infinity){
+ const units=CURRICULUM.map((u,i)=>{
+  const parts=u.modules.map(id=>{const m=measureOf(id),need=Math.min(UNIT_NEED,Math.max(1,available(id)));
+   return {id,answered:m.answered,need,done:m.answered>=UNIT_MAX||m.answered>=need&&m.recentAcc>=.6||m.answered>=available(id)&&m.answered>0}});
+  return {...u,n:i+1,parts,done:parts.every(x=>x.done)}});
+ return {units,total:units.length,done:units.filter(u=>u.done).length,current:units.find(u=>!u.done)||null}
+}
 const profileOf=id=>PROFILES[id]||PROFILES.academic;
 const inDomain=(topic,domain)=>domain==="general"||!DOMAINS[domain]||DOMAINS[domain].topics.includes(topic);
 const domainsOf=topic=>Object.keys(DOMAINS).filter(d=>DOMAINS[d].topics.includes(topic));
@@ -93,5 +130,5 @@ function studyMode({days=null,override=null,answered=0,recentAcc=null,solid=0,we
  return {id:"development",auto:true,why:"temel ölçümler tamam"}
 }
 const examDue=(days,lastExamGap,mode)=>{const b=bandOf(days),every=b?b.examEvery:mode==="maintenance"?30:mode==="foundation"?null:21;return every!=null&&(lastExamGap==null||lastExamGap>=every)};
-return {PROFILES,DOMAINS,CALENDAR,CALENDAR_SOURCE,STATUS,OPEN,MODES,BANDS,profileOf,inDomain,domainsOf,profileFromName,goalsFromLegacy,validateGoal,rollover,activate,byPriority,bandOf,studyMode,examDue}
+return {PROFILES,SELECTABLE,COMMON,CURRICULUM,curriculumStatus,DOMAINS,CALENDAR,CALENDAR_SOURCE,STATUS,OPEN,MODES,BANDS,profileOf,inDomain,domainsOf,profileFromName,goalsFromLegacy,validateGoal,rollover,activate,byPriority,bandOf,studyMode,examDue}
 });
