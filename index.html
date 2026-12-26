@@ -333,6 +333,18 @@ summary{cursor:pointer}
       <button class="danger" style="margin-top:18px" onclick="YDS.resetAll()">Tüm ilerlemeyi sıfırla</button>
     </div>
     <div class="card">
+      <h2>Google Drive yedeği</h2>
+      <div id="driveInfo" class="small muted"></div>
+      <div class="row" id="driveActions" style="margin-top:10px">
+        <button class="primary" id="driveBackupBtn" onclick="YDS.driveBackup()">Drive'a bağlan ve yedekle</button>
+        <button class="ghost" id="driveListBtn" onclick="YDS.driveList()">Drive yedeklerini göster</button>
+        <button class="ghost hidden" id="driveOffBtn" onclick="YDS.driveDisconnect()">Bağlantıyı kes</button>
+      </div>
+      <div id="driveStatus" class="small" role="status" style="margin-top:8px"></div>
+      <div id="driveList"></div>
+      <p class="small muted"><a href="gizlilik.html" style="color:#8cc4ff">Gizlilik ve kullanım koşulları</a></p>
+    </div>
+    <div class="card">
       <h2>Kayıt sağlığı</h2>
       <div id="storageHealth"></div>
     </div>
@@ -350,6 +362,7 @@ window.YDS_CONTENT={"version":"2026.11.22.2","generatedAt":"2026-11-22","questio
 <script src="exam-profiles.js?v=78a2f9f4317f" integrity="sha256-eKL59DF/Y1BMk86Yo2t6j82sqY2QXKtbqLmwwIW+mrE="></script>
 <script src="grammar-modules.js?v=7b7462ce9ab2" integrity="sha256-e3RizpqyBrNY2lzyRFsUqrdOucdk9SN5NKxjcish4D4="></script>
 <script src="bank-2027.js?v=6c32f6f7f838" integrity="sha256-bDL29/g4mOuxCcZhu3udsBUCziZkAu9Xlb6qMSQMRKw="></script>
+<script src="drive-backup.js?v=7d00744bd236" integrity="sha256-fQB0S9I2TwdquXp6ORiDoVSYXpqXS76yqozbVtAEudM="></script>
 <script src="local-generator.js?v=1b7782f9ba34" integrity="sha256-G3eC+bo00Vv5EH4Er45OFb9waa8FqEHe3W7QusCNxGA="></script>
 <script>
 
@@ -369,7 +382,7 @@ const LS_BACKUP="yds19-state-backup-v1";
 const LS_PREIMPORT="yds19-preimport-backup";
 const LS_PREV2="yds19-prev2-snapshot-v1";
 const OPEN_TIMEOUT_MS=10000;
-const APP_VERSION="2026.12.26.D";
+const APP_VERSION="2026.12.26.E";
 const PROGRESS_KIND="YDS19_PROGRESS_V1",PROGRESS_KIND_V2="YDS19_PROGRESS_V2",PACK_KIND="YDS_CONTENT_PACK_V2";
 const ACCEPTED_SCHEMAS=[1];
 // Aktif hedef sınav. ÖSYM takvimi: e-YDS 2027/1 İngilizce, 16.01.2027, başvuru 04–07.01.2027.
@@ -866,7 +879,7 @@ function autoBackup(reason,{refresh=false}={}){
   if(same.length)await runTx([S_BACKUPS],"readwrite",({store})=>same.forEach(b=>store(S_BACKUPS).delete(b.id))); // önce yenisi yazılır ve doğrulanır, sonra aynı günün eskisi silinir
   if(!wk||weekOf(localDay(wk.createdAt))!==weekOf(day))await writeBackup("weekly");
   await refreshBackupIndex();Object.assign(auto,{ok:true,at:new Date().toISOString(),reason})
- }).catch(e=>{Object.assign(auto,{ok:false,reason:"Otomatik yedek alınamadı: "+errText(e)})}).then(()=>renderHealth())
+ }).catch(e=>{Object.assign(auto,{ok:false,reason:"Otomatik yedek alınamadı: "+errText(e)})}).then(()=>{renderHealth();driveAuto()})
 }
 function getBackup(id){return runTx([S_BACKUPS],"readonly",({store,set})=>{store(S_BACKUPS).get(id).onsuccess=e=>set(e.target.result)})}
 async function latestBackup(kind){
@@ -931,6 +944,58 @@ async function buildExport(level="full"){
  const plain=clone(out);plain.checksum=await checksumOf(plain);
  return plain
 }
+// ---------- Google Drive yedeği ----------
+// Google Auth Platform'daki web istemcisinin kimliği (gizli değildir). Boşken Drive bölümü kapalıdır.
+const DRIVE_CLIENT_ID="192329126381-05sb2d0dv3e2qgti4ml6lrvofdoflvue.apps.googleusercontent.com",LS_DRIVE="yds19-drive-v1";
+const drive=DRIVE_CLIENT_ID&&window.YDS_DRIVE?YDS_DRIVE.create({clientId:DRIVE_CLIENT_ID}):null;
+let driveBusy=false,driveFiles=[];
+const driveMeta=()=>parseJSON(lsGet(LS_DRIVE))||{};
+const setDriveMeta=m=>{try{localStorage.setItem(LS_DRIVE,JSON.stringify(m))}catch(e){}};
+const driveSay=m=>{document.getElementById("driveStatus").textContent=m};
+// Kayıt son Drive yedeğinden bu yana değişti ve bir günü geçti mi?
+const driveIsStale=()=>{const m=driveMeta();return !!(drive&&m.connected&&state&&reviews.length&&m.count!==reviews.length&&Date.now()-Date.parse(m.at||0)>20*3600000)};
+function renderDrive(){
+ const m=driveMeta(),el=id=>document.getElementById(id),off=!drive||appMode!=="normal"||driveBusy;
+ el("driveActions").classList.toggle("hidden",!drive);
+ el("driveInfo").textContent=!drive?"Henüz etkin değil. Şimdilik \"Tam yedek indir\" düğmesini kullan.":
+  (m.at?`Son Drive yedeği: ${fmtTime(m.at)}, ${m.count} cevap kaydı. `:m.connected?"":"Yedeğin kendi Google Drive'ında durur; tarayıcı verileri silinse bile geri yüklenebilir. ")+
+  (m.connected?"Google izni açıkken çalışma sonunda kendiliğinden yedeklenir; izin süresi dolunca bir kez \"Şimdi yedekle\"ye basman gerekir.":"");
+ el("driveBackupBtn").textContent=m.connected?"Şimdi yedekle":"Drive'a bağlan ve yedekle";
+ for(const id of ["driveBackupBtn","driveListBtn","driveOffBtn"])el(id).disabled=off;
+ el("driveOffBtn").classList.toggle("hidden",!m.connected)
+}
+async function driveRun(fn,{quiet=false}={}){
+ if(!drive||driveBusy||!state||appMode!=="normal")return {ok:false};
+ driveBusy=true;renderDrive();
+ try{return {ok:true,...(await fn())}}
+ catch(e){if(!quiet||e.code!=="auth")driveSay(errText(e)+" İlerlemen bu cihazda duruyor.");return {ok:false,error:e.code||e.name}}
+ finally{driveBusy=false;renderDrive();renderHealth()}
+}
+async function driveUpload(){
+ await writeQueue.catch(()=>{});
+ const data=await buildExport("full");
+ if(!data.complete)throw new Error("Kayıt eksik göründüğü için Drive'a yüklenmedi.");
+ await drive.upload(JSON.stringify(data),{day:today(),lineage:String(data.state.createdAt||""),reviews:data.reviewCount});
+ setDriveMeta({connected:true,at:new Date().toISOString(),count:data.reviewCount});
+ driveSay(`Drive'a yedeklendi ve doğrulandı: ${data.state.answered} cevap.`)
+}
+const driveBackup=()=>driveRun(async()=>{driveSay("Google Drive'a yedekleniyor…");await drive.authorize();setDriveMeta({...driveMeta(),connected:true});await driveUpload()});
+// Pencere açmaz: yalnız izin hâlâ geçerliyse ve yeni cevap varsa çalışır.
+const driveAuto=()=>drive&&drive.hasToken()&&driveMeta().connected&&driveMeta().count!==reviews.length?driveRun(driveUpload,{quiet:true}):null;
+const driveList=()=>driveRun(async()=>{
+ driveSay("Drive yedekleri okunuyor…");await drive.authorize();setDriveMeta({...driveMeta(),connected:true});driveFiles=await drive.list();
+ driveSay(driveFiles.length?"":"Drive'da yedek bulunamadı.");
+ document.getElementById("driveList").innerHTML=driveFiles.map((f,i)=>`<div class="row small" style="margin-top:6px"><span>${safe(fmtTime(f.modifiedTime))} • ${Number((f.appProperties||{}).reviews)||0} cevap kaydı</span><button class="ghost" onclick="YDS.driveRestore(${i})">Geri yükle</button></div>`).join("")
+});
+const driveRestore=i=>driveRun(async()=>{
+ const f=driveFiles[i];if(!f)return;
+ driveSay("Yedek indiriliyor…");await drive.authorize();
+ let p;try{p=JSON.parse(await drive.download(f.id))}catch(e){if(e.code)throw e;throw new Error("Drive'daki dosya okunamadı.")}
+ const res=await applyImportedProgress(p); // dosya denetimi, onay ve geri yükleme öncesi yedek burada yapılır
+ if(!res.ok)throw new Error("Geri yüklenmedi: "+res.errors[0]);
+ renderAll();restoreTeacher();driveSay("Drive yedeği geri yüklendi. Önceki kayıt bu cihazda yedeklendi. "+res.warnings.join(" "))
+});
+const driveDisconnect=()=>driveRun(async()=>{await drive.disconnect();setDriveMeta({});driveFiles=[];document.getElementById("driveList").innerHTML="";driveSay("Bağlantı kesildi. Drive'daki yedeklerin duruyor.")});
 async function exportProgress(level="full"){
  let data;
  try{await writeQueue;data=await buildExport(level)}catch(e){banner("Yedek oluşturulamadı: "+errText(e));return {ok:false}}
@@ -2207,7 +2272,7 @@ async function saveGoalResultFromDashboard(id){const e=byEl("goalResultInput");i
 async function setDayMode(m){await commitSetting(d=>{d.dayMode=m;d.planMinutes=null})}
 async function saveResult(){const x=Number(document.getElementById("resultScoreInput").value);if(!Number.isFinite(x)||x<0||x>100)return alert("0–100 arası puan gir.");const g=activeGoal();if(g)return setGoalResult(g.id,x);await commitSetting(d=>{d.scoreResult=x})}
 async function saveSettings(){const minutes=Math.max(30,Math.min(180,Number(document.getElementById("minutesSetting").value)||90)),sync=document.getElementById("autoSyncSetting").checked;await commitSetting(d=>{d.defaultMinutes=minutes;d.planMinutes=null;d.autoSync=sync})}
-function switchTab(id){document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelector(`.nav button[data-tab="${id}"]`)?.classList.add("active");if(id==="teacher")restoreTeacher();if(state&&id==="progress")renderPeriods();if(state&&id==="readingTab")renderReading();if(id==="exam"){examShown=Date.now();renderExam()}else clearInterval(examTimer)}
+function switchTab(id){document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelector(`.nav button[data-tab="${id}"]`)?.classList.add("active");if(id==="teacher")restoreTeacher();if(id==="settings"&&drive)drive.load().catch(()=>{});if(state&&id==="progress")renderPeriods();if(state&&id==="readingTab")renderReading();if(id==="exam"){examShown=Date.now();renderExam()}else clearInterval(examTimer)}
 function startTeacher(){switchTab("teacher");restoreTeacher()}
 
 function importProgress(ev){const f=ev.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=async()=>{
@@ -2932,6 +2997,7 @@ function renderHealth(){
  const [text,cls]=healthStatus(),notes=[];
  if(health.contentUpdated)notes.push(["İçerik güncellemesi tamamlandı","green"]);
  if(state&&backupIsStale())notes.push(["Yedek güncel değil","warn"]);
+ if(driveIsStale())notes.push(["Drive yedeği güncel değil","warn"]);
  const el=document.getElementById("persistBadge");el.className="badge "+cls;el.textContent=text;
  document.getElementById("healthNotes").innerHTML=notes.map(([m,c])=>`<span class="badge ${c}">${safe(m)}</span>`).join("")+(appUpdate.ready?`<button class="badge green" onclick="YDS.applyAppUpdate()">Yeni sürüm hazır: ${safe(appUpdate.ready)}. Uygun olunca dokun</button>`:"");
  const box=document.getElementById("storageHealth");if(!box)return;
@@ -2947,6 +3013,7 @@ function renderHealth(){
 }
 const BACKUP_LABEL={premigration:"Güncelleme öncesi",preimport:"İçe aktarma öncesi",prerestore:"Geri yükleme öncesi",prereset:"Sıfırlama öncesi",manual:"Elle alınan",precontent:"İçerik paketi öncesi",daily:"Otomatik günlük",weekly:"Otomatik haftalık",preupdate:"Yeni sürüm öncesi"};
 function renderBackups(){
+ renderDrive();
  const el=document.getElementById("backupList");if(!el)return;el.innerHTML="";
  for(const b of backupIndex){
   const row=document.createElement("div");row.className="row small";row.style.margin="6px 0";
@@ -3001,7 +3068,7 @@ async function init(){
  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;const b=document.getElementById("installBtn");b.hidden=false;b.onclick=async()=>{await installPrompt.prompt();installPrompt=null;b.hidden=true}});
 }
 window.YDS={startSession,startLex,lexStart,answerLex,rateLex,startCalibration,saveCalibration,skipActivity,backToQuestions,setErrorType,startExam,examPick,examGo,finishExam,closeExam,setTarget,saveGoal,setGoalStatus,setGoalResult,selectProfile,setStudyMode,newGoal,editGoal,switchTab,reportQuestion,undoReport,downloadReports,addPersonalWord,removePersonalWord,addPersonalFromForm,openReading,saveSummary,solveReading,applyAppUpdate,checkAppUpdate,setPlanMinutes,renderCore,
- practiceModule:m=>practice({module:m}),practiceType:t=>practice({type:t}),startTeacher,setDayMode,saveResult,saveSettings,showQuestion,answer,setConfidence,nextTask,retryTask,checkTaskContent,skipTask,exportProgress,importProgress,resetAll,importPack,syncFeed,syncContent,restoreLatestBackup,restoreBackup,rollbackContentPack,adoptRecovery,saveGoalResult:saveGoalResultFromDashboard,ui};
+ practiceModule:m=>practice({module:m}),practiceType:t=>practice({type:t}),startTeacher,setDayMode,saveResult,saveSettings,showQuestion,answer,setConfidence,nextTask,retryTask,checkTaskContent,skipTask,exportProgress,driveBackup,driveList,driveRestore,driveDisconnect,importProgress,resetAll,importPack,syncFeed,syncContent,restoreLatestBackup,restoreBackup,rollbackContentPack,adoptRecovery,saveGoalResult:saveGoalResultFromDashboard,ui};
 // Test kancaları: yalnızca okuma/çağırma; uygulama davranışını değiştirmez.
 window.YDS.__test={getState:()=>state,getReviews:()=>reviews,save,migrateA,needsMigrationA,validateProgressFile,applyImportedProgress,
  stemKeyOfText,buildStemIndex,rebuildStemIndex,getStemIndex:()=>stemIdx,getNonSelectable:()=>[...nonSelectable],selectionExposure,stemEvidence,wordEvidence,isSolid,isEvidence,
