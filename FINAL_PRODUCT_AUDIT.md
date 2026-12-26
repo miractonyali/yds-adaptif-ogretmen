@@ -17,6 +17,8 @@ Tarih: 26 Aralık 2026. Uygulama sürümü `2026.12.25.C`, içerik `2027.1.1`. *
 | `d18711a` | Çevrimdışı açılış, yayın öncesi içerik doğrulaması ve belgeler |
 | `8c036c8` | Release C testleri; eski testlerin beklentileri yeni bankaya göre |
 | `e925eb1` | Soru sayısı az modüllere 25 yeni soru; plan bloğu konunun sorusundan uzun olamaz |
+| `6028b77` | Nihai denetim raporu ve NGSL/NAWL karşılaştırması |
+| `f01f59a` | Telafi düzeltmesi: her yanlışın kapanabilir bir telafisi olur |
 
 ## 4. Tamamlanan özellikler
 
@@ -96,7 +98,9 @@ Eski motorun ortak anahtarlı 40 kökünden 19'u hatalı (`docs/DYNAMIC_VARIANT_
 
 ## 15. Test matrisi
 
-Kod sürümü `e925eb1`. GitHub Actions: 158/158 geçti (Chromium 154, Firefox 2, WebKit 2). Yerel Chromium: 154/154. FAIL yok.
+Kod sürümü `f01f59a`. GitHub Actions: aynı kodda iki çalıştırmanın ikisi de 159/159 geçti (Chromium 155, Firefox 2, WebKit 2). Açık FAIL yok.
+
+Önceki sürümde (`6028b77`) C-ERR-01 bir çalıştırmada düştü. Neden gerçek bir hataydı: aynı kavramdan başka sorusu olmayan yanlışların telafisi hiç kapanamıyordu. Artık kelime CORE-1000 tekrarına girer, diğerleri aynı modül veya türden soruyla kapanır (C-ERR-03).
 
 | Gereksinim | Test | Sonuç |
 |---|---|---|
@@ -106,7 +110,7 @@ Kod sürümü `e925eb1`. GitHub Actions: 158/158 geçti (Chromium 154, Firefox 2
 | Maruz kalma ustalık değildir | C-MAS-03, 04, 05 | PASS |
 | Gecikmeli hatırlama, SOLID koşulları | C-MAS-01, 02 | PASS |
 | Güvenin çift sayılmaması | C-ATM-01, B-REV-03 | PASS |
-| Yanlış cevap telafisi | C-ERR-01, 02 | PASS |
+| Yanlış cevap telafisi | C-ERR-01, 02, 03 | PASS |
 | Aynı soruyu tekrarlamama | `release-a.spec.js` | PASS |
 | Her sorunun kendi anahtarı; dinamik motor kapalı | C-BANK-02, 04 | PASS (yapısal; dil denetimi değil) |
 | 11 tür erişilebilir | C-BANK-04 | PASS |
