@@ -201,3 +201,57 @@ test.describe('Kelime katmanları', () => {
     expect(bad).toEqual([]);
   });
 });
+
+// ---------- Yerel türetme, okuma, uzun dönem ----------
+const LG = require('../local-generator.js'), LXF = require('../lex-forms.js');
+test.describe('Doğrulanmış yerel türetme', () => {
+  test('D-GEN-01: her çeşit kendi anahtarını taşır; anahtarı görmeyen çözücü aynı tek cevabı bulur; bozuk anahtar elenir', () => {
+    expect(LG.active.length).toBe(LG.all.length); expect(LG.active.length).toBeGreaterThan(250); expect(new Set(LG.active.map(q => q.q)).size).toBe(LG.active.length);
+    for (const q of LG.active) { const { ans, why, traps, ...open } = q; expect(LG.solve(open), q.id).toEqual([ans]); expect(why).toHaveLength(5); expect(traps.filter(t => t === null)).toHaveLength(1); expect(why[ans]).toMatch(/^Doğru/); expect(q.opts_tr.every(Boolean)).toBe(true); expect(LG.verify({ ...q, ans: (ans + 1) % 5 }).length).toBeGreaterThan(0); }
+    for (const c of LG.SCENES) { const f = LXF.formsOf(c.v[0], 'v'); expect(c.v).toEqual([f.base, f.s, f.ed, f.en, f.ing]); }
+    const { stemKey } = require('../tools/questions/audit.js'), bank = new Set(window.YDS_BANK_2027.questions.map(q => stemKey(q.q))); expect(LG.active.filter(q => bank.has(stemKey(q.q)))).toEqual([]);
+  });
+  test('D-GEN-02: yalnız bankadaki yeni sorular bitince türetilir; günlük sınır tutar; eski dinamik üretim kapalı; denemeye girmez', async ({ page }) => {
+    await boot(page, fixture().state);
+    const r = await page.evaluate(() => { const T = YDS.__test, s = T.getState(), H = d => ({ seen: 1, correct: 1, wrong: 0, last: d, nextDue: '2027-06-01' }), ids = [];
+      const before = T.chooseQuestion(s, { module: 'inversion' }).id;
+      for (const q of T.getContent().questions) if (T.T2.moduleIdOf(q) === 'inversion') s.qHistory[q.id] = H('2026-12-01');
+      for (let i = 0; i < 24; i++) { const q = T.chooseQuestion(s, { module: 'inversion' }); ids.push(q.id); s.qHistory[q.id] = H('2026-12-26'); s.recentIds.push(q.id); }
+      return [before, ids, T.localToday(s), T.DYNAMIC_GENERATION_ENABLED, T.generateVariant()]; });
+    expect(r[0]).not.toMatch(/^lg_/); expect(r[1].slice(0, 20).every(x => /^lg_inversion_/.test(x))).toBe(true); expect(new Set(r[1].slice(0, 20)).size).toBe(20); expect(r[1].slice(20).some(x => /^lg_/.test(x))).toBe(false); expect(r.slice(2)).toEqual([20, false, null]);
+    await page.evaluate(() => YDS.startExam('full')); expect((await S(page)).exam.ids.some(x => x.startsWith('lg_'))).toBe(false);
+  });
+  test('D-GEN-03: türetilmiş soru cevaplanınca kayıt oluşur, yenilemede çözülür, dilbilgisi ustalığına sayılır', async ({ page }) => {
+    await boot(page, fixture().state);
+    const id = await page.evaluate(async () => { const T = YDS.__test; await T.commitState(d => { for (const q of T.getContent().questions) if (T.T2.moduleIdOf(q) === 'inversion') d.qHistory[q.id] = { seen: 1, correct: 1, wrong: 0, last: '2026-12-01', nextDue: '2027-06-01' }; }); await YDS.practiceModule('inversion'); await YDS.showQuestion(); const q = T.currentQuestion(); await YDS.answer(q.ans); return q.id; });
+    expect(id).toMatch(/^lg_inversion/); await reload(page); const r = await page.evaluate(id => { const T = YDS.__test; return [T.findQuestion(id).ans, T.getReviews().at(-1).qId, T.learningStats().mod.inversion.length, T.questionMeta(T.findQuestion(id)).source]; }, id); expect(r).toEqual([LG.get(id).ans, id, 1, 'yerel türetme']);
+  });
+});
+
+test.describe('Akademik okuma ve uzun dönem özeti', () => {
+  test('D-READ-01: çözümleme ve çeviri sorulardan önce kapalı; özet kalıcı; kelime parçadan eklenir', async ({ page }) => {
+    await boot(page, fixture().state, withPack); await sync(page); const pid = PACK.questions[0].pid, title = PACK.passages[pid].title, box = page.locator('#readingBox');
+    await page.evaluate(() => YDS.switchTab('readingTab')); await box.locator('.teach', { hasText: title }).getByRole('button').click(); await expect(box).toContainText('Bütün soruları bir kez çözünce açılır'); await expect(box).not.toContainText(PACK.guides[pid].main);
+    await page.fill('#rdSummary', 'Taslak özet'); await box.locator('.tap', { hasText: /^scurvy$/ }).click(); await expect(page.locator('#rdSummary')).toHaveValue('Taslak özet');
+    await page.fill('#rwMeaning', 'iskorbüt'); await page.click('#rwAdd'); await expect(box).toContainText('kişisel listene eklendi'); await page.click('#rdSave'); await expect(box).toContainText('Kaydedildi');
+    await page.click('#rdSolve'); await expect(page.locator('#teacher')).toBeVisible(); const n = PACK.questions.filter(q => q.pid === pid).length, got = [];
+    for (let i = 0; i < n; i++) got.push(await page.evaluate(async () => { const T = YDS.__test; await YDS.showQuestion(); const q = T.currentQuestion(); await YDS.answer(q.ans); await YDS.nextTask(); return q.pid + '#' + q.n; }));
+    expect(got).toEqual(Array.from({ length: n }, (_, i) => `${pid}#${i + 1}`)); expect(await page.evaluate(() => YDS.__test.currentQuestion().pid || null)).not.toBe(pid);
+    await reload(page); await page.evaluate(p => { YDS.switchTab('readingTab'); YDS.openReading(p); }, pid); await expect(box).toContainText(PACK.guides[pid].main); await expect(page.locator('#rdSummary')).toHaveValue('Taslak özet'); expect((await S(page)).personalVocab.map(u => u.w)).toContain('scurvy');
+  });
+  test('D-DASH-01: 7/30/90 günlük özet kayıtlarla aynı; bulut ve yapay zekâ durumu dürüst', async ({ page }) => {
+    await boot(page, fixture().state); await page.evaluate(() => YDS.__test.commitState(d => { d.daily = { '2026-12-26': { answered: 4, correct: 3, minutes: 5 }, '2026-12-10': { answered: 10, correct: 5, minutes: 20 }, '2026-10-05': { answered: 6, correct: 6, minutes: 10 }, '2026-01-01': { answered: 99, correct: 0, minutes: 99 } }; }));
+    expect(await page.evaluate(() => [7, 30, 90].map(n => { const p = YDS.__test.periodStats(n); return [p.answered, p.correct, p.activeDays]; }))).toEqual([[4, 3, 1], [14, 8, 2], [20, 14, 3]]);
+    await page.evaluate(() => YDS.switchTab('progress')); await expect(page.locator('#periodStats')).toContainText('%75 (3/4)');
+    await expect(page.locator('#storageHealth')).toContainText('Yerel kayıt aktif — bulut eşitlemesi henüz kurulmadı.'); await expect(page.locator('#storageHealth')).toContainText('Yapay zekâ ile soru üretimi');
+  });
+  test('D-META-01: her soru için sınav profili, tür ve alan etiketi türetilir', async ({ page }) => {
+    await boot(page, fixture().state); const r = await page.evaluate(() => { const T = YDS.__test, m = T.getContent().questions.map(T.questionMeta); return [m.filter(x => !x.type || !x.examProfiles.length || !x.conceptKey).length, m.filter(x => x.domains.includes('health')).length, m.filter(x => x.type === 'dialogue').every(x => !x.examProfiles.includes('yokdil_health'))]; });
+    expect(r[0]).toBe(0); expect(r[1]).toBeGreaterThan(100); expect(r[2]).toBe(true);
+  });
+  test('D-SEC-01: yayımlanan dosyalarda API anahtarı veya kişisel kayıt yok; dış adrese istek yok', () => {
+    const files = require('child_process').execFileSync('git', ['ls-files'], { cwd: ROOT }).toString().split('\n').filter(f => /\.(js|json|html|txt|md|yml|webmanifest)$/.test(f) && fs.existsSync(path.join(ROOT, f)) && f !== 'package-lock.json');
+    for (const f of files) expect(fs.readFileSync(path.join(ROOT, f), 'utf8'), f).not.toMatch(/sk-(ant-|proj-)?[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{30,}|ghp_[A-Za-z0-9]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY/);
+    const app = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').split('\n').filter(l => !l.startsWith('window.YDS_CONTENT=')).join('\n'); expect(app.match(/fetch\([`'"]https?:/g)).toBeNull();
+  });
+});

@@ -5,16 +5,17 @@
 const IRREGULAR={arise:["arose","arisen"],bear:["bore","borne"],break:["broke","broken"],bring:["brought","brought"],come:["came","come"],deal:["dealt","dealt"],draw:["drew","drawn"],
  forbid:["forbade","forbidden"],foresee:["foresaw","foreseen"],gain:["gained","gained"],get:["got","got"],give:["gave","given"],keep:["kept","kept"],lead:["led","led"],make:["made","made"],meet:["met","met"],
  overcome:["overcame","overcome"],pay:["paid","paid"],rise:["rose","risen"],seek:["sought","sought"],set:["set","set"],shrink:["shrank","shrunk"],spread:["spread","spread"],take:["took","taken"],
- undergo:["underwent","undergone"],underlie:["underlay","underlain"],undertake:["undertook","undertaken"],withdraw:["withdrew","withdrawn"],withstand:["withstood","withstood"],prove:["proved","proven"]};
-const DOUBLING=new Set("admit,commit,compel,confer,occur,refer,omit,submit,transfer,incur,stem,permit,emit,infer,rid,transmit".split(","));
+ undergo:["underwent","undergone"],underlie:["underlay","underlain"],undertake:["undertook","undertaken"],withdraw:["withdrew","withdrawn"],withstand:["withstood","withstood"],prove:["proved","proven"],
+ begin:["began","begun"],build:["built","built"],buy:["bought","bought"],catch:["caught","caught"],choose:["chose","chosen"],cost:["cost","cost"],cut:["cut","cut"],drive:["drove","driven"],fall:["fell","fallen"],feed:["fed","fed"],feel:["felt","felt"],find:["found","found"],freeze:["froze","frozen"],go:["went","gone"],grow:["grew","grown"],hide:["hid","hidden"],hit:["hit","hit"],hold:["held","held"],know:["knew","known"],leave:["left","left"],lend:["lent","lent"],lose:["lost","lost"],mean:["meant","meant"],put:["put","put"],run:["ran","run"],see:["saw","seen"],sell:["sold","sold"],send:["sent","sent"],show:["showed","shown"],speak:["spoke","spoken"],spend:["spent","spent"],stand:["stood","stood"],steal:["stole","stolen"],swear:["swore","sworn"],teach:["taught","taught"],tell:["told","told"],think:["thought","thought"],throw:["threw","thrown"],understand:["understood","understood"],wear:["wore","worn"],win:["won","won"],write:["wrote","written"]};
+const DOUBLING=new Set("begin,admit,commit,compel,confer,occur,refer,omit,submit,transfer,incur,stem,permit,emit,infer,rid,transmit".split(","));
 const NO_DOUBLE_L="fulfil";
 const IRREGULAR_PLURAL={criterion:"criteria",phenomenon:"phenomena",species:"species",means:"means",remains:"remains",crisis:"crises",hypothesis:"hypotheses",basis:"bases",livestock:"livestock",wildlife:"wildlife"};
 const VOWEL=/[aeiou]/;
 function verbForms(w){
- const irr=IRREGULAR[w],y=/[^aeiou]y$/.test(w),e=/e$/.test(w)&&!/(ee|oe|ye)$/.test(w),dbl=DOUBLING.has(w)?w.slice(-1):w===NO_DOUBLE_L?"l":"";
+ const irr=IRREGULAR[w],y=/[^aeiou]y$/.test(w),e=/e$/.test(w)&&!/(ee|oe|ye)$/.test(w),dbl=DOUBLING.has(w)||/^[^aeiou]*[aeiou][bdgklmnprt]$/.test(w)?w.slice(-1):w===NO_DOUBLE_L?"l":"";
  const s=y?w.slice(0,-1)+"ies":/(s|x|z|ch|sh|o)$/.test(w)?w+"es":w+"s";
  const ed=y?w.slice(0,-1)+"ied":/e$/.test(w)?w+"d":w+dbl+"ed";
- const ing=/ie$/.test(w)?w.slice(0,-2)+"ying":e?w.slice(0,-1)+"ing":w+(/^(set|get)$/.test(w)?"t":dbl)+"ing";
+ const ing=/ie$/.test(w)?w.slice(0,-2)+"ying":e?w.slice(0,-1)+"ing":w+dbl+"ing";
  return {base:w,s,ed:irr?irr[0]:ed,en:irr?irr[1]:ed,ing}
 }
 function nounForms(w){const p=IRREGULAR_PLURAL[w];return {base:w,pl:p||(/[^aeiou]y$/.test(w)?w.slice(0,-1)+"ies":/(s|x|z|ch|sh)$/.test(w)?w+"es":w+"s")}}

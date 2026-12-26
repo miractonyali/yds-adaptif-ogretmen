@@ -1,9 +1,9 @@
 {
-  "name": "YDS 16 Ocak – Adaptif Öğretmen",
+  "name": "YDS ve YÖKDİL Adaptif Öğretmen",
   "short_name": "YDS Öğretmen",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#07111f",
   "theme_color": "#07111f",
-  "description": "16 Ocak 2027 e-YDS (2027/1) için kalıcı hafızalı adaptif çalışma uygulaması."
+  "description": "YDS, e-YDS, YÖKDİL ve akademik İngilizce için kalıcı hafızalı kişisel öğretmen."
 }
