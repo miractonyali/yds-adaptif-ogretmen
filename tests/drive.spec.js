@@ -9,7 +9,7 @@ const sha = t => crypto.createHash('sha256').update(t).digest('hex');
 async function fakeGoogle(page, o = {}) {
   const g = { files: [], requests: [], tokens: 0, ...o };
   await page.route('https://accounts.google.com/gsi/client', r => r.fulfill({ contentType: 'text/javascript', body: `window.google={accounts:{oauth2:{
-    initTokenClient:c=>({requestAccessToken:()=>{window.__scope=c.scope;window.__asked=(window.__asked||0)+1;setTimeout(()=>${g.deny ? "c.error_callback({type:'popup_closed'})" : "c.callback({access_token:'T',expires_in:3600})"},5)}}),
+    initTokenClient:c=>({requestAccessToken:x=>{(window.__prompts=window.__prompts||[]).push(x&&x.prompt);window.__scope=c.scope;window.__asked=(window.__asked||0)+1;setTimeout(()=>${g.deny ? "c.error_callback({type:'popup_closed'})" : "c.callback({access_token:'T',expires_in:3600})"},5)}}),
     hasGrantedAllScopes:()=>true,revoke:(t,f)=>{window.__revoked=t;f()}}}};` }));
   await page.route('https://www.googleapis.com/**', async r => {
     const q = r.request(), u = new URL(q.url()), m = q.method(); g.requests.push(m + ' ' + u.pathname);
@@ -90,6 +90,76 @@ test.describe('Google Drive yedeği [P0]', () => {
     await page.clock.fastForward(26 * 3600000); const n = g.requests.length;
     await solve(page); await page.evaluate(() => YDS.setTarget()); await expect(page.locator('#healthNotes')).toContainText('Drive yedeği güncel değil');
     expect(g.requests.length).toBe(n); expect(await page.evaluate(() => window.__asked)).toBe(1);
+  });
+
+  test('DR-08: hangi yedek önerilir', () => {
+    const f = (id, reviews, lineage, device, at) => ({ id, appProperties: { reviews: String(reviews), lineage, device, at } });
+    const files = [f('eski', 90, 'x', 'd2', '2026-12-20'), f('a1', 12, 'a', 'd2', '2026-12-25'), f('a2', 5, 'a', 'd1', '2026-12-26')], id = o => (D.pickResume(files, o) || {}).id;
+    expect(id({ lineage: 'yeni', reviews: 0, device: 'd9' })).toBe('a1'); // en son çalışılan kaydın en ileri yedeği
+    expect(id({ lineage: 'a', reviews: 5, device: 'd1' })).toBe('a1');
+    expect(id({ lineage: 'a', reviews: 12, device: 'd1', dismissed: ['x'] })).toBeUndefined();
+    expect(id({ lineage: 'a', reviews: 5, device: 'd1', dismissed: ['x', 'a1:12'] })).toBeUndefined();
+    expect(id({ lineage: 'a', reviews: 99, device: 'd1' })).toBeUndefined();
+    expect(D.planUpload([{ id: 'x', name: 'n', appProperties: { day: 'g', lineage: 'a', device: 'd2', reviews: '1' } }], { day: 'g', lineage: 'a', device: 'd1', reviews: 5 }).action).toBe('create');
+  });
+
+  test('DR-09: çalışırken kendiliğinden yedeklenir; arka arkaya cevaplar tek yüklemedir, sayfa gizlenince bekleyen gider', async ({ page }) => {
+    const g = await boot(page, fixture().state); await solve(page); await expect(page.locator('#driveBarGo')).toHaveText('Otomatik yedeği aç');
+    await page.click('#driveBarGo'); await expect.poll(() => g.files.length).toBe(1); await expect(page.locator('#driveBar')).toBeHidden();
+    const writes = () => g.requests.filter(r => /^(POST|PATCH)/.test(r)).length, w = writes();
+    await solve(page); await solve(page); expect(writes()).toBe(w);
+    await page.clock.runFor(125000); await expect.poll(() => JSON.parse(g.files[0].text).reviews.length).toBe(3); expect(writes()).toBe(w + 1);
+    await solve(page); await page.evaluate(() => { Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
+    await expect.poll(() => JSON.parse(g.files[0].text).reviews.length).toBe(4); expect(await page.evaluate(() => window.__asked)).toBe(1);
+  });
+
+  test('DR-10: silinmiş tarayıcı Drive\'dan tek düğmeyle aynı soruda ve aynı planda devam eder', async ({ page }) => {
+    const g = await boot(page, fixture().state); await solve(page); await page.evaluate(() => YDS.nextTask()); await page.click('nav button[data-tab="dashboard"]'); await page.click('#startBtn'); await page.click('#driveBarGo'); await expect.poll(() => g.files.length).toBe(1);
+    const point = () => page.evaluate(() => { const s = YDS.__test.getState(); const { snapshot, ...current } = s.current; return { current, session: s.session, activity: s.activity, answered: s.answered }; }), before = await point(), saved = await learning(page); expect(before.session).toBeTruthy();
+    await seed(page, null); await openApp(page); expect(g.requests.length).toBeGreaterThan(0); const n = g.requests.length;
+    await expect(page.locator('#driveBarText')).toContainText('yedek aldın mı'); expect(g.requests.length).toBe(n);
+    await page.click('#driveBarGo'); await expect(page.locator('#driveBarText')).toContainText('1 cevap kaydı'); await page.click('#driveBarGo');
+    await expect(page.locator('#teacher')).toHaveClass(/active/); await expect(page.locator('#driveBar')).toBeHidden();
+    expect(await point()).toEqual(before); expect((await learning(page)).reviews).toEqual(saved.reviews); expect((await readDB(page)).backups.some(b => b.kind === 'preimport')).toBe(true);
+    expect(await solve(page)).toBe(true); await page.clock.runFor(125000); await expect.poll(() => g.files.length).toBe(2); expect(JSON.parse(g.files[0].text).reviews).toHaveLength(1); // ilk cihazın dosyası ezilmez
+  });
+
+  // Aynı kaydın başka cihazda ilerletilmiş hâli: dosya önce bu cihazda üretilir, sonra yerel kayıt eski hâline döndürülür.
+  async function twoDevices(page, o) {
+    const g = await boot(page, fixture().state, o); await solve(page); const early = await page.evaluate(() => YDS.__test.buildExport());
+    await solve(page); await solve(page); await page.click('#driveBarGo'); await expect.poll(() => g.files.length).toBe(1); g.files[0].appProperties.device = 'telefon';
+    await page.evaluate(p => YDS.__test.applyImportedProgress(p, { confirmFn: () => true }), early); await page.reload(); await openApp(page); return g;
+  }
+  test('DR-11: geride kalan cihazda çalışmaya başlarken izin yenilenir ve ileri kayıt sorulur; kendiliğinden değişmez', async ({ page }) => {
+    const g = await twoDevices(page); expect((await learning(page)).reviews).toHaveLength(1);
+    await page.click('#startBtn'); await expect(page.locator('#driveBarText')).toContainText('daha ileri bir kaydın'); expect(await page.evaluate(() => window.__prompts)).toEqual(['']);
+    expect((await learning(page)).reviews).toHaveLength(1); expect(JSON.parse(g.files[0].text).reviews).toHaveLength(3);
+    await page.click('#driveBarNo'); await expect(page.locator('#driveBar')).toBeHidden(); await page.click('#startBtn'); await expect(page.locator('#teacher')).toHaveClass(/active/);
+    expect((await learning(page)).reviews).toHaveLength(1);
+  });
+
+  test('DR-12: iki cihaz ayrıştıysa vazgeçince kayıt değişmez, onaylanınca yerel cevap yedekte kalır', async ({ page }) => {
+    await twoDevices(page); await solve(page); await page.click('nav button[data-tab="dashboard"]'); const before = await learning(page); expect(before.reviews).toHaveLength(2);
+    await page.click('#startBtn'); await expect(page.locator('#driveBarText')).toContainText('daha ileri');
+    await page.evaluate(() => { window.__msg = []; window.confirm = m => { window.__msg.push(m); return false; }; }); await page.click('#driveBarGo'); await expect(page.locator('#driveBarMsg')).toContainText('Geri yüklenmedi');
+    expect(await page.evaluate(() => window.__msg[0])).toContain('olmayan 1 cevap'); expect(await learning(page)).toEqual(before);
+    await page.evaluate(() => { window.confirm = () => true; }); await page.click('#driveBarGo'); await expect(page.locator('#driveBar')).toBeHidden(); const d = await readDB(page);
+    expect(d.reviews).toHaveLength(3); const mine = before.reviews.map(r => r.id).sort(); expect(d.backups.some(b => b.kind === 'preimport' && JSON.stringify(b.reviews.map(r => r.id).sort()) === JSON.stringify(mine))).toBe(true);
+  });
+
+  test('DR-13: izin verilmezse çalışma yine başlar ve pencere yinelenmez; izin dolunca tek düğme görünür', async ({ page }) => {
+    const g = await boot(page, fixture().state); await solve(page); await page.click('#driveBarGo'); await expect.poll(() => g.files.length).toBe(1);
+    await page.clock.fastForward(3600000); await solve(page); await expect(page.locator('#driveBarGo')).toHaveText('Drive yedeğini sürdür'); await page.click('#driveBarGo');
+    await expect.poll(() => JSON.parse(g.files[0].text).reviews.length).toBe(2); await expect(page.locator('#driveBar')).toBeHidden();
+    g.deny = true; await page.unroute('https://accounts.google.com/gsi/client'); await page.unroute('https://www.googleapis.com/**'); await fakeGoogle(page, { deny: true }); await openApp(page);
+    for (let i = 0; i < 2; i++) { await page.click('nav button[data-tab="dashboard"]'); await page.click('#startBtn'); await expect(page.locator('#teacher')).toHaveClass(/active/); }
+    expect(await page.evaluate(() => window.__asked)).toBe(1);
+  });
+
+  test('DR-14: "yeni başlıyorum" diyene ilk cevaptan sonra otomatik yedek önerilir; bağlanmadan Google\'a istek gitmez', async ({ page }) => {
+    const g = await boot(page, null); await page.click('#driveBarNo'); await expect(page.locator('#driveBar')).toBeHidden();
+    await solve(page); await expect(page.locator('#driveBarGo')).toHaveText('Otomatik yedeği aç'); await page.click('#driveBarNo'); await solve(page); await expect(page.locator('#driveBar')).toBeHidden();
+    expect(g.requests).toEqual([]);
   });
 
   test('DR-06: gizlilik sayfası açılır, uygulamadan bağlantılıdır ve koşulları içerir', async ({ page }) => {
