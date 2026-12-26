@@ -19,6 +19,7 @@ Tarih: 26 Aralık 2026. Uygulama sürümü `2026.12.25.C`, içerik `2027.1.1`. *
 | `e925eb1` | Soru sayısı az modüllere 25 yeni soru; plan bloğu konunun sorusundan uzun olamaz |
 | `6028b77` | Nihai denetim raporu ve NGSL/NAWL karşılaştırması |
 | `f01f59a` | Telafi düzeltmesi: her yanlışın kapanabilir bir telafisi olur |
+| `800aabf` | Belirsiz 9 soru ayrıldı, belirsiz kökler yeniden yazıldı; gerçek ilerleme kaydı depodan çıkarıldı, sentetik kayıt kullanılıyor |
 
 ## 4. Tamamlanan özellikler
 
@@ -100,9 +101,9 @@ Eski motorun ortak anahtarlı 40 kökünden 19'u hatalı (`docs/DYNAMIC_VARIANT_
 
 ## 15. Test matrisi
 
-Kod sürümü `f01f59a`. GitHub Actions: aynı kodda iki çalıştırmanın ikisi de 159/159 geçti (Chromium 155, Firefox 2, WebKit 2). Açık FAIL yok.
+Kod sürümü `800aabf` (sonraki commit yalnız bu raporu günceller). GitHub Actions: aynı kodda iki çalıştırmanın ikisi de 159/159 geçti (Chromium 155, Firefox 2, WebKit 2). Açık FAIL yok.
 
-Önceki sürümde (`6028b77`) C-ERR-01 bir çalıştırmada düştü. Neden gerçek bir hataydı: aynı kavramdan başka sorusu olmayan yanlışların telafisi hiç kapanamıyordu. Artık kelime CORE-1000 tekrarına girer, diğerleri aynı modül veya türden soruyla kapanır (C-ERR-03).
+Daha önceki bir sürümde (`6028b77`) C-ERR-01 bir çalıştırmada düştü. Neden gerçek bir hataydı: aynı kavramdan başka sorusu olmayan yanlışların telafisi hiç kapanamıyordu. Artık kelime CORE-1000 tekrarına girer, diğerleri aynı modül veya türden soruyla kapanır (C-ERR-03).
 
 | Gereksinim | Test | Sonuç |
 |---|---|---|
