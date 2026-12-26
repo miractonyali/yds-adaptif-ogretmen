@@ -94,3 +94,9 @@ Sürüm `YYYY.M.D[.n]` olarak ayrıştırılır. Tek hatalı veya çelişen soru
 - Yüklenen dosya "Tam yedek" ile aynı biçimdedir (`YDS19_PROGRESS_V2`). Günde bir dosya; kayıt gerilemişse veya başka bir kayda aitse yeni dosya açılır. Boş kayıt, dolu yedek varken yüklenmez.
 - Geri yükleme, elle içe aktarmayla aynı denetimden, onaydan ve ön yedekten geçer.
 - Google izni yaklaşık bir saat geçerlidir. Otomatik yedek yalnız izin açıkken çalışır; uygulama kendiliğinden pencere açmaz.
+
+## Ortak müfredat
+
+- Çalışma planı tek müfredattır (`exam-profiles.js`: `COMMON`, `CURRICULUM`). Ünite konumu kaydedilmez, cevap geçmişinden hesaplanır (`curriculumStatus`).
+- `state.goals[].profile` yalnız sınav tarihi ve tam deneme biçimi içindir. Eski `yokdil_science`, `yokdil_social` ve `academic` değerleri okunur, yeni hedefte seçilemez. `state.examProfile` artık kullanılmaz.
+- `session.kind` farklıysa günün planı yeniden kurulur; cevaplar ve sayaçlar değişmez.

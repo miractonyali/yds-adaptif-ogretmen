@@ -27,19 +27,42 @@ test.describe('Sınav profilleri ve hedefler', () => {
     expect(EX.PROFILES.yokdil_health.questionDistribution).toEqual({ vocabulary: 6, grammar: 14, cloze: 10, completion: 11, en_tr: 6, tr_en: 6, paragraph: 6, irrelevant: 6, reading: 15 });
     expect(EX.PROFILES.yds.questionTypes).toContain('dialogue'); expect(EX.PROFILES.yokdil_health.questionTypes).not.toContain('dialogue');
   });
-  test('D-EX-02: profil geçişleri (e-YDS → YÖKDİL → YDS → e-YDS) hiçbir öğrenme kaydını değiştirmez', async ({ page }) => {
-    await boot(page, fixture().state); await answer(page); await page.evaluate(async () => { await YDS.startLex('new'); await YDS.backToQuestions(); });
-    const a = pick(await S(page), LEARNING), r0 = (await readDB(page)).reviews; await page.click('[data-tab="dashboard"]');
-    for (const id of ['yokdil_health', 'yokdil_science', 'yds', 'eyds']) {
-      await page.selectOption('#profileSelect', id); await expect.poll(() => page.evaluate(() => YDS.__test.activeProfile().id)).toBe(id);
-      expect(pick(await S(page), LEARNING)).toEqual(a); expect((await readDB(page)).reviews).toEqual(r0);
-    }
-    expect((await S(page)).examDate).toBe('2027-01-16'); // e-YDS hedefi kaybolmadı
+  test('D-EX-02: başta sınav seçimi yok; Fen ve Sosyal seçilemez; eski Fen hedefi ve öğrenme kaydı kaybolmaz', async ({ page }) => {
+    await boot(page, fixture().state); await answer(page);
+    await expect(page.locator('#profileSelect')).toHaveCount(0); await page.click('[data-tab="dashboard"]'); expect(await page.locator('#dashboard select').count()).toBe(0);
+    await expect(page.locator('#curriculumBox')).toContainText('YÖKDİL Sağlık, e-YDS ve YDS'); await expect(page.locator('#countdownBadge')).toContainText('e-YDS'); await expect(page.locator('#countdownBadge')).not.toContainText('YÖKDİL');
+    await page.click('[data-tab="settings"]'); expect(await page.locator('#targetProfile option').evaluateAll(l => l.map(o => o.value))).toEqual(['eyds', 'yds', 'yokdil_health']);
+    expect(await page.locator('#calendarPick').textContent()).not.toMatch(/Fen|Sosyal/);
+    const a = pick(await S(page), LEARNING), r0 = (await readDB(page)).reviews;
+    await page.evaluate(() => YDS.saveGoal({ id: 'eski', profile: 'yokdil_science', name: 'YÖKDİL Fen', date: '2027-02-28', targetScore: 70, priority: 1, status: 'Active' })); await reload(page);
+    const s = await S(page); expect(s.goals.find(g => g.id === 'eski').profile).toBe('yokdil_science'); expect(pick(s, LEARNING)).toEqual(a); expect((await readDB(page)).reviews).toEqual(r0);
+    await page.click('[data-tab="settings"]'); expect(await page.inputValue('#targetProfile')).toBe('yokdil_science'); expect(await page.evaluate(() => YDS.__test.activeProfile().id)).toBe('common');
+  });
+  test('D-CUR-01: müfredat 32 modülün hepsini bir kez, bütün soru türlerini kapsar; ağırlık toplamı 80', () => {
+    const mods = require('../grammar-modules.js').modules.map(m => m.id), all = EX.CURRICULUM.flatMap(u => u.modules);
+    expect([...all].sort()).toEqual([...mods].sort()); const types = new Set(EX.CURRICULUM.flatMap(u => u.types)); for (const t of EX.COMMON.questionTypes) if (!['vocabulary', 'grammar'].includes(t)) expect(types.has(t), t).toBe(true);
+    for (const id of ['yokdil_health', 'eyds', 'yds']) for (const t of EX.PROFILES[id].questionTypes) expect(EX.COMMON.questionTypes).toContain(t);
+    expect(sum(EX.COMMON.questionDistribution)).toBe(80);
+  });
+  test('D-CUR-02: ünite cevap geçmişinden ilerler; zorlanılan konu müfredatı kilitlemez', () => {
+    const run = m => EX.curriculumStatus(id => m[id] || { answered: 0, recentAcc: null }, () => 8), ok = { answered: 5, recentAcc: .8 };
+    expect(run({}).current.n).toBe(1); expect(run({ 'tense-present': ok }).current.n).toBe(1); expect(run({ 'tense-present': ok, 'tense-past': ok }).current.n).toBe(2);
+    expect(run({ 'tense-present': ok, 'tense-past': { answered: 6, recentAcc: .3 } }).current.n).toBe(1); expect(run({ 'tense-present': ok, 'tense-past': { answered: 8, recentAcc: .3 } }).current.n).toBe(2);
+    expect(run(Object.fromEntries(EX.CURRICULUM.flatMap(u => u.modules).map(m => [m, ok])))).toMatchObject({ done: 16, current: null });
+  });
+  test('D-CUR-03: boş kayıtta gün, birinci ünitenin konu anlatımıyla başlar; şık gösterilmez; ünite ilerler', async ({ page }) => {
+    await boot(page, null); await page.evaluate(() => YDS.setPlanMinutes(90)); await page.click('#startBtn');
+    await expect(page.locator('#lessonPane')).toBeVisible(); await expect(page.locator('#questionPane')).toBeHidden(); await expect(page.locator('#lessonPane')).toContainText('Geniş ve şimdiki zaman');
+    const r = await page.evaluate(() => { const s = YDS.__test.getState().session; return { focus: s.blocks.filter(b => b.id === 'grammar').map(b => b.focus), first: s.blocks[s.queue[0]].id, reason: s.reason, n: s.blocks.reduce((a, b) => a + b.n, 0), q: s.queue.length }; });
+    expect(r.focus).toEqual(['tense-present', 'tense-past']); expect(r.first).toBe('grammar'); expect(r.reason).toContain('müfredat ünitesi 1/16'); expect(r.q).toBe(r.n);
+    for (let i = 0; i < 90 && await page.evaluate(() => YDS.__test.curriculum().current.n) === 1; i++) await page.evaluate(async i => {
+      const T = YDS.__test; if (i % 2 === 0) await YDS.practiceModule(i % 4 ? 'tense-present' : 'tense-past'); if (T.getState().current.phase === 'answered') await YDS.nextTask(); if (T.getState().current.phase === 'lesson') await YDS.showQuestion(); await YDS.answer(T.currentQuestion().ans); }, i);
+    expect(await page.evaluate(() => YDS.__test.curriculum().current.n)).toBe(2); await reload(page); await expect(page.locator('#curriculumBox')).toContainText('Ünite 2/16');
   });
   test('D-EX-03: tam denemeler kendi sınavının dağılımına uyar; YÖKDİL okuması 5 parça x 3 soru', async ({ page }) => {
     await boot(page, fixture().state);
-    for (const id of ['yokdil_health', 'yokdil_science', 'yokdil_social', 'yds', 'eyds']) {
-      await page.evaluate(id => YDS.selectProfile(id), id); await page.evaluate(() => YDS.startExam('full'));
+    for (const id of ['yokdil_health', 'yds', 'eyds']) {
+      await page.evaluate(id => YDS.startExam('full', id), id);
       const r = await page.evaluate(() => { const T = YDS.__test, x = T.getState().exam, c = {}, g = {}; for (const i of x.ids) { const q = T.findQuestion(i), t = T.T2.typeIdOf(q); c[t] = (c[t] || 0) + 1; if (t === 'reading') g[q.pid] = (g[q.pid] || 0) + 1; } return { c, g, minutes: x.minutes, uniq: new Set(x.ids).size, missing: x.missing, inDomain: x.inDomain }; });
       expect(r.c, id).toEqual(EX.PROFILES[id].questionDistribution); expect(r).toMatchObject({ minutes: 180, uniq: 80, missing: {} });
       expect(new Set(Object.values(r.g))).toEqual(new Set([EX.PROFILES[id].readingGroup])); if (id.startsWith('yok')) expect(r.inDomain).toBeGreaterThanOrEqual(60);
@@ -57,7 +80,7 @@ test.describe('Sınav profilleri ve hedefler', () => {
     await page.click('[data-tab="settings"]'); await page.selectOption('#calendarPick', 'yokdil-2027-1|yokdil_health'); await page.selectOption('#targetStatus', 'Planned'); await page.evaluate(() => YDS.setTarget());
     let s = await S(page); expect(s.goals.filter(g => g.status === 'Active').map(g => g.profile)).toEqual(['eyds']); expect(s.goals.find(g => g.profile === 'yokdil_health' && g.status === 'Planned').date).toBe('2027-02-28');
     const a = pick(s, LEARNING); await page.clock.setSystemTime(new Date('2027-01-17T10:00:00+03:00')); await reload(page);
-    s = await S(page); expect(pick(s, LEARNING)).toEqual(a); expect(s.goals.find(g => g.id === 'eyds-2027-1-en')).toMatchObject({ status: 'Archived', result: null }); expect(s.examDate).toBe('2027-02-28'); expect(await page.evaluate(() => YDS.__test.activeProfile().id)).toBe('yokdil_health');
+    s = await S(page); expect(pick(s, LEARNING)).toEqual(a); expect(s.goals.find(g => g.id === 'eyds-2027-1-en')).toMatchObject({ status: 'Archived', result: null }); expect(s.examDate).toBe('2027-02-28'); expect(s.goals.find(g => g.id === s.activeGoalId).profile).toBe('yokdil_health');
     await page.click('[data-tab="dashboard"]'); await page.fill('#goalResultInput', '72.5'); await page.click('#postExam button'); await expect.poll(async () => (await S(page)).goals.find(g => g.id === 'eyds-2027-1-en')).toMatchObject({ status: 'Completed', result: 72.5 });
     expect((await S(page)).examDate).toBe('2027-02-28');
   });
@@ -182,11 +205,10 @@ test.describe('Otomatik içerik güncellemesi', () => {
 });
 
 test.describe('Kelime katmanları', () => {
-  test('D-LAY-01: ek katmanlar CORE-1000 sayısını değiştirmez; alan kelimesi yalnız kendi profilinde öne geçer', async ({ page }) => {
+  test('D-LAY-01: ek katmanlar CORE-1000 sayısını değiştirmez; sağlık kelimeleri verilir, fen ve sosyal verilmez', async ({ page }) => {
     await boot(page, fixture().state, withPack); await sync(page);
-    const news = p => page.evaluate(async p => { await YDS.selectProfile(p); const T = YDS.__test; return [T.LEX.units.length, T.coreStats().layerNew]; }, p);
-    const [c1, h] = await news('yokdil_health'), [c2, e] = await news('eyds'); expect([c1, c2]).toEqual([1000, 1000]); expect(h).toBe(PACK.units.filter(u => u.layer === 'health').length); expect(e).toBe(0);
-    await page.evaluate(() => YDS.switchTab('vocab')); await page.selectOption('#coreLayer', 'health'); await expect(page.locator('#coreTable')).toContainText('prevalence');
+    const [c, h] = await page.evaluate(() => { const T = YDS.__test; return [T.LEX.units.length, T.coreStats().layerNew]; }); expect(c).toBe(1000); expect(h).toBe(PACK.units.filter(u => u.layer === 'health').length);
+    await page.evaluate(() => YDS.switchTab('vocab')); expect(await page.locator('#coreLayer option').evaluateAll(l => l.filter(o => !o.hidden).map(o => o.value))).toEqual(expect.not.arrayContaining(['science', 'social'])); await page.selectOption('#coreLayer', 'health'); await expect(page.locator('#coreTable')).toContainText('prevalence');
   });
   test('D-LAY-02: kişisel kelime eklenir, kalıcıdır, çekirdekteki kelimenin kopyası açılmaz, silinince kaydı kalır', async ({ page }) => {
     await boot(page, fixture().state); await page.evaluate(() => YDS.switchTab('vocab')); await page.getByText('Kendi kelimeni ekle').click();
