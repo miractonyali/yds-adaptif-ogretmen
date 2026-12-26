@@ -460,10 +460,10 @@ test.describe('A6–A7 — backlog freni ve sürümler', () => {
   test('37: appVersion yeni, contentVersion değişmedi', async ({ page }) => {
     await boot(page, fixture().state);
     const st = (await readDB(page)).state;
-    expect(st.appVersion).toBe('2026.12.24.B');
+    expect(st.appVersion).toBe('2026.12.26.B');
     expect(st.contentVersion).toBe('2026.11.22.2'); // K1: eski feed'in .1 düşürmesi düzeltildi
     expect(await page.evaluate(() => YDS.__test.getContent().version)).toBe('2026.11.22.2');
-    expect(await page.textContent('#appVersionInfo')).toContain('2026.12.24.B');
+    expect(await page.textContent('#appVersionInfo')).toContain('2026.12.26.B');
   });
 });
 

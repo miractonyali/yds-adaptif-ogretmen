@@ -203,7 +203,12 @@ th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;font-size:
     <div id="blockedPane" class="hidden">
       <div class="note" id="blockedText"></div>
       <p class="muted" id="blockedQuestion"></p>
-      <button class="primary" onclick="YDS.nextTask(YDS.ui.attemptId)">Yeni göreve geç</button>
+      <div class="row">
+        <button class="primary" id="blockedRetry" onclick="YDS.retryTask()">Yeniden dene</button>
+        <button class="ghost" id="blockedUpdate" onclick="YDS.checkTaskContent()">İçerik güncellemesini denetle</button>
+        <button class="ghost" id="blockedSkip" onclick="YDS.skipTask(YDS.ui.attemptId)">Bu soruyu atla ve devam et</button>
+      </div>
+      <p class="small muted" id="blockedStatus" role="status"></p>
     </div>
   </div>
 </section>
@@ -296,7 +301,7 @@ const LS_BACKUP="yds19-state-backup-v1";
 const LS_PREIMPORT="yds19-preimport-backup";
 const LS_PREV2="yds19-prev2-snapshot-v1";
 const OPEN_TIMEOUT_MS=10000;
-const APP_VERSION="2026.12.24.B";
+const APP_VERSION="2026.12.26.B";
 const PROGRESS_KIND="YDS19_PROGRESS_V1",PROGRESS_KIND_V2="YDS19_PROGRESS_V2",PACK_KIND="YDS_CONTENT_PACK_V2";
 const ACCEPTED_SCHEMAS=[1];
 // Aktif hedef sınav. ÖSYM takvimi: e-YDS 2027/1 İngilizce, 16.01.2027, başvuru 04–07.01.2027.
@@ -335,6 +340,7 @@ function banner(msg){const el=document.getElementById("sysBanner");if(!el)return
 // backups : tam checkpoint yedekleri (state + reviews).
 // kv      : Release A'nın donmuş kopyası; Release B okur, yazmaz, silmez.
 class StaleStateError extends Error{constructor(m="Kayıt başka bir sekmede ilerledi."){super(m);this.name="StaleStateError"}}
+class BlockedTaskError extends Error{constructor(m="Bu görevin sorusu şu anda kullanılamıyor."){super(m);this.name="BlockedTaskError"}}
 class StaleAttemptError extends Error{constructor(m="Bu ekran artık güncel göreve ait değil."){super(m);this.name="StaleAttemptError"}}
 class ReadOnlyError extends Error{constructor(m="Uygulama şu anda salt okunur; değişiklik kaydedilmedi."){super(m);this.name="ReadOnlyError"}}
 
@@ -504,7 +510,7 @@ function canonicalizeReviews(list,lookup,cutoff){
 }
 function sortReviews(a){return a.sort((x,y)=>String(x.ts)<String(y.ts)?-1:String(x.ts)>String(y.ts)?1:x.id<y.id?-1:x.id>y.id?1:0)}
 // Öğrenme kanıtı: geçersiz, çelişkili ve eski (cutoff öncesi) event'ler tarihsel aktivitedir, kanıt değildir.
-function isEvidence(e){return !e.legacy&&(e.qualityStatus||"ok")==="ok"&&!INVALID_QUESTION_IDS[e.qId]}
+function isEvidence(e){return !e.legacy&&(e.qualityStatus||"ok")==="ok"&&qualityOf(e.qId)==="ok"}
 
 // ---------- Checkpoint: state + reviews her zaman aynı ana aittir ----------
 function needsMigrationA(s){const m=s.migrations||[];return MIGRATIONS_A.some(x=>!m.includes(x))}
@@ -888,7 +894,7 @@ async function applyImportedProgress(p,{confirmFn=(m)=>confirm(m)}={}){
  try{
   packs=await preparePacks(p);
   cp=buildCheckpoint(inc,v2?p.reviews:null,new Date().toISOString(),{complete:!v2||p.complete!==false,reason:v2&&p.complete===false?"partial-source":null});
-  if(v2&&p.currentQuestion&&p.currentQuestion.id===cp.state.current.qId)cp.state.current.snapshot=p.currentQuestion;
+  if(v2&&p.currentQuestion&&p.currentQuestion.id===cp.state.current.qId&&!cp.state.current.snapshot)cp.state.current.snapshot=p.currentQuestion;
   const m=packs.records.find(r=>r.id==="active");if(m)cp.state.contentVersion=m.contentVersion;
  }catch(e){return {ok:false,errors:["Yedek bu sürüme dönüştürülemedi: "+errText(e)]}}
  try{await commitCheckpoint(cp,{expectedRevision:pre.stateRevision,records:packs.records})}
@@ -904,7 +910,7 @@ async function applyImportedProgress(p,{confirmFn=(m)=>confirm(m)}={}){
 // ---------- İçerik paketleri ----------
 let manifest=null, packRecords=[], retiredQuestions=[], contentConflicts=[], quarantinedIds=new Set();
 const packRecordId=p=>`pack:${p.packId}@${p.version}`;
-// "2026.11.22.2" veya "2026.12.24.B". Metin karşılaştırması yapılmaz; tanınmayan biçim null döner.
+// "2026.11.22.2" veya "2026.12.26.B". Metin karşılaştırması yapılmaz; tanınmayan biçim null döner.
 function parseVersion(v){
  const m=/^(\d{4})\.(\d{1,2})\.(\d{1,2})(?:\.(?:(\d+)|([A-Z])))?$/.exec(String(v??""));
  return m?[+m[1],+m[2],+m[3],m[4]!==undefined?+m[4]:m[5]?m[5].charCodeAt(0)-64:0]:null
@@ -1002,7 +1008,7 @@ async function installContentPack(pack){
   const next={...manifest,installedPacks:installed,contentVersion:highestVersion(installed),previous:{installedPacks:manifest.installedPacks},blocked:(manifest.blocked||[]).filter(x=>x!==id),updatedAt:new Date().toISOString()};
   await commitState(d=>{d.contentVersion=next.contentVersion},{stores:[S_CONTENT],within:({store})=>{store(S_CONTENT).put({...rec,status:"active"});store(S_CONTENT).put(next)}});
   setContentRuntime(next,[...packRecords.filter(r=>r.id!==id),{...rec,status:"active"}]);
-  rebuildStemIndex();health.contentUpdated=true;renderAll();
+  rebuildStemIndex();health.contentUpdated=true;renderAll();if(!document.getElementById("blockedPane").classList.contains("hidden"))restoreTeacher();
   return {ok:true,errors:[],skipped:v.skipped,counts:v.counts,contentVersion:next.contentVersion}
  }catch(e){return {ok:false,errors:["Paket kurulamadı; mevcut içerik kullanılmaya devam ediyor. ("+errText(e)+")"]}}
 }
@@ -1128,7 +1134,8 @@ async function userCommit(fn){
   if(e instanceof StaleStateError||e instanceof StaleAttemptError){
    try{await reloadFromStore("Başka sekmede ilerleme var. Güncel kayıt yüklendi; son işlemin uygulanmadı.")}catch(_){}
    health.foreign=true
-  }else if(e instanceof ReadOnlyError)banner(appMode==="recovery"?READONLY_TEXT:e.message);
+  }else if(e instanceof BlockedTaskError)restoreTeacher(); // kayıt hatası değildir; hiçbir şey yazılmadı
+  else if(e instanceof ReadOnlyError)banner(appMode==="recovery"?READONLY_TEXT:e.message);
   else{health.saveFailed=true;banner("Kayıt başarısız, tekrar dene. ("+errText(e)+")")}
   renderHealth();return {ok:false,error:e.name||"Error",message:errText(e)}
  }
@@ -1141,6 +1148,29 @@ function findQuestion(id){
  const snap=state&&state.current.snapshot;
  return allQuestions().find(q=>q.id===id)||retiredQuestions.find(q=>q.id===id)||(snap&&snap.id===id?snap:null)
 }
+// ---------- Açık görevin durumu ----------
+// Dört durum: UNINITIALIZED (qId yok), RESOLVED, UNRESOLVED (soru bulunamıyor), QUARANTINED (soru geçersiz veya karantinada).
+// Bulunamayan soru bir içerik sorunudur: burada hiçbir şey yazılmaz, görev değiştirilmez, sayaçlara dokunulmaz.
+const TASK={NONE:"UNINITIALIZED",OK:"RESOLVED",MISSING:"UNRESOLVED",BAD:"QUARANTINED"};
+const sameContent=(a,b)=>JSON.stringify([a.q,a.opts,a.ans])===JSON.stringify([b.q,b.opts,b.ans]);
+function resolveTask(s=state){
+ const c=s.current,id=c.qId,out=(state,question=null,reason=null)=>({state,question,reason});
+ if(id==null)return out(TASK.NONE);
+ const snap=c.snapshot||null,bank=bankQuestion(id),q=bank||(snap&&snap.id===id?snap:null);
+ // Karantina kimliğe bağlıdır; kayıtlı kopya onu aşamaz.
+ if(qualityOf(id)!=="ok"||[bank,snap&&snap.id===id&&snap].some(x=>x&&isInvalidQuestion(x)))return out(TASK.BAD,q,qualityOf(id)==="content_conflict"?"content_conflict":"invalid_question");
+ if(!q)return out(TASK.MISSING,null,snap?"snapshot_mismatch":"not_found");
+ if(!bank&&validateQuestionStructure(q).length)return out(TASK.MISSING,null,"snapshot_invalid");
+ if(bank&&snap&&(snap.id!==id||!sameContent(bank,snap)))return out(TASK.MISSING,null,"content_changed");
+ // Kayıtlı şık sırası ve verilmiş cevap da aynı soruya ait olmalı.
+ if(Array.isArray(c.order)&&[...c.order].sort().join()!==q.opts.map((_,i)=>i).join())return out(TASK.MISSING,null,"content_changed");
+ const ev=c.reviewEventId&&reviews.find(e=>e.id===c.reviewEventId);
+ if(ev&&ev.qId===id&&Number.isInteger(ev.correctAnswer)&&ev.correctAnswer!==q.ans)return out(TASK.MISSING,null,"content_changed");
+ return out(TASK.OK,q)
+}
+const bankQuestion=id=>allQuestions().find(q=>q.id===id)||retiredQuestions.find(q=>q.id===id)||null;
+const isBlocked=t=>t.state===TASK.MISSING||t.state===TASK.BAD;
+const taskQuestion=s=>{const t=resolveTask(s);if(t.state!==TASK.OK)throw new BlockedTaskError();return t.question};
 function allVocab(){return content.vocab}
 
 // ---------- Release A: stem kimliği ----------
@@ -1573,7 +1603,7 @@ function expandVariantFamilies(){
 const AUDIT_FAILED_STEMS=["2/1","5/1","5/2","7/1","7/2","8/1","8/2","9/1","9/2","10/1","10/2","11/1","11/2","12/1","12/2","13/1","13/2","14/1","14/2"];
 const INVALID_QUESTION_IDS=Object.fromEntries(AUDIT_FAILED_STEMS.map(k=>{const [f,i]=k.split("/").map(Number),v=variantFamilies[f];
  return ["dyn_"+hash(v.grammar+"|"+v.stems[i][0]),{stem:k,reason:"semantic answer-key error",invalidatedAt:"2026-12-21",source:"DYNAMIC_VARIANT_AUDIT"}]}));
-function isInvalidQuestion(q){return !!q&&(!!INVALID_QUESTION_IDS[q.id]||q.qualityStatus==="invalid_question")}
+function isInvalidQuestion(q){return !!q&&(quarantinedIds.has(q.id)||!!INVALID_QUESTION_IDS[q.id]||q.qualityStatus==="invalid_question")}
 function qualityOf(id){return INVALID_QUESTION_IDS[id]?"invalid_question":quarantinedIds.has(id)?"content_conflict":"ok"}
 function generateVariant(filterFn=null){
  if(!DYNAMIC_GENERATION_ENABLED)return null;
@@ -1686,12 +1716,12 @@ const sameAttempt=(d,attemptId)=>{if((d.current.attemptId??null)!==(attemptId??n
 let answering=false;
 async function answer(origIndex,attemptId=state&&state.current.attemptId){
  if(!state||answering||state.current.phase==="answered"&&state.current.attemptId===attemptId)return {ok:false};
+ if(isBlocked(resolveTask()))return blockedResult();
  answering=true;document.querySelectorAll("#choices button").forEach(b=>{b.disabled=true});
  const r=await userCommit(()=>commitState(d=>{
   sameAttempt(d,attemptId);
   if(!attemptId||d.current.phase!=="question")throw new StaleAttemptError();
-  const q=findQuestion(d.current.qId);
-  if(!q||isInvalidQuestion(q))throw new Error("Bu soru değerlendirilemez.");
+  const q=taskQuestion(d);
   if(!Number.isInteger(origIndex)||origIndex<0||origIndex>=q.opts.length)throw new Error("Geçersiz seçenek.");
   return {addReview:applyAnswer(d,q,origIndex)}
  }));
@@ -1702,6 +1732,7 @@ async function answer(origIndex,attemptId=state&&state.current.attemptId){
 async function setConfidence(n,reviewEventId=state&&state.current.reviewEventId){
  // Güven, mevcut review event'ini GÜNCELLER; yeni review yaratmaz, sayaç ve stage değiştirmez.
  if(!state||![1,2,3].includes(n))return {ok:false};
+ if(isBlocked(resolveTask()))return blockedResult();
  const r=await userCommit(()=>commitState(d=>{
   if((d.current.reviewEventId??null)!==(reviewEventId??null))throw new StaleAttemptError();
   d.current.confidence=n;
@@ -1720,11 +1751,12 @@ function selectNext(s){
  s.current={qId:null,phase:"lesson",order:null,selected:null,mode:null,confidence:null,attemptId:newId()};
  const q=chooseQuestion(s);s.current.qId=q.id;return q
 }
-function currentQuestion(){
- if(state.current.qId)return findQuestion(state.current.qId);
- const q=selectNext(state); // ilk açılış: seçim hemen gösterilir, arkasından kaydedilir
- if(appMode==="normal")commitState(()=>{}).catch(e=>console.warn("seçim kaydedilemedi",e));
- return q
+// Yalnız okur. Görev seçmek ayrı ve kalıcı bir işlemdir: ensureCurrentQuestion.
+function currentQuestion(){return resolveTask().question}
+let initJob=null;
+// Yalnız qId hiç yokken çalışır; seçim ancak kayıt tamamlanınca ekrana gelir.
+function ensureCurrentQuestion(){
+ return initJob=initJob||userCommit(()=>commitState(d=>{if(d.current.qId!=null)throw new StaleAttemptError();selectNext(d)})).finally(()=>{initJob=null})
 }
 function showPane(id){for(const x of ["lessonPane","questionPane","blockedPane"])document.getElementById(x).classList.toggle("hidden",x!==id)}
 function taskPills(q){
@@ -1733,15 +1765,45 @@ function taskPills(q){
  document.getElementById("typePill").textContent=q?q.type:"—";
  document.getElementById("taskPill").textContent=`Görev ${state.answered+1}`;
 }
-// Geçersiz veya içerikte bulunamayan açık soru: puanlanmaz, silinmez, kullanıcı bilinçli olarak geçer.
-function renderBlocked(q){
- taskPills(q);showPane("blockedPane");
- document.getElementById("blockedText").textContent=q?"Bu soru içerik denetiminde geçersiz bulunmuştur. Doğru veya yanlış sayılmaz.":"Bu soru yüklü içerikte bulunamadı. Geçmişin korunuyor; eksik içerik paketini yükleyebilir veya yeni göreve geçebilirsin.";
- document.getElementById("blockedQuestion").textContent=q?q.q:`Soru kimliği: ${state.current.qId}`
+// Bulunamayan veya karantinadaki açık soru: puanlanmaz, silinmez; yalnız kullanıcı açıkça atlayabilir.
+const TASK_TEXT={UNRESOLVED:"Bu sorunun içeriğine şu anda ulaşılamıyor. İlerlemen korunuyor.",QUARANTINED:"Bu soru içerik güvenliği nedeniyle değerlendirme dışı bırakıldı. İlerlemen korunuyor.",UNINITIALIZED:"Yeni görev henüz seçilemedi. İlerlemen korunuyor."};
+function renderBlocked(t){
+ const el=id=>document.getElementById(id),ro=appMode!=="normal",none=t.state===TASK.NONE,c=state.current;
+ taskPills(t.question);showPane("blockedPane");ui.attemptId=c.attemptId;ui.reviewEventId=null;
+ el("blockedText").textContent=TASK_TEXT[t.state];
+ el("blockedQuestion").textContent=none?"":[t.question?t.question.q:`Soru kimliği: ${c.qId}`,t.reason==="content_changed"?"Kayıtlı soru ile yüklü içerik aynı değil; biri diğerinin yerine konmadı.":"",c.phase==="answered"?"Bu soruya verdiğin cevap kayıtlı.":""].filter(Boolean).join(" • ");
+ el("blockedStatus").textContent=ro?"Salt okunur mod: yalnız yeniden deneyebilir ve yedek indirebilirsin.":"";
+ el("blockedUpdate").disabled=ro;el("blockedSkip").disabled=ro;el("blockedSkip").classList.toggle("hidden",none)
+}
+const blockedResult=()=>({ok:false,error:"BlockedTaskError",message:TASK_TEXT[resolveTask().state]});
+// Yalnız okur: içerik kayıtlarını yeniden yükler ve soruyu tekrar arar.
+async function retryTask(){
+ if(!state)return;
+ if(db)try{await enqueue(loadContent)}catch(e){console.warn(e)}
+ rebuildStemIndex();const t=resolveTask();renderAll();restoreTeacher();
+ if(isBlocked(t))document.getElementById("blockedStatus").textContent=t.state===TASK.BAD?"Soru hâlâ değerlendirme dışı.":"Soru içeriği hâlâ bulunamadı.";
+ return t.state
+}
+async function checkTaskContent(){
+ if(!state||appMode!=="normal")return;
+ const r=await syncFeed(true),st=await retryTask();
+ if(st===TASK.MISSING||st===TASK.BAD)document.getElementById("blockedStatus").textContent=r&&r.status==="installed"?"Yeni içerik kuruldu, ama bu soruyu düzeltmedi.":r&&r.status==="failed"?"Güncelleme denetlenemedi. Bağlantını kontrol edip yeniden dene.":"Bu soru için yeni içerik yok.";
+ return st
+}
+// Açık atlama: tek transaction. Cevap, event, sayaç veya kanıt üretmez; başarısız olursa engellenen görev aynen kalır.
+async function skipTask(attemptId=state&&state.current.attemptId){
+ if(!state)return {ok:false};
+ const r=await userCommit(()=>commitState(d=>{
+  sameAttempt(d,attemptId);const t=resolveTask(d);
+  if(!attemptId||!isBlocked(t))throw new StaleAttemptError();
+  d.skippedTasks=[...(d.skippedTasks||[]),{qId:d.current.qId,attemptId,at:new Date().toISOString(),reason:t.reason,state:t.state,task:clone(d.current),snapshot:clone(t.question||d.current.snapshot||null)}].slice(-200);
+  selectNext(d)
+ }));
+ if(r.ok){renderAll();restoreTeacher()}
+ return r
 }
 function renderLesson(){
- const q=currentQuestion();ui.attemptId=state.current.attemptId;ui.reviewEventId=null;
- if(!q||isInvalidQuestion(q))return renderBlocked(q);
+ const q=currentQuestion();if(!q)return renderBlocked(resolveTask());ui.attemptId=state.current.attemptId;ui.reviewEventId=null;
  const l=lessonFor(q),dose=wordDose(q);taskPills(q);
  document.getElementById("lessonTitle").textContent=l.title||q.grammar;
  document.getElementById("lessonRules").innerHTML=(l.rules||[]).slice(0,4).map(x=>`<div class="teach">• ${safe(x)}</div>`).join("");
@@ -1752,20 +1814,20 @@ function renderLesson(){
 }
 async function showQuestion(attemptId=state&&state.current.attemptId){
  if(!state)return;
+ if(isBlocked(resolveTask())){restoreTeacher();return blockedResult()}
  const r=await userCommit(()=>commitState(d=>{
   sameAttempt(d,attemptId);
-  const q=findQuestion(d.current.qId);
-  if(!q||isInvalidQuestion(q)||d.current.phase==="answered")return;
+  if(d.current.phase==="answered")return;
+  const q=taskQuestion(d);
   d.current.phase="question";d.current.attemptId=d.current.attemptId||newId();
   if(!Array.isArray(d.current.order)||d.current.order.length!==q.opts.length)d.current.order=shuffle(q.opts.map((_,i)=>i));
-  if(!C.questions.some(x=>x.id===q.id))d.current.snapshot=clone(q); // paket kaldırılsa bile açık soru tamamlanabilsin
+  d.current.snapshot=clone(q); // paket kaldırılsa da açık soru tamamlanabilsin; içerik değişirse fark edilsin
  }));
  if(r.ok)restoreTeacher();
  return r
 }
 function renderQuestion(){
- const q=currentQuestion();ui.attemptId=state.current.attemptId;ui.reviewEventId=null;
- if(!q||isInvalidQuestion(q))return renderBlocked(q);
+ const q=currentQuestion();if(!q)return renderBlocked(resolveTask());ui.attemptId=state.current.attemptId;ui.reviewEventId=null;
  taskPills(q);const attemptId=ui.attemptId;currentOrder=state.current.order||q.opts.map((_,i)=>i);
  showPane("questionPane");
  document.getElementById("questionText").textContent=q.q;
@@ -1781,8 +1843,7 @@ function renderQuestion(){
  document.getElementById("nextBtn").classList.add("hidden")
 }
 function renderAnswered(){
- const q=currentQuestion();ui.attemptId=state.current.attemptId;ui.reviewEventId=state.current.reviewEventId||null;
- if(!q||isInvalidQuestion(q))return renderBlocked(q);
+ const q=currentQuestion();if(!q)return renderBlocked(resolveTask());ui.attemptId=state.current.attemptId;ui.reviewEventId=state.current.reviewEventId||null;
  const selected=state.current.selected,ok=selected===q.ans;taskPills(q);
  currentOrder=state.current.order||q.opts.map((_,i)=>i);
  showPane("questionPane");
@@ -1805,11 +1866,10 @@ function renderAnswered(){
 }
 async function nextTask(attemptId=state&&state.current.attemptId){
  if(!state)return;
+ if(isBlocked(resolveTask())){restoreTeacher();return blockedResult()}
  const r=await userCommit(()=>commitState(d=>{
   sameAttempt(d,attemptId);
-  const q=findQuestion(d.current.qId);
-  if(q&&isInvalidQuestion(q)&&d.current.phase!=="answered")
-   d.quarantineLog=[...(d.quarantineLog||[]),{qId:q.id,at:new Date().toISOString(),reason:"invalid_question",snapshot:clone(q)}].slice(-50);
+  if(isBlocked(resolveTask(d)))throw new BlockedTaskError(); // engellenen görev yalnız skipTask ile geçilir
   selectNext(d)
  }));
  if(r.ok){renderLesson();renderAll()}
@@ -1817,6 +1877,9 @@ async function nextTask(attemptId=state&&state.current.attemptId){
 }
 function restoreTeacher(){
  if(!state)return;
+ const t=resolveTask();
+ if(t.state===TASK.NONE){renderBlocked(t);if(appMode==="normal")ensureCurrentQuestion().then(r=>{if(r.ok)restoreTeacher()});return}
+ if(isBlocked(t))return renderBlocked(t);
  if(state.current.phase==="answered")renderAnswered();
  else if(state.current.phase==="question")renderQuestion();
  else renderLesson()
@@ -2020,12 +2083,12 @@ async function init(){
  if(appMode==="normal"&&state.autoSync)syncFeed(false);
  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;const b=document.getElementById("installBtn");b.hidden=false;b.onclick=async()=>{await installPrompt.prompt();installPrompt=null;b.hidden=true}});
 }
-window.YDS={startTeacher,setDayMode,saveResult,saveSettings,showQuestion,answer,setConfidence,nextTask,exportProgress,importProgress,resetAll,importPack,syncFeed,restoreLatestBackup,restoreBackup,rollbackContentPack,adoptRecovery,ui};
+window.YDS={startTeacher,setDayMode,saveResult,saveSettings,showQuestion,answer,setConfidence,nextTask,retryTask,checkTaskContent,skipTask,exportProgress,importProgress,resetAll,importPack,syncFeed,restoreLatestBackup,restoreBackup,rollbackContentPack,adoptRecovery,ui};
 // Test kancaları: yalnızca okuma/çağırma; uygulama davranışını değiştirmez.
 window.YDS.__test={getState:()=>state,getReviews:()=>reviews,save,migrateA,needsMigrationA,validateProgressFile,applyImportedProgress,
  stemKeyOfText,buildStemIndex,rebuildStemIndex,getStemIndex:()=>stemIdx,getNonSelectable:()=>[...nonSelectable],selectionExposure,stemEvidence,wordEvidence,isSolid,isEvidence,
  conceptOf,targetLexIdsOf,assessedLexicalTargetsOf,assessmentKindOf,grammarKeyOf,generateVariant,dueQuestion,commitState,commitCheckpoint,validateQuestionStructure,expandVariantFamilies,selectableQuestions,
- DYNAMIC_GENERATION_ENABLED,INVALID_QUESTION_IDS,AUDIT_FAILED_STEMS,chooseQuestion,currentQuestion,findQuestion,phase,daysToExam,modeMix,backlogState,keyOf,recentStemGap,dueGroupCount,performanceSplit,
+ DYNAMIC_GENERATION_ENABLED,INVALID_QUESTION_IDS,AUDIT_FAILED_STEMS,chooseQuestion,currentQuestion,ensureCurrentQuestion,resolveTask,isInvalidQuestion,findQuestion,phase,daysToExam,modeMix,backlogState,keyOf,recentStemGap,dueGroupCount,performanceSplit,
  allQuestions,getContent:()=>content,getManifest:()=>manifest,getContentConflicts:()=>contentConflicts,validateContentPack,mergeContentPack,installContentPack,parseVersion,compareVersions,checksumOf,
  writeBackup,latestBackup,getBackup,buildExport,buildCheckpoint,canonicalizeReviews,migrationReport:()=>migrationReport,mode:()=>appMode,recovery:()=>recovery,loadSource:()=>stateLoadSource,health:()=>healthStatus()[0],
  checkForeign,APP_VERSION,ACTIVE_EXAM,init:()=>initDone};

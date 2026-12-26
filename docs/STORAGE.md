@@ -46,3 +46,17 @@ IndexedDB `yds19-adaptive-db` (ad değişmez), sürüm 2.
 {"kind":"YDS_CONTENT_PACK_V2","packId":"ornek","version":"2027.1.5.1","createdAt":"…","questions":[],"vocab":[],"lessons":[],"requires":{"minAppVersion":"2026.12.24.B"}}
 ```
 Sürüm `YYYY.M.D[.n]` olarak ayrıştırılır. Tek hatalı veya çelişen soru paketin tamamını reddettirir; birebir tekrarlar atlanır. Yayınlanmış bir `packId` + `version` içeriği değiştirilemez. Yeni bir deploy'daki temel içerik kurulu paketle çelişirse iki taraf da seçimden çıkar ve "Kayıt sağlığı"nda görünür.
+
+## Açık görevin durumu
+
+| Durum | Koşul | Davranış |
+|---|---|---|
+| `UNINITIALIZED` | `current.qId` yok | `ensureCurrentQuestion()` görevi transaction ile seçer; RAM ancak `tx.oncomplete` sonrası değişir |
+| `RESOLVED` | soru bulundu, içeriği kayıtla uyuşuyor | kaldığı yerden devam |
+| `UNRESOLVED` | soru bulunamadı veya kayıtlı kopyayla çelişiyor | engellenir, hiçbir şey yazılmaz |
+| `QUARANTINED` | soru geçersiz veya içerik çelişkisinde | engellenir, hiçbir şey yazılmaz; kopya bunu aşamaz |
+
+- Sıra: yüklü içerik (geri alınmış paketlerin arşivi dahil), sonra `current.snapshot`. İkisi farklıysa (`q`, `opts`, `ans`) görev engellenir.
+- `current.snapshot` artık soru her açıldığında yazılır. Kopyası olmayan eski kayıtta içerik değişikliği yalnız şık sırası ve kayıtlı cevaptan anlaşılabilir.
+- `skippedTasks[]` (en fazla 200): kullanıcının açıkça atladığı engelli görev; `qId`, `attemptId`, `at`, `reason`, `state`, `task`, `snapshot`. Cevap, event, sayaç veya kanıt üretmez. Eski `quarantineLog` olduğu gibi kalır.
+- Kanıt kuralı: event kaydı `ok` olsa da sorusu şu anda geçersiz veya karantinadaysa kanıt sayılmaz (`isEvidence`). Event değiştirilmez; çelişki çözülürse yeniden sayılır.
