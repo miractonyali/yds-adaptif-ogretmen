@@ -7,7 +7,7 @@
 | # | Başlık | Durum | Bilgi |
 |---|---|---|---|
 | 1 | Production URL | WORKING | https://miractonyali.github.io/yds-adaptif-ogretmen/ (adres değişmez; şu an Release A yayında) |
-| 2 | AppVersion | WORKING | `2026.12.26.F` |
+| 2 | AppVersion | WORKING | `2026.12.26.G` |
 | 3 | ContentVersion | WORKING | Gömülü `2026.11.22.2`, banka `2027.1.1`, ilk otomatik paket `2027.1.10` |
 | 4 | PR ve commit | WORKING | FINAL RELEASE 1.0: PR 2 main'e birleşti (`a49d547`). PR 3, PR 4'ün içeriğini de (sınav profilleri, içerik paketleri, güncelleme) taşır ve tek seferde birleştirilir. Açık görev kuralları: docs/STORAGE.md. |
 | 5 | Soru sayısı | WORKING | **1.245** kullanılabilir (1.221 banka + 24 paket). 90 eski soru ayrıldı. 297 türetilmiş alıştırma bu sayıya dahil değildir. |

@@ -90,10 +90,12 @@ Sürüm `YYYY.M.D[.n]` olarak ayrıştırılır. Tek hatalı veya çelişen soru
 
 ## Google Drive yedeği
 
-- `drive-backup.js`, yalnız `drive.file` izniyle çalışır ve Drive'dan dosya silmez. Erişim anahtarı bellekte kalır; `localStorage["yds19-drive-v1"]` yalnız bağlantı durumunu ve son yedeğin zamanını tutar.
-- Yüklenen dosya "Tam yedek" ile aynı biçimdedir (`YDS19_PROGRESS_V2`). Günde bir dosya; kayıt gerilemişse veya başka bir kayda aitse yeni dosya açılır. Boş kayıt, dolu yedek varken yüklenmez.
+- `drive-backup.js`, yalnız `drive.file` izniyle çalışır ve Drive'dan dosya silmez. Erişim anahtarı bellekte kalır; `localStorage["yds19-drive-v1"]` bağlantı durumunu, son yedeğin zamanını ve sırasını, bu tarayıcının rastgele kimliğini ve kapatılan önerileri tutar.
+- Yüklenen dosya "Tam yedek" ile aynı biçimdedir (`YDS19_PROGRESS_V2`). Tarayıcı başına günde bir dosya; bir cihaz başka cihazın dosyasını güncellemez. Kayıt gerilemişse veya başka bir kayda aitse yeni dosya açılır. Boş kayıt, dolu yedek varken yüklenmez.
 - Geri yükleme, elle içe aktarmayla aynı denetimden, onaydan ve ön yedekten geçer.
-- Google izni yaklaşık bir saat geçerlidir. Otomatik yedek yalnız izin açıkken çalışır; uygulama kendiliğinden pencere açmaz.
+- Otomatik yedek: izin açıkken her kayıttan en geç iki dakika sonra, oturum sonunda ve sayfa gizlenirken denenir. Hata sürerse aralık en çok 32 dakikaya çıkar.
+- Google izni yaklaşık bir saat geçerlidir ve sayfa yenilenince düşer. "Bugünkü çalışmaya başla" dokunuşu izni yeniler (reddedilirse o sayfada bir daha sorulmaz); çalışırken dolarsa üstte "Drive yedeğini sürdür" görünür. Dokunuş olmadan pencere açılmaz.
+- Kaldığın yerden devam (`pickResume`): bu cihaz boşsa en son çalışılan kaydın en ileri yedeği, doluysa yalnız başka cihazdaki daha ileri yedek önerilir. Kendiliğinden değiştirme yoktur. Yedekte olmayan yerel cevap varsa ayrıca onay istenir; iki kayıt birleştirilmez.
 
 ## Ortak müfredat
 

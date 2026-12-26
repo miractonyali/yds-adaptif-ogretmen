@@ -118,6 +118,12 @@ summary{cursor:pointer}
   </div>
 </div>
 
+<div id="driveBar" class="card hidden" style="margin-bottom:14px">
+  <div id="driveBarText"></div>
+  <div class="row" style="margin-top:10px"><button class="primary" id="driveBarGo"></button><button class="ghost" id="driveBarNo"></button></div>
+  <div id="driveBarMsg" class="small muted" role="status" style="margin-top:8px"></div>
+</div>
+
 <nav class="nav sticky" id="mainNav">
   <button data-tab="dashboard" class="active">Bugün</button>
   <button data-tab="teacher">Öğretmen</button>
@@ -362,7 +368,7 @@ window.YDS_CONTENT={"version":"2026.11.22.2","generatedAt":"2026-11-22","questio
 <script src="exam-profiles.js?v=d7a1ef0a6b6c" integrity="sha256-16HvCmts1+p0OP3NLXMQxEiWQvvABEPRsfHq9ni0ElU="></script>
 <script src="grammar-modules.js?v=7b7462ce9ab2" integrity="sha256-e3RizpqyBrNY2lzyRFsUqrdOucdk9SN5NKxjcish4D4="></script>
 <script src="bank-2027.js?v=6c32f6f7f838" integrity="sha256-bDL29/g4mOuxCcZhu3udsBUCziZkAu9Xlb6qMSQMRKw="></script>
-<script src="drive-backup.js?v=7d00744bd236" integrity="sha256-fQB0S9I2TwdquXp6ORiDoVSYXpqXS76yqozbVtAEudM="></script>
+<script src="drive-backup.js?v=0d06e77c58e7" integrity="sha256-DQbnfFjnzZFQIC2MUtJx7kvTI/UJIA9CCr1xM5UDlPQ="></script>
 <script src="local-generator.js?v=1b7782f9ba34" integrity="sha256-G3eC+bo00Vv5EH4Er45OFb9waa8FqEHe3W7QusCNxGA="></script>
 <script>
 
@@ -382,7 +388,7 @@ const LS_BACKUP="yds19-state-backup-v1";
 const LS_PREIMPORT="yds19-preimport-backup";
 const LS_PREV2="yds19-prev2-snapshot-v1";
 const OPEN_TIMEOUT_MS=10000;
-const APP_VERSION="2026.12.26.F";
+const APP_VERSION="2026.12.26.G";
 const PROGRESS_KIND="YDS19_PROGRESS_V1",PROGRESS_KIND_V2="YDS19_PROGRESS_V2",PACK_KIND="YDS_CONTENT_PACK_V2";
 const ACCEPTED_SCHEMAS=[1];
 // Aktif hedef sınav. ÖSYM takvimi: e-YDS 2027/1 İngilizce, 16.01.2027, başvuru 04–07.01.2027.
@@ -758,7 +764,7 @@ function writeMirror(s){
  }catch(e){health.mirrorOk=false;banner("Uyarı: yerel yedek (localStorage) güncellenemedi. Ana kayıt IndexedDB'de güvende.");return false}
 }
 let channel=null;
-function announce(){try{channel&&channel.postMessage({type:"committed",revision:observedRevision})}catch(e){}}
+function announce(){driveSoon();try{channel&&channel.postMessage({type:"committed",revision:observedRevision})}catch(e){}}
 function adoptState(next){
  if(!state){state=next;if((next.personalVocab||[]).length)rebuildLex();return}
  for(const k of Object.keys(state))if(!(k in next))delete state[k];
@@ -948,21 +954,45 @@ async function buildExport(level="full"){
 // Google Auth Platform'daki web istemcisinin kimliği (gizli değildir). Boşken Drive bölümü kapalıdır.
 const DRIVE_CLIENT_ID="192329126381-05sb2d0dv3e2qgti4ml6lrvofdoflvue.apps.googleusercontent.com",LS_DRIVE="yds19-drive-v1";
 const drive=DRIVE_CLIENT_ID&&window.YDS_DRIVE?YDS_DRIVE.create({clientId:DRIVE_CLIENT_ID}):null;
-let driveBusy=false,driveFiles=[];
+let driveBusy=false,driveFiles=[],driveOffer=null,driveTimer=null,driveFails=0,driveDeclined=false,driveCheckedAt=0;
+const DRIVE_EVERY=2*60000,DRIVE_LATE=10*60000;
 const driveMeta=()=>parseJSON(lsGet(LS_DRIVE))||{};
 const setDriveMeta=m=>{try{localStorage.setItem(LS_DRIVE,JSON.stringify(m))}catch(e){}};
-const driveSay=m=>{document.getElementById("driveStatus").textContent=m};
-// Kayıt son Drive yedeğinden bu yana değişti ve bir günü geçti mi?
+const driveSay=m=>{for(const id of ["driveStatus","driveBarMsg"])document.getElementById(id).textContent=m};
+// Bu tarayıcının rastgele kimliği: iki cihaz birbirinin yedek dosyasını güncellemesin diye.
+function driveDevice(){const m=driveMeta();if(!m.device){m.device=newId();setDriveMeta(m)}return m.device}
+const driveDirty=()=>{const m=driveMeta();return !!(state&&reviews.length&&(m.rev!==observedRevision||m.count!==reviews.length))};
+const driveEmpty=()=>!reviews.length&&!state.answered;
+// Yeni cevaplar bir günden uzun süredir Drive'da değil mi?
 const driveIsStale=()=>{const m=driveMeta();return !!(drive&&m.connected&&state&&reviews.length&&m.count!==reviews.length&&Date.now()-Date.parse(m.at||0)>20*3600000)};
 function renderDrive(){
  const m=driveMeta(),el=id=>document.getElementById(id),off=!drive||appMode!=="normal"||driveBusy;
  el("driveActions").classList.toggle("hidden",!drive);
  el("driveInfo").textContent=!drive?"Henüz etkin değil. Şimdilik \"Tam yedek indir\" düğmesini kullan.":
   (m.at?`Son Drive yedeği: ${fmtTime(m.at)}, ${m.count} cevap kaydı. `:m.connected?"":"Yedeğin kendi Google Drive'ında durur; tarayıcı verileri silinse bile geri yüklenebilir. ")+
-  (m.connected?"Google izni açıkken çalışma sonunda kendiliğinden yedeklenir; izin süresi dolunca bir kez \"Şimdi yedekle\"ye basman gerekir.":"");
+  (m.connected?"Çalışırken yaklaşık iki dakikada bir kendiliğinden yedeklenir. Google izni bir saat kadar sürer; dolunca çalışmaya başlarken yenilenir veya üstte tek düğme görünür.":"");
  el("driveBackupBtn").textContent=m.connected?"Şimdi yedekle":"Drive'a bağlan ve yedekle";
- for(const id of ["driveBackupBtn","driveListBtn","driveOffBtn"])el(id).disabled=off;
- el("driveOffBtn").classList.toggle("hidden",!m.connected)
+ for(const id of ["driveBackupBtn","driveListBtn","driveOffBtn","driveBarGo","driveBarNo"])el(id).disabled=off;
+ el("driveOffBtn").classList.toggle("hidden",!m.connected);
+ renderDriveBar()
+}
+// Üstteki tek kart: ilerideki yedekle devam, bağlanma önerisi veya süresi dolan izin.
+function renderDriveBar(){
+ const el=id=>document.getElementById(id),m=driveMeta(),dis=m.dismissed||[];let c=null;
+ if(drive&&state&&appMode==="normal"){
+  if(driveOffer){
+   const a=driveOffer.appProperties;
+   c=[`<b>Drive'da ${driveEmpty()?"bir yedeğin":"daha ileri bir kaydın"} var:</b> ${safe(fmtTime(a.at||driveOffer.modifiedTime))}, ${Number(a.reviews)} cevap kaydı. Bu cihazda ${reviews.length} cevap kaydı var. Devam edersen bu cihazdaki kayıt önce yedeklenir.`,
+    "Drive'dan kaldığım yerden devam et",driveContinue,"Bu cihazdaki kayıtla devam et",driveDismiss]
+  }else if(!m.connected&&!dis.includes(driveEmpty()?"connect-new":"connect"))
+   c=driveEmpty()?["<b>Daha önce Drive'a yedek aldın mı?</b> Bağlanırsan son yedeğin bulunur ve kaldığın yerden devam edersin.","Drive'dan kaldığım yerden devam et",driveConnect,"Hayır, yeni başlıyorum",driveDismiss]
+    :["<b>Otomatik Drive yedeği kapalı.</b> Bir kez bağlanırsan çalışırken kendiliğinden yedeklenir.","Otomatik yedeği aç",driveConnect,"Şimdi değil",driveDismiss];
+  else if(m.connected&&!drive.hasToken()&&driveDirty()&&Date.now()-Date.parse(m.at||0)>DRIVE_LATE)
+   c=["<b>Google izninin süresi doldu.</b> Yeni cevapların bu cihazda kayıtlı ama henüz Drive'da değil.","Drive yedeğini sürdür",driveConnect]
+ }
+ el("driveBar").classList.toggle("hidden",!c);if(!c)return;
+ el("driveBarText").innerHTML=c[0];el("driveBarGo").textContent=c[1];el("driveBarGo").onclick=()=>c[2]();
+ el("driveBarNo").classList.toggle("hidden",!c[3]);if(c[3]){el("driveBarNo").textContent=c[3];el("driveBarNo").onclick=()=>c[4]()}
 }
 async function driveRun(fn,{quiet=false}={}){
  if(!drive||driveBusy||!state||appMode!=="normal")return {ok:false};
@@ -971,31 +1001,84 @@ async function driveRun(fn,{quiet=false}={}){
  catch(e){if(!quiet||e.code!=="auth")driveSay(errText(e)+" İlerlemen bu cihazda duruyor.");return {ok:false,error:e.code||e.name}}
  finally{driveBusy=false;renderDrive();renderHealth()}
 }
+async function driveAuthorize(){const again=!!driveMeta().connected;await drive.authorize({again});driveDeclined=false;if(!again)setDriveMeta({...driveMeta(),connected:true})}
+function driveFindOffer(files){
+ driveCheckedAt=Date.now();
+ driveOffer=YDS_DRIVE.pickResume(files,{lineage:String(state.createdAt||""),reviews:reviews.length,empty:driveEmpty(),device:driveDevice(),dismissed:driveMeta().dismissed||[]})
+}
 async function driveUpload(){
  await writeQueue.catch(()=>{});
  const data=await buildExport("full");
  if(!data.complete)throw new Error("Kayıt eksik göründüğü için Drive'a yüklenmedi.");
- await drive.upload(JSON.stringify(data),{day:today(),lineage:String(data.state.createdAt||""),reviews:data.reviewCount});
- setDriveMeta({connected:true,at:new Date().toISOString(),count:data.reviewCount});
+ const {files}=await drive.upload(JSON.stringify(data),{day:today(),lineage:String(data.state.createdAt||""),reviews:data.reviewCount,device:driveDevice(),at:String(data.state.updatedAt||data.exportedAt)});
+ setDriveMeta({...driveMeta(),connected:true,at:new Date().toISOString(),count:data.reviewCount,rev:data.state.stateRevision});
+ driveFails=0;driveFindOffer(files);
  driveSay(`Drive'a yedeklendi ve doğrulandı: ${data.state.answered} cevap.`)
 }
-const driveBackup=()=>driveRun(async()=>{driveSay("Google Drive'a yedekleniyor…");await drive.authorize();setDriveMeta({...driveMeta(),connected:true});await driveUpload()});
-// Pencere açmaz: yalnız izin hâlâ geçerliyse ve yeni cevap varsa çalışır.
-const driveAuto=()=>drive&&drive.hasToken()&&driveMeta().connected&&driveMeta().count!==reviews.length?driveRun(driveUpload,{quiet:true}):null;
+const driveBackup=()=>driveRun(async()=>{driveSay("Google Drive'a yedekleniyor…");await driveAuthorize();if(driveEmpty())driveFindOffer(await drive.list());await driveUpload()});
+// İzni alır, başka cihazdaki daha ileri kaydı arar; yoksa bu cihazın kaydını yedekler.
+const driveConnect=(opt)=>driveRun(async()=>{
+ driveSay("Google Drive'a bağlanılıyor…");await driveAuthorize();driveFindOffer(await drive.list());
+ if(driveOffer)driveSay("");else if(driveDirty())await driveUpload();else driveSay(driveEmpty()?"Drive'da yedek bulunamadı. Bundan sonraki cevapların kendiliğinden yedeklenecek.":"Drive yedeği güncel.")
+},opt);
+// Pencere açmaz: yalnız izin hâlâ geçerliyse ve kayıt değiştiyse çalışır.
+async function driveAuto(){
+ if(!drive||!drive.hasToken()||!driveMeta().connected||!driveDirty())return;
+ clearTimeout(driveTimer);driveTimer=null;
+ if(!driveBusy){const r=await driveRun(driveUpload,{quiet:true});if(!r.ok)driveFails++}
+ if(driveDirty())driveSoon()
+}
+// Her kayıttan sonra çağrılır. Art arda gelen cevaplar tek yüklemede toplanır; hata sürerse aralık açılır.
+function driveSoon(){
+ if(!drive||driveTimer||!drive.hasToken()||!driveMeta().connected)return;
+ driveTimer=setTimeout(()=>{driveTimer=null;driveAuto()},DRIVE_EVERY*Math.min(16,2**driveFails))
+}
+// Günün başlangıcındaki dokunuş izni de yeniler. Başka cihazda daha ileri kayıt varsa önce o sorulur; Google yanıt vermezse çalışma beklemez.
+async function driveStart(restart){
+ if(drive&&appMode==="normal"&&driveMeta().connected&&!drive.hasToken()&&!driveDeclined&&!driveBusy&&navigator.onLine!==false){
+  driveDeclined=true; // izin alınırsa driveAuthorize kaldırır; alınmazsa bu sayfada yeniden pencere açılmaz
+  await Promise.race([driveConnect({quiet:true}),new Promise(r=>setTimeout(r,15000))]);
+  if(driveOffer){document.getElementById("driveBar").scrollIntoView({block:"center"});return {ok:false,offer:true}}
+ }
+ return startSession(restart)
+}
+const driveContinue=()=>driveRun(async()=>{
+ const f=driveOffer;if(!f)return;
+ driveSay("Yedek indiriliyor…");await driveAuthorize();await writeQueue.catch(()=>{});
+ let p;try{p=JSON.parse(await drive.download(f.id))}catch(e){if(e.code)throw e;throw new Error("Drive'daki dosya okunamadı.")}
+ const there=new Set((Array.isArray(p&&p.reviews)?p.reviews:[]).map(e=>e&&e.id)),only=reviews.filter(e=>!there.has(e.id)).length;
+ // Düğmeye basmak onaydır; yalnız bu cihazda Drive'daki yedekte olmayan cevaplar varsa ayrıca sorulur.
+ const res=await applyImportedProgress(p,{confirmFn:m=>!only||confirm(`Bu cihazda Drive yedeğinde olmayan ${only} cevap var. Devam edersen bu cevaplar etkin kayıttan çıkar, yalnız bu cihazdaki "içe aktarma öncesi" yedeğinde kalır.\n\n${m}`)});
+ if(!res.ok)throw new Error("Geri yüklenmedi: "+res.errors[0]);
+ driveOffer=null;setDriveMeta({...driveMeta(),at:f.modifiedTime,count:reviews.length,rev:observedRevision});
+ renderAll();switchTab("teacher");driveSay("Drive yedeği geri yüklendi; kaldığın yerdesin. "+res.warnings.join(" "))
+});
+function driveDismiss(){
+ const m=driveMeta(),key=driveOffer?YDS_DRIVE.resumeKey(driveOffer,String(state.createdAt||"")):driveEmpty()?"connect-new":"connect"; // "yeni başlıyorum" demek otomatik yedeği reddetmek değildir
+ setDriveMeta({...m,dismissed:[...(m.dismissed||[]),key].slice(-30)});driveOffer=null;driveSay("");renderDrive()
+}
+function setupDrive(){
+ if(!drive)return;
+ if(driveMeta().connected)drive.load().catch(()=>{}); // bağlanmamış kullanıcıda Google'a istek gitmez
+ document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="hidden")return void driveAuto(); // sayfadan çıkarken bekleyen cevapları yüklemeyi dener
+  renderDrive();if(drive.hasToken()&&Date.now()-driveCheckedAt>5*60000)driveRun(async()=>driveFindOffer(await drive.list()),{quiet:true})
+ })
+}
 const driveList=()=>driveRun(async()=>{
- driveSay("Drive yedekleri okunuyor…");await drive.authorize();setDriveMeta({...driveMeta(),connected:true});driveFiles=await drive.list();
+ driveSay("Drive yedekleri okunuyor…");await driveAuthorize();driveFiles=await drive.list();
  driveSay(driveFiles.length?"":"Drive'da yedek bulunamadı.");
  document.getElementById("driveList").innerHTML=driveFiles.map((f,i)=>`<div class="row small" style="margin-top:6px"><span>${safe(fmtTime(f.modifiedTime))} • ${Number((f.appProperties||{}).reviews)||0} cevap kaydı</span><button class="ghost" onclick="YDS.driveRestore(${i})">Geri yükle</button></div>`).join("")
 });
 const driveRestore=i=>driveRun(async()=>{
  const f=driveFiles[i];if(!f)return;
- driveSay("Yedek indiriliyor…");await drive.authorize();
+ driveSay("Yedek indiriliyor…");await driveAuthorize();
  let p;try{p=JSON.parse(await drive.download(f.id))}catch(e){if(e.code)throw e;throw new Error("Drive'daki dosya okunamadı.")}
  const res=await applyImportedProgress(p); // dosya denetimi, onay ve geri yükleme öncesi yedek burada yapılır
  if(!res.ok)throw new Error("Geri yüklenmedi: "+res.errors[0]);
- renderAll();restoreTeacher();driveSay("Drive yedeği geri yüklendi. Önceki kayıt bu cihazda yedeklendi. "+res.warnings.join(" "))
+ driveOffer=null;renderAll();restoreTeacher();driveSay("Drive yedeği geri yüklendi. Önceki kayıt bu cihazda yedeklendi. "+res.warnings.join(" "))
 });
-const driveDisconnect=()=>driveRun(async()=>{await drive.disconnect();setDriveMeta({});driveFiles=[];document.getElementById("driveList").innerHTML="";driveSay("Bağlantı kesildi. Drive'daki yedeklerin duruyor.")});
+const driveDisconnect=()=>driveRun(async()=>{await drive.disconnect();const {device,dismissed=[]}=driveMeta();setDriveMeta({device,dismissed:[...dismissed,"connect"]});driveOffer=null;driveFiles=[];document.getElementById("driveList").innerHTML="";driveSay("Bağlantı kesildi. Drive'daki yedeklerin duruyor.")});
 async function exportProgress(level="full"){
  let data;
  try{await writeQueue;data=await buildExport(level)}catch(e){banner("Yedek oluşturulamadı: "+errText(e));return {ok:false}}
@@ -2907,7 +2990,7 @@ function renderPlan(){
  const s=sessionToday(),p=s||T2.buildPlan(planInput()),c=coreStats(),w=weakAreas(),d=state.daily[today()]||{};
  setHtml("todayBlocks",p.blocks.map(b=>`<div class="teach">${b.done>=b.n?"✓ ":""}<b>${safe(b.label)}</b> <span class="muted">${b.done?`${Math.min(b.done,b.n)}/`:""}${b.n} görev • ~${b.min} dk</span></div>`).join("")+(p.reason?`<div class="small muted">Neden bu plan: ${safe(p.reason)}.</div>`:"")+examHintHtml());
  byEl("startBtn").textContent=s&&!s.finishedAt&&s.pos>=0?"Kaldığın yerden devam et":s&&s.finishedAt?"Yeni bir plan daha":"Bugünkü çalışmaya başla";
- byEl("startBtn").onclick=()=>startSession(!!(s&&s.finishedAt));
+ byEl("startBtn").onclick=()=>driveStart(!!(s&&s.finishedAt));
  document.querySelectorAll("[data-minutes]").forEach(b=>b.classList.toggle("on",Number(b.dataset.minutes)===dayMinutes()));
  byEl("doneToday").textContent=s?`${s.blocks.reduce((a,b)=>a+Math.min(b.done,b.n),0)}/${s.queue.length}`:String((d.answered||0)+(d.lex||0));
  byEl("doneTodayDetail").textContent=`${d.answered||0} soru, ${d.lex||0} kelime, ${Math.round(d.minutes||0)} dk`;
@@ -3076,7 +3159,7 @@ async function init(){
  renderRecovery();renderAll();
  if(db)refreshBackupIndex().catch(()=>{});
  // Gizlenirken/kapanırken kayıt YAPILMAZ: her değişiklik zaten commit edildi; eski bir sekmenin yazması ilerlemeyi geri alabilirdi.
- setupSync();
+ setupSync();setupDrive();
  requestPersistence();
  if(appMode==="normal"&&state.autoSync)syncContent(false);
  let lastSync=Date.now();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&appMode==="normal"&&state.autoSync&&Date.now()-lastSync>6*3600000){lastSync=Date.now();syncContent(false)}});
